@@ -5026,6 +5026,148 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Rust et Godot
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
+            <span class="md-nav__icon md-icon"></span>
+            Rust et Godot
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_8_1" id="__nav_6_8_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Rust
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_8_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8_1">
+            <span class="md-nav__icon md-icon"></span>
+            Rust
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Miscellanees/Rust/Mes_premiers_pas_avec_rust/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Installation et configuration
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Miscellanees/Rust/projet_guessing_game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Projet Guessing game
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5055,15 +5197,15 @@
 <p>Le joueur déplace une raquette en bas de l'écran avec les flèches gauche et droite pour renvoyer une balle vers un mur de briques. Chaque brique touchée disparaît et rapporte des points. Si la balle tombe sous la raquette, le joueur perd une vie. La partie est gagnée quand toutes les briques sont détruites, et perdue quand il n'y a plus de vie.</p>
 <div class="admonition info">
 <p class="admonition-title">Installation</p>
-<p></p><div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>pygame-ce
+<p></p><div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>pygame-ce
 </code></pre></div>
 <code>pygame-ce</code> s'importe comme Pygame (<code>import pygame</code>). Ne pas installer <code>pygame</code> et <code>pygame-ce</code> dans le même environnement.
 </div>
 <h2 id="les-idees-cles">Les idées clés</h2>
 <h3 id="le-mouvement-independant-de-lordinateur">Le mouvement indépendant de l'ordinateur</h3>
 <p>Contrairement au Snake, tout bouge de façon continue. Pour qu'une balle ait la même vitesse sur tous les ordinateurs, on exprime les vitesses en <strong>pixels par seconde</strong> et on multiplie par le temps écoulé depuis la dernière image, noté <code>dt</code> :</p>
-<div class="highlight"><pre><span></span><code><span class="n">dt</span> <span class="o">=</span> <span class="n">horloge</span><span class="o">.</span><span class="n">tick</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span> <span class="o">/</span> <span class="mi">1000</span>     <span class="c1"># secondes écoulées depuis l'image précédente</span>
-<span class="n">x</span> <span class="o">+=</span> <span class="n">vx</span> <span class="o">*</span> <span class="n">dt</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">dt</span> <span class="o">=</span> <span class="n">horloge</span><span class="o">.</span><span class="n">tick</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span> <span class="o">/</span> <span class="mi">1000</span>     <span class="c1"># secondes écoulées depuis l'image précédente</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">x</span> <span class="o">+=</span> <span class="n">vx</span> <span class="o">*</span> <span class="n">dt</span>
 </code></pre></div>
 <h3 id="des-positions-decimales">Des positions décimales</h3>
 <p>Un <code>pygame.Rect</code> ne contient que des entiers : une vitesse de 3,4 pixels par image serait arrondie et le mouvement serait faux. On conserve donc la position de la balle et de la raquette dans des attributs <code>float</code>, et on ne les arrondit qu'au moment de l'affichage ou du calcul des collisions.</p>
@@ -5079,19 +5221,19 @@
 </div>
 <h3 id="rebond-sur-la-raquette">Rebond sur la raquette</h3>
 <p>Si la balle rebondit toujours de la même façon, le joueur ne peut pas la diriger. On calcule donc l'angle de renvoi selon l'endroit touché : au centre, la balle repart tout droit ; sur les bords, elle repart en biais (jusqu'à 60°).</p>
-<div class="highlight"><pre><span></span><code><span class="n">position</span> <span class="o">=</span> <span class="p">(</span><span class="n">balle</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">raquette</span><span class="o">.</span><span class="n">centerx</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">largeur_raquette</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>    <span class="c1"># entre -1 et 1</span>
-<span class="n">angle</span> <span class="o">=</span> <span class="n">radians</span><span class="p">(</span><span class="n">position</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
-<span class="n">vx</span> <span class="o">=</span> <span class="n">vitesse</span> <span class="o">*</span> <span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
-<span class="n">vy</span> <span class="o">=</span> <span class="o">-</span><span class="n">vitesse</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">position</span> <span class="o">=</span> <span class="p">(</span><span class="n">balle</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">raquette</span><span class="o">.</span><span class="n">centerx</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">largeur_raquette</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>    <span class="c1"># entre -1 et 1</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">angle</span> <span class="o">=</span> <span class="n">radians</span><span class="p">(</span><span class="n">position</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">vx</span> <span class="o">=</span> <span class="n">vitesse</span> <span class="o">*</span> <span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">vy</span> <span class="o">=</span> <span class="o">-</span><span class="n">vitesse</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="rebond-sur-une-brique">Rebond sur une brique</h3>
 <p>Quand la balle chevauche une brique, il faut décider si le choc est <strong>latéral</strong> (on inverse <code>vx</code>) ou <strong>vertical</strong> (on inverse <code>vy</code>). Une méthode simple : calculer de combien la balle est entrée dans la brique horizontalement (<code>dx</code>) et verticalement (<code>dy</code>) ; le rebond se fait sur l'axe où la pénétration est <strong>la plus faible</strong>.</p>
 <h3 id="la-boucle-de-jeu">La boucle de jeu</h3>
-<div class="highlight"><pre><span></span><code><span class="k">while</span> <span class="n">en_cours</span> <span class="p">:</span>
-    <span class="n">dt</span> <span class="o">=</span> <span class="n">horloge</span><span class="o">.</span><span class="n">tick</span><span class="p">(</span><span class="n">FPS</span><span class="p">)</span> <span class="o">/</span> <span class="mi">1000</span>
-    <span class="n">en_cours</span> <span class="o">=</span> <span class="n">gerer_evenements</span><span class="p">()</span>
-    <span class="n">mettre_a_jour</span><span class="p">(</span><span class="n">dt</span><span class="p">)</span>
-    <span class="n">afficher</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">while</span> <span class="n">en_cours</span> <span class="p">:</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="n">dt</span> <span class="o">=</span> <span class="n">horloge</span><span class="o">.</span><span class="n">tick</span><span class="p">(</span><span class="n">FPS</span><span class="p">)</span> <span class="o">/</span> <span class="mi">1000</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">en_cours</span> <span class="o">=</span> <span class="n">gerer_evenements</span><span class="p">()</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="n">mettre_a_jour</span><span class="p">(</span><span class="n">dt</span><span class="p">)</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">afficher</span><span class="p">()</span>
 </code></pre></div>
 <h2 id="pistes-dorganisation-du-code">Pistes d'organisation du code</h2>
 <h3 id="constantes">Constantes</h3>

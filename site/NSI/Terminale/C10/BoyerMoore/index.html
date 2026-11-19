@@ -4919,6 +4919,148 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Rust et Godot
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
+            <span class="md-nav__icon md-icon"></span>
+            Rust et Godot
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_8_1" id="__nav_6_8_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Rust
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_8_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8_1">
+            <span class="md-nav__icon md-icon"></span>
+            Rust
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Miscellanees/Rust/Mes_premiers_pas_avec_rust/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Installation et configuration
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Miscellanees/Rust/projet_guessing_game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Projet Guessing game
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4959,27 +5101,27 @@
 <div class="admonition warning">
 <p class="admonition-title">Timeit</p>
 <p>Nous allons comparer nos algorithmes avec les fonctions natives de Python. Pour cela nous aurons besoin de la fonction <code>timeit</code> suivante, que nous allons utiliser en tant que <strong>decorateur</strong> de nos fonctions :</p>
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">timeit</span><span class="p">(</span><span class="n">fonction</span><span class="p">):</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-        <span class="n">debut</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-        <span class="n">resultat</span> <span class="o">=</span> <span class="n">fonction</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-        <span class="n">fin</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Temps d'exécution de </span><span class="si">{</span><span class="n">fonction</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">fin</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">debut</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> secondes"</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">resultat</span>
-    <span class="k">return</span> <span class="n">wrapper</span>
-
-
-<span class="c1"># Exemple d'utilisation</span>
-<span class="nd">@timeit</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">exemple</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
-    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>  <span class="c1"># Simule une tâche longue</span>
-    <span class="k">return</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
-
-<span class="c1"># Appel de la fonction</span>
-<span class="n">resultat</span> <span class="o">=</span> <span class="n">exemple</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Résultat: </span><span class="si">{</span><span class="n">resultat</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">timeit</span><span class="p">(</span><span class="n">fonction</span><span class="p">):</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        <span class="n">debut</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        <span class="n">resultat</span> <span class="o">=</span> <span class="n">fonction</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        <span class="n">fin</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Temps d'exécution de </span><span class="si">{</span><span class="n">fonction</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">fin</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">debut</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> secondes"</span><span class="p">)</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        <span class="k">return</span> <span class="n">resultat</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="k">return</span> <span class="n">wrapper</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="c1"># Exemple d'utilisation</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nd">@timeit</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="k">def</span><span class="w"> </span><span class="nf">exemple</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>  <span class="c1"># Simule une tâche longue</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="k">return</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="c1"># Appel de la fonction</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="n">resultat</span> <span class="o">=</span> <span class="n">exemple</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Résultat: </span><span class="si">{</span><span class="n">resultat</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
 </div>
 <div class="admonition question">
@@ -4998,24 +5140,24 @@
 </li>
 <li>
 <p>Télécharger le fichier <a href="../RTP.txt" target="_blank">suivant</a>, et utiliser la fonction suivante pour lire ce fichier et stocker son contenu dans une variable <code>texte</code> :</p>
-<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">lit_texte</span><span class="p">(</span><span class="n">fichier</span><span class="p">)</span> <span class="p">:</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">fichier</span><span class="p">,</span> <span class="s1">'r'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf8'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span> <span class="p">:</span>
-        <span class="n">contenu</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
-    <span class="k">return</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">contenu</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">lit_texte</span><span class="p">(</span><span class="n">fichier</span><span class="p">)</span> <span class="p">:</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">fichier</span><span class="p">,</span> <span class="s1">'r'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf8'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span> <span class="p">:</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>        <span class="n">contenu</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="k">return</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">contenu</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
 </code></pre></div>
 </li>
 <li>
 <p>Comparez maintenant la recherche de la phrase suivante, en utilisant notre fonction <code>recherche</code> et le mot-clé <code>in</code>  :</p>
-<div class="highlight"><pre><span></span><code><span class="n">phrase</span> <span class="o">=</span> <span class="s2">"Mais toutes ces pensées ne durèrent "</span>\
-<span class="s2">"que l'espace d'une seconde, le temps qu'il portât "</span>\
-<span class="s2">"la main à son coeur, reprît sa respiration et parvint "</span>\
-<span class="s2">"à sourire pour dissimuler sa torture. Déjà il recommençait "</span>\
-<span class="s2">"à poser ses questions. Car sa jalousie qui avait pris une peine "</span>\
-<span class="s2">"qu'un ennemi ne se serait pas donnée pour arriver à lui faire "</span>\
-<span class="s2">"asséner ce coup, à lui faire faire la connaissance de la douleur "</span>\
-<span class="s2">"la plus cruelle qu'il n'eût encore jamais connue, sa jalousie ne "</span>\
-<span class="s2">"trouvait pas qu'il eut assez souffert et cherchait à lui faire recevoir "</span>\
-<span class="s2">"une blessure plus profond encore."</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">phrase</span> <span class="o">=</span> <span class="s2">"Mais toutes ces pensées ne durèrent "</span>\
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="s2">"que l'espace d'une seconde, le temps qu'il portât "</span>\
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="s2">"la main à son coeur, reprît sa respiration et parvint "</span>\
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="s2">"à sourire pour dissimuler sa torture. Déjà il recommençait "</span>\
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="s2">"à poser ses questions. Car sa jalousie qui avait pris une peine "</span>\
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="s2">"qu'un ennemi ne se serait pas donnée pour arriver à lui faire "</span>\
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="s2">"asséner ce coup, à lui faire faire la connaissance de la douleur "</span>\
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="s2">"la plus cruelle qu'il n'eût encore jamais connue, sa jalousie ne "</span>\
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="s2">"trouvait pas qu'il eut assez souffert et cherchait à lui faire recevoir "</span>\
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="s2">"une blessure plus profond encore."</span>
 </code></pre></div>
 </li>
 <li>
@@ -5101,38 +5243,38 @@
 <p class="admonition-title">Pré-traitement du motif</p>
 <p>Une des clés de l'algorithme est de savoir de combien de pas déplacer le motif quand la lettre étudiée appartient au motif. Nous créerons donc une fonction de pré-traitement qui renverra un dictionnaire donnant pour chaque lettre du motif (sauf la dernière) le nombre de décalages nécessaires.</p>
 <p>Compléter la fonction suivante :</p>
-<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">pre_traitement</span><span class="p">(</span><span class="n">mot</span> <span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span> <span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Renvoie un dictionnaire avec pour clé la lettre et pour valeur le décalage"""</span>
-    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">mot</span><span class="p">)</span>
-    <span class="n">décalages</span> <span class="o">=</span> <span class="p">{}</span>
-    <span class="o">...</span>
-    <span class="k">return</span> <span class="n">décalages</span>
-
-<span class="c1"># tests</span>
-<span class="k">assert</span> <span class="n">pre_traitement</span><span class="p">(</span><span class="s2">"dab"</span><span class="p">)</span> <span class="o">==</span> <span class="p">{</span><span class="s1">'d'</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'a'</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
-<span class="k">assert</span> <span class="n">pre_traitement</span><span class="p">(</span><span class="s2">"maman"</span><span class="p">)</span> <span class="o">==</span> <span class="p">{</span><span class="s1">'m'</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'a'</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">pre_traitement</span><span class="p">(</span><span class="n">mot</span> <span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span> <span class="p">:</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="sd">"""Renvoie un dictionnaire avec pour clé la lettre et pour valeur le décalage"""</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">mot</span><span class="p">)</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="n">décalages</span> <span class="o">=</span> <span class="p">{}</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="o">...</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="k">return</span> <span class="n">décalages</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="c1"># tests</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="k">assert</span> <span class="n">pre_traitement</span><span class="p">(</span><span class="s2">"dab"</span><span class="p">)</span> <span class="o">==</span> <span class="p">{</span><span class="s1">'d'</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'a'</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="k">assert</span> <span class="n">pre_traitement</span><span class="p">(</span><span class="s2">"maman"</span><span class="p">)</span> <span class="o">==</span> <span class="p">{</span><span class="s1">'m'</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'a'</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
 </code></pre></div>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Recherche Boyer-Moore-Horspool</p>
 <p>Compléter la fonction suivante (on se servira des assertions comme tests) : </p>
-<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">recherche_BMH</span><span class="p">(</span><span class="n">mot</span> <span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">chaine</span> <span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span> <span class="p">:</span>
-    <span class="n">N</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">chaine</span><span class="p">)</span>
-    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">mot</span><span class="p">)</span>
-    <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
-    <span class="n">j</span> <span class="o">=</span> <span class="o">...</span>
-    <span class="k">while</span> <span class="n">i</span><span class="o">&lt;...</span> <span class="ow">and</span> <span class="n">j</span><span class="o">&gt;...</span> <span class="p">:</span>
-        <span class="o">...</span>
-
-    <span class="k">return</span> <span class="kc">False</span>
-
-<span class="k">assert</span> <span class="n">recherche_BMH</span><span class="p">(</span><span class="s1">'abracadabra'</span><span class="p">,</span> <span class="s1">'dab'</span><span class="p">)</span>
-<span class="k">assert</span> <span class="n">recherche_BMH</span><span class="p">(</span><span class="s1">'abracadabra'</span><span class="p">,</span> <span class="s1">'abra'</span><span class="p">)</span>
-<span class="k">assert</span> <span class="n">recherche_BMH</span><span class="p">(</span><span class="s1">'abracadabra'</span><span class="p">,</span> <span class="s1">'obra'</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span>
-<span class="k">assert</span> <span class="n">recherche_BMH</span><span class="p">(</span><span class="s1">'abracadabra'</span><span class="p">,</span> <span class="s1">'bara'</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span>
-<span class="k">assert</span> <span class="n">recherche_BMH</span><span class="p">(</span><span class="s1">'maman est là'</span><span class="p">,</span> <span class="s1">'maman'</span><span class="p">)</span>
-<span class="k">assert</span> <span class="n">recherche_BMH</span><span class="p">(</span><span class="s1">'bonjour maman'</span><span class="p">,</span> <span class="s1">'maman'</span><span class="p">)</span>
-<span class="k">assert</span> <span class="n">recherche_BMH</span><span class="p">(</span><span class="s1">'bonjour maman'</span><span class="p">,</span> <span class="s1">'papa'</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">recherche_BMH</span><span class="p">(</span><span class="n">mot</span> <span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">chaine</span> <span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span> <span class="p">:</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">N</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">chaine</span><span class="p">)</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">mot</span><span class="p">)</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">j</span> <span class="o">=</span> <span class="o">...</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="k">while</span> <span class="n">i</span><span class="o">&lt;...</span> <span class="ow">and</span> <span class="n">j</span><span class="o">&gt;...</span> <span class="p">:</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>        <span class="o">...</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="k">return</span> <span class="kc">False</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="k">assert</span> <span class="n">recherche_BMH</span><span class="p">(</span><span class="s1">'abracadabra'</span><span class="p">,</span> <span class="s1">'dab'</span><span class="p">)</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="k">assert</span> <span class="n">recherche_BMH</span><span class="p">(</span><span class="s1">'abracadabra'</span><span class="p">,</span> <span class="s1">'abra'</span><span class="p">)</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="k">assert</span> <span class="n">recherche_BMH</span><span class="p">(</span><span class="s1">'abracadabra'</span><span class="p">,</span> <span class="s1">'obra'</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="k">assert</span> <span class="n">recherche_BMH</span><span class="p">(</span><span class="s1">'abracadabra'</span><span class="p">,</span> <span class="s1">'bara'</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="k">assert</span> <span class="n">recherche_BMH</span><span class="p">(</span><span class="s1">'maman est là'</span><span class="p">,</span> <span class="s1">'maman'</span><span class="p">)</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="k">assert</span> <span class="n">recherche_BMH</span><span class="p">(</span><span class="s1">'bonjour maman'</span><span class="p">,</span> <span class="s1">'maman'</span><span class="p">)</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="k">assert</span> <span class="n">recherche_BMH</span><span class="p">(</span><span class="s1">'bonjour maman'</span><span class="p">,</span> <span class="s1">'papa'</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span>
 </code></pre></div>
 </div></div>
 

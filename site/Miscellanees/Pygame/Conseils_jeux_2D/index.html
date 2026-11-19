@@ -4951,6 +4951,148 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Rust et Godot
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
+            <span class="md-nav__icon md-icon"></span>
+            Rust et Godot
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_8_1" id="__nav_6_8_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Rust
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_8_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8_1">
+            <span class="md-nav__icon md-icon"></span>
+            Rust
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Rust/Mes_premiers_pas_avec_rust/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Installation et configuration
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Rust/projet_guessing_game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Projet Guessing game
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4988,10 +5130,10 @@
 </ul>
 <h2 id="la-boucle-de-jeu">La boucle de jeu</h2>
 <p>Tout jeu vidéo répète indéfiniment trois étapes :</p>
-<div class="highlight"><pre><span></span><code><span class="k">while</span> <span class="n">en_cours</span> <span class="p">:</span>
-    <span class="n">gerer_evenements</span><span class="p">()</span>    <span class="c1"># clavier, souris, fermeture de la fenêtre</span>
-    <span class="n">mettre_a_jour</span><span class="p">(</span><span class="n">dt</span><span class="p">)</span>     <span class="c1"># déplacements, collisions, score, règles du jeu</span>
-    <span class="n">afficher</span><span class="p">()</span>            <span class="c1"># dessin de l'image complète</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">while</span> <span class="n">en_cours</span> <span class="p">:</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">gerer_evenements</span><span class="p">()</span>    <span class="c1"># clavier, souris, fermeture de la fenêtre</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">mettre_a_jour</span><span class="p">(</span><span class="n">dt</span><span class="p">)</span>     <span class="c1"># déplacements, collisions, score, règles du jeu</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">afficher</span><span class="p">()</span>            <span class="c1"># dessin de l'image complète</span>
 </code></pre></div>
 <p><strong>Conseils</strong></p>
 <ul>
@@ -5002,9 +5144,9 @@
 </ul>
 <h2 id="le-temps-fps-et-delta-time">Le temps : FPS et delta time</h2>
 <p><code>Clock.tick(60)</code> limite le jeu à 60 images par seconde et <strong>renvoie le temps écoulé en millisecondes</strong> depuis l'appel précédent.</p>
-<div class="highlight"><pre><span></span><code><span class="n">horloge</span> <span class="o">=</span> <span class="n">pygame</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">Clock</span><span class="p">()</span>
-<span class="n">dt</span> <span class="o">=</span> <span class="n">horloge</span><span class="o">.</span><span class="n">tick</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span> <span class="o">/</span> <span class="mi">1000</span>     <span class="c1"># secondes écoulées depuis la dernière image</span>
-<span class="n">x</span> <span class="o">+=</span> <span class="n">vitesse</span> <span class="o">*</span> <span class="n">dt</span>                <span class="c1"># vitesse en pixels par seconde</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">horloge</span> <span class="o">=</span> <span class="n">pygame</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">Clock</span><span class="p">()</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">dt</span> <span class="o">=</span> <span class="n">horloge</span><span class="o">.</span><span class="n">tick</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span> <span class="o">/</span> <span class="mi">1000</span>     <span class="c1"># secondes écoulées depuis la dernière image</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">x</span> <span class="o">+=</span> <span class="n">vitesse</span> <span class="o">*</span> <span class="n">dt</span>                <span class="c1"># vitesse en pixels par seconde</span>
 </code></pre></div>
 <ul>
 <li>Exprimer les vitesses en <strong>pixels par seconde</strong> et les multiplier par <code>dt</code> : le jeu va à la même vitesse sur tous les ordinateurs.</li>
