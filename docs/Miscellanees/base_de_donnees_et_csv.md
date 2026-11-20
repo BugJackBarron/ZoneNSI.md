@@ -34,4 +34,4 @@ with open('file.csv', 'r', encoding='latin1') as file:
 conn.commit()
 conn.close()
     
-''''
+````

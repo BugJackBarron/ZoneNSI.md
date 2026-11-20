@@ -1,13 +1,13 @@
-#  Utiliser P5 avec Thonny
+# Utiliser P5 avec Thonny
 
-La configuration de Thonny au Lycée ne premet pas d'utiliser le module `p5` correctement. La méthode suivante permet cependant d'utiliser une version de python suffisante :
+La configuration de Thonny au Lycée ne permet pas d'utiliser le module `p5` correctement. La méthode suivante permet cependant d'utiliser une version de python suffisante :
 
 ## Installer une version récente de Python 64 bits
 	
 Le module `p5` ne fonctionne pas en 32 bits, il faut donc installer une version de python en 64 bits. Heureusement, il est toutefois possible de faire une installation locale de python :
 
 1. Téléchargez la dernière version de Python en 64 bits [ici](https://www.python.org/downloads/){: target="_blank"}
-2. Exécutez le fichier, puis décochez *Install laucher for all users*
+2. Exécutez le fichier, puis décochez *Install launcher for all users*
 
 	![P5_1.png](P5_1.png){: style="width:60%; margin:auto;display:block;background-color: #d2dce0;"}
 	
@@ -31,9 +31,9 @@ Le module `p5` ne fonctionne pas en 32 bits, il faut donc installer une version 
 
 Afin de garder une installation propre de Python, il est toujours préférable de travailler avec un {==**environnement virtuel**==}. Pour ce faire, il faut suivre la méthode suivante :
 
-1. Créer un dossier `Thonny310` dans votre dossier `Document` (soit à côté de votre dossier `Python310`).
-2. Lancez l'invite de commande windows `CMD`, et déplacez vous dans votre dossier `Document`.
-3. Lancez la commande suivante, permettant de créer un {==**environnement virtuel**} correspondant à la version de Python que vous avez installée dans la partie précédente :
+1. Créer un dossier `Thonny310` dans votre dossier `Documents` (soit à côté de votre dossier `Python310`).
+2. Lancez l'invite de commande Windows `CMD`, et déplacez-vous dans votre dossier `Documents`.
+3. Lancez la commande suivante, permettant de créer un {==**environnement virtuel**==} correspondant à la version de Python que vous avez installée dans la partie précédente :
 
 	```` bash
 	Python310\python.exe -m venv Thonny310	
@@ -41,7 +41,7 @@ Afin de garder une installation propre de Python, il est toujours préférable d
 	
 	![P5_6.png](P5_6.png){: style="width:60%; margin:auto;display:block;background-color: #d2dce0;"}
 	
-	Au retour du *prompt*, l'environnement virtuel est crée.
+	Au retour du *prompt*, l'environnement virtuel est créé.
 	
 ## Activer le venv dans Thonny et installer p5
 
@@ -57,7 +57,7 @@ L'environnement virtuel étant créé, on peut désormais configurer *Thonny* po
 
 	![P5_8.png](P5_8.png){: style="width:60%; margin:auto;display:block;background-color: #d2dce0;"}
 	
-4. Dans l'onglet `Interpreter`, dans le menu déroulant, sélectionnez `Alternative Python 3 Interpreter or virtual environnement`.
+4. Dans l'onglet `Interpreter`, dans le menu déroulant, sélectionnez `Alternative Python 3 Interpreter or virtual environment`.
 
 	![P5_9.png](P5_9.png){: style="width:60%; margin:auto;display:block;background-color: #d2dce0;"}
 	
@@ -65,11 +65,11 @@ L'environnement virtuel étant créé, on peut désormais configurer *Thonny* po
 
 	![P5_10.png](P5_10.png){: style="width:60%; margin:auto;display:block;background-color: #d2dce0;"}
 	
-6. Déplacez vous alors dand le dossier `Scripts` de l'environnement virtuel que vous avez créé dans la partie précédente, et sélectionnez l'exécutable `python.exe` qui s'y trouve.
+6. Déplacez-vous alors dans le dossier `Scripts` de l'environnement virtuel que vous avez créé dans la partie précédente, et sélectionnez l'exécutable `python.exe` qui s'y trouve.
 
 	![P5_10.png](P5_10.png){: style="width:60%; margin:auto;display:block;background-color: #d2dce0;"}
 	
-7. Vérifiez que le chemin sélectionné est correct, puis validez en appuyany sur le bouton `Ok`
+7. Vérifiez que le chemin sélectionné est correct, puis validez en appuyant sur le bouton `Ok`
 
 	![P5_11.png](P5_11.png){: style="width:60%; margin:auto;display:block;background-color: #d2dce0;"}
 	

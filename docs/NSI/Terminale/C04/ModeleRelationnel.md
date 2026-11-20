@@ -2,11 +2,11 @@
 
 *L'ensemble du chapitre est fortement influencé par :*
 
-* *Numérique et Sciences Informatique Tle : 24 leçons avec exercices corrigés*, Balabonski, Conchon, Filliâtre, Nguyen, éditions Ellipses
+* *Numérique et Sciences Informatiques Tle : 24 leçons avec exercices corrigés*, Balabonski, Conchon, Filliâtre, Nguyen, éditions Ellipses
 * *Bases de données, de la modélisation au SQL*, Laurent Audibert, éditions Ellipses
 
 
-[^BCFN]: *Numérique et Sciences Informatique Tle : 24 leçons avec exercices corrigés*, Balabonski, Conchon, Filliâtre, Nguyen, éditions Ellipses
+[^BCFN]: *Numérique et Sciences Informatiques Tle : 24 leçons avec exercices corrigés*, Balabonski, Conchon, Filliâtre, Nguyen, éditions Ellipses
 [^LA]: *Bases de données, de la modélisation au SQL*, Laurent Audibert, éditions Ellipses
 
 ## Introduction aux bases de données, types de modèles
@@ -19,17 +19,17 @@ Il est difficile de proposer une définition exacte des bases de données. *Laur
 	
 	Un ensemble organisé d'informations avec un objectif commun.
 	
-La définition est vague, mais dès lors que des informations sont {==**rassemblées**==} et {==**stockées**==} d'une manière {==**organisée**==}, on peut parler de *bases de données*, quel que soit le support utilisé (tablettes d'argile, papiers, fichiers, etc)
+La définition est vague, mais dès lors que des informations sont {==**rassemblées**==} et {==**stockées**==} d'une manière {==**organisée**==}, on peut parler de *bases de données*, quel que soit le support utilisé (tablettes d'argile, papiers, fichiers, etc.).
 
 Bien entendu l'informatique, c'est-à-dire la science du traitement automatique de l'information, permet le traitement de grandes quantités d'informations, et surtout leur exploitation (ajout, suppression, mise à jour, recherches, ...). Dans le cadre informatique, *Laurent Audibert*[^LA] propose :
 
-!!! abstract "Base de données informatisées"
-	Une base de données (**BDD**, en anglais *DataBase* soit **DB**) informatisée est un ensemble structuré de données enregistrées sur des supports accessibles par l'ordinateur, représentant des informations du monde réel et pouvant être interrogées et mise à jour par une communauté d'utilisateurs.
+!!! abstract "Base de données informatisée"
+	Une base de données (**BDD**, en anglais *DataBase* soit **DB**) informatisée est un ensemble structuré de données enregistrées sur des supports accessibles par l'ordinateur, représentant des informations du monde réel et pouvant être interrogées et mises à jour par une communauté d'utilisateurs.
 	
 Nous verrons que cette définition impose un certain nombre de contraintes à la mise en place des BDD informatisées. La première est la question de la {==**cohérence des données**==}.
 
 
-!!! example "Exemple : Bases de données musicale[^LA]"
+!!! example "Exemple : Base de données musicale[^LA]"
 	Prenons l'exemple d'une base de données contenant des albums musicaux, et qui mémorise pour chaque album son genre, son titre, le nom du groupe ainsi que le nom du chanteur principal. L'idée de base est de présenter les données sous la forme d'une table, comme dans l'extrait ci-dessous :
 	
 	| Genre | Titre | Groupe | Chanteur |
@@ -43,10 +43,10 @@ Nous verrons que cette définition impose un certain nombre de contraintes à la
 	| Stoner Rock | Nothing as the ideal | All Them Withches | Charles Michael Parks Jr |
 	| Metal Progressif | Magma | Gojira | Joseph DUPLANTIER |
 	
-	La condition *sine qua none* pour garantir la faisabilité et la pertinence d'une recherche de données est la {==**cohérence de ces données**==}. Ici on constate plusieurs problèmes de cohérence :
+	La condition *sine qua non* pour garantir la faisabilité et la pertinence d'une recherche de données est la {==**cohérence de ces données**==}. Ici on constate plusieurs problèmes de cohérence :
 	
 	* Le nom du groupe *Gojira* est orthographié de deux manières différentes. Une recherche utilisant la chaine de caractères `Gojira` ne donnera que deux résultats, alors que trois peuvent être attendus.
-	* Le genre *Metal* est aussi orthographié de deux manières différentes. On notera qu'une recherche stricte avec la chaine `Metal`, c'est-à-dire basée sur l'égalité, ne donnera que deux résultats, alors qu'une recherche étendue, c'est-à-dire basée sur l'appartenance de la sous-chaine `Metal` à la chaine donnant le genre, renverra elle trois résultats.
+	* Le genre *Metal* est aussi orthographié de deux manières différentes. On notera qu'une recherche stricte avec la chaine `Metal`, c'est-à-dire basée sur l'égalité, ne donnera que trois résultats, alors qu'une recherche étendue, c'est-à-dire basée sur l'appartenance de la sous-chaine `Metal` à la chaine donnant le genre, renverra elle quatre résultats (mais toujours pas *Fortitude*).
 	* Le nom du chanteur de *Gojira* est écrit de trois manières différentes.
 	* On peut aussi noter que le nom du chanteur de *Metallica* n'est pas renseigné, ce qui peut peut-être poser un problème de cohérence.
 	
@@ -58,12 +58,12 @@ Nous verrons que cette définition impose un certain nombre de contraintes à la
 
 !!! abstract "Modèles de données et structures de données"
 	
-	Ces deux concepts se placent à différents niveaux d'abstraction. Les {==**modèles de données**==} indique quelles caractéristiques d'une entité réelle on souhaite manipuler dans un programme, ainsi que les relations qui lient ces entités entre elles. Par exemple un groupe de musique va produire plusieurs albums, et un chanteur peut chanter dans plusieurs groupes. 
+	Ces deux concepts se placent à différents niveaux d'abstraction. Les {==**modèles de données**==} indiquent quelles caractéristiques d'une entité réelle on souhaite manipuler dans un programme, ainsi que les relations qui lient ces entités entre elles. Par exemple un groupe de musique va produire plusieurs albums, et un chanteur peut chanter dans plusieurs groupes. 
 	
 	Une {==**structure de donnée**==} indique la manière dont on va organiser les données **en machine**. Ainsi pour un même modèle il existe plusieurs structures pouvant représenter ce modèle (tableau, listes chainées, objets...)
 
 
-Le premier modèle ayant souhaité s'attaquer au problème de la redondance des données est le **modèle hiérarchique**, développé par IBM dans les années 1960, dans le cadre du programme Apollo de la NASA. Ce modèle, très dépendant de la manière dont fonctionnait les ordinateurs de cette époque, enregistre les données à la manière de l'organisation d'un système de fichier, sous la forme d'un arbre (*structure arborescente*), de façon à ce qu'un enregistrement n'ait qu'un seul possesseur. On peut en donner un exemple ci-dessous :
+Le premier modèle ayant souhaité s'attaquer au problème de la redondance des données est le **modèle hiérarchique**, développé par IBM dans les années 1960, dans le cadre du programme Apollo de la NASA. Ce modèle, très dépendant de la manière dont fonctionnaient les ordinateurs de cette époque, enregistre les données à la manière de l'organisation d'un système de fichier, sous la forme d'un arbre (*structure arborescente*), de façon à ce qu'un enregistrement n'ait qu'un seul possesseur. On peut en donner un exemple ci-dessous :
 
 ![ModeleHierarchique1](modeleHierarchique1.png){: style="width:80%; margin:auto;display:block;background-color: #d2dce0;"}
 
@@ -73,7 +73,7 @@ Ce type de modèle peut être pratique, mais *il ne répond pas à toutes les pr
 
 On constate ici que le choix d'organisation de l'arbre ne permet pas de régler la redondance des données, puisque non seulement un même chanteur peut être lead vocal sur plusieurs albums, mais il peut l'être aussi sur **plusieurs groupes** (comme Josh Homme par exemple). La structure hiérarchique n'est ici pas adaptée. 
 
-Une des solutions proposée pour ce problème a été **le modèle réseau**, proposé par [Charles William Bachman](https://fr.wikipedia.org/wiki/Charles_Bachman) à la fin des années 1960[^LA]. C.W. Bachman reçu le Prix Turing en 1973 pour ses contributions sur les technologies des bases de données. On lui doit aussi le modèle OSI (voir le cours de première...). Une représentation de nos albums dans le modèle réseau est la suivante :
+Une des solutions proposées pour ce problème a été **le modèle réseau**, proposé par [Charles William Bachman](https://fr.wikipedia.org/wiki/Charles_Bachman) à la fin des années 1960[^LA]. C.W. Bachman reçut le Prix Turing en 1973 pour ses contributions sur les technologies des bases de données. On lui doit aussi le modèle OSI (voir le cours de première...). Une représentation de nos albums dans le modèle réseau est la suivante :
 
 
 ![Modelereseau](modeleReseau1.png){: style="width:80%; margin:auto;display:block;background-color: #d2dce0;"}
@@ -86,21 +86,21 @@ Ainsi, la redondance des données n'est plus un problème. Cependant, le modèle
 
 ### Historique
 
-Chercheur au centre de recherche d'IBM, [Edgar Frank Codd](https://en.wikipedia.org/wiki/Edgar_F._Codd){target=_blank}, insatisfait des modèles existant, chercha un modèle plus simple permettant de gérer un grand nombre de données. Mathématicien de formation, il se basa sur la théorie des ensembles et la logique des prédicats ([*logique de premier ordre*](https://fr.wikipedia.org/wiki/Calcul_des_pr%C3%A9dicats){target=_blank}) pour publier en 1970 un article[^Codd] où il proposait de stocker des *données hétérogènes* dans des *tables*, comme dans le schéma ci-dessous :
+Chercheur au centre de recherche d'IBM, [Edgar Frank Codd](https://en.wikipedia.org/wiki/Edgar_F._Codd){target=_blank}, insatisfait des modèles existants, chercha un modèle plus simple permettant de gérer un grand nombre de données. Mathématicien de formation, il se basa sur la théorie des ensembles et la logique des prédicats ([*logique de premier ordre*](https://fr.wikipedia.org/wiki/Calcul_des_pr%C3%A9dicats){target=_blank}) pour publier en 1970 un article[^Codd] où il proposait de stocker des *données hétérogènes* dans des *tables*, comme dans le schéma ci-dessous :
 
 ![modeleRelationnel1.png](modeleRelationnel1.png){: style="width:80%; margin:auto;display:block;background-color: #d2dce0;"}
 
 Ce modèle, qualifié de {==**relationnel**==} était à l'époque considéré comme une curiosité intellectuelle, car les ordinateurs en ce temps n'étaient pas capables de gérer de manière efficace des tables de données, et il n'était pas évident qu'ils le soient un jour.
 
-Ce scepticisme n'a pas empêché Codd de poursuivre ses travaux, et de concevoir un premier prototype de {==**Sytème de Gestion de Bases de Données Relationnelles**==} (**SGBDR**). Depuis les années 1980 cette technologie a muri, pour être finalement adoptée par le monde de la recherche et des entreprises. 
+Ce scepticisme n'a pas empêché Codd de poursuivre ses travaux, et de concevoir un premier prototype de {==**Système de Gestion de Bases de Données Relationnelles**==} (**SGBDR**). Depuis les années 1980 cette technologie a muri, pour être finalement adoptée par le monde de la recherche et des entreprises. 
 
-En parallèle, Codd mis au point un langage de manipulation des données *non procédural*, où l'utilisateur *définit le résultat qu'il attend plutôt que la manière de l'obtenir*. Ce langage nommé dans un premier temps `SEQUEL` (*Structured English Query Language*), rebaptisé par la suite `SQL` (*Structured Query Language*), fut adopté comme norme internationale par l'ISO en 1987.
+En parallèle, Codd mit au point un langage de manipulation des données *non procédural*, où l'utilisateur *définit le résultat qu'il attend plutôt que la manière de l'obtenir*. Ce langage nommé dans un premier temps `SEQUEL` (*Structured English Query Language*), rebaptisé par la suite `SQL` (*Structured Query Language*), fut adopté comme norme internationale par l'ISO en 1987.
 
 [^Codd]: [https://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.86.9277](https://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.86.9277){target=_blank}
 
 ### Principes, vocabulaires et définitions
 
-Imaginons la situation d'une médiathèque municipale classique, pour lequel nous souhaitons mettre en place un *système d'information*. Ce système doit pouvoir gérer l'emprunt et le retour de livres par un utilisateur inscrit.
+Imaginons la situation d'une médiathèque municipale classique, pour laquelle nous souhaitons mettre en place un *système d'information*. Ce système doit pouvoir gérer l'emprunt et le retour de livres par un utilisateur inscrit.
 
 Ainsi, un utilisateur, Bob, va pouvoir s'inscrire à la médiathèque. On lui demandera :
 
@@ -110,11 +110,11 @@ Ainsi, un utilisateur, Bob, va pouvoir s'inscrire à la médiathèque. On lui de
 * son code postal (les tarifs d'abonnement sont différents selon la commune de résidence) ;
 * son adresse exacte.
 
-Le système ne retiendra de lui que ces éléments, avec la date d'inscription. Sa taille, couleur des yeux ou cheveux, n'ont aucune importance dans le système. Le système ne retiens qu'une approximation de la réalité.
+Le système ne retiendra de lui que ces éléments, avec la date d'inscription. Sa taille, couleur des yeux ou cheveux, n'ont aucune importance dans le système. Le système ne retient qu'une approximation de la réalité.
 
 Une fois inscrit, Bob se voit remettre une *carte* contenant un **code-barre**, c'est-à-dire un numéro unique qui est attribué à Bob.
 
-Bob peut alors emprunter le livre &laquo; Apprendre à programmer avec Python 3: Avec 60 pages d'exercices corrigés ! &raquo; de Gerard Swinnen, Eyrolles, 2012, ISBN 978-2212134346. Sur le livre est aussi placé un **code-barre**, qui identifie le livre de manière unique. En scannant ce code barre et sa carte de bibliothèque sur une des bornes disponible, le système devra retenir que Bob a emprunté ce livre à la date du jour.
+Bob peut alors emprunter le livre &laquo; Apprendre à programmer avec Python 3: Avec 60 pages d'exercices corrigés ! &raquo; de Gerard Swinnen, Eyrolles, 2012, ISBN 978-2212134346. Sur le livre est aussi placé un **code-barre**, qui identifie le livre de manière unique. En scannant ce code barre et sa carte de bibliothèque sur une des bornes disponibles, le système devra retenir que Bob a emprunté ce livre à la date du jour.
 
 De la même manière, lorsqu'il revient quelques semaines plus tard, il doit pouvoir rendre ce livre en scannant sa carte et le livre, et le système doit retenir que le livre est à nouveau disponible et que Bob a de nouveau le droit d'emprunter d'autres livres.
 
@@ -127,7 +127,7 @@ De plus les documentalistes doivent pouvoir ajouter de nouveaux ouvrages, en sup
 
 	
 !!! example "Exemple"
-	Le livre emprunté par Bob peut-être représenté par le quintuplet :
+	Le livre emprunté par Bob peut être représenté par le quintuplet :
 	
 	````
 	('Apprendre à programmer avec Python 3: Avec 60 pages d'exercices corrigés !', 'Gerard Swinnen', 'Eyrolles', 2012, '978-2212134346')
@@ -160,17 +160,17 @@ De plus les documentalistes doivent pouvoir ajouter de nouveaux ouvrages, en sup
 	* **année** : l'année d'édition, sous la forme d'un entier ;
 	* **ISBN** : l'identifiant du livre, sous la forme d'une chaine de caractères.
 	
-	On peut aussi noter un schéma de relation de la manière suivante:
+	On peut aussi noter un schéma de relation de la manière suivante :
 	
 	
 	Livre( titre *String*, auteur *String*, éditeur *String*, année *Int*, ISBN *String*)
 	
 	
-	ou par un tableau :	![schemaRelation.png](schemaRelation.png){: style="width:15%;}
+	ou par un tableau :	![schemaRelation.png](schemaRelation.png){: style="width:15%;"}
 	
 !!! abstract "Base de données"
 	Dans le modèle relationnel, une {==**base de données**==} est un ensemble de relations.
-	Par extension, le **schéma** d'une base de donnée est l'ensemble des schémas relationnels représentant la base.
+	Par extension, le **schéma** d'une base de données est l'ensemble des schémas relationnels représentant la base.
 	
 !!! example "Exemple"
 	Dans notre exemple de médiathèque, on pourra considérer la base de données contenant les relations :
@@ -185,7 +185,7 @@ De plus les documentalistes doivent pouvoir ajouter de nouveaux ouvrages, en sup
 
 La théorie et la pratique des bases de données relationnelles est un domaine de recherche fortement actif et qui s'est largement complexifié depuis ses débuts. Il ne s'agit pas dans ce cours d'étudier cette théorie, qui dépasse largement le niveau de terminale, aussi bien d'un point de vue mathématique qu'informatique, mais d'en comprendre quelques principes.
 
-!!! tips "principes généraux"
+!!! tip "Principes généraux"
 	La modélisation des données se décompose en plusieurs étapes :
 	
 	1. déterminer les **entités** qu'on souhaite manipuler ;
@@ -195,16 +195,16 @@ La théorie et la pratique des bases de données relationnelles est un domaine d
 
 ### Contraintes de domaines
 
-Essayons de préciser davantage la relation `Usager`. Dans la description que nous en avons donné, nous pouvons définir quelques attributs :
+Essayons de préciser davantage la relation `Usager`. Dans la description que nous en avons donnée, nous pouvons définir quelques attributs :
 
 * **nom** : le nom de la personne, une chaine de caractères ;
 * **prénom** : le prénom de la personne, une chaine de caractères ;
 * **email** : l'email de la personne, une chaine de caractères ;
 * **cp** : le code postal de la commune de résidence, **une chaine de caractères**.
 
-On peut s'étonner de stocker le code postal sous la forme d'une chaine de caractère, et pas d'un entier. Mais il faut prendre en compte certaines particularités : un code postal est un code de 5 chiffres. Celui de Guingamp est `22 200`, et celui de Bourg-en-Bresse est `01 000`. Or **les zéros précédant le nombres sont éliminés si on stocke le nombre sous la forme d'un entier !** On est alors obligé d'utiliser une chaine de caractères de taille 5.
+On peut s'étonner de stocker le code postal sous la forme d'une chaine de caractères, et pas d'un entier. Mais il faut prendre en compte certaines particularités : un code postal est un code de 5 chiffres. Celui de Guingamp est `22 200`, et celui de Bourg-en-Bresse est `01 000`. Or **les zéros précédant les nombres sont éliminés si on stocke le nombre sous la forme d'un entier !** On est alors obligé d'utiliser une chaine de caractères de taille 5.
 
-!!! tips "Types de données"
+!!! tip "Types de données"
 	Nous verrons dans la partie SQL quelques types de données spécifiques, mais nous pouvons donner quelques types génériques souvent utilisés dans les BDD :
 	
 	| Type | Utilisation|
@@ -247,9 +247,9 @@ Imaginons que nous n'ayons utilisé dans la relation `Usager` comme attributs qu
 !!! example "Exemple"
 	Dans le cas de notre relation `Usager` :
 	
-	* les attributs `nom`, `prénom`, `cp`, `inscription`, `adresse`, pris seuls, ne peuvent en aucun cas assurer le respect de la contrainte de relation. Ils ne peuvent donc pas être choisis comme clé primaire;
+	* les attributs `nom`, `prénom`, `cp`, `inscription`, `adresse`, pris seuls, ne peuvent en aucun cas assurer le respect de la contrainte de relation. Ils ne peuvent donc pas être choisis comme clé primaire ;
 	* l'attribut `email` pourrait être pertinent, mais ce choix empêcherait un parent de fournir son email pour l'inscription de son enfant.
-	* reste l'attribut `code_barre`, qui a priori, si le système est correctement configuré, est bien unique pour chaque usager. Il peut donc être choisi comme clé primaire, ce qu_i donne le schéma relationnel suivant :
+	* reste l'attribut `code_barre`, qui a priori, si le système est correctement configuré, est bien unique pour chaque usager. Il peut donc être choisi comme clé primaire, ce qui donne le schéma relationnel suivant :
 	
 	
 	Usager(nom *String*, prénom *String*, email *String*, cp *String*, adresse *String*, inscription *Date*, <ins>code_barre *String*</ins>)
@@ -262,7 +262,7 @@ Imaginons que nous n'ayons utilisé dans la relation `Usager` comme attributs qu
 ??? done "Un choix"
 	Le choix de l'attribut `ISBN` comme clé primaire semble être une bonne idée, tant que la médiathèque ne commande pas plusieurs ouvrages identiques. Dans ce cas, il faudra rajouter à la relation un code-barre spécifique à la médiathèque. Mais nous considèrerons que tel n'est pas le cas. La relation sera donc :
 	
-	`Livre( titre *String*, auteur *String*, éditeur *String*, année *Int*, <ins>ISBN *String*</ins>)`
+	Livre( titre *String*, auteur *String*, éditeur *String*, année *Int*, <ins>ISBN *String*</ins>)
 	
 	ou bien : ![relationLivre2.png](relationLivre2.png){: style="width:15%;"}
 	
@@ -280,9 +280,9 @@ Cependant, ce type de n-uplet ne permet pas d'identifier de manière unique l'us
 
 Il serait ainsi largement préférable d'utiliser les **clés primaires** des relations `Usager` et `Livre` dans la relation `Emprunt`, de la manière suivante :
 
-`Emprunt(code_barre *String*, ISBN *String*, retour *Date*)`
+Emprunt(code_barre *String*, ISBN *String*, retour *Date*)
 
-`code_barre` étant la clé primaire de la relation `Usager`, elle doit par contrainte de relations identifier de manière unique une entité de cette relation. Il en est de même pour `ISBN`, qui est la clé primaire de `Livre`.
+`code_barre` étant la clé primaire de la relation `Usager`, elle doit par contrainte de relation identifier de manière unique une entité de cette relation. Il en est de même pour `ISBN`, qui est la clé primaire de `Livre`.
 
 !!! abstract "Clé étrangère"
 	On appelle {==**clé étrangère**==} d'une relation un attribut faisant référence à la clé primaire d'une autre relation.
@@ -303,7 +303,7 @@ Cependant, notre travail n'est pas terminé pour la modélisation de la relation
 
 * il serait peu judicieux d'utiliser l'attribut `code_barre` comme clé primaire, puisque celle-ci devant être unique, un usager ne pourrait emprunter qu'un unique livre ;
 * plusieurs emprunts pouvant avoir la même date de retour, il est impossible d'utiliser l'attribut `retour` ;
-* il est par contre possible d'utiliser comme clé primaire l'attribut `isbn`, celui-ci ne pouvant être qu'unique, il garanti le fait qu'un livre ne puisse être emprunté que par un usager à la fois.
+* il est par contre possible d'utiliser comme clé primaire l'attribut `isbn`, celui-ci ne pouvant être qu'unique, il garantit le fait qu'un livre ne puisse être emprunté que par un usager à la fois.
 
 On obtient ainsi le schéma relationnel suivant :
 
@@ -331,17 +331,17 @@ ou bien : ![relationEmprunt.png](relationEmprunt.png){: style="width:15%;"}
 		* Livre(titre *String*, éditeur *String*, année *Int*, <span style="border-bottom-width: 1px;border-bottom-style: solid;">ISBN *String*</span>)
 		* Emprunt(<span style="text-decoration:underline;text-decoration-style: dotted;">code_barre</span> *String*, <span style="border-bottom-width: 1px;border-bottom-style: solid;"><span style="text-decoration:underline;text-decoration-style: dotted;">ISBN</span> *String*</span>, retour *Date*)
 		* Auteur(<span style="border-bottom-width: 1px;border-bottom-style: solid;">idA *Int*</span>, nom *String*, prenom *String*)
-		* Auteur_de( <span style="border-bottom-width: 1px;border-bottom-style: solid;"><span style="text-decoration:underline;text-decoration-style: dotted;">idA  </span> *Int* , <span style="text-decoration:underline;text-decoration-style: dotted;">ISBN </span> *String* </span> 
+		* Auteur_de( <span style="border-bottom-width: 1px;border-bottom-style: solid;"><span style="text-decoration:underline;text-decoration-style: dotted;">idA  </span> *Int* , <span style="text-decoration:underline;text-decoration-style: dotted;">ISBN </span> *String* </span>)
 		
-		Ou  le schéma complet : ![schemaBDD.png](schemaBDD.png){: style="width:30%;"}
+		Ou le schéma complet : ![schemaBDD.png](schemaBDD.png){: style="width:30%;"}
 		
 		
 		Vous remarquerez qu'on a choisi comme clé primaire pour la relation `Auteur_de` le 2-uplet `(idA, ISBN)`. En effet :
 		
-		* on ne peut pas choisir simplement `idA`, car un auteur peut-être l'auteur de plusieurs livres ;
+		* on ne peut pas choisir simplement `idA`, car un auteur peut être l'auteur de plusieurs livres ;
 		* on ne peut pas choisir simplement `ISBN`, car un livre peut avoir plusieurs auteurs.
 		
-		Par contre le 2-uplet `(idA, ISBN)` garanti bien la préservation des différentes contraintes.
+		Par contre le 2-uplet `(idA, ISBN)` garantit bien la préservation des différentes contraintes.
 				
 ## Exercices
 
@@ -354,7 +354,7 @@ ou bien : ![relationEmprunt.png](relationEmprunt.png){: style="width:15%;"}
 		Proposer une modélisation relationnelle de cet annuaire.
 	
 	=== "Solution"
-		A venir		
+		À venir		
 	
 	
 !!! question "Exercice 2"
@@ -367,7 +367,7 @@ ou bien : ![relationEmprunt.png](relationEmprunt.png){: style="width:15%;"}
 		* au plus une note sur 20 par matière et par élève.
 	
 	=== "Solution"
-		A venir
+		À venir
 
 !!! question "Exercice 3"
 
@@ -379,7 +379,7 @@ ou bien : ![relationEmprunt.png](relationEmprunt.png){: style="width:15%;"}
 		*La modélisation de ce réseau nécessite une réflexion au préalable sur la pertinence des informations à modéliser !*
 	
 	=== "Solution"
-		A venir
+		À venir
 
 
 

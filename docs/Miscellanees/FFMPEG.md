@@ -29,7 +29,7 @@ ffmpeg -i input.mp4 -vf scale=1280:-1 -c:v libx264 -preset ultrafast output.mp4
 
 ## Meilleure compression mais plus lente
 ```
- ffmpeg -i input.mp4 -vcodec libx265 -crf 32 output.mp4D
+ ffmpeg -i input.mp4 -vcodec libx265 -crf 32 output.mp4
 ```
-Plus le paramètre ``crf``est élevé, plus la vidéo sera compressée.
+Plus le paramètre `crf` est élevé, plus la vidéo sera compressée.
 

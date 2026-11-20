@@ -1,4 +1,4 @@
-    
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -38,27 +38,7 @@
 
     
     
-        
       
-    
-        <!-- favicons -->
-        <!--
-        <link rel="shortcut icon" href="../assets/images/favicon.ico" type="image/x-icon">
-        <link rel="icon" href="../assets/images/favicon_32x32.png" sizes="32x32">
-        <link rel="icon" href="../assets/images/favicon_96x96.png" sizes="96x96">
-        <link rel="icon" href="../assets/images/favicon_144x144.png" sizes="144x144">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/styles/atom-one-light.min.css">
-        -->
-        <!-- Load CDNs : Pyodide (Python in WASM), Ace (Editor) and JQuery (Terminal) -->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/highlight.min.js"></script>    
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ace.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.js"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.asm.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/js-md5"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/js/jquery.terminal.min.js"></script>
-        <link href="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/css/jquery.terminal.min.css" rel="stylesheet">
     
     
       
@@ -72,8 +52,6 @@
     
       <link rel="stylesheet" href="../../../../extra.css">
     
-      <link rel="stylesheet" href="../../../../xtra/stylesheets/pyoditeur.css">
-    
       <link rel="stylesheet" href="../../../../assets/mkdocs_puml/puml.css">
     
       <link rel="stylesheet" href="../../../../assets/mkdocs_puml/interaction.css">
@@ -83,11 +61,6 @@
       
 
     
-    
-    
-    
-    
-    <input id="ace_palette" autocomplete="off" class="md-toggle" data-ace-dark-mode="tomorrow_night_bright" data-ace-light-mode="crimson_editor" type="checkbox"></input>
     
     
   </head>
@@ -5045,6 +5018,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Miscellanees/Rust/concept_generaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Concepts généraux de Rust
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5080,27 +5076,26 @@
             <div class="md-content" data-md-component="content">
               <article class="md-content__inner md-typeset">
                 
-    
                   
 
 
 
 <div><h1 id="recherches-textuelles">Recherches textuelles</h1>
-<p><em>Largement inspiré de <a href="https://www.lyceum.fr/tg/nsi/5-algorithmique/5-recherche-textuelle" target="blank">https://www.lyceum.fr/tg/nsi/5-algorithmique/5-recherche-textuelle</a></em></p>
+<p><em>Largement inspiré de <a href="https://www.lyceum.fr/tg/nsi/5-algorithmique/5-recherche-textuelle" target="_blank">https://www.lyceum.fr/tg/nsi/5-algorithmique/5-recherche-textuelle</a></em></p>
 <div class="admonition info">
 <p class="admonition-title">Le contexte</p>
 <p>La recherche de sous-chaîne dans une chaîne donnée est un problème important de l'informatique, puisque ses applications sont nombreuses, comme pour les moteurs de recherches, l'utilisation des outils de recherche dans les traitements de textes ou navigateurs web, mais aussi au sein de la bio-informatique, pour la recherche de séquences données de nucléotides.</p>
 </div>
 <h2 id="lalgorithme-naif">L'algorithme naïf</h2>
-<p>Une méthode évidente pour trouver une sous-chaîne dans une chaîne de caractère donnée est la suivante : </p>
+<p>Une méthode évidente pour trouver une sous-chaîne dans une chaîne de caractères donnée est la suivante : </p>
 <ul>
 <li>on avance dans le texte caractère par caractère ;</li>
-<li>puis si le caractère considéré correspond au premier caractère du mot, nous comparerons les caractères suivants à ceux du mot. </li>
-<li>Si la recherche s'avère fructueuse on renvoie <code>True</code>, et sinon <code>False</code></li>
+<li>puis si le caractère considéré correspond au premier caractère du mot, nous comparons les caractères suivants à ceux du mot ;</li>
+<li>Si la recherche s'avère fructueuse, on renvoie <code>True</code>, et sinon <code>False</code>.</li>
 </ul>
 <div class="admonition warning">
 <p class="admonition-title">Timeit</p>
-<p>Nous allons comparer nos algorithmes avec les fonctions natives de Python. Pour cela nous aurons besoin de la fonction <code>timeit</code> suivante, que nous allons utiliser en tant que <strong>decorateur</strong> de nos fonctions :</p>
+<p>Nous allons comparer nos algorithmes avec les fonctions natives de Python. Pour cela nous aurons besoin de la fonction <code>timeit</code> suivante, que nous allons utiliser en tant que <strong>décorateur</strong> de nos fonctions :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">timeit</span><span class="p">(</span><span class="n">fonction</span><span class="p">):</span>
@@ -5126,7 +5121,7 @@
 </div>
 <div class="admonition question">
 <p class="admonition-title">Codage en Python</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Enoncé</label><label for="__tabbed_1_2">Solution</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Énoncé</label><label for="__tabbed_1_2">Solution</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <ol>
@@ -5147,7 +5142,7 @@
 </code></pre></div>
 </li>
 <li>
-<p>Comparez maintenant la recherche de la phrase suivante, en utilisant notre fonction <code>recherche</code> et le mot-clé <code>in</code>  :</p>
+<p>Comparez maintenant la recherche de la phrase suivante, en utilisant notre fonction <code>recherche</code> et le mot-clé <code>in</code> :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">phrase</span> <span class="o">=</span> <span class="s2">"Mais toutes ces pensées ne durèrent "</span>\
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="s2">"que l'espace d'une seconde, le temps qu'il portât "</span>\
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="s2">"la main à son coeur, reprît sa respiration et parvint "</span>\
@@ -5166,7 +5161,7 @@
 </ol>
 </div>
 <div class="tabbed-block">
-<p>A venir !</p>
+<p>À venir !</p>
 </div>
 </div>
 </div>
@@ -5186,10 +5181,10 @@
 <p class="admonition-title">Principes de l'algorithme</p>
 <ol>
 <li>On aligne le mot (ou <em>motif</em>, ou <em>pattern</em> en anglais) sous la chaine, en partant de la gauche.</li>
-<li>On compare les lettres du mots avec celles correspondantes de la chaine, mais <strong>en partant de la fin du mot</strong> (c'est contre-intuitif). Trois cas peuvent alors se produire :<ul>
+<li>On compare les lettres du mot avec celles correspondantes de la chaine, mais <strong>en partant de la fin du mot</strong> (c'est contre-intuitif). Trois cas peuvent alors se produire :<ul>
 <li>Les lettres du mot et de la chaine correspondent, on continue alors en <strong>remontant le motif de la droite vers la gauche</strong>.</li>
-<li>les lettres ne correspondent pas, et la <strong>lettre de la chaine n'est pas présente dans le motif</strong>. On va alors décaler le motif vers la gauche d'un nombre de saut égal à sa longueur.</li>
-<li>les lettres ne correspondent pas, et <strong>la lettre de la chaine est présente dans le motif</strong>. On va alors décaler le motif de manière à faire correspondre la lettre de la chaine à celle du motif.</li>
+<li>Les lettres ne correspondent pas, et la <strong>lettre de la chaine n'est pas présente dans le motif</strong>. On va alors décaler le motif vers la droite d'un nombre de sauts égal à sa longueur.</li>
+<li>Les lettres ne correspondent pas, et <strong>la lettre de la chaine est présente dans le motif</strong>. On va alors décaler le motif de manière à faire correspondre la lettre de la chaine à celle du motif.</li>
 </ul>
 </li>
 </ol>
@@ -5204,28 +5199,28 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="2:6"><input checked id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><input id="__tabbed_2_3" name="__tabbed_2" type="radio"><input id="__tabbed_2_4" name="__tabbed_2" type="radio"><input id="__tabbed_2_5" name="__tabbed_2" type="radio"><input id="__tabbed_2_6" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">1</label><label for="__tabbed_2_2">2</label><label for="__tabbed_2_3">3</label><label for="__tabbed_2_4">4</label><label for="__tabbed_2_5">5</label><label for="__tabbed_2_6">6</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p><img alt="BMH1.png" src="../BMH1.png" style="width:40%; margin:auto;display:block;background-color: #d2dce0;" title="Boyer-Moore_Horspool, Etape 1"></p>
+<p><img alt="BMH1.png" src="../BMH1.png" style="width:40%; margin:auto;display:block;background-color: #d2dce0;" title="Boyer-Moore_Horspool, Étape 1"></p>
 <p>Le premier caractère du motif est placé à l'indice <code>i=0</code>. On compare alors le dernier caractère du motif, d'indice <code>j=2</code>, avec celui de la chaine d'indice <code>i+j</code>, soit 2. Ils sont différents, et le caractère de la chaîne est <code>R</code>, qui n'est pas présent dans le motif. On va donc décaler le motif de sa propre longueur, soit 3, vers la droite. Ce qui signifie que son premier caractère sera en <code>i = i+3</code>.</p>
 </div>
 <div class="tabbed-block">
-<p><img alt="BMH2.png" src="../BMH2.png" style="width:40%; margin:auto;display:block;background-color: #d2dce0;" title="Boyer-Moore_Horspool, Etape 2"></p>
-<p>Après l'étape précédente, on a <code>i=3</code> et <code>j=2</code>, et on compare le dernier caractère du motif, avec celui de la chaîne d'indice <code>i+j</code>, soit 5. Ils diffèrent, mais le caractère <code>A</code> en position 5 de la chaîne est présent dans le motif <code>DAB</code>. On va décaler le motif d'un rang, car <code>A</code> est l'avant dernier caractère de <code>DAB</code>. Ce qui signifie que son premier caractère sera en <code>i = i+1</code>.</p>
+<p><img alt="BMH2.png" src="../BMH2.png" style="width:40%; margin:auto;display:block;background-color: #d2dce0;" title="Boyer-Moore_Horspool, Étape 2"></p>
+<p>Après l'étape précédente, on a <code>i=3</code> et <code>j=2</code>, et on compare le dernier caractère du motif, avec celui de la chaîne d'indice <code>i+j</code>, soit 5. Ils diffèrent, mais le caractère <code>A</code> en position 5 de la chaîne est présent dans le motif <code>DAB</code>. On va décaler le motif d'un rang, car <code>A</code> est l'avant-dernier caractère de <code>DAB</code>. Ce qui signifie que son premier caractère sera en <code>i = i+1</code>.</p>
 </div>
 <div class="tabbed-block">
-<p><img alt="BMH3.png" src="../BMH3.png" style="width:40%; margin:auto;display:block;background-color: #d2dce0;" title="Boyer-Moore_Horspool, Etape 3"></p>
-<p>Après l'étape précédente, on a <code>i=4</code> et <code>j=2</code>, et on compare le dernier caractère du motif, avec celui de la chaîne d'indice <code>i+j</code>, soit 6. Ils diffèrent, mais le caractère <code>D</code> en position 6 de la chaîne est présent dans le motif <code>DAB</code>. On va décaler le motif d'un rang, car <code>D</code> est l'avant-avant-dernier caractère de <code>DAB</code>. Ce qui signifie que son premier caractère sera en <code>i = i+2</code>.</p>
+<p><img alt="BMH3.png" src="../BMH3.png" style="width:40%; margin:auto;display:block;background-color: #d2dce0;" title="Boyer-Moore_Horspool, Étape 3"></p>
+<p>Après l'étape précédente, on a <code>i=4</code> et <code>j=2</code>, et on compare le dernier caractère du motif, avec celui de la chaîne d'indice <code>i+j</code>, soit 6. Ils diffèrent, mais le caractère <code>D</code> en position 6 de la chaîne est présent dans le motif <code>DAB</code>. On va décaler le motif de deux rangs, car <code>D</code> est l'avant-avant-dernier caractère de <code>DAB</code>. Ce qui signifie que son premier caractère sera en <code>i = i+2</code>.</p>
 </div>
 <div class="tabbed-block">
-<p><img alt="BMH4.png" src="../BMH4.png" style="width:40%; margin:auto;display:block;background-color: #d2dce0;" title="Boyer-Moore_Horspool, Etape 4"></p>
+<p><img alt="BMH4.png" src="../BMH4.png" style="width:40%; margin:auto;display:block;background-color: #d2dce0;" title="Boyer-Moore_Horspool, Étape 4"></p>
 <p>Après l'étape précédente, on a <code>i=6</code> et <code>j=2</code>, et on compare le dernier caractère du motif, avec celui de la chaîne d'indice <code>i+j</code>, soit 8. Ils sont identiques, donc on ne déplace pas le motif, mais on va le remonter vers la gauche, en décrémentant de 1 la valeur de <code>j</code>.</p>
 </div>
 <div class="tabbed-block">
-<p><img alt="BMH5.png" src="../BMH5.png" style="width:40%; margin:auto;display:block;background-color: #d2dce0;" title="Boyer-Moore_Horspool, Etape 5"></p>
-<p>Après l'étape précédente, on a <code>i=6</code> et <code>j=1</code>, et on compare l'avant-dernier caractère du motif , avec celui de la chaîne d'indice <code>i+j</code>, soit 7. Ils sont identiques, donc on ne déplace pas le motif, mais on va le remonter vers la gauche, en décrémentant de 1 la valeur de <code>j</code>.</p>
+<p><img alt="BMH5.png" src="../BMH5.png" style="width:40%; margin:auto;display:block;background-color: #d2dce0;" title="Boyer-Moore_Horspool, Étape 5"></p>
+<p>Après l'étape précédente, on a <code>i=6</code> et <code>j=1</code>, et on compare l'avant-dernier caractère du motif, avec celui de la chaîne d'indice <code>i+j</code>, soit 7. Ils sont identiques, donc on ne déplace pas le motif, mais on va le remonter vers la gauche, en décrémentant de 1 la valeur de <code>j</code>.</p>
 </div>
 <div class="tabbed-block">
-<p><img alt="BMH6.png" src="../BMH6.png" style="width:40%; margin:auto;display:block;background-color: #d2dce0;" title="Boyer-Moore_Horspool, Etape 6"></p>
-<p>Après l'étape précédente, on a <code>i=6</code> et <code>j=0</code>, et on compare le premier caractère du motif , avec celui de la chaîne d'indice <code>i+j</code>, soit 6. Ils sont identiques, donc on ne déplace pas le motif, mais on va le remonter vers la gauche, en décrémentant de 1 la valeur de <code>j</code>. Mais <code>j</code> devenant négatif, c'est qu'on a fini la comparaison, et le motif a été trouvé. Il a donc suffit de faire 6 comparaisons pour trouver le motif, alors que 9 auraient été nécessaires avec la méthode naïve.</p>
+<p><img alt="BMH6.png" src="../BMH6.png" style="width:40%; margin:auto;display:block;background-color: #d2dce0;" title="Boyer-Moore_Horspool, Étape 6"></p>
+<p>Après l'étape précédente, on a <code>i=6</code> et <code>j=0</code>, et on compare le premier caractère du motif, avec celui de la chaîne d'indice <code>i+j</code>, soit 6. Ils sont identiques, donc on ne déplace pas le motif, mais on va le remonter vers la gauche, en décrémentant de 1 la valeur de <code>j</code>. Mais <code>j</code> devenant négatif, c'est qu'on a fini la comparaison, et le motif a été trouvé. Il a donc suffi de faire 6 comparaisons pour trouver le motif, alors que 9 auraient été nécessaires avec la méthode naïve.</p>
 </div>
 </div>
 </div>
@@ -5268,13 +5263,13 @@
 <a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
 <a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="k">return</span> <span class="kc">False</span>
 <a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="k">assert</span> <span class="n">recherche_BMH</span><span class="p">(</span><span class="s1">'abracadabra'</span><span class="p">,</span> <span class="s1">'dab'</span><span class="p">)</span>
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="k">assert</span> <span class="n">recherche_BMH</span><span class="p">(</span><span class="s1">'abracadabra'</span><span class="p">,</span> <span class="s1">'abra'</span><span class="p">)</span>
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="k">assert</span> <span class="n">recherche_BMH</span><span class="p">(</span><span class="s1">'abracadabra'</span><span class="p">,</span> <span class="s1">'obra'</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span>
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="k">assert</span> <span class="n">recherche_BMH</span><span class="p">(</span><span class="s1">'abracadabra'</span><span class="p">,</span> <span class="s1">'bara'</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span>
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="k">assert</span> <span class="n">recherche_BMH</span><span class="p">(</span><span class="s1">'maman est là'</span><span class="p">,</span> <span class="s1">'maman'</span><span class="p">)</span>
-<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="k">assert</span> <span class="n">recherche_BMH</span><span class="p">(</span><span class="s1">'bonjour maman'</span><span class="p">,</span> <span class="s1">'maman'</span><span class="p">)</span>
-<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="k">assert</span> <span class="n">recherche_BMH</span><span class="p">(</span><span class="s1">'bonjour maman'</span><span class="p">,</span> <span class="s1">'papa'</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="k">assert</span> <span class="n">recherche_BMH</span><span class="p">(</span><span class="s1">'dab'</span><span class="p">,</span> <span class="s1">'abracadabra'</span><span class="p">)</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="k">assert</span> <span class="n">recherche_BMH</span><span class="p">(</span><span class="s1">'abra'</span><span class="p">,</span> <span class="s1">'abracadabra'</span><span class="p">)</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="k">assert</span> <span class="n">recherche_BMH</span><span class="p">(</span><span class="s1">'obra'</span><span class="p">,</span> <span class="s1">'abracadabra'</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="k">assert</span> <span class="n">recherche_BMH</span><span class="p">(</span><span class="s1">'bara'</span><span class="p">,</span> <span class="s1">'abracadabra'</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="k">assert</span> <span class="n">recherche_BMH</span><span class="p">(</span><span class="s1">'maman'</span><span class="p">,</span> <span class="s1">'maman est là'</span><span class="p">)</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="k">assert</span> <span class="n">recherche_BMH</span><span class="p">(</span><span class="s1">'maman'</span><span class="p">,</span> <span class="s1">'bonjour maman'</span><span class="p">)</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="k">assert</span> <span class="n">recherche_BMH</span><span class="p">(</span><span class="s1">'papa'</span><span class="p">,</span> <span class="s1">'bonjour maman'</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span>
 </code></pre></div>
 </div></div>
 
@@ -5290,8 +5285,6 @@
 
 
                 
-    <script src="../../../../js/ide.js"></script> 
-    
               </article>
             </div>
           
@@ -5362,8 +5355,6 @@
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
         <script src="https://cdn.jsdelivr.net/gh/rod2ik/cdn@main/mkdocs/javascripts/mkdocs-graphviz.js"></script>
-      
-        <script src="../../../../xtra/javascripts/interpreter.js"></script>
       
         <script src="https://logic.modulo-info.ch/simulator/lib/bundle.js"></script>
       

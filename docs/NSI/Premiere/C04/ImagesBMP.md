@@ -21,15 +21,15 @@ Nous allons donc l'installer dans Thonny, en utilisant le menu `Tools > Manage P
 		1. Téléchargez [ici](YingYang.pgm){:target = "_blank"} cette image et sauvegardez-la dans un dossier `BitMap` que vous aurez créé.
 		2. Quel est le format de cette image ? Recherchez sa signification sur le web.
 		3. Quelles en sont les dimensions en pixels ? Quelle est sa taille en octets ?
-		4. Ouvrez l'image grâce au logiciel `Hex Editor Neo` (que vous pouvez mettre en Français par l'intermédiaire de `Tools > Settings > Language`). Le réglage basique de `Hex Editor Neo` donne les valeurs hexadécimales des différents octets composant l'image. Dans la colonne située à droite de ces valeurs hexadécimales, on trouve une représentation de ces octets au format *ANSI*, c'est-à-dire sous forme de caractères. Que retrouve-t-on au tout début de cette colonne ?
+		4. Ouvrez l'image grâce au logiciel `Hex Editor Neo` (que vous pouvez mettre en français par l'intermédiaire de `Tools > Settings > Language`). Le réglage basique de `Hex Editor Neo` donne les valeurs hexadécimales des différents octets composant l'image. Dans la colonne située à droite de ces valeurs hexadécimales, on trouve une représentation de ces octets au format *ANSI*, c'est-à-dire sous forme de caractères. Que retrouve-t-on au tout début de cette colonne ?
 		5. En cliquant droit sur les groupes d'octets, effectuer le réglage suivant :
 		
 			* `Afficher comme > Décimale`
 			* `Colonnes > 32 colonnes`
 				
 			Puis supprimer les 13 premiers octets (juste avant la première valeur 255). Dézoomer avec `CTRL + Molette de souris`. Que voit-on apparaitre ?
-		6. Que représente une valeur décimale `255` (ou  `ff` en hexadécimal) ?
-		7. Que représente une valeur décimale `0` (ou  `00` en hexadécimal) ?
+		6. Que représente une valeur décimale `255` (ou `ff` en hexadécimal) ?
+		7. Que représente une valeur décimale `0` (ou `00` en hexadécimal) ?
 		
 	=== "Réponses"
 	
@@ -44,9 +44,9 @@ Nous allons donc l'installer dans Thonny, en utilisant le menu `Tools > Manage P
 		
 !!! info "Les images matricielles"
 
-	Les {==**images matricielles**==}, ou &laquo; cartes de points &raquo; (de l'anglais *Bitmap*) est une image constituée d'une matrice de points colorés. C'est-à-dire, constituée d'un tableau, d'une grille, où chaque case possède une couleur qui lui est propre et est considérée comme un point. Il s'agit donc d'une juxtaposition de points de couleurs formant, dans leur ensemble, une image. 
+	Les {==**images matricielles**==}, ou &laquo; cartes de points &raquo; (de l'anglais *Bitmap*) sont des images constituées d'une matrice de points colorés. C'est-à-dire, constituée d'un tableau, d'une grille, où chaque case possède une couleur qui lui est propre et est considérée comme un point. Il s'agit donc d'une juxtaposition de points de couleurs formant, dans leur ensemble, une image. 
 	
-	Dans notre cas, l'image est une matrice carrée de taille $32\times 32$ pixels. Chaque pixel peut donc être repéré par ses coordonnées, comme sur le schéma ci-dessous, où `width` (*largeur* en anglais) et `height` (*hauteur* en anglais) sont les dimensions de l'image. **Attention ! Le sens de l'axe de ordonnées est inversés par rapport aux mathématiques !**
+	Dans notre cas, l'image est une matrice carrée de taille $32\times 32$ pixels. Chaque pixel peut donc être repéré par ses coordonnées, comme sur le schéma ci-dessous, où `width` (*largeur* en anglais) et `height` (*hauteur* en anglais) sont les dimensions de l'image. **Attention ! Le sens de l'axe des ordonnées est inversé par rapport aux mathématiques !**
 	
 	![PixelMap.png](PixelMap.png){: style="width:50%;margin:auto;display:block;background-color: #d2dce0;"}
 	
@@ -57,7 +57,7 @@ Nous allons donc l'installer dans Thonny, en utilisant le menu `Tools > Manage P
 	
 !!! info "Module Pillow"
 
-	Le module `pillow` de python permet la manipulation des images. Son guide (en anglais) est disponible [ici](https://pillow.readthedocs.io/en/stable/handbook/index.html){: target="_blank"}.
+	Le module `pillow` de Python permet la manipulation des images. Son guide (en anglais) est disponible [ici](https://pillow.readthedocs.io/en/stable/handbook/index.html){: target="_blank"}.
 	
 	Son utilisation basique est relativement simple, testez par exemple le code suivant :
 	
@@ -84,10 +84,10 @@ Nous allons donc l'installer dans Thonny, en utilisant le menu `Tools > Manage P
 	
 	* Ligne 1 : on importe la *classe* `Image` du module `PIL` (c'est-à-dire `pillow`).
 	* Ligne 3 : on utilise la *méthode* `open` de la classe `Image` pour ouvrir l'image `YingYang.pgm` et la stocker dans la variable `originale`, qui est donc un objet de type `Image`.
-	* Ligne 4 : on utilise l'*attribut* `size` des objets `Image` extraire la largeur et la hauteur de notre image, et les stocker dans les variables `width` et `height`, de type `int`.
+	* Ligne 4 : on utilise l'*attribut* `size` des objets `Image` pour extraire la largeur et la hauteur de notre image, et les stocker dans les variables `width` et `height`, de type `int`.
 	* Ligne 6 : `copie` est un nouvel objet de type `Image`, qui possède les mêmes caractéristiques que l'image originale : son `mode` (nous reviendrons dessus plus loin), et sa taille grâce à l'attribut `size`.
-	* Lignes 8-9 : on va parcourir l'image originale pixel par pixel, en effectuant le parcours colonnes par colonnes.
-	* Lignes 10 : on récupère la valeur du pixel de coordonnées $(x;y)$ de l'image originale grâce à la *méthode* `getpixel`, et **on regarde si il est blanc** (`==255`).
+	* Lignes 8-9 : on va parcourir l'image originale pixel par pixel, en effectuant le parcours colonne par colonne.
+	* Ligne 10 : on récupère la valeur du pixel de coordonnées $(x;y)$ de l'image originale grâce à la *méthode* `getpixel`, et **on regarde s'il est blanc** (`==255`).
 	* Ligne 11 : si la condition précédente est vraie, on va fixer la couleur du pixel de coordonnées $(x;y)$ de la copie à noir (`0`), grâce à la méthode `putpixel` (**Attention !** `putpixel` et `getpixel` n'acceptent que des tuples pour les coordonnées ! Si vous oubliez la paire de parenthèses, vous risquez d'obtenir `TypeError: putpixel() takes 3 positional arguments but 4 were given`).
 	* Lignes 12-13 : si la condition est fausse, on va fixer la couleur du pixel de coordonnées $(x;y)$ de la copie à blanc (`255`).
 	* Ligne 15 : on sauvegarde la copie sous le nom `YangYing.bmp`. Vous devriez trouver ce fichier dans votre dossier. On notera que `pillow` accepte de changer le type de fichier (ici on est passé de `pgm` à `bmp`).
@@ -97,7 +97,7 @@ Nous allons donc l'installer dans Thonny, en utilisant le menu `Tools > Manage P
 !!! question "Factorisation du code"
 
 	=== "Énoncé"
-		Transformez le code précédent en créant une fonction `inverseNB(img)` qui prend en argument un objet `img` de type `Image` et qui renvoie un nouvel objet de type `Image` de même dimension et même mode que l'argument, mais ayant ses couleurs noirs et blanc inversées.
+		Transformez le code précédent en créant une fonction `inverseNB(img)` qui prend en argument un objet `img` de type `Image` et qui renvoie un nouvel objet de type `Image` de même dimension et même mode que l'argument, mais ayant ses couleurs noire et blanche inversées.
 		
 	=== "Correction"
 		```` python
@@ -117,7 +117,7 @@ Nous allons donc l'installer dans Thonny, en utilisant le menu `Tools > Manage P
 ??? question "Pour les cracks : améliorons le code"
 
 	=== "Énoncé"
-		En fait le code ci dessus n'est valable que pédagogiquement, pour comprendre les . Il est tout à fait possible de se passer de la structure conditionnelle des lignes 10 à 13, qui peuvent être effectuées en une seule ligne ! Comment faire ?
+		En fait le code ci-dessus n'est valable que pédagogiquement, pour comprendre les . Il est tout à fait possible de se passer de la structure conditionnelle des lignes 10 à 13, qui peuvent être effectuées en une seule ligne ! Comment faire ?
 	=== "Réponse"
 		```` python
 		def inverseNB(img) :
@@ -146,7 +146,7 @@ Nous allons donc l'installer dans Thonny, en utilisant le menu `Tools > Manage P
 	=== "Énoncé"
 	
 		1. Quelle est la dimension de cette image en pixels ? Quelle est sa dimension en octets ?
-		2. Ouvrez-là avec `Hex Editor Neo`. Quelle est la principale différence avec l'image précédente ?
+		2. Ouvrez-la avec `Hex Editor Neo`. Quelle est la principale différence avec l'image précédente ?
 		3. Testez sur cette image la fonction `inverseNB`. Obtient-on un négatif de cette image ?
 	=== "Réponses"
 		
@@ -156,16 +156,16 @@ Nous allons donc l'installer dans Thonny, en utilisant le menu `Tools > Manage P
 		
 !!! abstract "Images en niveaux de gris - *Grayscale*"
 
-	Pour représenter une palette de 256 couleurs allant du noir au blanc, on utilise un octet complet
+	Pour représenter une palette de 256 couleurs allant du noir au blanc, on utilise un octet complet :
 	
 	* la valeur 0 représente le noir ;
 	* la valeur 255 représente le blanc ;
-	* une valeur proche de 0 représente un gris foncé
+	* une valeur proche de 0 représente un gris foncé ;
 	* une valeur proche de 255 représente un gris clair.
 	
 	Une telle image, dite en &laquo; niveaux de gris &raquo;, utilise 1 octet par pixel.
 	
-### Manipulation d'une image en niveau de gris
+### Manipulation d'une image en niveaux de gris
 
 !!! question "Manipuler les images"
 
@@ -182,15 +182,15 @@ Nous allons donc l'installer dans Thonny, en utilisant le menu `Tools > Manage P
 			* 255 en 0
 			
 			Quelle est cette fonction ?
-		3. Créer alors une fonction python `négatif(img)` qui renvoie le négatif de l'objet `img` de type `Image`.
+		3. Créer alors une fonction Python `négatif(img)` qui renvoie le négatif de l'objet `img` de type `Image`.
 		4. **Éclaircissement d'une image :**
 		
-			Pour éclaircir une image, il faut transformer les valeurs *grayscale* de chaque pixel en les augmentant. Une possibilité simples est de les augmenter d'un terme constant, comme 20 par exemple. Ainsi, un pixel initialement à 0 sera changé à 20, et un pixel à 147 sera changé à 167 (pillow n'autorisera pas les dépassement au delà de 255, donc un pixel à 250 sera bien transformé à 255).
+			Pour éclaircir une image, il faut transformer les valeurs *grayscale* de chaque pixel en les augmentant. Une possibilité simple est de les augmenter d'un terme constant, comme 20 par exemple. Ainsi, un pixel initialement à 0 sera changé à 20, et un pixel à 147 sera changé à 167 (pillow n'autorisera pas les dépassements au-delà de 255, donc un pixel à 250 sera bien transformé à 255).
 			
-			Créer alors une fonction python `éclaircir(img, t=20)` qui renvoie un nouvel objet de type `Image`, version éclaircie de l'objet `img` de type `Image` passé en argument, et utilisant l'argument optionnel `t`.
+			Créer alors une fonction Python `éclaircir(img, t=20)` qui renvoie un nouvel objet de type `Image`, version éclaircie de l'objet `img` de type `Image` passé en argument, et utilisant l'argument optionnel `t`.
 		5. **Assombrissement d'une image :** 
 		
-			Créer de même une fonction python `assombrir(img, t=20)` qui renvoie un nouvel objet de type `Image`, version assombrie de l'objet `img` de type `Image` passé en argument, et utilisant l'argument optionnel `t`.
+			Créer de même une fonction Python `assombrir(img, t=20)` qui renvoie un nouvel objet de type `Image`, version assombrie de l'objet `img` de type `Image` passé en argument, et utilisant l'argument optionnel `t`.
 			
 		6. Était-on vraiment obligé de faire deux fonctions ?
 			
@@ -229,7 +229,7 @@ Nous allons donc l'installer dans Thonny, en utilisant le menu `Tools > Manage P
 		
 ??? question "Pour les cracks"
 
-	Nos éclaircissement et assombrissement précédents ne sont guère satisfaisants... car nous ne jouons pas sur le contraste. Il existe bien de fonctions mathématiques permettant d'améliorer notre méthode. Vous pouvez vous inspirer du travail de [Paul Milan](https://www.lyceedadultes.fr/sitepedagogique/documents/math/mathTermS/08_integration/08_cours_algorithme_fonction_retouche.pdf){: target= "_blank"}, très mathématique, ou bien tester les fonctionnalités du module `pillow`, en suivant par exemple ce [tutoriel](http://www.ordinateur.cc/programmation/Programmation-Python/93546.html){: target="_blank"}.
+	Nos éclaircissement et assombrissement précédents ne sont guère satisfaisants... car nous ne jouons pas sur le contraste. Il existe bien des fonctions mathématiques permettant d'améliorer notre méthode. Vous pouvez vous inspirer du travail de [Paul Milan](https://www.lyceedadultes.fr/sitepedagogique/documents/math/mathTermS/08_integration/08_cours_algorithme_fonction_retouche.pdf){: target= "_blank"}, très mathématique, ou bien tester les fonctionnalités du module `pillow`, en suivant par exemple ce [tutoriel](http://www.ordinateur.cc/programmation/Programmation-Python/93546.html){: target="_blank"}.
 		 
 
 ### Images en couleur
@@ -237,8 +237,8 @@ Nous allons donc l'installer dans Thonny, en utilisant le menu `Tools > Manage P
 
 Il est temps de mettre un peu de couleur !
 
-!!! asbtract "Synthèse additive RGB"
-	Un pixel  de couleur est représenté par un triplet $(R;G;B)$, où $R$, $G$ et $B$ sont des valeurs de $0$ à $255$ représentant respectivement les couleurs rouges, vertes et bleues. Un tel système permet de représenter $256^3 = 16~277~216$ nuances de couleurs différentes, par **synthèse additive des couleurs**. Ce format est adapté à la lecture sur écran (on utilise un système différent pour l'impression des images, le système *CYMB* - Cyan Yellow Magenta Black - qui utilise la synthèse soustractive).
+!!! abstract "Synthèse additive RGB"
+	Un pixel de couleur est représenté par un triplet $(R;G;B)$, où $R$, $G$ et $B$ sont des valeurs de $0$ à $255$ représentant respectivement les couleurs rouge, verte et bleue. Un tel système permet de représenter $256^3 = 16~777~216$ nuances de couleurs différentes, par **synthèse additive des couleurs**. Ce format est adapté à la lecture sur écran (on utilise un système différent pour l'impression des images, le système *CMJN* - Cyan Magenta Jaune Noir, *CMYK* en anglais - qui utilise la synthèse soustractive).
 
 	![Trois Cercles](TroisCercles.bmp){: style="width:20%;margin:auto;display:block;background-color: #d2dce0;"}
 
@@ -249,13 +249,13 @@ Il est temps de mettre un peu de couleur !
 	
 	![Logo](logo.bmp){: style="width:30%;margin:auto;display:block;background-color: #d2dce0;"}
 	
-	L'image est de dimension $320 \times 100$ et pèse 96 ko, ce qui correspond $320 \times 100 \times 3 = 96~000~o$ (en n'oubliant pas les méta-données).
+	L'image est de dimension $320 \times 100$ et pèse 96 ko, ce qui correspond à $320 \times 100 \times 3 = 96~000~o$ (en n'oubliant pas les méta-données).
 	
 !!! question "RGB et pillow"
 
 	=== "Énoncé"
 		1. Téléchargez l'image suivante : ![Trois Cercles](TroisCercles.bmp){: style="width:20%;margin:auto;display:block;background-color: #d2dce0;" title ="Depuis wikipedia RGB"}
-		2. Créer un code  dans Thonny ouvrant l'image et affichant cette image :
+		2. Créer un code dans Thonny ouvrant l'image et affichant cette image :
 			
 			```` python
 			from PIL import Image	
@@ -265,10 +265,10 @@ Il est temps de mettre un peu de couleur !
 		3. .
 			1. Insérez dans ce code la commande :
 				```` python
-				print(image.getpixel((150,50)))			
+				print(originale.getpixel((150,50)))			
 				````
 			Que renvoie-t-elle ?
-			2. A l'aide d'un éditeur d'images, repérer dans l'image précédente le pixel de coordonnées $(150 ; 50)$. Quelle est sa couleur ?
+			2. À l'aide d'un éditeur d'images, repérer dans l'image précédente le pixel de coordonnées $(150 ; 50)$. Quelle est sa couleur ?
 		4. Reprendre la question 3 avec les pixels suivants :
 			1. $(50 ; 100)$
 			2. $(250 ; 100)$
@@ -279,11 +279,11 @@ Il est temps de mettre un peu de couleur !
 			
 	=== "Solutions"
 	
-		A venir !
+		À venir !
 
 !!! info "Transparence"
 
-	Dans certains formats d'image il est possible d'utiliser un quatrième octet pour chaque pixel, qui permet de gérer la {==**transparence**==}(aussi appelée {==**canal alpha**==}) de ce pixel. Cette valeur défini un pourcentage de transparence permettant de voir au travers de ce pixel, et donc de superposer des images.
+	Dans certains formats d'image il est possible d'utiliser un quatrième octet pour chaque pixel, qui permet de gérer la {==**transparence**==} (aussi appelée {==**canal alpha**==}) de ce pixel. Cette valeur définit un pourcentage de transparence permettant de voir au travers de ce pixel, et donc de superposer des images.
 
 	Par exemple, les deux images suivantes sont construites ainsi : une est construite en `jpg`, sans transparence, avec fond noir, et la seconde est en `png`, avec transparence pour le fond de couleur noire :
 
@@ -300,25 +300,25 @@ Il est temps de mettre un peu de couleur !
 	</div>
 	</div>
 
-	Dans un format avec transparence, la valeur 0 correspond à un pixel totalement opaque, et une valeur 255 à un pixel totalement transparent.
+	Dans un format avec transparence, la valeur 0 correspond à un pixel totalement transparent, et une valeur 255 à un pixel totalement opaque.
 
 
 
 ### Compression des images
 
-!!! tips "Compression des images"
+!!! tip "Compression des images"
 
-	Les images sont très gourmandes en place mémoire. Un moniteur moderne supportant une résolution 4K a pour dimension $4~096 \times 2~160$ pixels, soit plus de 8,8 millions de pixels. Une image de fond d'écran couleur, avec transparence, **non compressée**,  représente donc plus de $8,8 \times 4 \simeq 35$ millions d'octets, soit plus de 35 Mo.
+	Les images sont très gourmandes en place mémoire. Un moniteur moderne supportant une résolution 4K a pour dimension $4~096 \times 2~160$ pixels, soit plus de 8,8 millions de pixels. Une image de fond d'écran couleur, avec transparence, **non compressée**, représente donc plus de $8,8 \times 4 \simeq 35$ millions d'octets, soit plus de 35 Mo.
 	
 	Pourtant une image comme [celle-ci](https://s1.1zoom.me/big3/272/Star_Wars_Soldiers_458514.jpg){: target="_blank"} (crédits inconnus), pourtant bien de la dimension $4~096 \times 2~160$, pèse seulement 4,52 Mo.
 	
-	Ceci est du à un processus appelé {==**compression d'images**==}, qui peut être effectué de plusieurs manières différentes :
+	Ceci est dû à un processus appelé {==**compression d'images**==}, qui peut être effectué de plusieurs manières différentes :
 	
 	* en réduisant le nombre de couleurs réelles de l'image (on crée une palette spécifique pour cette image, dont la table de correspondance est insérée dans les méta-données de l'image) ;
-	* en groupant les pixels contigus de même couleur (100 pixels de la même couleur sur la même ligne occupent a minima 300 octets, alors que l'information  &laquo; Il y a 100 pixels sur cette ligne de la même couleur à partir de la position $(x_0;y_0)$ &raquo; peut occuper uniquement 6 octets - 1 pour le nombre 100, un pour $x_0$, un pour $y_0$ et 3 pour la couleur RGB) ;
+	* en groupant les pixels contigus de même couleur (100 pixels de la même couleur sur la même ligne occupent a minima 300 octets, alors que l'information &laquo; Il y a 100 pixels sur cette ligne de la même couleur à partir de la position $(x_0;y_0)$ &raquo; peut occuper uniquement 6 octets - 1 pour le nombre 100, un pour $x_0$, un pour $y_0$ et 3 pour la couleur RGB) ;
 	* etc...
 	
-	Par exemple, l'algorithme de compression JPEG redéfinit les couleurs des pixels en leurs ré-attribuant une couleur moyenne qui est calculée en fonction des couleurs des pixels voisins, et  qui dépend d'un **taux de compression** définissable par l'utilisateur. Plus le taux de compression est élevé, plus l'image sera dégradée ({==**compression avec perte**==}):
+	Par exemple, l'algorithme de compression JPEG redéfinit les couleurs des pixels en leur réattribuant une couleur moyenne qui est calculée en fonction des couleurs des pixels voisins, et qui dépend d'un **taux de compression** définissable par l'utilisateur. Plus le taux de compression est élevé, plus l'image sera dégradée ({==**compression avec perte**==}) :
 	
 	<div style="display:flex;">
 	<div style="display : inline; width : 30%;">
@@ -345,7 +345,7 @@ Il est temps de mettre un peu de couleur !
 	
 	Copie 2 : 162 ko
 	
-	Compression depuis original  : 99%
+	Compression depuis original : 99%
 
 	</div>
 	</div>
@@ -360,7 +360,7 @@ Il existe de nombreux formats d'images numériques de types **matriciels**. Les 
 | :---: | :---: | :---: | :---: | :---: |
 | JPEG | .jpg , .jpeg , .jfif , .pjpeg , .pjp | avec pertes | Non |  Web, aperçus, impressions (si peu de compression) |
 | PNG | .png | sans pertes | Oui | Besoin de transparence fine, peu de couleurs   |
-| GIF | .gif | avec pertes | Oui (partielle) | Images animées, fichiers de petites tailles |
+| GIF | .gif | sans pertes (mais palette limitée à 256 couleurs) | Oui (partielle) | Images animées, fichiers de petites tailles |
 | TIFF | .tiff, .tif | sans pertes | Non | Images hautes définition, scans précis |
 | RAW |.raw, .data, ...| Non | Non | Images brutes, éditions de photos |
 | BMP | .bmp | Non | En partie | Paint... |
@@ -374,17 +374,17 @@ Son équivalent libre est `GIMP`. Il offre les mêmes fonctionnalités, et ne de
 
 
 
-??? tips "Images Vectorielles"
+??? tip "Images Vectorielles"
 
-	Dans le tableau précédent, vous n'avez que des format d'images *matricielles*. Il existe aussi un autre type d'images numériques appelé **images vectorielles**, construites sur un tout autre principe.
+	Dans le tableau précédent, vous n'avez que des formats d'images *matricielles*. Il existe aussi un autre type d'images numériques appelé **images vectorielles**, construites sur un tout autre principe.
 	
-	Une image vectorielle est une image pour laquelle les éléments constitutifs sont **stockée sous la forme d'équations**.
+	Une image vectorielle est une image pour laquelle les éléments constitutifs sont **stockés sous la forme d'équations**.
 	
 	Ainsi l'image du manchot [Tux](https://upload.wikimedia.org/wikipedia/commons/b/b0/NewTux.svg){: target="_blank"}, mascotte officielle du noyau Linux (à ne pas confondre avec [GNU/Linux](https://upload.wikimedia.org/wikipedia/commons/5/53/GNU_and_Tux.svg){: target="_blank"}), est une image vectorielle au format `SVG`, qui peut être ouverte par `Notepad++`. On trouve dans le fichier la description des différentes courbes, surfaces, etc... qui décrivent l'image. 
 	
 	L'avantage d'une telle image est qu'elle ne pixelisera pas, quel que soit le zoom qui lui est appliqué (en théorie...).
 	
-	De telles images peuvent être crées et manipulées à l'aide du logiciel libre `Inkscape`.
+	De telles images peuvent être créées et manipulées à l'aide du logiciel libre `Inkscape`.
 
 
 ## Manipulation des images
@@ -421,14 +421,14 @@ Son équivalent libre est `GIMP`. Il offre les mêmes fonctionnalités, et ne de
 	
 	Les lignes importantes sont les suivantes :
 	
-	* Ligne 10 : on crée une nouvelle image utilisant le format RGB, de la largeur et de la hauteur donnée (sous la forme d'un tuple de dimension 2). On pourrait créer une image avec transparence en utilisant le format `RGBA` - voir [ici](https://pillow.readthedocs.io/en/stable/handbook/concepts.html#concept-modes){: target = "_blank"}
-	* Lignes 11-12, on parcours l'image colonne par colonne, `x` étant l'abscisse (= le numéro de colonne) et `y` étant l'ordonnée (= le numéro de ligne).
+	* Ligne 10 : on crée une nouvelle image utilisant le format RGB, de la largeur et de la hauteur données (sous la forme d'un tuple de dimension 2). On pourrait créer une image avec transparence en utilisant le format `RGBA` - voir [ici](https://pillow.readthedocs.io/en/stable/handbook/concepts.html#concept-modes){: target = "_blank"}
+	* Lignes 11-12, on parcourt l'image colonne par colonne, `x` étant l'abscisse (= le numéro de colonne) et `y` étant l'ordonnée (= le numéro de ligne).
 	* ligne 16 : on place à la position $(x;y)$ un pixel dont la couleur est donnée par le tuple `(R, G, B)`, conformément au mode choisi en ligne 10.
-	* ligne 21 : l'objet `image` renvoyé par la fonction `makeCircles` avec l'argument 100 est sauvegardée sous le nom `TroisCercles.png` grâce à la *méthode* `save`.
+	* ligne 21 : l'objet `image` renvoyé par la fonction `makeCircles` avec l'argument 100 est sauvegardé sous le nom `TroisCercles.png` grâce à la *méthode* `save`.
 	
 ??? info "Un peu de maths"
 
-	L'image est construite à partir d'un triangle équilatéral de côté $a$ dont les sommets sont les centres des trois cercles RGB, et dont les coordonnées sont respectivement $(2a ; (1+\cfrac{\sqrt{3}}{2}a)$, $(\cfrac{3}{2}a ; a)$ et $(a ; (1+\cfrac{\sqrt{3}}{2}a)$.
+	L'image est construite à partir d'un triangle équilatéral de côté $a$ dont les sommets sont les centres des trois cercles RGB, et dont les coordonnées sont respectivement $(2a ; (1+\cfrac{\sqrt{3}}{2})a)$, $(\cfrac{3}{2}a ; a)$ et $(a ; (1+\cfrac{\sqrt{3}}{2})a)$.
 	
 !!! question "Créer des images simples"
 
@@ -436,7 +436,7 @@ Son équivalent libre est `GIMP`. Il offre les mêmes fonctionnalités, et ne de
 	
 		1. Créer le drapeau français sous la forme d'une image de taille $300 \times 200$.
 		2. Créer le drapeau néerlandais sous la forme d'une image de taille $300 \times 210$.
-		3. Créer un damier noir et blanc (ou toute autre paire de couleurs), de dimension $600 \times 400$, et donc chaque carré à une taille de 20 pixels (*Indice : pensez à la division euclidienne et à l'opérateur modulo %*).
+		3. Créer un damier noir et blanc (ou toute autre paire de couleurs), de dimension $600 \times 400$, et dont chaque carré a une taille de 20 pixels (*Indice : pensez à la division euclidienne et à l'opérateur modulo %*).
 		
 	=== "Corrigé"
 		
@@ -449,13 +449,13 @@ Son équivalent libre est `GIMP`. Il offre les mêmes fonctionnalités, et ne de
 						drapeau.putpixel((x, y), (255*(x>=100), 255*(100<=x<200), 255*(x<200)))
 				drapeau.show()
 			````
-		2. Le drapeau Néerlandais
+		2. Le drapeau néerlandais
 			```` python
 			def drapeauNL() :
 				drapeau = Image.new('RGB', (300,210))
 				for x in range(300) :
 					for y in range(210) :
-						drapeau.putpixel((x, y), (255*(y<=140), 255*(70<=y<140), 255*(y>70)))
+						drapeau.putpixel((x, y), (255*(y<140), 255*(70<=y<140), 255*(y>=70)))
 				drapeau.show()				
 			````
 		3. Le damier de taille 20 pixels :
@@ -466,7 +466,7 @@ Son équivalent libre est `GIMP`. Il offre les mêmes fonctionnalités, et ne de
 				for x in range(600) :
 					for y in range(400) :
 						c = x//20 # Numéro de colonne
- 						l = y//20 # Numéro de ligne
+						l = y//20 # Numéro de ligne
 						if  c%2 == l%2 :
 							damier.putpixel((x, y), (0,0,0))
 						else :
@@ -546,7 +546,7 @@ Son équivalent libre est `GIMP`. Il offre les mêmes fonctionnalités, et ne de
 
 	=== "Énoncé"
 	
-		1.  Créer une fonction `filtreCouleur` qui prend en argument un objet de type `Image` et un tuple `(r, g, b, a)`, où `r, g, b` et `a` sont des  booléens, et qui renvoie une nouvelle image pour lesquelles les couleurs RGBA sont conservées si le booléen correspondant est `True`. Par exemple, l'image de Naruto verte ci-dessus est obtenue par le code :
+		1. Créer une fonction `filtreCouleur` qui prend en argument un objet de type `Image` et un tuple `(r, g, b, a)`, où `r, g, b` et `a` sont des booléens, et qui renvoie une nouvelle image pour laquelle les couleurs RGBA sont conservées si le booléen correspondant est `True`. Par exemple, l'image de Naruto verte ci-dessus est obtenue par le code :
 		
 			```` python
 			naruto = Image.open("Naruto.png")
@@ -626,15 +626,15 @@ Son équivalent libre est `GIMP`. Il offre les mêmes fonctionnalités, et ne de
 
 	=== "Énoncé"
 	
-		Encore une fois le principe est simple, on ne garde qu'un pixel sur deux, au choix, les pixels de rang pairs ou bien impairs (ici on garde ceux de rang impair):
+		Encore une fois le principe est simple, on ne garde qu'un pixel sur deux, au choix, les pixels de rang pair ou bien impair (ici on garde ceux de rang impair) :
 
 		![réduction Simple](reductionSimple.png){: style="width:30%; margin:auto;display:block;;background-color: #d2dce0;"}
 		
-		Créer une fonction `reductionSimple(image)` qui prends en argument un objet de type `Image` est qui renvoie sa version réduite avec la méthode ci-dessus.
+		Créer une fonction `reductionSimple(image)` qui prend en argument un objet de type `Image` et qui renvoie sa version réduite avec la méthode ci-dessus.
 		
 	=== "Solution"
 	
-		```` python linenums = "1"
+		```` python linenums="1"
 		def reductionSimple(image) :
 			w, h = image.size
 			reduction = Image.new('RGBA', (w//2, h//2))    
@@ -656,9 +656,9 @@ Son équivalent libre est `GIMP`. Il offre les mêmes fonctionnalités, et ne de
 	
 	=== "Solution"
 	
-		A venir !
+		À venir !
 		
-### Version "pour les cracks"
+### Version « pour les cracks »
 
 !!! info "Interpolation"
 
@@ -682,11 +682,11 @@ Son équivalent libre est `GIMP`. Il offre les mêmes fonctionnalités, et ne de
 		Entre deux pixels existants, que ce soit horizontalement, verticalement ou en diagonale, on insère un pixel dont la valeur `RGBA` est égale à la moyenne des valeurs `RGBA` des deux pixels qui l'encadrent.
 		
 		1. Créer une fonction `moyenne(px1, px2)` qui prend en argument les valeurs `RGBA` de ces deux pixels et renvoie un tuple de dimension 4 correspondant à la moyenne par composante `RGBA`.
-		2. Créer, en s'inspirant de la fonction à partir de la fonction `doubleSimple`, une fonction `doubleInterpolation(image)` qui prend en argument un objet de type `Image` et qui renvoie un nouvel objet de dimension double en utilisant la technique précédente. *Attention ! Il y a des cas limites à prévoir  dans la manipulation des pixels !*
+		2. Créer, en s'inspirant de la fonction `doubleSimple`, une fonction `doubleInterpolation(image)` qui prend en argument un objet de type `Image` et qui renvoie un nouvel objet de dimension double en utilisant la technique précédente. *Attention ! Il y a des cas limites à prévoir dans la manipulation des pixels !*
 		
 	=== "Solution"
 	
-		A venir !
+		À venir !
 		
 !!! question "Réduction avec interpolation par moyenne des voisins"
 
@@ -697,7 +697,7 @@ Son équivalent libre est `GIMP`. Il offre les mêmes fonctionnalités, et ne de
 		![réduction Interpolation](reductionInterpolation.png){: style="width:30%; margin:auto;display:block;;background-color: #d2dce0;"}
 		
 		1. Créer une fonction `moyenneVoisin(image, x, y)` qui prend en argument un objet de type `Image`, et deux entiers `x` et `y`, et qui renvoie un tuple correspondant à la moyenne des valeurs `RGBA` des voisins du pixel de coordonnées $(x~;~y)$ de l'image `image`.
-		2. A l'aide de la fonction précédente, et en s'inspirant de la fonction `reductionSimple`, créer une fonction `reductionInterpolation(image)` qui renvoie une image réduite en utilisant la technique précédente.
+		2. À l'aide de la fonction précédente, et en s'inspirant de la fonction `reductionSimple`, créer une fonction `reductionInterpolation(image)` qui renvoie une image réduite en utilisant la technique précédente.
 		
 !!! question "Combiner les deux"
 
@@ -713,7 +713,7 @@ Son équivalent libre est `GIMP`. Il offre les mêmes fonctionnalités, et ne de
 	
 	=== "Solution"
 	
-		A venir !
+		À venir !
 		
 
 		

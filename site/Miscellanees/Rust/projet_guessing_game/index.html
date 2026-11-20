@@ -1,4 +1,4 @@
-    
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -15,6 +15,8 @@
       
         <link rel="prev" href="../Mes_premiers_pas_avec_rust/">
       
+      
+        <link rel="next" href="../concept_generaux/">
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
@@ -36,27 +38,7 @@
 
     
     
-        
       
-    
-        <!-- favicons -->
-        <!--
-        <link rel="shortcut icon" href="../assets/images/favicon.ico" type="image/x-icon">
-        <link rel="icon" href="../assets/images/favicon_32x32.png" sizes="32x32">
-        <link rel="icon" href="../assets/images/favicon_96x96.png" sizes="96x96">
-        <link rel="icon" href="../assets/images/favicon_144x144.png" sizes="144x144">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/styles/atom-one-light.min.css">
-        -->
-        <!-- Load CDNs : Pyodide (Python in WASM), Ace (Editor) and JQuery (Terminal) -->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/highlight.min.js"></script>    
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ace.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.js"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.asm.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/js-md5"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/js/jquery.terminal.min.js"></script>
-        <link href="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/css/jquery.terminal.min.css" rel="stylesheet">
     
     
       
@@ -70,8 +52,6 @@
     
       <link rel="stylesheet" href="../../../extra.css">
     
-      <link rel="stylesheet" href="../../../xtra/stylesheets/pyoditeur.css">
-    
       <link rel="stylesheet" href="../../../assets/mkdocs_puml/puml.css">
     
       <link rel="stylesheet" href="../../../assets/mkdocs_puml/interaction.css">
@@ -81,11 +61,6 @@
       
 
     
-    
-    
-    
-    
-    <input id="ace_palette" autocomplete="off" class="md-toggle" data-ace-dark-mode="tomorrow_night_bright" data-ace-light-mode="crimson_editor" type="checkbox"></input>
     
     
   </head>
@@ -5048,10 +5023,42 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#on-boucle-maintenant" class="md-nav__link">
+    <span class="md-ellipsis">
+      On boucle maintenant
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concept_generaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Concepts généraux de Rust
+    
+  </span>
+  
+
+      </a>
     </li>
   
 
@@ -5092,7 +5099,6 @@
             <div class="md-content" data-md-component="content">
               <article class="md-content__inner md-typeset">
                 
-    
                   
 
 
@@ -5106,44 +5112,58 @@
 On ouvre ensuite ce dossier directement dans VSCodium.
 <h2 id="premieres-lignes-de-code">Premières lignes de code</h2>
 <p>On complète le fichier <code>src/main.rs</code> :</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">io</span><span class="p">;</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Guess the number!"</span><span class="p">);</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Please input your guess."</span><span class="p">);</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">guess</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="n">io</span><span class="p">::</span><span class="n">stdin</span><span class="p">()</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">        </span><span class="p">.</span><span class="n">read_line</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">guess</span><span class="p">)</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">        </span><span class="p">.</span><span class="n">expect</span><span class="p">(</span><span class="s">"Failed to read line"</span><span class="p">);</span>
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"You guessed: {guess}"</span><span class="p">);</span>
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="p">}</span>
-</code></pre></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-1-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-1-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-1-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-1-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-1-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-1-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-1-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-1-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-1-10">10</a></span>
+<span class="normal"><a href="#__codelineno-1-11">11</a></span>
+<span class="normal"><a href="#__codelineno-1-12">12</a></span>
+<span class="normal"><a href="#__codelineno-1-13">13</a></span>
+<span class="normal"><a href="#__codelineno-1-14">14</a></span>
+<span class="normal"><a href="#__codelineno-1-15">15</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">io</span><span class="p">;</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Guess the number!"</span><span class="p">);</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5"></a>
+<a id="__codelineno-1-6" name="__codelineno-1-6"></a><span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Please input your guess."</span><span class="p">);</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7"></a>
+<a id="__codelineno-1-8" name="__codelineno-1-8"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">guess</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9"></a>
+<a id="__codelineno-1-10" name="__codelineno-1-10"></a><span class="w">    </span><span class="n">io</span><span class="p">::</span><span class="n">stdin</span><span class="p">()</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11"></a><span class="w">        </span><span class="p">.</span><span class="n">read_line</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">guess</span><span class="p">)</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12"></a><span class="w">        </span><span class="p">.</span><span class="n">expect</span><span class="p">(</span><span class="s">"Failed to read line"</span><span class="p">);</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13"></a>
+<a id="__codelineno-1-14" name="__codelineno-1-14"></a><span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"You guessed: {guess}"</span><span class="p">);</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
 <p>Puis on exécute, sans problème. Je tente un debugging, pas de soucis : on va commencer à apprendre réellement la syntaxe et les principes de Rust.</p>
 <h2 id="analyse-des-lignes-du-code">Analyse des lignes du code</h2>
 <p>On regarde uniquement les nouveautés :</p>
 <ul>
-<li><code class="highlight"><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">io</span><span class="p">;</span></code> : utilise la librairie <code>io</code> (<em>inputs/ouputs</em>) de la librairie standard.</li>
+<li><code class="highlight"><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">io</span><span class="p">;</span></code> : utilise la librairie <code>io</code> (<em>inputs/outputs</em>) de la librairie standard.</li>
 <li><code class="highlight"><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">guess</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">new</span><span class="p">();</span></code> : <ul>
 <li><code class="highlight"><span class="kd">let</span></code> : permet de définir une variable, immutable par défaut ;</li>
 <li><code class="highlight"><span class="kd">let</span><span class="w"> </span><span class="k">mut</span></code> : évidemment, la variable devient mutable ;</li>
-<li><code>guess = String::new()</code> : la variable s'appelle <code>guess</code>, et elle sera liée à un objet <code>String</code> (avec un «S» majuscule), qui est un type de chaine de caractère extensible encodé en UTF-8, porésent dans la librairie standard. <code>::new()</code>, j'imagine fait appel à la méthode permettant de construire un nouvel objet <code>String</code>, vide.</li>
+<li><code>guess = String::new()</code> : la variable s'appelle <code>guess</code>, et elle sera liée à un objet <code>String</code> (avec un «S» majuscule), qui est un type de chaîne de caractères extensible encodé en UTF-8, présent dans la librairie standard. <code>::new()</code>, j'imagine, fait appel à la méthode permettant de construire un nouvel objet <code>String</code>, vide.</li>
 </ul>
 </li>
 <li>On va maintenant regarder le bloc de code suivant :
     <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">io</span><span class="p">::</span><span class="n">stdin</span><span class="p">()</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="p">.</span><span class="n">read_line</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">guess</span><span class="p">)</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="p">.</span><span class="n">expect</span><span class="p">(</span><span class="s">"Failed to read line"</span><span class="p">);</span><span class="err">`</span><span class="w"> </span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="p">.</span><span class="n">expect</span><span class="p">(</span><span class="s">"Failed to read line"</span><span class="p">);</span>
 </code></pre></div><ul>
-<li><code class="highlight"><span class="n">io</span><span class="p">::</span><span class="n">stdin</span><span class="p">()</span></code> : Ayant importé le module io, on peut utiliser cette syntaxe pour appeler la fonction <code>stdin</code>ainsi, Sans importe le module, on aurrait écrit <code class="highlight"><span class="n">std</span><span class="p">::</span><span class="n">io</span><span class="p">::</span><span class="n">stdin</span><span class="p">()</span></code>. Cette fonction renvoie une instance de <code class="highlight"><span class="n">std</span><span class="p">::</span><span class="n">io</span><span class="p">::</span><span class="n">Stdin</span></code>, qui   représente le type permettant de récupérer une entrée depuis le terminal.</li>
-<li><code class="highlight"><span class="p">.</span><span class="n">read_line</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">guess</span><span class="p">)</span></code> : appelle la méthode <code>read_line</code>, avec l'argument <code>&amp;mut guess</code>. L'argument doit être mutable pour que la méthode puisse modifier le contenu de la chaine référencée par  <code>guess</code>. L'esperluette <code>&amp;</code> indique qu'il s'agit d'une <strong>référence</strong>. Par défaut, les références sont immutables, donc il faut écrit &amp;mut pour la rendre mutable (bon, pour l'instant c'est flou, et ça va s'éclaircir plus tard). A noter que <code>read_line</code> mùodifie l'argument qui lui est passé selon ce qui est saisi dans le terminal, mais elle renvoie aussi une valeur de type <code>Result</code>, qui est du type <code>enum</code> (une énumération) : c'est un type pouvant être dans plusieurs <strong>états</strong>, aussi appelées <em>variantes</em>. Ici les variantes de <code>Result</code> sont <code>Ok</code> et <code>Err</code></li>
-<li><code>`#!rust .expect("Failed to read line");</code> : <code>expect</code> est une méthode du type <code>Result</code>, qui va arrêter le programme et afficher le message passé en argument. A noter que si la méthode n'est pas utilisée, le compilateur va signaler que le programme peut ne pas prendre en charge une erreur potentielle.</li>
+<li><code class="highlight"><span class="n">io</span><span class="p">::</span><span class="n">stdin</span><span class="p">()</span></code> : Ayant importé le module io, on peut utiliser cette syntaxe pour appeler la fonction <code>stdin</code> ainsi. Sans importer le module, on aurait écrit <code class="highlight"><span class="n">std</span><span class="p">::</span><span class="n">io</span><span class="p">::</span><span class="n">stdin</span><span class="p">()</span></code>. Cette fonction renvoie une instance de <code class="highlight"><span class="n">std</span><span class="p">::</span><span class="n">io</span><span class="p">::</span><span class="n">Stdin</span></code>, qui représente le type permettant de récupérer une entrée depuis le terminal.</li>
+<li><code class="highlight"><span class="p">.</span><span class="n">read_line</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">guess</span><span class="p">)</span></code> : appelle la méthode <code>read_line</code>, avec l'argument <code>&amp;mut guess</code>. L'argument doit être mutable pour que la méthode puisse modifier le contenu de la chaîne référencée par  <code>guess</code>. L'esperluette <code>&amp;</code> indique qu'il s'agit d'une <strong>référence</strong>. Par défaut, les références sont immutables, donc il faut écrire <code>&amp;mut</code> pour la rendre mutable (bon, pour l'instant c'est flou, et ça va s'éclaircir plus tard). À noter que <code>read_line</code> modifie l'argument qui lui est passé selon ce qui est saisi dans le terminal, mais elle renvoie aussi une valeur de type <code>Result</code>, qui est du type <code>enum</code> (une énumération) : c'est un type pouvant être dans plusieurs <strong>états</strong>, aussi appelés <em>variantes</em>. Ici les variantes de <code>Result</code> sont <code>Ok</code> et <code>Err</code>.</li>
+<li><code class="highlight"><span class="p">.</span><span class="n">expect</span><span class="p">(</span><span class="s">"Failed to read line"</span><span class="p">);</span></code> : <code>expect</code> est une méthode du type <code>Result</code>, qui va arrêter le programme et afficher le message passé en argument. À noter que si la méthode n'est pas utilisée, le compilateur va signaler que le programme peut ne pas prendre en charge une erreur potentielle.</li>
 </ul>
 </li>
-<li><code class="highlight"><span class="fm">println!</span><span class="p">(</span><span class="s">"You guessed: {guess}"</span><span class="p">);</span></code>: On utilise un formatage de chaine de caractère. C'est aussi possible d'utiliser les placeholders en évaluant une expression, en utilisant la syntaxe suivante :
+<li><code class="highlight"><span class="fm">println!</span><span class="p">(</span><span class="s">"You guessed: {guess}"</span><span class="p">);</span></code> : on utilise un formatage de chaîne de caractères. C'est aussi possible d'utiliser les placeholders en évaluant une expression, en utilisant la syntaxe suivante :
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kd">let</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kd">let</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
@@ -5152,31 +5172,31 @@ On ouvre ensuite ce dossier directement dans VSCodium.
     Il semblerait que, contrairement à Python, il ne soit pas possible d'évaluer une expression directement dans les placeholders.</li>
 </ul>
 <h2 id="les-crate">Les «crate»</h2>
-<p>De ce que je comprends pour l'instant, un «crate» (une <em>caisse</em>) est une collection de codes sources Rust. Le projet de <code>guessing_game</code> est lui même un «crate». On va utiliser le crate <code>rand</code>, qui contient du code ne pouvant être exécuté de lui-même.</p>
+<p>De ce que je comprends pour l'instant, un «crate» (une <em>caisse</em>) est une collection de codes sources Rust. Le projet de <code>guessing_game</code> est lui-même un «crate». On va utiliser le crate <code>rand</code>, qui contient du code ne pouvant être exécuté de lui-même.</p>
 <p>Pour utiliser <code>rand</code>, il faut modifier le fichier <code>Cargo.toml</code>, pour ajouter <code>rand</code> en tant que dépendance. On ajoute ainsi :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">[</span><span class="n">dependencies</span><span class="p">]</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">rand</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"0.10.1"</span>
 </code></pre></div>
-<p>Cargo comprends le [Semantic Versioning](https://semver.org/]{target="_blank"} ou <em>SemVer</em>, qui est un standard pour l'écriture des numéros de versions. Ici <code>0.10.1</code> signifie en réalité <code>^0.10.1</code>, soit toute version supérieure ou égale à <code>0.10.1</code> et strictement inférieure à <code>0.11.0</code>.</p>
-<p>On lance une compilation avec <code>cargo build</code>, et on observe le téléchargement des dépendances. un avertissement apparait : nous n'utilisons pas dans le projet pour l'instant le crate <code>rand</code>.</p>
-<p>Le fichier <code>Cargo.lock</code> contient toutes les versions utilisées lors du premier build, et c'est ce fichier qui sera lu pour les prochaines compilations ( il n'y aura pas de mise à jour automatiques).</p>
+<p>Cargo comprend le <a href="https://semver.org/" target="_blank">Semantic Versioning</a> ou <em>SemVer</em>, qui est un standard pour l'écriture des numéros de versions. Ici <code>0.10.1</code> signifie en réalité <code>^0.10.1</code>, soit toute version supérieure ou égale à <code>0.10.1</code> et strictement inférieure à <code>0.11.0</code>.</p>
+<p>On lance une compilation avec <code>cargo build</code>, et on observe le téléchargement des dépendances. Un avertissement apparaît : nous n'utilisons pas dans le projet pour l'instant le crate <code>rand</code>.</p>
+<p>Le fichier <code>Cargo.lock</code> contient toutes les versions utilisées lors du premier build, et c'est ce fichier qui sera lu pour les prochaines compilations (il n'y aura pas de mise à jour automatique).</p>
 <p>Pour mettre à jour les versions, on peut utiliser <code>cargo update</code>, qui modifiera le fichier <code>Cargo.toml</code>.</p>
 <h2 id="generer-un-nombre-aleatoire">Générer un nombre aléatoire</h2>
 <p>On ajoute :</p>
 <ul>
-<li>avant la fonction la ligne <code class="highlight"><span class="k">use</span><span class="w"> </span><span class="n">rand</span><span class="p">::</span><span class="n">prelude</span><span class="p">::</span><span class="o">*</span><span class="p">;</span></code> : le module <code>prelude</code> contient toutes les éléments utilisés de manière commune du crate <code>rand</code>, et l'utilisation de <code>use</code> rends ces items disponibles dans la portée de notre programme (portée au sen de portée des variables - <em>program's scope</em>).</li>
+<li>avant la fonction la ligne <code class="highlight"><span class="k">use</span><span class="w"> </span><span class="n">rand</span><span class="p">::</span><span class="n">prelude</span><span class="p">::</span><span class="o">*</span><span class="p">;</span></code> : le module <code>prelude</code> contient tous les éléments utilisés de manière commune du crate <code>rand</code>, et l'utilisation de <code>use</code> rend ces items disponibles dans la portée de notre programme (portée au sens de portée des variables - <em>program's scope</em>).</li>
 <li>dans le corps de la fonction, les lignes suivantes :
     <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kd">let</span><span class="w"> </span><span class="n">secret_number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rand</span><span class="p">::</span><span class="n">rng</span><span class="p">().</span><span class="n">random_range</span><span class="p">(</span><span class="mi">1</span><span class="o">..=</span><span class="mi">100</span><span class="p">);</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="fm">println!</span><span class="p">(</span><span class="s">"The secret number is: {secret_number}"</span><span class="p">);</span>
 </code></pre></div>
-    La première ligne crée une variable <code>secret_number</code>. On affecte à cette variable un nombre compris entre 1 et 100 (bornes inclues). </li>
+    La première ligne crée une variable <code>secret_number</code>. On affecte à cette variable un nombre compris entre 1 et 100 (bornes incluses). </li>
 </ul>
 <p>Bon quelques éléments du book sont assez obscurs :</p>
 <ul>
-<li><code class="highlight"><span class="n">rand</span><span class="p">::</span><span class="n">rng</span><span class="p">()</span></code> : si j'ai bien compris, sélectionne comme générateur de nombre pseudo-aléatoire la fonction <code>rng</code>, qui va utiliser une graine dépendant du thread d'exécution de notre programme.</li>
+<li><code class="highlight"><span class="n">rand</span><span class="p">::</span><span class="n">rng</span><span class="p">()</span></code> : si j'ai bien compris, sélectionne comme générateur de nombres pseudo-aléatoires la fonction <code>rng</code>, qui va utiliser une graine dépendant du thread d'exécution de notre programme.</li>
 <li><code class="highlight"><span class="p">.</span><span class="n">random_range</span><span class="p">()</span></code> : bon, là ça devient obscur. A priori <code>random_range</code> est une méthode provenant de <code>RngExt</code> qui provient lui-même du module <code>rand::prelude</code>. </li>
-<li><code>"!rust 1..=100</code> : signifie de 1 à 100 inclus, c'est pas trop compliqué jusque là.</li>
+<li><code class="highlight"><span class="mi">1</span><span class="o">..=</span><span class="mi">100</span></code> : signifie de 1 à 100 inclus, c'est pas trop compliqué jusque-là.</li>
 </ul>
 <p>Le book propose d'essayer la commande suivante pour explorer un peu <code>rand</code> :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>cargo<span class="w"> </span>doc<span class="w"> </span>--open
@@ -5185,24 +5205,39 @@ On ouvre ensuite ce dossier directement dans VSCodium.
 <p>Pour l'instant, on va accepter de ne pas tout comprendre... Quoi qu'il en soit, ça fonctionne comme prévu.</p>
 <h2 id="comparer-des-valeurs">Comparer des valeurs</h2>
 <p>Bon, le book nous amène d'abord sur une fausse piste, mais en utilisant un code bizarre : </p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">cmp</span><span class="p">::</span><span class="n">Ordering</span><span class="p">;</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">io</span><span class="p">;</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="k">use</span><span class="w"> </span><span class="n">rand</span><span class="p">::</span><span class="n">prelude</span><span class="p">::</span><span class="o">*</span><span class="p">;</span>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">    </span><span class="c1">// --snip--</span>
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>
-<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"You guessed: {guess}"</span><span class="p">);</span>
-<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>
-<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="w">    </span><span class="k">match</span><span class="w"> </span><span class="n">guess</span><span class="p">.</span><span class="n">cmp</span><span class="p">(</span><span class="o">&amp;</span><span class="n">secret_number</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="w">        </span><span class="n">Ordering</span><span class="p">::</span><span class="n">Less</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Too small!"</span><span class="p">),</span>
-<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="w">        </span><span class="n">Ordering</span><span class="p">::</span><span class="n">Greater</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Too big!"</span><span class="p">),</span>
-<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="w">        </span><span class="n">Ordering</span><span class="p">::</span><span class="n">Equal</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"You win!"</span><span class="p">),</span>
-<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="p">}</span>
-</code></pre></div>
-<p>Primo, on importe un type <code>std::cmp::Ordering</code>, qui est une autre <code>enum</code>, ayant pour variantes <code>Less</code>, <code>Greater</code> et <code>Equal</code>.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-7-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-7-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-7-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-7-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-7-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-7-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-7-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-7-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-7-10">10</a></span>
+<span class="normal"><a href="#__codelineno-7-11">11</a></span>
+<span class="normal"><a href="#__codelineno-7-12">12</a></span>
+<span class="normal"><a href="#__codelineno-7-13">13</a></span>
+<span class="normal"><a href="#__codelineno-7-14">14</a></span>
+<span class="normal"><a href="#__codelineno-7-15">15</a></span>
+<span class="normal"><a href="#__codelineno-7-16">16</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">cmp</span><span class="p">::</span><span class="n">Ordering</span><span class="p">;</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2"></a><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">io</span><span class="p">;</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3"></a>
+<a id="__codelineno-7-4" name="__codelineno-7-4"></a><span class="k">use</span><span class="w"> </span><span class="n">rand</span><span class="p">::</span><span class="n">prelude</span><span class="p">::</span><span class="o">*</span><span class="p">;</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5"></a>
+<a id="__codelineno-7-6" name="__codelineno-7-6"></a><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7"></a><span class="w">    </span><span class="c1">// --snip--</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8"></a>
+<a id="__codelineno-7-9" name="__codelineno-7-9"></a><span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"You guessed: {guess}"</span><span class="p">);</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10"></a>
+<a id="__codelineno-7-11" name="__codelineno-7-11"></a><span class="w">    </span><span class="k">match</span><span class="w"> </span><span class="n">guess</span><span class="p">.</span><span class="n">cmp</span><span class="p">(</span><span class="o">&amp;</span><span class="n">secret_number</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12"></a><span class="w">        </span><span class="n">Ordering</span><span class="p">::</span><span class="n">Less</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Too small!"</span><span class="p">),</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13"></a><span class="w">        </span><span class="n">Ordering</span><span class="p">::</span><span class="n">Greater</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Too big!"</span><span class="p">),</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14"></a><span class="w">        </span><span class="n">Ordering</span><span class="p">::</span><span class="n">Equal</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"You win!"</span><span class="p">),</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-7-16" name="__codelineno-7-16"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Primo, on importe un type <code>std::cmp::Ordering</code>, qui est une autre <code>enum</code>, ayant pour variantes <code>Less</code>, <code>Greater</code> et <code>Equal</code>. La notation <code>=&gt;</code> est claire sur un point : elle signifie qu'on va exécuter l'expression ou le bloc de code qui y est accolé. <em>Mais pourquoi cette syntaxe ?</em></p>
 <p>Puis on appelle la méthode <code>cmp</code> sur <code>guess</code>, à qui on passe en argument une référence à <code>secret_number</code>. Normalement, <code>cmp</code> renvoie une des variantes d'<code>Ordering</code> (<em>il me semble là qu'il y a une différence avec les imports de Python : ici il semblerait qu'on ait importé à la fois <code>cmp</code> et <code>Ordering</code> ? Nous verrons ça plus tard...</em>).
 On utilise ensuite une expression <code>match</code> pour savoir quoi faire selon la variante renvoyée.</p>
 <div class="admonition danger">
@@ -5221,24 +5256,34 @@ On utilise ensuite une expression <code>match</code> pour savoir quoi faire selo
 <a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="w">            </span>found<span class="w"> </span>reference<span class="w"> </span><span class="sb">`</span><span class="p">&amp;</span><span class="o">{</span>integer<span class="o">}</span><span class="sb">`</span>
 </code></pre></div>
 </div>
-<p>Il faut donc faire un transtypage de <code>guess</code> en entier (<em>u32</em> pour entier non signé sur 32 bits ), en ajoutant après la saisie la ligne suivante :</p>
+<p>Il faut donc faire un transtypage de <code>guess</code> en entier (<em>u32</em> pour entier non signé sur 32 bits), en ajoutant après la saisie la ligne suivante :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kd">let</span><span class="w"> </span><span class="n">guess</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">guess</span><span class="p">.</span><span class="n">trim</span><span class="p">().</span><span class="n">parse</span><span class="p">().</span><span class="n">expect</span><span class="p">(</span><span class="s">"Please type a number!"</span><span class="p">);</span>
 </code></pre></div>
 <p>Alors comment décrypter cette ligne :</p>
 <ul>
-<li><code>let guess</code> : on va masquer la précédente valeur de <code>guess</code> (c'est la traduction littérale, en python j'aurai dit réaffecter, mais je ne maitrise pas suffisament Rust pour savoir si ce terme pourrait convenir.)</li>
-<li><code>.trim()</code> : <code>guess</code> est une chaine de caractère, on la nettoie des espaces inutiles avant et aptès la chaine de caractère, et surtout on supprime le <code>\n</code> de fin de ligne qui est récupéré par <code>read_line</code>;</li>
-<li><code>.parse()</code> : c'est le transtypage, On va convertir en <code>u32</code> (définit par le <code>:u32</code> après <code>guess</code>). Comme le transtypage peut ne pas réussir (si il y a des caractères autres que des chiffres par exemple), <code>parse()</code> renvoie un objet de type <code>Result</code>, qui va être traité par le <code>.expect()</code> comme on l'a déjà vu.</li>
+<li><code>let guess</code> : on va masquer la précédente valeur de <code>guess</code> (c'est la traduction littérale, en python j'aurais dit réaffecter, mais je ne maitrise pas suffisamment Rust pour savoir si ce terme pourrait convenir.)</li>
+<li><code>.trim()</code> : <code>guess</code> est une chaîne de caractères, on la nettoie des espaces inutiles avant et après la chaîne de caractères, et surtout on supprime le <code>\n</code> de fin de ligne qui est récupéré par <code>read_line</code> ;</li>
+<li><code>.parse()</code> : c'est le transtypage, on va convertir en <code>u32</code> (défini par le <code>:u32</code> après <code>guess</code>). Comme le transtypage peut ne pas réussir (s'il y a des caractères autres que des chiffres par exemple), <code>parse()</code> renvoie un objet de type <code>Result</code>, qui va être traité par le <code>.expect()</code> comme on l'a déjà vu.</li>
 </ul>
 <p>Et maintenant, ça fonctionne !</p>
-<div class="admonition danger mes fautes de frappe">
-<p class="admonition-title">Danger</p>
+<div class="admonition danger">
+<p class="admonition-title">Mes fautes de frappe</p>
 <p>Deux remarques à ce stade : </p>
 <ul>
-<li>les chaines de caractères ne sont définies que par des guillemets doubles <code>"</code> ;</li>
+<li>les chaînes de caractères ne sont définies que par des guillemets doubles <code>"</code> ;</li>
 <li>c'est <code>expect</code> et pas <code>except</code>... </li>
 </ul>
-</div></div>
+</div>
+<h2 id="on-boucle-maintenant">On boucle maintenant</h2>
+<p>Première boucle avec le mot clé <code>loop</code> qui crée une boucle infinie. Évidemment, on utilise une paire d'accolades pour délimiter le bloc à répéter (donc la saisie de l'utilisateur×ice et la comparaison avec <code>match</code>).</p>
+<p>Bon, bien sûr pour l'instant il n'y a pas de sortie de boucle cohérente.</p>
+<p>Cependant, si la saisie n'est pas transtypable, une erreur va faire arrêter le programme.</p>
+<p>Donc, pour arrêter correctement la boucle, on utilise l'expression <code>break</code> dans le bloc <code>match</code> de l'égalité :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">Ordering</span><span class="p">::</span><span class="n">Equal</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">                </span><span class="fm">println!</span><span class="p">(</span><span class="s">"You win!"</span><span class="p">);</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">                </span><span class="k">break</span><span class="p">;</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">            </span><span class="p">}</span>
+</code></pre></div></div>
 
 
 
@@ -5252,8 +5297,6 @@ On utilise ensuite une expression <code>match</code> pour savoir quoi faire selo
 
 
                 
-    <script src="../../../js/ide.js"></script> 
-    
               </article>
             </div>
           
@@ -5324,8 +5367,6 @@ On utilise ensuite une expression <code>match</code> pour savoir quoi faire selo
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
         <script src="https://cdn.jsdelivr.net/gh/rod2ik/cdn@main/mkdocs/javascripts/mkdocs-graphviz.js"></script>
-      
-        <script src="../../../xtra/javascripts/interpreter.js"></script>
       
         <script src="https://logic.modulo-info.ch/simulator/lib/bundle.js"></script>
       

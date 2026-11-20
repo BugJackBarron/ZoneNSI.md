@@ -4,7 +4,7 @@
 
 ## Utilisation de Thonny
 
-Le logiciel qui sera utilisé majoritairement en classe de première comme en classe de terminale sera [Thonny](https://thonny.org/){target = "_blank"}. Ce logiciel, libre et gratuit, est idéal pour apprendre et visualiser le comportement d'un programme Python.
+Le logiciel qui sera utilisé majoritairement en classe de première comme en classe de terminale sera [Thonny](https://thonny.org/){target="_blank"}. Ce logiciel, libre et gratuit, est idéal pour apprendre et visualiser le comportement d'un programme Python.
 
 Voici une description sommaire de l'interface de Thonny :
 
@@ -16,20 +16,20 @@ Voici une description sommaire de l'interface de Thonny :
 
 Le principe d'un programme est de manipuler des **données** avec des {==**instructions**==} afin de produire de nouvelles données.
 
-En Python, des données sont appelées des **==objets==**, et tout ce qui est manipulable est un objet. On manipule des objets en écrivant des {==**expressions**==}, qui sont {==**évaluées**==} par l'interpréteur Python (c'est-à-dire transformé en quelque chose de compréhensible par l'ordinateur) :
+En Python, des données sont appelées des **==objets==**, et tout ce qui est manipulable est un objet. On manipule des objets en écrivant des {==**expressions**==}, qui sont {==**évaluées**==} par l'interpréteur Python (c'est-à-dire transformées en quelque chose de compréhensible par l'ordinateur) :
 
 !!! question "Tester les objets"
 	
 	=== "Test1"
 		
-		Tapez l'expression suivante dans le shell de Thonny (auusi appelé **Terminal**), puis appuyez sur la touche ++return++ :
+		Tapez l'expression suivante dans le shell de Thonny (aussi appelé **Terminal**), puis appuyez sur la touche ++return++ :
 		
 		```` python
 		5 / 3
 		````
 	=== "Test2"	
 	
-		Tapez l'expression suivante dans le shell de Thonny (auusi appelé **Terminal**), puis appuyez sur la touche ++return++ :
+		Tapez l'expression suivante dans le shell de Thonny (aussi appelé **Terminal**), puis appuyez sur la touche ++return++ :
 		
 		```` python
 		"abra"+"cadabra"
@@ -37,7 +37,7 @@ En Python, des données sont appelées des **==objets==**, et tout ce qui est ma
 	
 	=== "Test3"
 	
-		Tapez l'expression suivante dans le shell de Thonny (auusi appelé **Terminal**), puis appuyez sur la touche ++return++ :
+		Tapez l'expression suivante dans le shell de Thonny (aussi appelé **Terminal**), puis appuyez sur la touche ++return++ :
 		
 		```` python
 		5<9
@@ -45,7 +45,7 @@ En Python, des données sont appelées des **==objets==**, et tout ce qui est ma
 	
 	=== "Test4"
 	
-		Tapez l'expression suivante dans le shell de Thonny (auusi appelé **Terminal**), puis appuyez sur la touche ++return++ :
+		Tapez l'expression suivante dans le shell de Thonny (aussi appelé **Terminal**), puis appuyez sur la touche ++return++ :
 		
 		```` python
 		4.5 + "3.2"
@@ -116,16 +116,16 @@ Regardons plus précisément les objets, en demandant à Python grâce à la fon
 	Les types basiques de Python sont donc les suivants :
 
 	* le type `int` : qui permet de manipuler des {==**nombres entiers**==} relatifs, de $-2.10^{9}$ à $+2.10^9$ (mais la plage pouvant être étendue, en pratique on ne s'intéresse pas en python aux limites des entiers) ;
-	* le type `float` : qui permet de manipuler des nombres décimaux à $32$ bits (s'écrivant avec 32 chiffres binaires) entre $-10^{302}$ et $+10^{302}$ (avec quelques subtilités, que nous verrons dans le chapitre correspondant au codage des {==**nombres flottants**==});
+	* le type `float` : qui permet de manipuler des nombres décimaux à $64$ bits (s'écrivant avec 64 chiffres binaires) entre environ $-1,8.10^{308}$ et $+1,8.10^{308}$ (avec quelques subtilités, que nous verrons dans le chapitre correspondant au codage des {==**nombres flottants**==});
 	* le type `str` : qui permet de manipuler des {==**chaines de caractères**==} ;
-	* le type `bool` : qui permet de manipuler des valeurs {==**booléennes**==}, c'est à dire vraies ou fausses, utilisées par défaut dans les instructions nécessitant une condition (`if` ou `while` par exemple).
+	* le type `bool` : qui permet de manipuler des valeurs {==**booléennes**==}, c'est-à-dire vraies ou fausses, utilisées par défaut dans les instructions nécessitant une condition (`if` ou `while` par exemple).
 
-	Chacun de ces types possède des opérations qui lui sont propres. Elles sont nombreuses, et largement documentées dans la doc Python 3 officielle, en suivant le lien ci contre : [Doc Python 3 en français](https://docs.python.org/fr/3/).
+	Chacun de ces types possède des opérations qui lui sont propres. Elles sont nombreuses, et largement documentées dans la doc Python 3 officielle, en suivant le lien ci-contre : [Doc Python 3 en français](https://docs.python.org/fr/3/).
 
 !!! warning "Objets spéciaux"
 	Il existe aussi des *constantes* spécifiques, c'est-à-dire des objets spéciaux comme, par exemple `None`, qui est un objet de type `NoneType`, signifiant une absence de valeur.
 
-!!! danger "A retenir"
+!!! danger "À retenir"
 	La fonction native `type` permet de connaitre le type d'un objet qui lui est passé en *argument*. Par exemple
 
 	``` python
@@ -142,13 +142,13 @@ Bien entendu, de manière quasi obligatoire, il est nécessaire de conserver des
 !!! danger "Important"
 	Pour cela, on va associer à chaque objet un **nom** dans l'**espace de nom**, en effectuant une {==**affectation**==} grâce au signe `=`.
 	
-	Par exemple `inconnu = "Toto"`. Ici le nom de variable `inconnu` est associé à l'objet de type chaine de caractère `"Toto"`. 
+	Par exemple `inconnu = "Toto"`. Ici le nom de variable `inconnu` est associé à l'objet de type chaine de caractères `"Toto"`. 
 
 Une fois un objet associé à un nom, il n'est plus ramassé automatiquement par le *garbage collector*, et peut être rappelé plus tard dans le code en utilisant son nom.
 
 !!! example "Exemple"
 
-	1. Copiez le code suivant dans un nouveau script de Thonny, puis exécutez le.
+	1. Copiez le code suivant dans un nouveau script de Thonny, puis exécutez-le.
 
 		``` python
 		mon_entier = 5
@@ -215,7 +215,7 @@ Une fois un objet associé à un nom, il n'est plus ramassé automatiquement par
 		b = 42
 		````
 		
-		Compléter le tableau d'état des variables suivants en exécutant le programme à la main, puis vérifier dans la console :
+		Compléter le tableau d'état des variables suivant en exécutant le programme à la main, puis vérifier dans la console :
 
 		$$
 		\begin{array}{|c|c|c|}
@@ -241,15 +241,15 @@ Une fois un objet associé à un nom, il n'est plus ramassé automatiquement par
 
 	* Un nom de variable est une séquence de lettres, de chiffres, ==**qui ne doit pas commencer par un chiffre**==.
 	* La **casse est significative** (les caractères majuscules et minuscules sont distingués). Donc `Joseph`, `joseph`, et `JOSEPH` sont des variables différentes.
-	* Les ==**« mots réservés »**== du langage sont déjà pris (ex : `type()`, `float`, `str`...). Il s'agit des instructions de bases et des fonctions natives ( voir [ici](https://docs.python.org/fr/3/library/functions.html){:target="_blank"} ). Si vous nommez une variable comme un de ces mots, vous ne pourrez plus utiliser la fonctionnalité du mot réservé. 
+	* Les ==**« mots réservés »**== du langage sont déjà pris (ex : `if`, `for`, `while`, `def`...) : les utiliser comme nom de variable provoque une erreur. Il faut également éviter les noms des fonctions natives (ex : `type()`, `float`, `str`...,  voir [ici](https://docs.python.org/fr/3/library/functions.html){:target="_blank"} ) : si vous nommez une variable comme une de ces fonctions, vous ne pourrez plus utiliser la fonctionnalité correspondante. 
   
 ??? info "Pour les cracks"
 	Il faut également noter que les variables dont le nom commence par le caractère `_` ont une signification particulière :
 	
 	* les noms commençant par un `_` ne sont pas exportés lorsqu'ils se trouvent dans un module ;
-	* les noms commençant par deux `_` et finissant par deux `_` sont réservés par le langage lui même, notamment pour la programmation orientée objet.
+	* les noms commençant par deux `_` et finissant par deux `_` sont réservés par le langage lui-même, notamment pour la programmation orientée objet.
 
-	Ces deux points ci-dessus sont juste des indications pour l'instant, ils seront vu dans le futur, en particulier en terminale.
+	Ces deux points ci-dessus sont juste des indications pour l'instant, ils seront vus dans le futur, en particulier en terminale.
 
 
 !!! info "Conventions de nommage et PEP8"
@@ -295,15 +295,13 @@ Pour les types numériques, `int` et `float` (et pour le type `complex`, mais qu
 
 !!! warning "Attention avec les flottants"
 
-	Testez dans la console ci-dessous l'instruction suivante `0.1 + 0.2 `. Quel est le problème ?
-
-	{{ terminal() }}
+	Testez dans une console Python (par exemple celle de Thonny) l'instruction suivante : `0.1 + 0.2`. Quel est le problème ?
 
 #### Soustractions
 
 ```python
->>> 3.2-4 #Soustraction ( A tester de la même manière)
--0.79999999999
+>>> 3.2-4 #Soustraction ( À tester de la même manière)
+-0.7999999999999998
 ```
 
 #### Multiplication
@@ -432,7 +430,7 @@ L'utilisation de l'un ou de l'autre n'a pas d'importance, mais on peut rapidemen
 		````
 	
 
-Normalement, une chaine de caractère, quelle que soit sa longueur, n'est considérée être que sur une seule et unique ligne. Il est cependant possible d'avoir des chaines de caractères multi-lignes, à condition de les déclarer entre **trois paires** de guillemets identiques :
+Normalement, une chaine de caractères, quelle que soit sa longueur, n'est considérée être que sur une seule et unique ligne. Il est cependant possible d'avoir des chaines de caractères multi-lignes, à condition de les déclarer entre **trois paires** de guillemets identiques :
 
 ```` python
 >>> zen = """
@@ -467,7 +465,7 @@ Ainsi :
 
 ![image stanford](https://web.stanford.edu/class/archive/cs/cs106a/cs106a.1204/handouts/python-str-index.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;" title="D'après https://web.stanford.edu/class/archive/cs/cs106a/cs106a.1204/handouts/python-str-index.png"}
     
-Dans la chaine précédente, ``"P"`` à pour indice 0, ``"y"`` a pour indice `1` et ``"n"`` a pour indice `5`.
+Dans la chaine précédente, ``"P"`` a pour indice 0, ``"y"`` a pour indice `1` et ``"n"`` a pour indice `5`.
 
 
 
@@ -475,7 +473,7 @@ Dans la chaine précédente, ``"P"`` à pour indice 0, ``"y"`` a pour indice `1`
 
 
 
-!!! tips "Les crochets"
+!!! tip "Les crochets"
 
 	Vous utiliserez beaucoup les crochets en Python, pour les obtenir sur un clavier AZERTY :
 	
@@ -508,7 +506,7 @@ Si la chaine est associée à un nom :
 	```
 	Ici, on cherche quel est le caractère d'indice 10 dans la chaine `"Abcdefg"`. Or le dernier caractère a pour indice 6.
 
-	Ainsi, une erreur de type `IndexError` signifie que vous cherchez à un indice qui n'existe pas.
+	Ainsi, une erreur de type `IndexError` signifie que vous cherchez à accéder à un indice qui n'existe pas.
 
 Cependant, il est aussi possible de parcourir une chaine à l'envers :
 
@@ -521,7 +519,7 @@ Cependant, il est aussi possible de parcourir une chaine à l'envers :
 
 #### Longueur d'une chaine
 
-La longueur de la chaine ``"Python"``, c'est-à-dire **le nombre de caractères qui la composent**,  est 6. On peut y accéder à cette longueur grâce à la fonction **native** ``len()``.
+La longueur de la chaine ``"Python"``, c'est-à-dire **le nombre de caractères qui la composent**,  est 6. On peut accéder à cette longueur grâce à la fonction **native** ``len()``.
 
 ```` python
 >>> len("Python")
@@ -559,16 +557,16 @@ On peut aussi concaténer une chaine avec elle-même à plusieurs reprises :
 ### Méthodes des chaines de caractères
 
 
-Le type `str` possède lui aussi ses propres fonctionnalités (ou ==**méthodes**==) qui permettent de transformer ou modifier une chaine de caractère. Parmi celles-ci, en voici quelques-unes utiles :
+Le type `str` possède lui aussi ses propres fonctionnalités (ou ==**méthodes**==) qui permettent de transformer ou modifier une chaine de caractères. Parmi celles-ci, en voici quelques-unes utiles :
 
 #### Substitution d'une sous-chaine par une autre
 
 ```python
 >>> "abracadabra".replace("bra","BRUHHH") 
-"'aBRUHHHcadaBRUHHH'"
+'aBRUHHHcadaBRUHHH'
 ```
 
-On utilise ici la ==**méthode**== `replace` sur la chaine de caractère `"abracadabra"`, et on va récupérer la nouvelle chaine `'aBRUHHHcadaBRUHHH'`
+On utilise ici la ==**méthode**== `replace` sur la chaine de caractères `"abracadabra"`, et on va récupérer la nouvelle chaine `'aBRUHHHcadaBRUHHH'`
 
 !!! question "Modifications en place ou non ?"
 
@@ -580,7 +578,7 @@ On utilise ici la ==**méthode**== `replace` sur la chaine de caractère `"abrac
 	>>> texte
 	````
 	
-	**Le contenu de la variable `texte` n'a pas été remplacé**. En effet, un **nouvel objet de type `str`** (`"UbrUcUdUbrU"`) a bien été créé, mais il a été immédiatement ramassé par le *garbage collector*, et a donc disparu. Il n'y a aucune modification de l'objet original qui est conservé (la modification **n'est pas en place**).Si on veux conserver :
+	**Le contenu de la variable `texte` n'a pas été remplacé**. En effet, un **nouvel objet de type `str`** (`"UbrUcUdUbrU"`) a bien été créé, mais il a été immédiatement ramassé par le *garbage collector*, et a donc disparu. Il n'y a aucune modification de l'objet original qui est conservé (la modification **n'est pas en place**). Si on veut conserver :
 	
 	* la chaine originale et la chaine modifiée, il faut donner un nouveau nom et affecter de la manière suivante :
 	
@@ -625,7 +623,7 @@ Supprime les espaces inutiles devant et après une chaine de caractères
 
 #### Séparation d'une chaine selon un motif donné
 
-Sépare une chaine de caractère en fonction d'une chaine passée en argument, et renvoie un objet de type `list` contenant les sous-chaines extraites. Les objets de type `list` sont vus juste ci-dessous.
+Sépare une chaine de caractères en fonction d'une chaine passée en argument, et renvoie un objet de type `list` contenant les sous-chaines extraites. Les objets de type `list` sont vus juste ci-dessous.
 
 ```python
 >>> "Une phrase est faite avec des mots".split("est")
@@ -656,7 +654,7 @@ Une liste se crée à l'aide des crochets `[` et `]`, avec deux possibilités :
 
 Une liste en python est un objet {==**mutable**==}, c'est-à-dire qu'on peut modifier. On peut y ajouter un élément, en retirer un, en modifier un en particulier, etc.
 
-Un tuple ne peut se crée à l'aide des parenthèses `(` et `)`, mais il doit déjà être rempli, car **il ne peut pas être modifié**(il n'est pas **mutable**, ni ajout, ni suppression, ni modification d'éléments) :
+Un tuple se crée à l'aide des parenthèses `(` et `)`, mais il doit déjà être rempli, car **il ne peut pas être modifié** (il n'est pas **mutable**, ni ajout, ni suppression, ni modification d'éléments) :
 
 ```` python
 >>> mon_tuple = (12, 45, -13, "Bob")
@@ -681,7 +679,7 @@ Les règles d'accès sont identiques à celles des chaines, et l'erreur `IndexEr
 >>> ma_liste = [5, 4.2, True, "Toto"]
 >>> ma_liste.append(7)
 >>> ma_liste
-[5, 4.2, True, "Toto", 7]
+[5, 4.2, True, 'Toto', 7]
 
 ```
 #### Supprimer le dernier élément
@@ -689,8 +687,8 @@ Les règles d'accès sont identiques à celles des chaines, et l'erreur `IndexEr
 ``` python
 >>> ma_liste = [5, 4.2, True, "Toto"]
 >>> ma_liste.pop()
-"Toto" # l'élément est renvoyé dans l'espace des objets courants
-# et donc perdu s'i i'l n'est pas réaffecté.
+'Toto' # l'élément est renvoyé dans l'espace des objets courants
+# et donc perdu s'il n'est pas réaffecté.
 >>> ma_liste
 [5, 4.2, True]
 
@@ -701,7 +699,7 @@ Les règles d'accès sont identiques à celles des chaines, et l'erreur `IndexEr
 >>> ma_liste = [5, 4.2, True, "Toto"]
 >>> ma_liste[1] = "Abracadabra"
 >>> ma_liste
-[5, "Abracadabra", True, "Toto"]
+[5, 'Abracadabra', True, 'Toto']
 
 ```
 
@@ -714,7 +712,7 @@ Les exercices sont disponibles sur le notebook Capytale [23b2-3809144](https://c
 
 ### Afficher à l'écran
 
-Jusqu'à présent, les seules choses que nous avons obtenues dans le terminal étaient des affichages simples des objets attachés à un nom connu. Il est possible de personnaliser, de différer, et de multiplier les affichages grâce à la fonction *native* `print()'.
+Jusqu'à présent, les seules choses que nous avons obtenues dans le terminal étaient des affichages simples des objets attachés à un nom connu. Il est possible de personnaliser, de différer, et de multiplier les affichages grâce à la fonction *native* `print()`.
 
 Par exemple, essayez le code suivant :
 
@@ -726,7 +724,7 @@ print(b)
 print(a+b)
 ```
 
-La fonction `print` prend entre parenthèse un objet et l'écrit **sous la forme d'une chaine de caractères** dans la console. Cela signifie que la fonction `print` **ne créé pas de nouvel objet !**
+La fonction `print` prend entre parenthèses un objet et l'écrit **sous la forme d'une chaine de caractères** dans la console. Cela signifie que la fonction `print` **ne crée pas de nouvel objet !**
 
 Il est possible d'afficher plusieurs objets, en les séparant par une virgule. Testez par exemple le code suivant :
 
@@ -737,7 +735,7 @@ print(a, "+", b, "=", a+b)
 ```
 
 !!! tip "Formatage des chaines de caractères"
- 	On voit qu'il est possible de mêler affichage de variables (par définition pouvant changer) et de textes fixes, en utilisant les virgules. 
+	On voit qu'il est possible de mêler affichage de variables (par définition pouvant changer) et de textes fixes, en utilisant les virgules. 
 
 	Mais cette pratique est parfois source de nombreuses erreurs de syntaxe (oubli de virgules, ou bien virgules placées entre guillemets, etc.).
 
@@ -751,8 +749,8 @@ print(a, "+", b, "=", a+b)
 	c = 9
 	print(f"La variable a contient {a}.")
 	print(f"La variable b contient {b}.")
-	print(f"Le produit et a et b est : {a}x{b} = {a*b}.")
-	print(f"Le produit et a et de la somme de b et c est : {a}x({b}+{c}) = {a*(b+c)}.")
+	print(f"Le produit de a et b est : {a}x{b} = {a*b}.")
+	print(f"Le produit de a et de la somme de b et c est : {a}x({b}+{c}) = {a*(b+c)}.")
 	```
 
 
@@ -765,11 +763,11 @@ print(a, "+", b, "=", a+b)
 	f"La variable a contient {a}."
 	````
 	
-	On a ici une chaine de caractère créée en remplaçant le **nom** de la variable situé entre accolades par **l'objet auquel elle est reliée**.La [documentation python](https://docs.python.org/fr/3/tutorial/inputoutput.html){: target="_blank"} vous donnera toutes les subtilités nécessaires. 
+	On a ici une chaine de caractère créée en remplaçant le **nom** de la variable situé entre accolades par **l'objet auquel elle est reliée**. La [documentation python](https://docs.python.org/fr/3/tutorial/inputoutput.html){: target="_blank"} vous donnera toutes les subtilités nécessaires. 
 	
-	AInsi, La sortie écrite par le programme dans la console est devenu bien plus compréhensible.
+	Ainsi, la sortie écrite par le programme dans la console est devenue bien plus compréhensible.
 
-!!! tips "Les accolades"
+!!! tip "Les accolades"
 
 	Vous utiliserez beaucoup les accolades en Python, pour les obtenir sur un clavier AZERTY :
 	
@@ -778,7 +776,7 @@ print(a, "+", b, "=", a+b)
 
 ### Demander à l'utilisateur de saisir quelque chose au clavier
 
-Pour demander une saisie clavier à un utilisateur, on utilise la fonction **built-in** `input()`, prenant *éventuellement* en **argument** une chaine de caractères. Cette fonction `input` **interrompt le programme** et **attend une saisie clavier** de l'utilisateu·trice, et retourne cette saisie sous la forme d'une chaine de caractère dès que la touche ++return++ est pressée.
+Pour demander une saisie clavier à un utilisateur, on utilise la fonction **built-in** `input()`, prenant *éventuellement* en **argument** une chaine de caractères. Cette fonction `input` **interrompt le programme** et **attend une saisie clavier** de l'utilisateur·trice, et retourne cette saisie sous la forme d'une chaine de caractères dès que la touche ++return++ est pressée.
 
 ``` python
 nom = input("Entrez votre nom :")
@@ -817,14 +815,14 @@ Ceci ne lève cependant pas tous les problèmes, puisque si l'utilisateur·trice
 
 	1. Créez un dossier `NSI` dans votre dossier `Document`.
 	2. Créez dans le dossier `NSI` un dossier `Bases_Python`.
-	3. Dans ce dossier, créez un nouveau script Thonny, que vous sauvegarderez dans sous le nom `multiplication.py`.
-	4. dans ce script, écrivez un programme qui :
+	3. Dans ce dossier, créez un nouveau script Thonny, que vous sauvegarderez sous le nom `multiplication.py`.
+	4. Dans ce script, écrivez un programme qui :
 
-		* demande deux nombres entiers à l'utilisateur·trice et les stocke dans des variables `a`et `b` ;
-		* donne le produit des deux nombres saisis, ainsi que le type du résultat, sous la forme d'une chaine de caractères telle que la suivante si l'utilisateur·trice à saisi 4 pour `a` et 3 pour `b` :
+		* demande deux nombres entiers à l'utilisateur·trice et les stocke dans des variables `a` et `b` ;
+		* donne le produit des deux nombres saisis, ainsi que le type du résultat, sous la forme d'une chaine de caractères telle que la suivante si l'utilisateur·trice a saisi 4 pour `a` et 3 pour `b` :
 		
 			```python
-		 	"3 x 4 = 12 résultat de type <class'int'> "
+		 	"4 x 3 = 12 résultat de type <class 'int'> "
 			```
 
 	

@@ -2,7 +2,7 @@
 
 !!! abstract "Science informatique"
 
-    La science informatique est définie comme la **«science du traitement automatisé de l'information»**.
+    La science informatique est définie comme la **« science du traitement automatisé de l'information »**.
 
 Avant de traiter des informations, encore faut-il les organiser et les stocker de manière efficace. Nous verrons dans ce TP comment sont structurées et stockées des données de tous types.
 
@@ -10,7 +10,7 @@ Avant de traiter des informations, encore faut-il les organiser et les stocker d
 
 ### La notation binaire pour les entiers
 
-Historiquement, on trouve des utilisations de symboles binaires depuis les antiquités chinoises et indiennes : on trouve des utilisations dans les hexagrammes du *Yi Jing* en Chine (-750), et le mathématicien indien Pingala présente une table représentant les nombres 0 à 7 en binaire (troisième ou deuxième siècle av J.C.). Mais c'est à **Leibniz** au XVIIIème s., qui montre la compatibilité du système binaire avec les quatre opérations, et surtout au mathématicien George Boole, qui publie en 1847 une algèbre binaire dite depuis {==**booléenne**==}, qu'on doit la théorie liée à l'utilisation de la notation binaire avec uniquement des `0` et des `1`.
+Historiquement, on trouve des utilisations de symboles binaires depuis les antiquités chinoises et indiennes : on trouve des utilisations dans les hexagrammes du *Yi Jing* en Chine (-750), et le mathématicien indien Pingala présente une table représentant les nombres 0 à 7 en binaire (troisième ou deuxième siècle av. J.-C.). Mais c'est à **Leibniz** au XVIIIe s., qui montre la compatibilité du système binaire avec les quatre opérations, et surtout au mathématicien George Boole, qui publie en 1847 une algèbre binaire dite depuis {==**booléenne**==}, qu'on doit la théorie liée à l'utilisation de la notation binaire avec uniquement des `0` et des `1`.
 
 !!! abstract "Les chiffres binaires (*binary digits*)"
 
@@ -18,7 +18,7 @@ Historiquement, on trouve des utilisations de symboles binaires depuis les antiq
 
     $$
     \begin{align}
-    (10~0101)_2 &= 1 \times 2^5 + 0\times 2^4 + 0 \times 2^3 + 1\times 2^2 + 0 \times 2^0 + 1\times 2^0\\
+    (10~0101)_2 &= 1 \times 2^5 + 0\times 2^4 + 0 \times 2^3 + 1\times 2^2 + 0 \times 2^1 + 1\times 2^0\\
     &=1 \times 32 +0 \times 16 + 0\times 8 + 1 \times 4 + 0\times 2 +1\times 1\\
     &= 32 + 4 + 1\\
     &= 37\\
@@ -30,7 +30,7 @@ Historiquement, on trouve des utilisations de symboles binaires depuis les antiq
     1. Écrire les 10 premiers entiers (de 0 à 9) sous forme binaire.
     2. Déterminer l'écriture décimale de $(10~1010)_2$.
     3. Déterminer l'écriture décimale de $(1111~1111)_2$.
-    4. Comment faire pour trouver l'écriture binaire du nombre $164$.
+    4. Comment faire pour trouver l'écriture binaire du nombre $164$ ?
 
 !!! warning "Entiers négatifs et Nombres réels"
 
@@ -51,18 +51,19 @@ Historiquement, on trouve des utilisations de symboles binaires depuis les antiq
 
     1. Combien d'informations différentes peuvent être représentées par 2 bits ? 4 bits ? 8 bits ? 10 bits ?
     2. Quel est le nombre minimal de bits nécessaire pour représenter l'alphabet latin en majuscule, sans accents et autres signes diacritiques ?
-    3. Combien de bits sont nécessaires pour représenter tous les caractères de l'alphabet français, en y incluant les signes de ponctuations et les chiffres ?
+    3. Combien de bits sont nécessaires pour représenter tous les caractères de l'alphabet français, en y incluant les signes de ponctuation et les chiffres ?
     4. De manière générale, un nombre entier naturel $N$ nécessitera $n$ bits, où $n$ est l'entier naturel tel que $2^{n-1}\leqslant N < 2^n$. 
         1. Combien de bits sont nécessaires pour représenter en binaire le nombre $500$ ?
         2. Combien de bits sont nécessaires pour représenter en binaire le nombre $10~000$ ?
         3. Quel est le plus grand nombre représentable avec $24$ bits ?
     5. Il est possible d'utiliser la fonction $ln$ (*logarithme népérien*) pour obtenir le nombre $n$ de bits nécessaires pour représenter un nombre entier naturel donné $N$, par la formule 
-    
-    $$
-    n = E\left(\dfrac{\ln(N)}{\ln(2)}\right) +1
-    $$
-    
-    où $E$ est la fonction renvoyant la partie entière d'un nombre donné.
+
+        $$
+        n = E\left(\dfrac{\ln(N)}{\ln(2)}\right) +1
+        $$
+
+        où $E$ est la fonction renvoyant la partie entière d'un nombre donné.
+
         1. Combien de bits sont nécessaires pour représenter $10^6$ ?
         2. Combien de bits sont nécessaires pour représenter $10^9$ ?
 
@@ -106,13 +107,13 @@ Ces cartes étaient stockées par boites de 2 000, et le coin tronqué servait d
     1. Quel est le code utilisé pour la lettre `Z` ?
     2. Quel est le code utilisé pour la lettre `Y` ?
     3. Quel est le code utilisé pour la lettre `W` ?
-    4. Quel pourrait alors être le code pour `T`?
+    4. Quel pourrait alors être le code pour `T` ?
     4. Comment sont encodés les espaces ?
-    5. Comment sont encodés les parenthèses ouvrantes et fermantes ?
+    5. Comment sont encodées les parenthèses ouvrantes et fermantes ?
 
 !!! abstract "Standardisation"
 
-    Si au départ chaque constructeur de machines lectrices de cartes perforées utilisait ses propres cartes, il est devenu assez vite clair qu'une standardisation devait être nécessaire. Cette standardisation est entrée en collision avec la standardisation des *bus de données*, c'est-à-dire des tailles des mots acceptés par les processeurs (en anglais *bytes*). Au départ les machines pouvaient accepter des *bytes* de 5, 6, 7, 8 ou même 9 bits, mais le procédé de standardisation a amené a une généralisation de l'octet comme unité de base.
+    Si au départ chaque constructeur de machines lectrices de cartes perforées utilisait ses propres cartes, il est devenu assez vite clair qu'une standardisation devait être nécessaire. Cette standardisation est entrée en collision avec la standardisation des *bus de données*, c'est-à-dire des tailles des mots acceptés par les processeurs (en anglais *bytes*). Au départ les machines pouvaient accepter des *bytes* de 5, 6, 7, 8 ou même 9 bits, mais le procédé de standardisation a amené à une généralisation de l'octet comme unité de base.
 
     Sur les cartes perforées IBM, on utilisait alors les lignes numérotées de 0 à 7 pour représenter un octet, le numéro de ligne donnant le poids de chaque bit. Par exemple l'octet `1100 0001` aurait consisté en une colonne trouée en ligne 0, 6 et 7.
 
@@ -126,8 +127,8 @@ Ces cartes étaient stockées par boites de 2 000, et le coin tronqué servait d
 
 !!! question "Questions IV"
 
-    1. Combien d'octets sont alors possible sur une carte standard d'IBM ?
-    2. Quelle quantité de données, en octet, pouvait être représentée dans un casier de 2000 cartes perforées ?
+    1. Combien d'octets sont alors possibles sur une carte standard d'IBM ?
+    2. Quelle quantité de données, en octets, pouvait être représentée dans un casier de 2000 cartes perforées ?
     3. Une carte mesurant 17/100 de mm d'épaisseur, quelle est l'épaisseur d'un casier ? 
     3. Quelles lignes doivent être perforées pour représenter le caractère `d` ?
     4. Combien de cartes sont nécessaires pour écrire un texte de 1 000 caractères, ce qui revient à une page A4 complète ?
@@ -135,7 +136,7 @@ Ces cartes étaient stockées par boites de 2 000, et le coin tronqué servait d
 
 !!! info "Les cartes perforées aujourd'hui"
 
-    Si les cartes perforées ne sont plus utilisées aujourd'hui pour stocker des données informatiques, elles ont cependant encore été utilisée il y a un, comme lors de l'élection présidentielle américaine de 2002. Bien qu'elles aient représenté une évolution considérable dans la manière de stocker l'information, les nombreux défauts des cartes et leur sensibilité aux erreurs humaines ont amené à leur abandon progressif au profit de mémoires électroniques plus fiables et permettant de stocker des quantités d'informations de plus en plus importantes.
+    Si les cartes perforées ne sont plus utilisées aujourd'hui pour stocker des données informatiques, elles ont cependant encore été utilisées il y a un, comme lors de l'élection présidentielle américaine de 2002. Bien qu'elles aient représenté une évolution considérable dans la manière de stocker l'information, les nombreux défauts des cartes et leur sensibilité aux erreurs humaines ont amené à leur abandon progressif au profit de mémoires électroniques plus fiables et permettant de stocker des quantités d'informations de plus en plus importantes.
 
 
 ## Comparaisons de quantités d'informations
@@ -148,7 +149,7 @@ Ces cartes étaient stockées par boites de 2 000, et le coin tronqué servait d
 
     La norme Unicode a été développée pour répondre à ce problème, et englober l'intégralité des signes possibles.
 
-    Le code `UTF-8` est l'implémentation de la norme Unicode aujourd'hui la plus utilisée. En unicode, un caractère est codé sur 1, 2, 3 ou 4 octets. «La principale caractéristique d'`UTF-8` est qu'elle est rétro-compatible avec le standard `ASCII`, c'est-à-dire que tout caractère `ASCII` se code en `UTF-8` sous forme d'un unique octet, identique au code `ASCII`. Par exemple « A » (A majuscule) a pour code `ASCII` 65 (0x41) et se code en `UTF-8` par l'octet 65. Chaque caractère dont le point de code est supérieur à 127 (0x7F) (caractère non `ASCII`) se code sur 2 à 4 octets. Le caractère « € » (euro) se code par exemple sur 3 octets : 226, 130, et 172 (0xE2, 0x82 et 0xAC).»[^utf8]
+    Le code `UTF-8` est l'implémentation de la norme Unicode aujourd'hui la plus utilisée. En unicode, un caractère est codé sur 1, 2, 3 ou 4 octets. « La principale caractéristique d'`UTF-8` est qu'elle est rétro-compatible avec le standard `ASCII`, c'est-à-dire que tout caractère `ASCII` se code en `UTF-8` sous forme d'un unique octet, identique au code `ASCII`. Par exemple « A » (A majuscule) a pour code `ASCII` 65 (0x41) et se code en `UTF-8` par l'octet 65. Chaque caractère dont le point de code est supérieur à 127 (0x7F) (caractère non `ASCII`) se code sur 2 à 4 octets. Le caractère « € » (euro) se code par exemple sur 3 octets : 226, 130, et 172 (0xE2, 0x82 et 0xAC). »[^utf8]
 
 [^utf8]: D'après Wikipedia page [UTF8](https://fr.wikipedia.org/wiki/UTF-8){:target="_blank"}
 
@@ -159,9 +160,9 @@ Ces cartes étaient stockées par boites de 2 000, et le coin tronqué servait d
 
     1. Quelle est la taille en ko d'une page de 1 000 caractères ?
     2. Quelle est la taille en Mo d'un livre de 1 000 pages ?
-    3. Quelle est la taille de Go d'une bibliothèque de 1000 livres ?
-    4. Un volume de l'Encyclopedia Britannica contient 8 millions de caractères. Quelle serait sa taille en octet (sans les images) ?
-    5. A votre avis, quelle est la taille de Wikipedia en Anglais, sans les images ?[^wiki]
+    3. Quelle est la taille en Go d'une bibliothèque de 1000 livres ?
+    4. Un volume de l'Encyclopedia Britannica contient 8 millions de caractères. Quelle serait sa taille en octets (sans les images) ?
+    5. À votre avis, quelle est la taille de Wikipedia en Anglais, sans les images ?[^wiki]
 
 [^wiki]: voir [ici](https://fr.wikipedia.org/wiki/Mod%C3%A8le:Wikip%C3%A9dia_sur_papier){:target="_blank"}
 
@@ -179,11 +180,11 @@ Ces cartes étaient stockées par boites de 2 000, et le coin tronqué servait d
 
 !!! question "Questions VI"
 
-    1. Sur la console Vectrex[^vectrex], sortie en 1982, l'écran monochrome noir et blanc offrait une résolution de 360x480 pixels. Quel était la taille en octets d'une image sur cet écran ?
-    2. Sur la console NES[^NES], sortie en 1986, la résolution était de 256x240 pixels, mais 52 couleurs étaient possibles, codées sur 1 octet (pour simplifier). Quelle était la taille en octet d'une image ?
+    1. Sur la console Vectrex[^vectrex], sortie en 1982, l'écran monochrome noir et blanc offrait une résolution de 360x480 pixels. Quelle était la taille en octets d'une image sur cet écran ?
+    2. Sur la console NES[^NES], sortie en 1986, la résolution était de 256x240 pixels, mais 52 couleurs étaient possibles, codées sur 1 octet (pour simplifier). Quelle était la taille en octets d'une image ?
     3. Combien de nuances de couleurs sont disponibles pour un appareil utilisant un codage RGB ?
     4. En 2007, le Nokia N95 possède une optique photo en 5 Mégapixels en mode RGB. Quelle était la taille en octets d'une photo ?
-    5. La résolution d'un écran d'ordinateur actuel est souvent de 1920x1080 pixels (Full HD). Quel est le poids en octet d'un fond d'écran en mode RGBA ? A combien de livres de la partie précédente cela revient-il ?
+    5. La résolution d'un écran d'ordinateur actuel est souvent de 1920x1080 pixels (Full HD). Quel est le poids en octets d'un fond d'écran en mode RGBA ? À combien de livres de la partie précédente cela revient-il ?
 
 [^vectrex]: voir [ici](https://en.wikipedia.org/wiki/Vectrex){:target="_blank"}
 [^NES]: voir [ici](https://www.nintendo.fr/Hardware/L-histoire-de-Nintendo/Nintendo-Entertainment-System/Specifications-detaillees/Specificites-techniques-627027.html){:target="_blank"}
@@ -191,15 +192,15 @@ Ces cartes étaient stockées par boites de 2 000, et le coin tronqué servait d
 
 ### La vidéo
 
-Une vidéo, ce n'est rien de plus que des images qui se succèdent à une certaine cadence, un nombre d'images par seconde, où FPS (*Frame per second*).
+Une vidéo, ce n'est rien de plus que des images qui se succèdent à une certaine cadence, un nombre d'images par seconde, ou FPS (*Frame per second*).
 
 !!! question "Questions VII"
 
-    1. Quel est le poids d'une vidéo non-compressée d'une minute en Full HD en mode RGB avec 25 images par secondes ?
+    1. Quel est le poids d'une vidéo non-compressée d'une minute en Full HD en mode RGB avec 25 images par seconde ?
     2. Un DVD contient au maximum 8.5 Go en double-couche. Quelle durée de film en Full HD/RGB peut-il supporter théoriquement ?
-    3. En 4K, la résolution est de 3840x2160 pixels en RGB. Le film «le Hobbit : La bataille des cinq armées» dure 164 minutes en version longue. Quelle quantité théorique d'information faut-il pour contenir ce film ?
-    4. Quelle est la quantité d'octet serait théoriquement nécessaire pour jouer 30 minutes sur un jeu en 60 FPS avec une résolution Full HD ?
-    5. J'ai scrollé 1h30 aujourd'hui sur TikTok, en regardant des vidéos FullHD RGB en 25 images par secondes. Combien de livres aurais-je pu télécharger avec la même consommation ?
+    3. En 4K, la résolution est de 3840x2160 pixels en RGB. Le film « Le Hobbit : la Bataille des cinq armées » dure 164 minutes en version longue. Quelle quantité théorique d'information faut-il pour contenir ce film ?
+    4. Quelle quantité d'octets serait théoriquement nécessaire pour jouer 30 minutes sur un jeu en 60 FPS avec une résolution Full HD ?
+    5. J'ai scrollé 1h30 aujourd'hui sur TikTok, en regardant des vidéos FullHD RGB en 25 images par seconde. Combien de livres aurais-je pu télécharger avec la même consommation ?
 
 !!! info "Compression de données"
 
@@ -207,4 +208,5 @@ Une vidéo, ce n'est rien de plus que des images qui se succèdent à une certai
 
     Par exemple, le format `png` est en fait issu d'un algorithme de compression de données **sans pertes** (on peut retrouver toutes les informations de l'image originale). Le format `jpg` est un format de compression **avec pertes**, donc donnant un résultat utilisant moins de ressources, mais qui a le défaut de ne pas permettre d’obtenir toutes les  informations de l'image originale.
 
-    Pour ce qui est de la vidéo, l'importance de la compression est phénoménale à l'heure actuelle, et des entreprises mènent une guerre de brevet dans ce domaine (voir l'excellente [vidéo](https://www.youtube.com/watch?v=Kv4FzAdxclA){:target="_blank"} de la chaine `_UNDERSCORE` avec J.B. Kempf de VLC ).
+    Pour ce qui est de la vidéo, l'importance de la compression est phénoménale à l'heure actuelle, et des entreprises mènent une guerre de brevets dans ce domaine (voir l'excellente [vidéo](https://www.youtube.com/watch?v=Kv4FzAdxclA){:target="_blank"} de la chaine `_UNDERSCORE` avec J.B. Kempf de VLC)
+.

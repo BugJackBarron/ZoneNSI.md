@@ -1,6 +1,6 @@
 # Projet : Jeu du Pendu
 
-!!! warning "principe du projet"
+!!! warning "Principe du projet"
 
 	* Vous travaillerez par binômes sur ce projet (ou exceptionnellement par trinômes).
 	* Vous rendrez le code complet + votre dossier personnel pour le 11 décembre 2026 au plus tard.
@@ -15,7 +15,7 @@
 
 ## Description du projet
 
-!!! info "jeu du Pendu"
+!!! info "Jeu du Pendu"
 
 	Le principe retenu pour le jeu est le suivant :
 	
@@ -63,7 +63,7 @@
 	Je vous donne [ici](./Projet_Pendu_Eleve.py) le code qui doit être votre base de travail.
 	
 
-!!! warning "fonction `choix_mot(adresseFichier)`"
+!!! warning "Fonction `choix_mot(adresseFichier)`"
 
 	Cette fonction **ne doit pas être modifiée !**
 	
@@ -105,26 +105,28 @@ continuer à redemander au joueur de saisir une lettre tant que celle-ci n'est p
 mais aussi le mot à trouver sous sa forme de tirets.
 Pour construire cette fonction, vous utiliserez une *f-string* multi-lignes telle que :
 
-``` python linenums="1"
+	``` python linenums="1"
 
-f"""
+	f"""
 
-   _ _ _
-  o     |
-/ | \   |
- / \    |
-        |
- _______|__ 
-"""
-```
+	   _ _ _
+	  o     |
+	/ | \   |
+	 / \    |
+	        |
+	 _______|__ 
+	"""
+	```
+
 6. À partir de toutes les fonctions précédentes, vous finaliserez le jeu en
 complétant la fonction `une_manche()`.
 
 7. Une fois le jeu complété, vous devrez en outre compléter un **dossier personnel** d'une ou
- deux pages présentant : 
- * ce que vous avez réalisé individuellement dans ce projet ;
- * les difficultés rencontrées et/ou les problèmes que vous n'avez pas pu résoudre ;
- * les aides qui vous ont été apportées.
+ deux pages présentant :
+
+	* ce que vous avez réalisé individuellement dans ce projet ;
+	* les difficultés rencontrées et/ou les problèmes que vous n'avez pas pu résoudre ;
+	* les aides qui vous ont été apportées.
 
 8. Vous pourrez enfin apporter des modifications et/ou améliorations au code, par exemple en :
 	* ajoutant un compteur de score qui donne le nombre de réussites par rapport au nombre de parties jouées.
@@ -141,7 +143,7 @@ complétant la fonction `une_manche()`.
 | fonction `genere_tirets` | 2 pts | passage de tous les tests unitaires  |
 | fonction `compte_restantes` | 2 pts | passage de tous les tests unitaires |
 | fonction `demande_joueur_lettre` | 1 pt | *dumbproof* |
-| fonction `affiche_pendu` | 3 pt | Affichage correct |
+| fonction `affiche_pendu` | 3 pts | Affichage correct |
 | fonction `une_manche` | 3 pts | On attend un jeu a minima fonctionnel |
 | Noms des variables clairs | 2 pts | On proscrira les noms de variable d'un seul caractère, sauf compteurs précis |
 | Code commenté et clair | 3 pts | Des explications minimales doivent être écrites pour expliquer votre code |

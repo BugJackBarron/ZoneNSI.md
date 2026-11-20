@@ -15,7 +15,7 @@ fonction diviseurs(n :entier)
 	renvoyer L 
 ````
 
-Cet algorithme en lanage naturel peut être quasiment traduit à l'identique en Python grâce aux instructions suivantes :
+Cet algorithme en langage naturel peut être quasiment traduit à l'identique en Python grâce aux instructions suivantes :
 
 ````python
 def diviseurs(n) :
@@ -26,24 +26,24 @@ def diviseurs(n) :
 	return L
 ````
 
-!!! question "Excercice 1"
+!!! question "Exercice 1"
 
-	=== "Enoncé"
+	=== "Énoncé"
 		1. Ouvrir `Thonny`, puis créer un fichier dans votre espace personnel nommé `arithmetique.py`.
-		2. Taper le code précédant dans l'éditeur.
-		3. Dans la zone de script (le *shell*), taper la ligne suivante :
+		2. Taper le code précédent dans l'éditeur.
+		3. Dans la console (le *shell*), taper la ligne suivante :
 			```` python
 			diviseurs(60)
 			````
 			Quel est le résultat obtenu ?
 		4. Que faut-il écrire en Python pour obtenir les diviseurs de  $30$ ? de $262$ ?
-		5. Combien y-a-t'il de diviseurs de  $413~525$ ? (On pourra utiliser la ligne `len(diviseurs(413525))`)
-		6. Combien y-a-t'il de diviseurs de  $2~745~897$ ?
-		7. Combien y-a-t'il de diviseurs de  $234~745~896$ ? Que constate-t'on ? 
-		7. Combien y-a-t'il de diviseurs de  $234~745~897$ ? Que constate-t'on ?  Comment s'appelle ce type de nombre entiers ?
+		5. Combien y a-t-il de diviseurs de  $413~525$ ? (On pourra utiliser la ligne `len(diviseurs(413525))`)
+		6. Combien y a-t-il de diviseurs de  $2~745~897$ ?
+		7. Combien y a-t-il de diviseurs de  $234~745~896$ ? Que constate-t-on ? 
+		7. Combien y a-t-il de diviseurs de  $234~745~897$ ? Que constate-t-on ?  Comment s'appelle ce type de nombres entiers ?
 
 	=== "Réponses"
-		A venir !
+		À venir !
 
 
 ## PGCD et PPCM
@@ -84,9 +84,9 @@ def diviseurs(n) :
 	
 !!! question "Exercice 2"
 
-	=== "Enoncé"
+	=== "Énoncé"
 		
-		1. Ajouter la fonction `ìnter` au fichier `arithmetique.py`.
+		1. Ajouter la fonction `inter` au fichier `arithmetique.py`.
 		1. Que faut-il écrire en Python pour obtenir la liste des diviseurs de $60$ ?
 		1. Que faut-il écrire en Python pour obtenir la liste des diviseurs de $132$ ?
 		3. Que faut-il écrire en Python pour obtenir les diviseurs communs à $60$ et $132$ ?
@@ -95,13 +95,13 @@ def diviseurs(n) :
 		6. Créer une fonction python `pgcd(a, b)` qui renvoie le pgcd des nombres entiers naturels `a` et `b` passés en argument.
 		
 	=== "Réponses"
-		A venir !
+		À venir !
 	
 	
 
 ### PPCM
 
-!!! abstract "relation etrte PGCD et PPCM"
+!!! abstract "Relation entre PGCD et PPCM"
 
 	Soient $a$ et $b$ deux entiers naturels. Alors :
 	
@@ -109,5 +109,4 @@ def diviseurs(n) :
 	a \times b = PGCD(a;b) \times PPCM(a;b)
 	$$
 	
-Créer une fonction `PPCM` qui renvoie le ppcm de deux entiers naturels `a` et `b`.
 Créer une fonction `PPCM` qui renvoie le ppcm de deux entiers naturels `a` et `b`.

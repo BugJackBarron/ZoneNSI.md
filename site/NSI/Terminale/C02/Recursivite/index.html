@@ -1,4 +1,4 @@
-    
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -38,27 +38,7 @@
 
     
     
-        
       
-    
-        <!-- favicons -->
-        <!--
-        <link rel="shortcut icon" href="../assets/images/favicon.ico" type="image/x-icon">
-        <link rel="icon" href="../assets/images/favicon_32x32.png" sizes="32x32">
-        <link rel="icon" href="../assets/images/favicon_96x96.png" sizes="96x96">
-        <link rel="icon" href="../assets/images/favicon_144x144.png" sizes="144x144">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/styles/atom-one-light.min.css">
-        -->
-        <!-- Load CDNs : Pyodide (Python in WASM), Ace (Editor) and JQuery (Terminal) -->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/highlight.min.js"></script>    
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ace.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.js"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.asm.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/js-md5"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/js/jquery.terminal.min.js"></script>
-        <link href="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/css/jquery.terminal.min.css" rel="stylesheet">
     
     
       
@@ -72,8 +52,6 @@
     
       <link rel="stylesheet" href="../../../../extra.css">
     
-      <link rel="stylesheet" href="../../../../xtra/stylesheets/pyoditeur.css">
-    
       <link rel="stylesheet" href="../../../../assets/mkdocs_puml/puml.css">
     
       <link rel="stylesheet" href="../../../../assets/mkdocs_puml/interaction.css">
@@ -83,11 +61,6 @@
       
 
     
-    
-    
-    
-    
-    <input id="ace_palette" autocomplete="off" class="md-toggle" data-ace-dark-mode="tomorrow_night_bright" data-ace-light-mode="crimson_editor" type="checkbox"></input>
     
     
   </head>
@@ -109,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#notion-de-fonctions-recursive" class="md-skip">
+        <a href="#notion-de-fonctions-recursives" class="md-skip">
           Skip to content
         </a>
       
@@ -5032,6 +5005,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Miscellanees/Rust/concept_generaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Concepts généraux de Rust
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5067,12 +5063,11 @@
             <div class="md-content" data-md-component="content">
               <article class="md-content__inner md-typeset">
                 
-    
                   
 
 
 
-<div><h1 id="notion-de-fonctions-recursive">Notion de fonctions récursive</h1>
+<div><h1 id="notion-de-fonctions-recursives">Notion de fonctions récursives</h1>
 <h2 id="activite-dintroduction-de-literatif-au-recursif">Activité d'introduction : de l'itératif au récursif</h2>
 <div class="admonition abstract">
 <p class="admonition-title">Un peu de maths :  les suites arithmétiques</p>
@@ -5086,25 +5081,25 @@ u_{n+1} = u_n +r
 <p></p><p align="center">
 <img alt="suite arithmétique" src="../Suite_Arithmetique.png">
 </p>
-<p>Cette suite peut-être définie par une <mark class="critic"><strong>formule explicite</strong></mark> :</p>
+<p>Cette suite peut être définie par une <mark class="critic"><strong>formule explicite</strong></mark> :</p>
 <div class="arithmatex">\[
 u_n = u_0 + n \times r
 \]</div>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Exercice</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Enoncé</label><label for="__tabbed_1_2">Une solution</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Énoncé</label><label for="__tabbed_1_2">Une solution</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>Construire une fonction <code>ma_suite_A_rithmetique(n)</code> qui  calcule le <span class="arithmatex">\(n\)</span>-ième terme de la suite arithmétique de premier terme <code>3</code> et de raison <code>7</code>.
+<p>Construire une fonction <code>ma_suite_arithmetique(n)</code> qui  calcule le <span class="arithmatex">\(n\)</span>-ième terme de la suite arithmétique de premier terme <code>3</code> et de raison <code>7</code>.
 Quelle formule avez-vous utilisée ?</p>
 </div>
 <div class="tabbed-block">
-<p>Au vu de l'énoncé, je prends le pari que la majorité d'entre vous avez utilisé la <mark class="critic"><strong>formule explicite</strong></mark> avec un code de la forme suivante :</p>
+<p>Au vu de l'énoncé, je prends le pari que la majorité d'entre vous a utilisé la <mark class="critic"><strong>formule explicite</strong></mark> avec un code de la forme suivante :</p>
 <p></p><div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">ma_suite_arithmetique</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="p">:</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">return</span> <span class="mi">3</span> <span class="o">+</span> <span class="n">n</span><span class="o">*</span><span class="mi">7</span>
 </code></pre></div>
-C'est évidemment la solution la plus simple. Dans ce cas, tout comme pour les <em>suites  géométrique</em>, il est inutile de compliquer le code, nous obtenons directement la solution par un simple calcul algébrique.
+C'est évidemment la solution la plus simple. Dans ce cas, tout comme pour les <em>suites géométriques</em>, il est inutile de compliquer le code, nous obtenons directement la solution par un simple calcul algébrique.
 </div>
 </div>
 </div>
@@ -5121,17 +5116,17 @@ u_{n+1} = a\times u_n +b
 </div>
 <div class="admonition question">
 <p class="admonition-title">Exercice</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Enoncé</label><label for="__tabbed_2_2">Une solution probable</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Énoncé</label><label for="__tabbed_2_2">Une solution probable</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>Construire une fonction <code>ma_suite_AG(n)</code> qui calcule le <span class="arithmatex">\(n\)</span>-ième terme de la suite arithmético-géométriqueq de premier terme <code>7</code> et définie par :</p>
+<p>Construire une fonction <code>ma_suite_AG(n)</code> qui calcule le <span class="arithmatex">\(n\)</span>-ième terme de la suite arithmético-géométrique de premier terme <code>7</code> et définie par :</p>
 <div class="arithmatex">\[
 u_{n+1} = -2\times u_n +5
 \]</div>
 <p>Quelle formule avez-vous utilisée ?</p>
 </div>
 <div class="tabbed-block">
-<p>Ici nous n'avons qu'une formule - sauf pour les petits malins qui seront allé voir sur <a href="https://fr.wikipedia.org/wiki/Suite_arithm%C3%A9tico-g%C3%A9om%C3%A9trique#Cas_o%C3%B9_a_%E2%89%A0_1">wikipedia</a> - donc on doit utiliser un processus de répétition des opérations à partir de <code>7</code>.</p>
+<p>Ici nous n'avons qu'une formule - sauf pour les petits malins qui seront allés voir sur <a href="https://fr.wikipedia.org/wiki/Suite_arithm%C3%A9tico-g%C3%A9om%C3%A9trique#Cas_o%C3%B9_a_%E2%89%A0_1">wikipedia</a> - donc on doit utiliser un processus de répétition des opérations à partir de <code>7</code>.</p>
 <p>On peut bien sûr appliquer une  boucle <code>pour</code> dans notre fonction :</p>
 <p></p><div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">ma_suite_AG</span><span class="p">(</span><span class="n">n</span> <span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="p">:</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">u</span> <span class="o">=</span> <span class="mi">7</span> 
@@ -5162,7 +5157,7 @@ Deux remarques :
 <p></p><div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">ma_suite_AGR</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="p">:</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="k">return</span> <span class="o">-</span><span class="mi">2</span><span class="o">*</span><span class="n">ma_suite_AGR</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="mi">5</span>
 </code></pre></div>
-ET si on tentait le coup de tester, en prenant <span class="arithmatex">\(n=3\)</span> par exemple...
+Et si on tentait le coup de tester, en prenant <span class="arithmatex">\(n=3\)</span> par exemple...
 <details class="bug">
 <summary>Késako ?</summary>
 <p>Quand on teste la fonction <code>ma_suite_AGR(3)</code>, python ... calcule... puis nous renvoie une erreur :</p>
@@ -5170,13 +5165,13 @@ ET si on tentait le coup de tester, en prenant <span class="arithmatex">\(n=3\)<
 <p>Le mot important dans la phrase précédente, c'est que python <strong>CALCULE</strong> ! Donc il doit a minima comprendre la fonction <code>ma_suite_AGR</code> !</p>
 </details>
 <h2 id="principe-de-recursivite">Principe de récursivité</h2>
-<div class="admonition tips">
+<div class="admonition tip">
 <p class="admonition-title">Fonction récursive</p>
 <p>Une fonction est dite <mark class="critic"><strong>récursive</strong></mark> quand elle s'appelle elle-même, une ou plusieurs fois.</p>
 </div>
 <div class="admonition bug">
 <p class="admonition-title">Des problèmes</p>
-<p>Décomposons l'instruction l'appel à <code>ma_suite_AGR(3)</code>  : </p>
+<p>Décomposons l'appel à <code>ma_suite_AGR(3)</code>  : </p>
 <ul>
 <li><code>ma_suite_AGR(3)</code> doit calculer <code>-2*ma_suite_AGR(2) +5</code>, et donc doit calculer :<ul>
 <li><code>ma_suite_AGR(2)</code>, qui doit calculer <code>-2*ma_suite_AGR(1) +5</code>, et donc doit calculer :<ul>
@@ -5196,15 +5191,15 @@ ET si on tentait le coup de tester, en prenant <span class="arithmatex">\(n=3\)<
 </li>
 </ul>
 <p><strong>"HELP ! Mais ça s'arrête quand !"</strong> me direz-vous !</p>
-<p>Et bien jamais, en théorie, car nous n'avons pas <mark class="critic"><strong>précisé de condition d'arrêt</strong></mark>.</p>
+<p>Eh bien jamais, en théorie, car nous n'avons pas <mark class="critic"><strong>précisé de condition d'arrêt</strong></mark>.</p>
 <p></p><p align="center">
 <img alt="Gru Recursion" src="../Gru_Recursion.jpg">
 </p>
-<p>Mais en réalité cette instruction s'arrêtera quand python aura levé une erreur de type <code>RecursionError</code>, qui signifie qu'une limite aura été atteinte (nous en parlerons plus tard pour lever toute ambiguité).</p>
+<p>Mais en réalité cette instruction s'arrêtera quand python aura levé une erreur de type <code>RecursionError</code>, qui signifie qu'une limite aura été atteinte (nous en parlerons plus tard pour lever toute ambiguïté).</p>
 </div>
 <div class="admonition done">
 <p class="admonition-title">Supprimer le problème : le cas d'arrêt ou cas de base</p>
-<p>Pour supprimer le problème précédent, revenons aux maths : dans une définition par récurrence de suite, on signale <strong>toujours</strong> la valeur du premier terme (qui peut être <span class="arithmatex">\(u_0\)</span>, ou <span class="arithmatex">\(u_1\)</span>, ou même <span class="arithmatex">\(u_{42}\)</span> selon le problème et la définition de l'indice). Or dans notre fonction <code>ma_suite_AGR</code>, jamais nous ne précisons ce cas, c'est-à-dire que quand <span class="arithmatex">\(n=0\)</span>, alors la suite vaut <span class="arithmatex">\(7\)</span>. Rajoutons-donc cette condition dans la fonction :</p>
+<p>Pour supprimer le problème précédent, revenons aux maths : dans une définition par récurrence de suite, on signale <strong>toujours</strong> la valeur du premier terme (qui peut être <span class="arithmatex">\(u_0\)</span>, ou <span class="arithmatex">\(u_1\)</span>, ou même <span class="arithmatex">\(u_{42}\)</span> selon le problème et la définition de l'indice). Or dans notre fonction <code>ma_suite_AGR</code>, jamais nous ne précisons ce cas, c'est-à-dire que quand <span class="arithmatex">\(n=0\)</span>, alors la suite vaut <span class="arithmatex">\(7\)</span>. Rajoutons donc cette condition dans la fonction :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">ma_suite_AGR</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="p">:</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">if</span> <span class="n">n</span><span class="o">==</span> <span class="mi">0</span> <span class="p">:</span> <span class="c1"># Cas de base</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        <span class="k">return</span> <span class="mi">7</span>
@@ -5229,7 +5224,7 @@ ET si on tentait le coup de tester, en prenant <span class="arithmatex">\(n=3\)<
 </ul>
 <p>Non seulement la fonction s'arrête, mais en plus elle renvoie la bonne valeur, c'est-à-dire <span class="arithmatex">\(u_3 = -41\)</span>.</p>
 </div>
-<div class="admonition tips">
+<div class="admonition tip">
 <p class="admonition-title">Récapitulons</p>
 <p>Pour utiliser une <mark class="critic"><strong>fonction récursive</strong></mark> correctement, il faudra distinguer :</p>
 <ul>
@@ -5243,7 +5238,7 @@ ET si on tentait le coup de tester, en prenant <span class="arithmatex">\(n=3\)<
 <div class="arithmatex">\[
 0+1+2+3+...+n
 \]</div>
-<p>Comment faire pour construire une fonction récursive <code>sommeR(n)</code> qui effectue la somme des <span class="arithmatex">\(n\)</span> premiers entiers, avec <span class="arithmatex">\(n\)</span> passé en argument.</p>
+<p>Comment faire pour construire une fonction récursive <code>sommeR(n)</code> qui effectue la somme des <span class="arithmatex">\(n\)</span> premiers entiers, avec <span class="arithmatex">\(n\)</span> passé en argument ?</p>
 <ul>
 <li>
 <p>Quel est le <mark class="critic"><strong>cas récursif</strong></mark> ?  <br>
@@ -5266,10 +5261,10 @@ ET si on tentait le coup de tester, en prenant <span class="arithmatex">\(n=3\)<
 <h2 id="applications-directes">Applications directes</h2>
 <div class="admonition question">
 <p class="admonition-title">Exercice : factorielle</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><input id="__tabbed_3_3" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">Enoncé</label><label for="__tabbed_3_2">Solution Itérative</label><label for="__tabbed_3_3">Solution récursive</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><input id="__tabbed_3_3" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">Énoncé</label><label for="__tabbed_3_2">Solution Itérative</label><label for="__tabbed_3_3">Solution récursive</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>On rappelle que la factorielle d'un entier naturel <span class="arithmatex">\(n\)</span> est donné par :</p>
+<p>On rappelle que la factorielle d'un entier naturel <span class="arithmatex">\(n\)</span> est donnée par :</p>
 <div class="arithmatex">\[
 \left\lbrace \begin{array}{rcl}
 n! &amp;=&amp; n \times (n-1) \times ... \times 3 \times 2 \times 1\\
@@ -5291,7 +5286,7 @@ n! &amp;=&amp; n \times (n-1) \times ... \times 3 \times 2 \times 1\\
 <span class="normal"><a href="#__codelineno-6-6">6</a></span>
 <span class="normal"><a href="#__codelineno-6-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">factorielle</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="p">:</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2"></a>    <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">int</span> <span class="ow">or</span> <span class="n">n</span><span class="o">&lt;</span><span class="mi">0</span> <span class="p">:</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3"></a>        <span class="k">raise</span> <span class="n">valueError</span><span class="p">(</span><span class="s2">"n must be a positive integer"</span><span class="p">)</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"n must be a positive integer"</span><span class="p">)</span>
 <a id="__codelineno-6-4" name="__codelineno-6-4"></a>    <span class="n">produit</span> <span class="o">=</span> <span class="mi">1</span>
 <a id="__codelineno-6-5" name="__codelineno-6-5"></a>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="p">:</span><span class="c1"># On peut effectivement partir de 2, et gagner un tour de boucle.</span>
 <a id="__codelineno-6-6" name="__codelineno-6-6"></a>        <span class="n">produit</span> <span class="o">=</span><span class="n">produit</span><span class="o">*</span><span class="n">i</span>
@@ -5307,7 +5302,7 @@ n! &amp;=&amp; n \times (n-1) \times ... \times 3 \times 2 \times 1\\
 <span class="normal"><a href="#__codelineno-7-6">6</a></span>
 <span class="normal"><a href="#__codelineno-7-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">factorielleR</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="p">:</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2"></a>    <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">int</span> <span class="ow">or</span> <span class="n">n</span><span class="o">&lt;</span><span class="mi">0</span> <span class="p">:</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3"></a>        <span class="k">raise</span> <span class="n">valueError</span><span class="p">(</span><span class="s2">"n must be a positive integer"</span><span class="p">)</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"n must be a positive integer"</span><span class="p">)</span>
 <a id="__codelineno-7-4" name="__codelineno-7-4"></a>    <span class="k">if</span> <span class="n">n</span><span class="o">==</span><span class="mi">0</span> <span class="ow">or</span> <span class="n">n</span><span class="o">==</span><span class="mi">1</span> <span class="p">:</span>
 <a id="__codelineno-7-5" name="__codelineno-7-5"></a>        <span class="k">return</span> <span class="mi">1</span>
 <a id="__codelineno-7-6" name="__codelineno-7-6"></a>    <span class="k">else</span> <span class="p">:</span>
@@ -5319,20 +5314,24 @@ n! &amp;=&amp; n \times (n-1) \times ... \times 3 \times 2 \times 1\\
 </div>
 <div class="admonition question">
 <p class="admonition-title">Exercice : étoiles</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="4:3"><input checked id="__tabbed_4_1" name="__tabbed_4" type="radio"><input id="__tabbed_4_2" name="__tabbed_4" type="radio"><input id="__tabbed_4_3" name="__tabbed_4" type="radio"><div class="tabbed-labels"><label for="__tabbed_4_1">Enoncé</label><label for="__tabbed_4_2">Solution Itérative</label><label for="__tabbed_4_3">Solution récursive</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:3"><input checked id="__tabbed_4_1" name="__tabbed_4" type="radio"><input id="__tabbed_4_2" name="__tabbed_4" type="radio"><input id="__tabbed_4_3" name="__tabbed_4" type="radio"><div class="tabbed-labels"><label for="__tabbed_4_1">Énoncé</label><label for="__tabbed_4_2">Solution Itérative</label><label for="__tabbed_4_3">Solution récursive</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <ol>
-<li>Implémenter une procédure<sup id="fnref:proced"><a class="footnote-ref" href="#fn:proced">1</a></sup> <strong>itérative</strong> <code>etoile(n)</code> qui écrit dans le Shell Python un triangle formé de caractères <code>*</code> tels que dans l'exemple suivant :</li>
-</ol>
-<p></p><div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">etoileR</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<li>
+<p>Implémenter une procédure<sup id="fnref:proced"><a class="footnote-ref" href="#fn:proced">1</a></sup> <strong>itérative</strong> <code>etoile(n)</code> qui écrit dans le Shell Python un triangle formé de caractères <code>*</code> tels que dans l'exemple suivant :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">etoileR</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="o">*</span>
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="o">**</span>
 <a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="o">***</span>
 <a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="o">****</span>
 <a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="o">*****</span>
 </code></pre></div>
-2. Implémenter une procédure <strong>récursive</strong> <code>etoileR(n)</code> qui effectue le même travail.
+</li>
+<li>
+<p>Implémenter une procédure <strong>récursive</strong> <code>etoileR(n)</code> qui effectue le même travail.</p>
+</li>
+</ol>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1">1</a></span>
@@ -5341,7 +5340,7 @@ n! &amp;=&amp; n \times (n-1) \times ... \times 3 \times 2 \times 1\\
 <span class="normal"><a href="#__codelineno-9-4">4</a></span>
 <span class="normal"><a href="#__codelineno-9-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">etoile</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="p">:</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2"></a>    <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="o">!=</span> <span class="nb">int</span> <span class="ow">or</span> <span class="n">n</span><span class="o">&lt;=</span><span class="mi">0</span> <span class="p">:</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3"></a>        <span class="k">raise</span> <span class="n">valueError</span><span class="p">(</span><span class="s2">"n must be a positiv integer"</span><span class="p">)</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"n must be a positiv integer"</span><span class="p">)</span>
 <a id="__codelineno-9-4" name="__codelineno-9-4"></a>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="p">:</span>
 <a id="__codelineno-9-5" name="__codelineno-9-5"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"*"</span><span class="o">*</span><span class="n">i</span><span class="p">)</span>                
 </code></pre></div></td></tr></table></div>
@@ -5356,7 +5355,7 @@ n! &amp;=&amp; n \times (n-1) \times ... \times 3 \times 2 \times 1\\
 <span class="normal"><a href="#__codelineno-10-7">7</a></span>
 <span class="normal"><a href="#__codelineno-10-8">8</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">etoileR</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="p">:</span>
 <a id="__codelineno-10-2" name="__codelineno-10-2"></a>    <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="o">!=</span> <span class="nb">int</span> <span class="ow">or</span> <span class="n">n</span><span class="o">&lt;=</span><span class="mi">0</span> <span class="p">:</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3"></a>        <span class="k">raise</span> <span class="n">valueError</span><span class="p">(</span><span class="s2">"n must be a non null positiv integer"</span><span class="p">)</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"n must be a non null positiv integer"</span><span class="p">)</span>
 <a id="__codelineno-10-4" name="__codelineno-10-4"></a>    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">1</span> <span class="p">:</span>
 <a id="__codelineno-10-5" name="__codelineno-10-5"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"*"</span><span class="p">)</span>
 <a id="__codelineno-10-6" name="__codelineno-10-6"></a>    <span class="k">else</span> <span class="p">:</span>
@@ -5382,11 +5381,11 @@ n! &amp;=&amp; n \times (n-1) \times ... \times 3 \times 2 \times 1\\
 </ol>
 <details class="done">
 <summary>Solution</summary>
-<p>A venir</p>
+<p>À venir</p>
 </details>
 </li>
 <li>
-<p>Complétez deux lignes supplémentaires du tableau suivant, nommé <a href="https://fr.wikipedia.org/wiki/Triangle_de_Pascal"><mark class="critic"><strong>Triangle de Pascal</strong></mark></a>:</p>
+<p>Complétez deux lignes supplémentaires du tableau suivant, nommé <a href="https://fr.wikipedia.org/wiki/Triangle_de_Pascal"><mark class="critic"><strong>Triangle de Pascal</strong></mark></a> :</p>
 <div class="arithmatex">\[
 \begin{array}{|l|c|c|c|c|c|c|c|c|}
 \hline
@@ -5404,7 +5403,7 @@ n=7&amp;\phantom{XX}&amp;\phantom{XX}&amp;\phantom{XX}&amp;\phantom{XX}&amp;\pha
 <details class="done">
 <summary>Solution</summary>
 <p>Pour construire un nombre, il suffit d'utiliser la ligne précédente, en ajoutant le nombre
-situé juste au dessus de lui et celui situé à la gauche de ce dernier.</p>
+situé juste au-dessus de lui et celui situé à la gauche de ce dernier.</p>
 <div class="arithmatex">\[
 \begin{array}{|l|c|c|c|c|c|c|c|c|}
 \hline
@@ -5422,15 +5421,15 @@ n=7&amp;1&amp;7&amp;21&amp;35&amp;35&amp;21&amp;7&amp;1\\\hline
 </details>
 </li>
 <li>
-<p>On appelle coefficient binomial de rang <span class="arithmatex">\(p\)</span> et de degré <span class="arithmatex">\(n\)</span> le nombre du <strong>Triangle de Pascal</strong> correspondant à la <span class="arithmatex">\(n\)</span>-ième ligne et à la <span class="arithmatex">\(p\)</span>_ième colonne.
+<p>On appelle coefficient binomial de rang <span class="arithmatex">\(p\)</span> et de degré <span class="arithmatex">\(n\)</span> le nombre du <strong>Triangle de Pascal</strong> correspondant à la <span class="arithmatex">\(n\)</span>-ième ligne et à la <span class="arithmatex">\(p\)</span>-ième colonne.
 Ce nombre est noté <span class="arithmatex">\(\left(\begin{array}{c}
 n\\
 p\\
 \end{array}\right)\)</span>.</p>
-<p>Comment exprimer récursivemment ce coefficient ?</p>
+<p>Comment exprimer récursivement ce coefficient ?</p>
 <details class="done">
 <summary>Solution</summary>
-<p>A venir</p>
+<p>À venir</p>
 </details>
 </li>
 <li>
@@ -5440,14 +5439,14 @@ p\\
 \end{array}\right)\)</span> du triangle de Pascal.</p>
 <details class="done">
 <summary>Solution</summary>
-<p>A venir</p>
+<p>À venir</p>
 </details>
 </li>
 <li>
 <p><em>Facultatif :</em>  Implémenter une fonction <code>developpe(n)</code> qui renvoie la chaîne de caractères correspondant au développement de <span class="arithmatex">\((a+b)^n\)</span>.</p>
 <details class="done">
 <summary>Solution</summary>
-<p>A venir</p>
+<p>À venir</p>
 </details>
 </li>
 </ol>
@@ -5489,8 +5488,6 @@ p\\
 
 
                 
-    <script src="../../../../js/ide.js"></script> 
-    
               </article>
             </div>
           
@@ -5561,8 +5558,6 @@ p\\
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
         <script src="https://cdn.jsdelivr.net/gh/rod2ik/cdn@main/mkdocs/javascripts/mkdocs-graphviz.js"></script>
-      
-        <script src="../../../../xtra/javascripts/interpreter.js"></script>
       
         <script src="https://logic.modulo-info.ch/simulator/lib/bundle.js"></script>
       

@@ -1,4 +1,4 @@
-    
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -38,27 +38,7 @@
 
     
     
-        
       
-    
-        <!-- favicons -->
-        <!--
-        <link rel="shortcut icon" href="../assets/images/favicon.ico" type="image/x-icon">
-        <link rel="icon" href="../assets/images/favicon_32x32.png" sizes="32x32">
-        <link rel="icon" href="../assets/images/favicon_96x96.png" sizes="96x96">
-        <link rel="icon" href="../assets/images/favicon_144x144.png" sizes="144x144">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/styles/atom-one-light.min.css">
-        -->
-        <!-- Load CDNs : Pyodide (Python in WASM), Ace (Editor) and JQuery (Terminal) -->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/highlight.min.js"></script>    
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ace.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.js"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.asm.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/js-md5"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/js/jquery.terminal.min.js"></script>
-        <link href="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/css/jquery.terminal.min.css" rel="stylesheet">
     
     
       
@@ -72,8 +52,6 @@
     
       <link rel="stylesheet" href="../../../../extra.css">
     
-      <link rel="stylesheet" href="../../../../xtra/stylesheets/pyoditeur.css">
-    
       <link rel="stylesheet" href="../../../../assets/mkdocs_puml/puml.css">
     
       <link rel="stylesheet" href="../../../../assets/mkdocs_puml/interaction.css">
@@ -83,11 +61,6 @@
       
 
     
-    
-    
-    
-    
-    <input id="ace_palette" autocomplete="off" class="md-toggle" data-ace-dark-mode="tomorrow_night_bright" data-ace-light-mode="crimson_editor" type="checkbox"></input>
     
     
   </head>
@@ -5149,6 +5122,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Miscellanees/Rust/concept_generaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Concepts généraux de Rust
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5184,26 +5180,25 @@
             <div class="md-content" data-md-component="content">
               <article class="md-content__inner md-typeset">
                 
-    
                   
 
 
 
 <div><h1 id="architecture-materielle">Architecture matérielle</h1>
 <h2 id="la-machine-de-turing">La machine de Turing</h2>
-<p>En 1936, Alan Turing présente ce qu'on appellera plus tard la <strong>machine de Turing</strong> : c'est un objet <em>mathématique</em> permettant de donner un sens précis à la notion de «calcul».</p>
+<p>En 1936, Alan Turing présente ce qu'on appellera plus tard la <strong>machine de Turing</strong> : c'est un objet <em>mathématique</em> permettant de donner un sens précis à la notion de « calcul ».</p>
 <p><img alt="Machine de Turing" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Turing_Machine_Model_Davey_2012.jpg/800px-Turing_Machine_Model_Davey_2012.jpg?20130131224806" style="width:30%; margin:auto;display:block;background-color: #d2dce0;" title="Turing Machine"></p>
 <p>Alan Turing n'a jamais construit cette machine. Mais le prototype ci-dessus a été réalisé à partir de la description qu'il en fait dans son article : <em>On Computable Numbers, with an Application to the Entscheidungsproblem (problème de la décision)</em> en 1936. Grâce à cet article, et au travail en parallèle du mathématicien Alonzo Church, la notion de <mark class="critic"><strong>calculabilité</strong></mark> est développée. Church montre que tout calcul basé sur un algorithme peut être exécuté par une machine de Turing.</p>
 <p><img alt="Alonzo Church" src="https://upload.wikimedia.org/wikipedia/en/a/a6/Alonzo_Church.jpg" style="width:30%; margin:auto;display:block;background-color: #d2dce0;" title="AlonzoChurch, Wikipedia"></p>
 <div class="admonition info">
 <p class="admonition-title">Machine de Turing</p>
-<p>Une Machine de Turing est composée des éléments suivants :</p>
+<p>Une machine de Turing est composée des éléments suivants :</p>
 <ul>
-<li>un ruban <strong>infini</strong>(au moins d'un côté)  comportant des cases qui peuvent contenir des symboles ;</li>
+<li>un ruban <strong>infini</strong> (au moins d'un côté) comportant des cases qui peuvent contenir des symboles ;</li>
 <li>un <strong>ensemble de symboles</strong> possibles à écrire, qu'on appelle <strong>l'alphabet</strong>. <em>Nous nous limiterons ici à l'alphabet <code>{None, 0, 1}</code>, où <code>None</code> représente une case blanche</em>.</li>
 <li>une tête de lecture et d'écriture qui peut se déplacer sur ce ruban. Plus précisément, la tête peut :<ul>
 <li><strong>lire</strong> le symbole déjà écrit sur la case courante ;</li>
-<li><strong>écrire</strong> une valeur sur la case courante (ou effacer le contenu en écrivant <code>None</code> ) ;</li>
+<li><strong>écrire</strong> une valeur sur la case courante (ou effacer le contenu en écrivant <code>None</code>) ;</li>
 <li><strong>se déplacer</strong> d’une case vers la gauche ou d’une case vers la droite. Nous utiliserons la notation <code>-1</code> pour aller vers la gauche, et <code>1</code> pour aller vers la droite.</li>
 </ul>
 </li>
@@ -5228,26 +5223,26 @@
 </div>
 <h2 id="le-modele-de-von-neumann">Le modèle de von Neumann</h2>
 <h3 id="le-principe">Le principe</h3>
-<p><mark class="critic"><strong>John Von Neumann</strong></mark> (1903-1957) est un ingénieur, mathématicien et physicien  américano-hongrois.Il a participé au projet Manhattan (première bombe atomique) et à l'ENIAC. Son nom reste attaché à un modèle qu'il propose en 1944,  modèle d'architecture novateur qui sert toujours de base à nos architectures actuelles.</p>
-<p><img alt="von_Neuman.jpg" src="../von_Neuman.jpg" style="width:30%; margin:auto;display:block;background-color: #d2dce0;" title="John Von Neumannn"></p>
-<p>Le <mark class="critic"><strong>modèle de von Neumann</strong></mark> précise les 4 composants essentiels d'un microprocesseur ainsi que les interactions entre ces différents composants. Ces composants sont les suivants :</p>
+<p><mark class="critic"><strong>John Von Neumann</strong></mark> (1903-1957) est un ingénieur, mathématicien et physicien américano-hongrois. Il a participé au projet Manhattan (première bombe atomique) et à l'ENIAC. Son nom reste attaché à un modèle qu'il propose en 1944, modèle d'architecture novateur qui sert toujours de base à nos architectures actuelles.</p>
+<p><img alt="von_Neuman.jpg" src="../von_Neuman.jpg" style="width:30%; margin:auto;display:block;background-color: #d2dce0;" title="John Von Neumann"></p>
+<p>Le <mark class="critic"><strong>modèle de von Neumann</strong></mark> précise les 4 composants essentiels d'un ordinateur ainsi que les interactions entre ces différents composants. Ces composants sont les suivants :</p>
 <ul>
 <li><strong>l'unité de commande</strong> : contrôle la séquence d'instructions ;</li>
-<li><strong>l'unité arithmétique et logique</strong>(UAL ou ALU en anglais) : exécute les instructions ;</li>
+<li><strong>l'unité arithmétique et logique</strong> (UAL ou ALU en anglais) : exécute les instructions ;</li>
 <li><strong>la mémoire</strong> : contient les données <em>et les programmes</em> ;</li>
 <li>l'unité d'entrée et sortie.</li>
 </ul>
-<p><img alt="Modele_von_Neuman.png" src="../Modele_von_Neuman.png" style="width:50%; margin:auto;display:block;background-color: #d2dce0;" title="Modèle de John Von Neumannn"></p>
+<p><img alt="Modele_von_Neuman.png" src="../Modele_von_Neuman.png" style="width:50%; margin:auto;display:block;background-color: #d2dce0;" title="Modèle de John Von Neumann"></p>
 <p>Cette architecture est bien entendu une <em>architecture théorique</em>. Elle doit être complétée par un certain nombre d'autres sous-structures pour être effectivement fonctionnelle. On distingue entre autres :</p>
 <ul>
 <li>Les <strong>bus</strong> sont les liaisons entre les différents éléments de l'architecture (mémoire, ALU, E/S,...).</li>
-<li>L'<strong>horloge</strong> est le cadenceur qui organise l'accomplissement des instructions, et dont l'unité est appelé <mark class="critic"><strong>cycle d'horloge</strong></mark> (1 cycle = 1 instuction).</li>
+<li>L'<strong>horloge</strong> est le cadenceur qui organise l'accomplissement des instructions, et dont l'unité est appelée <mark class="critic"><strong>cycle d'horloge</strong></mark> (1 cycle = 1 instruction).</li>
 </ul>
 <h3 id="cadence-dun-processeur">Cadence d'un processeur</h3>
-<p>La vitesse d'un processeur est exprimée en GigaHertz (GHz). Elle exprime le <em>nombre d'opérations que peut faire le processeur en une seconde</em>. Ainsi, un processeur à <strong>3 GigaHerz</strong> effectue <strong>3 milliards d'opérations à la seconde</strong>, c'est-à-dire 3 milliards de cycles par secondes. </p>
-<p>L'augmentation de la fréquence d'horloge a longtemps été un attendu des progrès de l'informatique, et elle a été longtemps corrélée à l'<strong>augmentation du nombre de transistors</strong> dans les processeurs. Gordon E. Moore énonça en <span class="arithmatex">\(1965\)</span> une loi empirique prédisant un doublement du nombre de processeurs tous les deux ans.</p>
+<p>La vitesse d'un processeur est exprimée en GigaHertz (GHz). Elle exprime le <em>nombre d'opérations que peut faire le processeur en une seconde</em>. Ainsi, un processeur à <strong>3 GigaHertz</strong> effectue <strong>3 milliards d'opérations à la seconde</strong>, c'est-à-dire 3 milliards de cycles par seconde. </p>
+<p>L'augmentation de la fréquence d'horloge a longtemps été un attendu des progrès de l'informatique, et elle a été longtemps corrélée à l'<strong>augmentation du nombre de transistors</strong> dans les processeurs. Gordon E. Moore énonça en <span class="arithmatex">\(1965\)</span> une loi empirique prédisant un doublement du nombre de transistors tous les deux ans.</p>
 <p><img alt="Loi de Moore" src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Loi_de_Moore.png" style="width:60%; margin:auto;display:block;background-color: #d2dce0;" title="Loi de Moore, image Wikipedia"></p>
-<p>Mais cette augmentation génère une chaleur très importante au niveau processeur, la dissipation de cette chaleur étant rapidement devenue un problème. Depuis <span class="arithmatex">\(2005\)</span> environ, les fabricants se sont plutôt tourné vers une <strong>augmentation du nombre de cœurs</strong> dans leurs processeurs, en comptant sur le <mark class="critic"><strong>parallélisme</strong></mark>(le fait de pouvoir gérer des instructions en simultané sur plusieurs cœurs) pour augmenter le nombre d'instructions traitées par seconde, plutôt qu'une augmentation pure du nombre d'opérations par seconde, qui actuellement plafonne aux environs de <span class="arithmatex">\(3,8\)</span> GHz.</p>
+<p>Mais cette augmentation génère une chaleur très importante au niveau processeur, la dissipation de cette chaleur étant rapidement devenue un problème. Depuis <span class="arithmatex">\(2005\)</span> environ, les fabricants se sont plutôt tournés vers une <strong>augmentation du nombre de cœurs</strong> dans leurs processeurs, en comptant sur le <mark class="critic"><strong>parallélisme</strong></mark> (le fait de pouvoir gérer des instructions en simultané sur plusieurs cœurs) pour augmenter le nombre d'instructions traitées par seconde, plutôt qu'une augmentation pure du nombre d'opérations par seconde, qui actuellement plafonne aux environs de <span class="arithmatex">\(3,8\)</span> GHz.</p>
 <p><img alt="Frequence.png" src="../Frequence.png" style="width:60%; margin:auto;display:block;background-color: #d2dce0;" title="Fréquence des processeurs"></p>
 <h3 id="cycles-dinstructions-et-parallelisme">Cycles d'instructions et parallélisme</h3>
 <p>Dans un processeur, 5 étapes sont nécessaires pour traiter une instruction. Chacune de ces 5 étapes est exécutée :</p>
@@ -5255,7 +5250,7 @@
 <li><strong>IF</strong> (<em>Instruction Fetch</em>) : charge l'instruction à exécuter ;</li>
 <li><strong>ID</strong> (<em>Instruction Decode</em>) : décode l'instruction ;</li>
 <li><strong>EX</strong> (<em>Execute</em>) : exécute l'instruction ;</li>
-<li><strong>MEM</strong> (<em>Memory</em>) :  dénote un transfert depuis un registre vers la mémoire dans le cas d'une instruction du type STORE (accès en écriture) et de la mémoire vers un registre dans le cas d'un LOAD (accès en lecture); </li>
+<li><strong>MEM</strong> (<em>Memory</em>) : dénote un transfert depuis un registre vers la mémoire dans le cas d'une instruction du type STORE (accès en écriture) et de la mémoire vers un registre dans le cas d'un LOAD (accès en lecture) ; </li>
 <li><strong>WB</strong> (<em>Write Back</em>) : stocke le résultat dans un registre. La source de ce résultat peut être la mémoire (suite à une instruction LOAD), l'unité de calcul (suite à un calcul à l'étape EX) ou bien un registre (cas d'une instruction MOV).</li>
 </ul>
 <p>En supposant que chaque étape met 1 cycle d'horloge pour s'exécuter, il faut normalement 5 cycles pour exécuter une instruction, 15 pour 3 instructions : </p>
@@ -5265,9 +5260,9 @@
 <p>Il faut alors seulement 9 cycles pour exécuter 5 instructions. Au cinquième cycle, tous les étages du pipeline sont sollicités et les 5 opérations ont lieu en même temps.</p>
 <h3 id="levolution-du-modele-de-von-neumann">L'évolution du modèle de von Neumann</h3>
 <p>Même si le modèle de von Neumann reste d'actualité, il a subi quelques évolutions récemment :</p>
-<p><img alt="Evolution_von_Neumann.png" src="../Evolution_von_Neumann.png" style="width:30%; margin:auto;display:block;background-color: #d2dce0;" title="Evolution du modèle de Von Neumann"></p>
+<p><img alt="Evolution_von_Neumann.png" src="../Evolution_von_Neumann.png" style="width:30%; margin:auto;display:block;background-color: #d2dce0;" title="Évolution du modèle de Von Neumann"></p>
 <ul>
-<li>Les <strong>Entrée-sorties</strong> sont contrôlées par des processeurs autonomes.</li>
+<li>Les <strong>Entrées-sorties</strong> sont contrôlées par des processeurs autonomes.</li>
 <li>Les CPU sont <strong>multiprocesseurs</strong>, soit par unités séparées soit par multiples cœurs dans une même puce. On a ainsi une augmentation de la puissance sans augmenter la vitesse des processeurs. </li>
 <li>La <strong>mémoire</strong> est au cœur du système, ce qui implique de plus en plus de parallélisme.</li>
 </ul>
@@ -5293,7 +5288,7 @@
 </tr>
 </tbody>
 </table>
-<p><img alt="Intel_808.jpg" src="../Intel_8080.jpg" style="width:30%; margin:auto;display:block;background-color: #d2dce0;" title="Intel 8080"></p>
+<p><img alt="Intel_8080.jpg" src="../Intel_8080.jpg" style="width:30%; margin:auto;display:block;background-color: #d2dce0;" title="Intel 8080"></p>
 <table>
 <thead>
 <tr>
@@ -5371,25 +5366,25 @@
 <tr>
 <td style="text-align: center;">Intel Core I7 LGA1156</td>
 <td style="text-align: center;"><span class="arithmatex">\(2009\)</span></td>
-<td style="text-align: center;">+de 700 millions</td>
+<td style="text-align: center;">+ de 700 millions</td>
 <td style="text-align: center;">2,3 à 3,8 GHz</td>
-<td style="text-align: center;">12 Mo de cache L3</td>
+<td style="text-align: center;">8 Mo de cache L3</td>
 </tr>
 </tbody>
 </table>
 <h2 id="les-memoires-informatiques">Les mémoires informatiques</h2>
 <h3 id="la-hierarchie-des-memoires">La hiérarchie des mémoires</h3>
-<p><img alt="Hierarchie_Memoires.png" src="../Hierarchie_Memoires.png" style="width:70%; margin:auto;display:block;background-color: #d2dce0;" title="Hierachie des mémoires"></p>
+<p><img alt="Hierarchie_Memoires.png" src="../Hierarchie_Memoires.png" style="width:70%; margin:auto;display:block;background-color: #d2dce0;" title="Hiérarchie des mémoires"></p>
 <p>Dans un ordinateur, le processeur accède aux instructions du programme à exécuter ainsi qu'aux données nécessaires à son exécution depuis la mémoire.</p>
 <p>Il existe une hiérarchie des mémoires informatiques : les <mark class="critic"><strong>plus rapides sont les plus coûteuses</strong></mark>, donc en nombre limité, et sont <strong>placées le plus près du processeur</strong> (les registres font partie intégrante du processeur). Les plus lentes sont les moins coûteuses et sont éloignées du processeur.</p>
 <p>Le matériel et le <em>système d'exploitation</em> sont responsables du déplacement des objets le long de cette hiérarchie. </p>
-<p>A titre d'information, voici une illustration des capacités et du temps d'accès aux différentes mémoires (sur un processeur de <span class="arithmatex">\(2012\)</span>) :</p>
+<p>À titre d'information, voici une illustration des capacités et du temps d'accès aux différentes mémoires (sur un processeur de <span class="arithmatex">\(2012\)</span>) :</p>
 <table>
 <thead>
 <tr>
 <th style="text-align: center;">Type</th>
 <th style="text-align: center;">Capacités</th>
-<th style="text-align: center;">Vitese</th>
+<th style="text-align: center;">Vitesse</th>
 </tr>
 </thead>
 <tbody>
@@ -5430,23 +5425,23 @@
 </tr>
 <tr>
 <td style="text-align: center;">SSD</td>
-<td style="text-align: center;">500 Mo</td>
+<td style="text-align: center;">500 Go</td>
 <td style="text-align: center;">600 Mo/s</td>
 </tr>
 </tbody>
 </table>
 <h3 id="random-access-memory">Random Access Memory</h3>
-<p>La mémoire <mark class="critic"><strong>RAM</strong></mark> (<em>random Access Memory</em>, aussi appelée <em>mémoire vive</em>, est un type de mémoire <strong>volatile</strong>, ce qui signifie qu'elle perd toutes les données en mémoire une fois l'alimentation électrique coupée. Elle est caractérisée par un accès direct aux données (on accède directement aux « cases » contenant les données), contrairement à un disque dur où l'accès se fait de manière séquentielle (on parcourt le disque pour arriver aux données cherchées). On distingue deux principaux types de mémoire <code>RAM</code> :</p>
+<p>La mémoire <mark class="critic"><strong>RAM</strong></mark> (<em>Random Access Memory</em>), aussi appelée <em>mémoire vive</em>, est un type de mémoire <strong>volatile</strong>, ce qui signifie qu'elle perd toutes les données en mémoire une fois l'alimentation électrique coupée. Elle est caractérisée par un accès direct aux données (on accède directement aux « cases » contenant les données), contrairement à un disque dur où l'accès se fait de manière séquentielle (on parcourt le disque pour arriver aux données cherchées). On distingue deux principaux types de mémoire <code>RAM</code> :</p>
 <ul>
 <li>
 <p>la <code>SRAM</code> (<em>Static Random Access Memory</em>) : dans la <code>SRAM</code>, les données sont stockées à l'aide de l'état d'une cellule mémoire composée de 6 transistors. La <code>SRAM</code> est généralement utilisée en guise de mémoire cache pour le processeur. La <code>SRAM</code> n'est généralement pas remplaçable par l'utilisateur.</p>
 </li>
 <li>
-<p><code>DRAM</code> (<em>Dynamic Random Acces Memory</em>) : la <code>DRAM</code> stocke les données à l'aide d'un transistor et d'un accumulateur, qui constituent une cellule de <code>DRAM</code>. La <code>DRAM</code> coute moins cher à produire, mais est légèrement moins rapide que la <code>SRAM</code>. La plupart des modules de mémoire remplaçables par l'utilisateur sont des modules <code>DRAM</code>.</p>
+<p>la <code>DRAM</code> (<em>Dynamic Random Access Memory</em>) : la <code>DRAM</code> stocke les données à l'aide d'un transistor et d'un condensateur, qui constituent une cellule de <code>DRAM</code>. La <code>DRAM</code> coute moins cher à produire, mais est légèrement moins rapide que la <code>SRAM</code>. La plupart des modules de mémoire remplaçables par l'utilisateur sont des modules <code>DRAM</code>.</p>
 </li>
 </ul>
 <p>On trouve parfois la mémoire <code>ECC</code> (<em>Error Correcting Code</em>, pour code correcteur d’erreur), qui est un type de mémoire qui dispose d’une cellule supplémentaire pour détecter et corriger les erreurs aléatoires. La mémoire <code>ECC</code> est remplaçable par l’utilisateur, mais doit être compatible avec les autres composants.</p>
-<p>Au vu de l'accélération des différents composants informatiques, il a été nécessaire d'accélérer la mémoire qui devenait le maillon faible de la chaine de traitement des données. Le <strong>débit de données double</strong>, ou <strong>DDR</strong> (<em>Double Data Rate</em>) fut alors développé, et la technologie qu'il a remplacée fut appelée \« débit de données simple », ou SDR (<em>Single Data Rate</em>). La mémoire DDR était à la fois plus rapide et moins énergivore que la RAM SDR.</p>
+<p>Au vu de l'accélération des différents composants informatiques, il a été nécessaire d'accélérer la mémoire qui devenait le maillon faible de la chaine de traitement des données. Le <strong>débit de données double</strong>, ou <strong>DDR</strong> (<em>Double Data Rate</em>) fut alors développé, et la technologie qu'il a remplacée fut appelée « débit de données simple », ou SDR (<em>Single Data Rate</em>). La mémoire DDR était à la fois plus rapide et moins énergivore que la RAM SDR.</p>
 <p>Les technologies de mémoire continuent d'évoluer. La génération de mémoire suivante, la DDR2, fonctionne à des vitesses supérieures et consomme moins d'énergie que la DDR originale. La DDR3 et la DDR4 ont également suivi cette tendance. Chaque génération successive est plus rapide et consomme moins d’électricité.</p>
 <h3 id="read-only-memory">Read-Only Memory</h3>
 <p>Originellement, l'expression <em>mémoire morte</em> (en anglais, <em>Read-Only Memory</em> : <code>ROM</code>) désignait une mémoire informatique non volatile (c'est-à-dire une mémoire qui ne s'efface pas lorsque l'appareil qui la contient n'est plus alimenté en électricité) et dont le contenu est fixé lors de sa programmation, qui pouvait être lue plusieurs fois par l'utilisateur, mais ne pouvait plus être modifiée.</p>
@@ -5454,7 +5449,7 @@
 <h2 id="tp-programmer-en-assembleur">TP : programmer en assembleur</h2>
 <h3 id="lassembleur-kesako">L'assembleur, késako ?</h3>
 <p>Un programme écrit dans un langage de <strong>haut niveau</strong> (comme Python) éloigné du <strong>langage machine</strong> (dit de bas niveau) dépend le moins possible du processeur et du système d'exploitation.</p>
-<p>Si on ouvre un fichier exécutable avec un éditeur hexadécimal, on obtient quelque chose du type 
+<p>Si on ouvre un fichier exécutable avec un éditeur hexadécimal, on obtient quelque chose du type :
 </p><div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>01ebe814063727473747566662e6305f5f43544f525f4c
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>5f05f5f44544f525f4c4953545f5f05f5f4a43525f4c49
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>53545f5f05f5f646f5f676c6f62616c5f64746f72735f6
@@ -5463,24 +5458,24 @@
 <p>C'est une suite d'instructions comme <span class="arithmatex">\(01ebe814\)</span> que l’on peut traduire directement de façon plus lisible :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nf">add</span><span class="w"> </span><span class="no">R0</span><span class="p">,</span><span class="w"> </span><span class="no">R1</span><span class="w"> </span><span class="p">,</span><span class="w"> </span><span class="no">R2</span>
 </code></pre></div>
-<p>C'est ce qu'on appelle de <mark class="critic"><strong>l'assembleur</strong></mark>. Par exemple ici l'instruction <code>add</code>, va écrire dans le registre <span class="arithmatex">\(R0\)</span> la somme des valeurs
+<p>C'est ce qu'on appelle de <mark class="critic"><strong>l'assembleur</strong></mark>. Par exemple ici l'instruction <code>add</code> va écrire dans le registre <span class="arithmatex">\(R0\)</span> la somme des valeurs
 des registres <span class="arithmatex">\(R1\)</span> et <span class="arithmatex">\(R2\)</span>.</p>
-<p>L'assembleur est donc une représentation du langage machine, mais qui est <strong>dépendante directement du processeur</strong> (ou de la famille du processeur).  En effet, les différents processeurs ne reconnaissent pas exactement les mêmes types de mots clé, ni exactement la même syntaxe. De même le nombre de registres accessibles est très différent selon le processeur utilisé.</p>
-<p>On peut distinguer deux grands types de processeurs. Les <mark class="critic"><strong>processeurs RISC</strong>'</mark> (<em>Reduced instruction set computer</em> ou processeur à jeu d'instructions réduit) sont des processeurs ou le nombre d'instructions est limité et ces instructions sont généralistes - opérations arithmétiques, chargement de données dans/vers les registres, opérations binaires de décalage de bits, etc. La conséquence de ce choix est le nombre restreint de circuits spécifiques sur le processeur, et donc le nombre restreint de transistors.</p>
-<p>On trouve aussi les <mark class="critic"><strong>processeurs de type CISC</strong></mark> (<em>(Complex Instruction Set Computer</em> ou processeurs à jeu d'instruction étendu). Ce sont les processeurs de type x86, AMD64, Intel64, dont la fabrication a été rendue possible par la miniaturisation des transistors et la capacité d'organiser finement les circuits afin d'avoir des circuits spécialisés.</p>
-<p>En pratique, un langage de haut niveau est <em>compilé en assembleur</em> puis directement codé en binaire pur. La plupart des programmeuses et programmeur ne touchent jamais à l'assembleur, sauf dans des cas très précis où il est nécessaire d'être au plus près de la machine. Mais pour comprendre le fonctionnement d'un processeur, il est quand même important d'avoir quelques notions...</p>
+<p>L'assembleur est donc une représentation du langage machine, mais qui est <strong>dépendante directement du processeur</strong> (ou de la famille du processeur). En effet, les différents processeurs ne reconnaissent pas exactement les mêmes types de mots-clés, ni exactement la même syntaxe. De même le nombre de registres accessibles est très différent selon le processeur utilisé.</p>
+<p>On peut distinguer deux grands types de processeurs. Les <mark class="critic"><strong>processeurs RISC</strong></mark> (<em>Reduced instruction set computer</em> ou processeur à jeu d'instructions réduit) sont des processeurs où le nombre d'instructions est limité et ces instructions sont généralistes - opérations arithmétiques, chargement de données dans/vers les registres, opérations binaires de décalage de bits, etc. La conséquence de ce choix est le nombre restreint de circuits spécifiques sur le processeur, et donc le nombre restreint de transistors.</p>
+<p>On trouve aussi les <mark class="critic"><strong>processeurs de type CISC</strong></mark> (<em>Complex Instruction Set Computer</em> ou processeurs à jeu d'instructions étendu). Ce sont les processeurs de type x86, AMD64, Intel64, dont la fabrication a été rendue possible par la miniaturisation des transistors et la capacité d'organiser finement les circuits afin d'avoir des circuits spécialisés.</p>
+<p>En pratique, un langage de haut niveau est <em>compilé en assembleur</em> puis directement codé en binaire pur. La plupart des programmeuses et programmeurs ne touchent jamais à l'assembleur, sauf dans des cas très précis où il est nécessaire d'être au plus près de la machine. Mais pour comprendre le fonctionnement d'un processeur, il est quand même important d'avoir quelques notions...</p>
 <h3 id="le-m99-un-ordinateur-en-papier">Le M99, un ordinateur en papier</h3>
 <p><em>D'après le travail de Martin Quinson, ENS-Rennes</em></p>
 <p>Dans un premier temps, vous aurez besoin du processeur <a href="../Archi_Exo_Memoire.pdf" target="_blank">M99</a>.</p>
-<p>Le <code>M99</code> est doté de 100 cases mémoire (la grille en haut), et d'un processeur (en bas). La <strong>mémoire</strong> est composée de 100 mots mémoire de 3 chiffres (valeur de 000 à 999). Chaque mot mémoire peut être désigné par une adresse codée sur deux chiffres. Cette mémoire va contenir <em>données et instructions</em>.\</p>
-<p>L'<strong>Unité Arithmétique et Logique (ALU)</strong> : le processeur dispose de trois registres directement utilisables. <code>A</code> et <code>B</code> sont utilisé pour les opérandes des opérations tandis que <code>R</code> est pour le résultat. Ces registres sont de 3 chiffres, mais contrairement à la mémoire, ils ont un signe. Leur étendue de valeurs est donc comprise entre <span class="arithmatex">\(-999\)</span> et <span class="arithmatex">\(999\)</span>.</p>
-<p>Le processeur dispose aussi d'un quatrième registre nommé <code>PC</code> (<em>Program Counter</em>). C'est le pointeur d'instruction, contenant l'adresse mémoire de la prochaine instruction à exécuter. Lorsqu'on utilise le <code>M99</code>, on peut noter le numéro de l'instruction à exécuter dans la case prévue à cet effet, mais en pratique, il est plus simple de le matérialiser avec un \« pion» situé sur une des cases de la grille mémoire, ou même de simplement suivre avec son doigt.</p>
-<p>Le jeu d'instruction est défini ci-dessous :</p>
+<p>Le <code>M99</code> est doté de 100 cases mémoire (la grille en haut), et d'un processeur (en bas). La <strong>mémoire</strong> est composée de 100 mots mémoire de 3 chiffres (valeur de 000 à 999). Chaque mot mémoire peut être désigné par une adresse codée sur deux chiffres. Cette mémoire va contenir <em>données et instructions</em>.</p>
+<p>L'<strong>Unité Arithmétique et Logique (ALU)</strong> : le processeur dispose de trois registres directement utilisables. <code>A</code> et <code>B</code> sont utilisés pour les opérandes des opérations tandis que <code>R</code> est pour le résultat. Ces registres sont de 3 chiffres, mais contrairement à la mémoire, ils ont un signe. Leur étendue de valeurs est donc comprise entre <span class="arithmatex">\(-999\)</span> et <span class="arithmatex">\(999\)</span>.</p>
+<p>Le processeur dispose aussi d'un quatrième registre nommé <code>PC</code> (<em>Program Counter</em>). C'est le pointeur d'instruction, contenant l'adresse mémoire de la prochaine instruction à exécuter. Lorsqu'on utilise le <code>M99</code>, on peut noter le numéro de l'instruction à exécuter dans la case prévue à cet effet, mais en pratique, il est plus simple de le matérialiser avec un « pion » situé sur une des cases de la grille mémoire, ou même de simplement suivre avec son doigt.</p>
+<p>Le jeu d'instructions est défini ci-dessous :</p>
 <p><img alt="Instructions_M99.png" src="../Instructions_M99.png" style="width:70%; margin:auto;display:block;background-color: #d2dce0;" title="Instructions M99"></p>
 <p>Ainsi on a les codes suivants :</p>
 <ul>
 <li><span class="arithmatex">\(245\)</span> qui se traduit en <code>LDB 45</code>, soit « Charger le contenu de la case mémoire <span class="arithmatex">\(45\)</span> dans le registre <span class="arithmatex">\(B\)</span> » ;</li>
-<li><span class="arithmatex">\(312\)</span> qui se traduit en <code>MOV 12</code>, soit « Copier le contenu du registre <span class="arithmatex">\(B\)</span> dans le registre<span class="arithmatex">\(A\)</span> » .</li>
+<li><span class="arithmatex">\(312\)</span> qui se traduit en <code>MOV 12</code>, soit « Copier le contenu du registre <span class="arithmatex">\(B\)</span> dans le registre <span class="arithmatex">\(A\)</span> ».</li>
 </ul>
 <div class="admonition question">
 <p class="admonition-title">Lire et écrire un programme en assembleur</p>
@@ -5489,13 +5484,13 @@ des registres <span class="arithmatex">\(R1\)</span> et <span class="arithmatex"
 <div class="tabbed-block">
 <p>Sur le processeur <code>M99</code> fourni, deux différents programmes sont déjà en mémoire.</p>
 <ol>
-<li>Dérouler « à la main » le programme chargé à l'adresse  <span class="arithmatex">\(00\)</span>. Quel est le résultat obtenu ? Quel est l'objectif de ce programme ?</li>
-<li>Dérouler « à la main » le programme chargé à l'adresse  <span class="arithmatex">\(13\)</span>. Quel est le résultat obtenu ? Quel est l'objectif de ce programme ?</li>
-<li>Écrire un programme sur le M99, chargé en adresse <span class="arithmatex">\(40\)</span>, qui prend deux nombres  en entrée (l'entrée étant considéré comme étant tout nombre mis en case <span class="arithmatex">\(99\)</span>) et renvoie la somme de ces deux nombres en sortie.</li>
+<li>Dérouler « à la main » le programme chargé à l'adresse <span class="arithmatex">\(00\)</span>. Quel est le résultat obtenu ? Quel est l'objectif de ce programme ?</li>
+<li>Dérouler « à la main » le programme chargé à l'adresse <span class="arithmatex">\(13\)</span>. Quel est le résultat obtenu ? Quel est l'objectif de ce programme ?</li>
+<li>Écrire un programme sur le M99, chargé en adresse <span class="arithmatex">\(40\)</span>, qui prend deux nombres en entrée (l'entrée étant considérée comme étant tout nombre mis en case <span class="arithmatex">\(99\)</span>) et renvoie la somme de ces deux nombres en sortie.</li>
 </ol>
 </div>
 <div class="tabbed-block">
-<p>A venir !</p>
+<p>À venir !</p>
 </div>
 </div>
 </div>
@@ -5510,7 +5505,7 @@ des registres <span class="arithmatex">\(R1\)</span> et <span class="arithmatex"
 <ul>
 <li>à droite, on trouve la mémoire centrale ;</li>
 <li>au centre, on trouve le microprocesseur ;</li>
-<li>à gauche on trouve la zone d'édition (« Code assembleur»), c'est dans cette zone que nous allons saisir nos programmes en assembleur.</li>
+<li>à gauche on trouve la zone d'édition (« Code assembleur »), c'est dans cette zone que nous allons saisir nos programmes en assembleur.</li>
 </ul>
 <p>Plus spécifiquement :</p>
 <ul>
@@ -5522,21 +5517,21 @@ des registres <span class="arithmatex">\(R1\)</span> et <span class="arithmatex"
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>À l'aide du bouton <code>OPTIONS</code>, passez à un affichage en binaire.
-Quelle est la taille des mots utilisés dans ce simulateur ? Combien y-a-t'il de cases mémoires ?</p>
+Quelle est la taille des mots utilisés dans ce simulateur ? Combien y a-t-il de cases mémoire ?</p>
 </div>
 <div class="tabbed-block">
-<p>A venir !</p>
+<p>À venir !</p>
 </div>
 </div>
 </div>
 </div>
 </li>
 <li>
-<p>pour Le <strong>CPU</strong>, dans la partie centrale du simulateur, nous allons trouver en allant du haut vers le bas :</p>
+<p>pour le <strong>CPU</strong>, dans la partie centrale du simulateur, nous allons trouver en allant du haut vers le bas :</p>
 <ul>
-<li>le bloc « Registres», où nous avons 8 registres (<code>R0</code> à <code>R7</code>) + 1 registre (<code>PC</code>) qui contient l'adresse mémoire de l'instruction en cours d'exécution ;</li>
-<li>le bloc « Unité de Contrôle» qui contient l'instruction machine en cours d'exécution (au format hexadécimal) ;</li>
-<li>le bloc « Unité Arithmétique et Logique», qui effectuera les opérations.</li>
+<li>le bloc « Registres », où nous avons 8 registres (<code>R0</code> à <code>R7</code>) + 1 registre (<code>PC</code>) qui contient l'adresse mémoire de l'instruction en cours d'exécution ;</li>
+<li>le bloc « Unité de Contrôle » qui contient l'instruction machine en cours d'exécution (au format hexadécimal) ;</li>
+<li>le bloc « Unité Arithmétique et Logique », qui effectuera les opérations.</li>
 </ul>
 <p>Nous ne nous intéresserons pas aux autres composants de la partie CPU.</p>
 </li>
@@ -5548,18 +5543,16 @@ Quelle est la taille des mots utilisés dans ce simulateur ? Combien y-a-t'il de
 <div class="tabbed-block">
 <ol>
 <li>
-<p>Avec le bouton <code>OPTIONS</code>, repassez en entiers signés, puis, dans la partie \« Code assembleur », saisissez les lignes de codes suivantes :
+<p>Avec le bouton <code>OPTIONS</code>, repassez en entiers signés, puis, dans la partie « Code assembleur », saisissez les lignes de code suivantes :
     </p><div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nf">MOV</span><span class="w"> </span><span class="no">R0</span><span class="p">,</span><span class="w"> </span><span class="mi">#42</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nf">STR</span><span class="w"> </span><span class="no">R0</span><span class="p">,</span><span class="w"> </span><span class="mi">150</span>
 </code></pre></div>
-    Cliquez sur le bouton Valider. Que se passe-t-il ?
+    Cliquez sur le bouton <code>ASSEMBLER</code>. Que se passe-t-il ?
 </li>
 <li>
-<p>Pour exécuter notre programme, il suffit maintenant de cliquer sur le bouton <code>LANCER</code>. Vous allez voir le CPU \« travailler » en direct grâce à de petites animations. Si cela va trop vite (ou trop doucement), vous pouvez régler la vitesse de simulation à l'aide des boutons <code>&lt;&lt;</code> et <code>&gt;&gt;</code>. Un appui sur le bouton <code>STOP</code> met en pause la simulation, si vous rappuyez une deuxième fois sur ce même bouton <code>STOP</code>, la simulation reprend là où elle s'était arrêtée. Vous pouvez aussi lancer la simulation pas à pas grâce au bouton <code>PAS</code>, et réinitialiser avec le bouton <code>REINIT</code>. Attention, la mémoire n'est pas modifiée par un appui sur le bouton <code>REINIT</code>, pour remettre la mémoire à 0, il faut cliquer sur le bouton <code>OPTIONS</code> et choisir <code>réinit. mémoire</code>. Si vous remettez votre mémoire à 0, il faudra cliquer sur le bouton <code>ASSEMBLER</code> avant de pouvoir exécuter de nouveau votre programme. </p>
-</li>
-</ol>
+<p>Pour exécuter notre programme, il suffit maintenant de cliquer sur le bouton <code>LANCER</code>. Vous allez voir le CPU « travailler » en direct grâce à de petites animations. Si cela va trop vite (ou trop doucement), vous pouvez régler la vitesse de simulation à l'aide des boutons <code>&lt;&lt;</code> et <code>&gt;&gt;</code>. Un appui sur le bouton <code>STOP</code> met en pause la simulation, si vous rappuyez une deuxième fois sur ce même bouton <code>STOP</code>, la simulation reprend là où elle s'était arrêtée. Vous pouvez aussi lancer la simulation pas à pas grâce au bouton <code>PAS</code>, et réinitialiser avec le bouton <code>REINIT</code>. Attention, la mémoire n'est pas modifiée par un appui sur le bouton <code>REINIT</code>, pour remettre la mémoire à 0, il faut cliquer sur le bouton <code>OPTIONS</code> et choisir <code>réinit. mémoire</code>. Si vous remettez votre mémoire à 0, il faudra cliquer sur le bouton <code>ASSEMBLER</code> avant de pouvoir exécuter de nouveau votre programme. </p>
 <p>Qu'obtient-on à la fin de l'exécution ?</p>
-<ol>
+</li>
 <li>
 <p>Modifiez le programme précédent pour qu'à la fin de l'exécution on trouve le nombre 54 à l'adresse mémoire 50. On utilisera le registre <code>R1</code> à la place du registre <code>R0</code>. Testez vos modifications en exécutant la simulation. </p>
 </li>
@@ -5617,8 +5610,6 @@ Quelle est la taille des mots utilisés dans ce simulateur ? Combien y-a-t'il de
 
 
                 
-    <script src="../../../../js/ide.js"></script> 
-    
               </article>
             </div>
           
@@ -5689,8 +5680,6 @@ Quelle est la taille des mots utilisés dans ce simulateur ? Combien y-a-t'il de
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
         <script src="https://cdn.jsdelivr.net/gh/rod2ik/cdn@main/mkdocs/javascripts/mkdocs-graphviz.js"></script>
-      
-        <script src="../../../../xtra/javascripts/interpreter.js"></script>
       
         <script src="https://logic.modulo-info.ch/simulator/lib/bundle.js"></script>
       

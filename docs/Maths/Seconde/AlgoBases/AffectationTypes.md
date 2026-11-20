@@ -19,10 +19,10 @@ Mais souvent les algorithmes sont répétitifs, longs à faire à la main, et n�
 
 !!! question "Appliquer une méthode"
 
-	=== "Enoncé"
+	=== "Énoncé"
 
 		!!! info inline end 
-			On rappelle que la division euclidienne est la dicision classique des entiers, avec quotient et reste :
+			On rappelle que la division euclidienne est la division classique des entiers, avec quotient et reste :
 
 			![div_euclidienne.png](div_euclidienne.png){: style="width:50%; margin:auto;display:block;background-color: #d2dce0;"}
 	
@@ -37,7 +37,7 @@ Mais souvent les algorithmes sont répétitifs, longs à faire à la main, et n�
 			* Recommencer l'étape 3
 		4. Si le quotient de $x$ par $2$ est inférieur à $1$, on arrête l'algorithme.
 
-		Appliquer cet algorithme sur les nombres $15$, $57$ puis $312$. Quelles sont les valeurs finales obtenus par $p$ à chaque fois ?
+		Appliquer cet algorithme sur les nombres $15$, $57$ puis $312$. Quelles sont les valeurs finales obtenues par $p$ à chaque fois ?
 
 	=== "Solution pour $15$"
 
@@ -57,17 +57,17 @@ Certains algorithmes peuvent être véritablement fastidieux ! Mais les humains 
 
 Donc, dans un ordinateur, les données vont être utilisées et modifiées par l'algorithme, afin de produire son résultat, qui sera lui-même une donnée.
 
-Pour manipuler les données , l'ordinateur les stockera dans des *cases mémoires*, cases que l'on repèrera par leur **nom**.
+Pour manipuler les données, l'ordinateur les stockera dans des *cases mémoires*, cases que l'on repèrera par leur **nom**.
  
 !!! abstract "Variables, types et affectations"
 
-	Une {==**variable**==} est une *case mémoire* possédant un **nom**, dans lequel on range une **donnée**.
+	Une {==**variable**==} est une *case mémoire* possédant un **nom**, dans laquelle on range une **donnée**.
  
 	Les données informatiques de base peuvent être classées dans 4 types différents :
  
 	* les {==**entiers**==} (*nombre entier relatif*) ;
-	* les {==**flottants**==} (*en simplifiant, les nombres décimaux*);
-	* les {==**chaînes de caractères**==} (*des suites de lettres, chiffres, symboles, encadrées par des guillemets*);
+	* les {==**flottants**==} (*en simplifiant, les nombres décimaux*) ;
+	* les {==**chaînes de caractères**==} (*des suites de lettres, chiffres, symboles, encadrées par des guillemets*) ;
 	* les {==**booléens**==} (*une valeur qui ne peut être que dans deux états : Vrai et Faux*).
 
 	L'affectation est l'opération qui consiste à &laquo; ranger &raquo; une donnée dans une variable. En *pseudo-code* elle est symbolisée par une flèche pointant vers la gauche  : $\leftarrow$. On lira l'instruction :
@@ -113,29 +113,29 @@ Pour manipuler les données , l'ordinateur les stockera dans des *cases mémoire
 	On peut alors représenter le {==**tableau d'état de la variable X**==}, qui représente l'évolution des valeurs dans les différentes cases mémoires nommées lors de l'exécution de l'algorithme :
 	
 	
-	| Etat de X | Commentaire |
+	| État de X | Commentaire |
 	| --- | :--- |
 	| 7 | C'est la ligne  $X~<--~ 7$ |
 	| 35 | C'est la ligne $X~<--~ 5\times X$ , $X$ prend 5 fois la valeur qu'il possède|
 	| 39 | C'est la ligne $X~<--~ X+4$, $X$ prend la valeur qu'il possède plus 4 |
 
-	A la fin de l'algorithme, la case mémoire contient $39$, les autres valeurs ayant totalement disparues.
+	À la fin de l'algorithme, la case mémoire contient $39$, les autres valeurs ayant totalement disparu.
 	
-!!! exemple "Exemples de types de variables " 
+!!! example "Exemples de types de variables " 
 
 	
-	* $a \leftarrow 56$ : la variable $a$ prend la valeur **entière** $56$;
-	* $b \leftarrow 3,2$ : la variable $b$ prend la valeur **flottante** $3,2$;
-	* $c \leftarrow a+b$ : la variable $c$ prend la valeur de la somme des variables $a$ et $b$;
-	* $d \leftarrow \text{"Hello world"}$ : la variable $d$ reçoit la **chaîne de caractères** `"Hello world"`;
-	* $e \leftarrow True$ : la variable $e$ reçoit la valeur **booléenne** Vrai;
+	* $a \leftarrow 56$ : la variable $a$ prend la valeur **entière** $56$ ;
+	* $b \leftarrow 3,2$ : la variable $b$ prend la valeur **flottante** $3,2$ ;
+	* $c \leftarrow a+b$ : la variable $c$ prend la valeur de la somme des variables $a$ et $b$ ;
+	* $d \leftarrow \text{"Hello world"}$ : la variable $d$ reçoit la **chaîne de caractères** `"Hello world"` ;
+	* $e \leftarrow True$ : la variable $e$ reçoit la valeur **booléenne** Vrai ;
 	* $f \leftarrow 4<2$ : la variable $f$ reçoit la valeur **booléenne** Faux.
 
 	
 ## Le langage Python
 
 !!! info "Langage Python"
-	Python est un langage informatique créé en 1991 par l'informaticien Néerlandais Guido vann Rossum.
+	Python est un langage informatique créé en 1991 par l'informaticien néerlandais Guido van Rossum.
 
 	<p align="center">
 	![GVR](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Guido-portrait-2014-drc.jpg/1024px-Guido-portrait-2014-drc.jpg "Photograph by Daniel Stroud"){: style="width:30%;"}
@@ -184,7 +184,7 @@ Pour manipuler les données , l'ordinateur les stockera dans des *cases mémoire
 	\end{array}
 	$$
 	
-	1. Compléter le tableau d'état des variables suivants :
+	1. Compléter le tableau d'état des variables suivant :
 	
 		$$
 		\begin{array}{|c|c|}
@@ -203,7 +203,7 @@ Pour manipuler les données , l'ordinateur les stockera dans des *cases mémoire
 	
 !!! question "Exercice 2"
 
-	=== "Enoncé"
+	=== "Énoncé"
 		On considère les deux algorithmes S1 et S2 suivants :
 		
 		* S1 :
@@ -231,12 +231,12 @@ Pour manipuler les données , l'ordinateur les stockera dans des *cases mémoire
 
 	=== "Solution"
 	
-		1. A la fin de S1, $A$ contient `"bonsoir"`. A la fin de S2, $A$ contient `"bonjour"`.
-		2. Oui, l'orde à une importance. Les instructions sont lues de manière séquentielle, du haut vers le bas 
+		1. À la fin de S1, $A$ contient `"bonsoir"`. À la fin de S2, $A$ contient `"bonjour"`.
+		2. Oui, l'ordre a une importance. Les instructions sont lues de manière séquentielle, du haut vers le bas 
 		
 !!! question "Exercice 3"
 
-	=== "Enoncé"
+	=== "Énoncé"
 		Soient deux variables $A$ et $B$, et l'algorithme suivant :
 		
 		$$
@@ -249,9 +249,9 @@ Pour manipuler les données , l'ordinateur les stockera dans des *cases mémoire
 		\end{array}
 		$$
 		
-		1. Justifier qu'à l'issue de l'algorithme ci-dessous, la valeur de la variable B est 12.
-		2. A la fin de l'algorithme, on  ajoute l'instruction $C \leftarrow (A=12)$. Quel est le type de la donnée contenue par C ? Quelle est sa valeur ?
-		3. Ecrire ce code en Python (attention il y a un piège sur la dernière ligne !)
+		1. Justifier qu'à l'issue de l'algorithme ci-dessus, la valeur de la variable B est 12.
+		2. À la fin de l'algorithme, on  ajoute l'instruction $C \leftarrow (A=12)$. Quel est le type de la donnée contenue par C ? Quelle est sa valeur ?
+		3. Écrire ce code en Python (attention il y a un piège sur la dernière ligne !)
 		
 		<iframe width="100%" height="500" frameborder="0" src="https://pythontutor.com/visualize.html#code=&cumulative=false&heapPrimitives=nevernest&mode=edit&origin=opt-frontend.js&py=3&rawInputLstJSON=%5B%5D&textReferences=false"></iframe>
 
@@ -272,7 +272,7 @@ Pour manipuler les données , l'ordinateur les stockera dans des *cases mémoire
 
 !!! question "Exercice 4"
 
-	=== "Enoncé"
+	=== "Énoncé"
 		
 		On considère l'algorithme suivant :
 		
@@ -286,8 +286,8 @@ Pour manipuler les données , l'ordinateur les stockera dans des *cases mémoire
 		\end{array}
 		$$
 		
-		1. Compléter le tableau d'état de la variable $X$. Quelle valeur est affecté à $X$ à la fin de l'algorithme ?
-		1. On remplace la première ligne par $X \leftarrow a$, où $a$ est un réel donné. Laquelle de ces trois propositions correspondent à la valeur affecté à $X$ après exécution de l'algorithme ?
+		1. Compléter le tableau d'état de la variable $X$. Quelle valeur est affectée à $X$ à la fin de l'algorithme ?
+		1. On remplace la première ligne par $X \leftarrow a$, où $a$ est un réel donné. Laquelle de ces trois propositions correspond à la valeur affectée à $X$ après exécution de l'algorithme ?
 			* $2a+3^2$
 			* $(2a+3)^2$
 			* $2(a+3)^2$
@@ -296,11 +296,11 @@ Pour manipuler les données , l'ordinateur les stockera dans des *cases mémoire
 			
 	=== "Solution"
 	
-		A venir !
+		À venir !
 		
 !!! question "Exercice 5"
 
-	=== "Enoncé"	
+	=== "Énoncé"	
 		
 		On considère l'algorithme suivant :
 		
@@ -314,9 +314,9 @@ Pour manipuler les données , l'ordinateur les stockera dans des *cases mémoire
 		\end{array}
 		$$
 		
-		1. Compléter le tableau d'état de la variable $X$. Quelle valeur est affecté à $X$ à la fin de l'algorithme ?
+		1. Compléter le tableau d'état de la variable $X$. Quelle valeur est affectée à $X$ à la fin de l'algorithme ?
 		2. On remplace la première ligne par $X \leftarrow a$, où $a$ est un réel donné. Quelle expression dépendant de $a$ est affectée à $X$ après exécution de l'algorithme ?
 	
 	=== "Solution"
 		
-		A venir !
+		À venir !

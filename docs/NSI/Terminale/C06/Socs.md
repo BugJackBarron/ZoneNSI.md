@@ -27,7 +27,7 @@ et comment le monde devient numérique (Chaire Innovation technologique — Lili
 	
 ### La description des circuits
 
-*A partir de 7'48*
+*À partir de 7'48*
 
 1. Quel est le niveau de conception le plus basique décrit par M. Berry ?
 
@@ -43,7 +43,7 @@ et comment le monde devient numérique (Chaire Innovation technologique — Lili
 
 ### Quelques réflexions autour de l'addition
 
-*A partir de 16'30*
+*À partir de 16'30*
 
 1. Quel est le problème posé par le mécanisme de propagation de la retenue lors du passage à l’échelle pour des additions de deux mots d’un grand nombre de bits ?
 2. Quelle est la valeur du chemin critique de l’additionneur de Von Neumann pour $n$ bits ?
@@ -55,7 +55,7 @@ et comment le monde devient numérique (Chaire Innovation technologique — Lili
 	
 ### Le microprocesseur
 
-*A partir de 24'20*
+*À partir de 24'20*
 
 1. Que permet le mode de fonctionnement pipeline pour un microprocesseur ?
 2. Quel est le défaut principal de la mémoire RAM des ordinateurs ?
@@ -63,7 +63,7 @@ et comment le monde devient numérique (Chaire Innovation technologique — Lili
 
 ### La mémoire cache
 
-*A partir de 34'35*
+*À partir de 34'35*
 
 1. Quelle est la deuxième technique utilisée par les microprocesseurs pour accélérer les calculs ?
 2. Au détriment de quelles ressources internes au CPU le gain de temps est-il obtenu par la technique précédente ?
@@ -71,11 +71,11 @@ et comment le monde devient numérique (Chaire Innovation technologique — Lili
 4. Que conclure sur les microprocesseurs ?
 5. À quel moment ont lieu les pics de consommation dans le fonctionnement du microprocesseur ?
 6. Peut-on augmenter indéfiniment la fréquence de fonctionnement d’un circuit ?
-7. Quelle difficulté l’emploi des CPU multi coeurs entraine-t-il ?
+7. Quelle difficulté l’emploi des CPU multicœurs entraine-t-il ?
 
 ### La conception des circuits
 
-*A partir de 42'00*
+*À partir de 42'00*
 
 1. Décrire succinctement la chaine de conception des circuits.
 2. Citez les deux jeux de logiciels qui interviennent.
@@ -108,16 +108,16 @@ résultat en km².
 
 1. Combien de transistors sont intégrés dans les super-puces en 2017 ?
 2. Quel est l’ordre de grandeur de l’investissement nécessaire pour bâtir une usine qui fabriquera des puces avec une finesse de gravure de 3 nanomètres ?
-3. Quel autre fabricant, concurrent de Samsung, investi dans une usine capable de graver en 5 nanomètres ?
+3. Quel autre fabricant, concurrent de Samsung, investit dans une usine capable de graver en 5 nanomètres ?
 
 ### La famille core i9 d’Intel
 
-À partir des informations données sur la [page du constructeur Intel](https://www.intel.fr/content/www/fr/fr/products/processors/core/x-series/i9-10980xe.html){: target="_blank"}pour son microprocesseur de la famille i9, répondre aux questions ci-dessous :
+À partir des informations données sur la [page du constructeur Intel](https://www.intel.fr/content/www/fr/fr/products/processors/core/x-series/i9-10980xe.html){: target="_blank"} pour son microprocesseur de la famille i9, répondre aux questions ci-dessous :
 
 1. Quelle est la technologie de ce processeur ?
 2. Donner la définition d’un coeur.
 3. Que représente la fréquence de base de 3.00 GHz ?
-4. Que représente la PDT ?
-5. Quelle est la relation entre la fréquence de base et le PDT ?Quelle est la capacité mémoire maximum possible pour ce processeur ?
+4. Que représente le TDP ?
+5. Quelle est la relation entre la fréquence de base et le TDP ? Quelle est la capacité mémoire maximum possible pour ce processeur ?
 6. Par quel terme désigne-t-on un fabricant de circuits électroniques ?
 7. Quelle finesse de gravure la société TSMC (Taiwan) prépare-t-elle dans sa nouvelle usine ?

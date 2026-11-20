@@ -1,6 +1,6 @@
 # Installation de Pyodide-mkdocs
 
-Depuis [https://bouillotvincent.gitlab.io/pyodide-mkdocs/](https://bouillotvincent.gitlab.io/pyodide-mkdocs/){: target=_blank"}, suivre à la lettre le tutoriel.
+Depuis [https://bouillotvincent.gitlab.io/pyodide-mkdocs/](https://bouillotvincent.gitlab.io/pyodide-mkdocs/){: target="_blank"}, suivre à la lettre le tutoriel.
 
 Modifier `main.py` :
 
@@ -24,7 +24,8 @@ Modifier `main.py` :
 	
 * Plein de hacks pour les boutons :
 
-	```` pythonlen_path = len(convert_url_to_utf8(env.variables.page.abs_url).split('/'))
+	```` python
+	len_path = len(convert_url_to_utf8(env.variables.page.abs_url).split('/'))
         fix_url = env.macros.fix_url
         if len_path> 1 :
             path_img = "/"+'../'*(len(convert_url_to_utf8(env.variables.page.abs_url).split('/'))-3)

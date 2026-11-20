@@ -4,7 +4,7 @@
 
 !!! question "Trier à la main"
 
-	=== "Enoncé"
+	=== "Énoncé"
 		On donne une main de 5 cartes d'un jeu de 54 cartes. Trier les cartes par ordre croissant, sans tenir compte des couleurs. Vous devrez marquer dans le tableau suivant l'ensemble des changements de positions des cartes dans votre main :
 		
 		![P3_premier_tri.png](P3_premier_tri.png){: style="width:40%; margin:auto;display:block;background-color: #d2dce0;"}
@@ -31,25 +31,25 @@ Le principe du {==**tri par insertion**==} est le suivant :
 
 !!! example "Exemple"
 
-	On veut trier le tableau `[6, 5, 3, 1, 8, 7, 2, 4]`  par un tri par insertion. Compléter le tableau suivant en représentant :
+	On veut trier le tableau `[6, 5, 3, 1, 8, 7, 2, 4]` par un tri par insertion. Compléter le tableau suivant en représentant :
 	
 	* par des flèches bleues les déplacements d'éléments déjà triés ;
-	* par des flèches rouges l'insertion de nouveau éléments dans le sous-tableau trié (cases jaunes).
+	* par des flèches rouges l'insertion de nouveaux éléments dans le sous-tableau trié (cases jaunes).
 	
-	=== "A compléter"
+	=== "À compléter"
 
 		![Tri par insertion](P3_Tri_Insertion_1.png){: style="width:40%; margin:auto;display:block;background-color: #d2dce0;"}
 
 	=== "Version complétée"
 	
-		A venir
+		À venir
 		
 	=== "GIF extrait de wikipedia"
 	
 		![Animation wikipedia](https://upload.wikimedia.org/wikipedia/commons/0/0f/Insertion-sort-example-300px.gif){: style="width:60%; margin:auto;display:block;background-color: #d2dce0;"}
 		
 		
-### Algorithme complexité
+### Algorithme et complexité
 
 !!! abstract "Algorithme"
 
@@ -58,7 +58,7 @@ Le principe du {==**tri par insertion**==} est le suivant :
 !!! info "Quelques remarques"
 
 	* Le tri par insertion est un {==**tri en place**==}, car il trie un tableau sans avoir besoin de tableau auxiliaire.
-	* La complexité du tri par insertion est {==**quadratique**==}, c'est-à-dire en $\mathscr{O}(n^2)$ dans le pire des cas, quand le tableau est à l'envers. C'est aussi le cas moyen - ce qui n'est pas très bon en terme de complexité en temps.
+	* La complexité du tri par insertion est {==**quadratique**==}, c'est-à-dire en $\mathscr{O}(n^2)$ dans le pire des cas, quand le tableau est à l'envers. C'est aussi le cas moyen - ce qui n'est pas très bon en termes de complexité en temps.
 	* Cependant, pour un tableau trié ou presque trié, la complexité tombe en $\mathscr{O}(n)$, ce qui est une complexité linéaire, très efficace.
 
 !!! question "Application : Python"
@@ -93,15 +93,15 @@ Le principe du {==**tri par sélection**==} est le suivant :
 
 !!! example "Exemple"
 
-	On veut trier le tableau `[6, 5, 3, 1, 8, 7, 2, 4]`  par un tri par sélection. Compléter le tableau suivant en représentant par des flèches rouges les échanges de positions entre éléments
+	On veut trier le tableau `[6, 5, 3, 1, 8, 7, 2, 4]` par un tri par sélection. Compléter le tableau suivant en représentant par des flèches rouges les échanges de positions entre éléments
 	
-	=== "A compléter"
+	=== "À compléter"
 
 		![Tri par sélection](P3_Tri_Selection_1.png){: style="width:40%; margin:auto;display:block;background-color: #d2dce0;"}
 
 	=== "Version complétée"
 	
-		A venir
+		À venir
 
 ### Algorithme et complexité
 
@@ -136,35 +136,35 @@ Le principe du {==**tri par sélection**==} est le suivant :
 		
 ## Un autre algorithme de tri : le tri à bulle
 
-L'algorithme de {==**tri à bulles**==} consiste à trier la liste en n'autorisant qu'à intervertir deux éléments consécutifs de la liste. On peut le décrire comme ceci:
+L'algorithme de {==**tri à bulles**==} consiste à trier la liste en n'autorisant qu'à intervertir deux éléments consécutifs de la liste. On peut le décrire comme ceci :
 
 * Parcourir tout le tableau et comparer les éléments consécutifs. Lorsque deux éléments sont dans le désordre, les inverser.
-* Une fois la fin du tableau, recommencer.
+* Une fois la fin du tableau atteinte, recommencer.
 * S'arrêter dès qu'un parcours du tableau n'a échangé aucun élément.
 
 !!! example "Exemple"
 	Effectuer le tri à bulle du tableau `[5, 1, 4, 8, 2]`
 
-	=== "A compléter"
+	=== "À compléter"
 
 		![Tri à bulle](P3_TriBulle_1.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
 
 	=== "Version complétée"
 	
-		A venir
+		À venir
 		
 !!! question "Exercice"
 
-	=== "Enoncé"
+	=== "Énoncé"
 	
 		1. Pourquoi, à votre avis, appelle-t-on ce tri un &laquo; tri à bulle &raquo; ?
-		2. Quelles propriété at-on après un parcours complet d'un tableau ?
-		1. Ecrire un algorithme représentant un tri à bulle.
+		2. Quelle propriété a-t-on après un parcours complet d'un tableau ?
+		1. Écrire un algorithme représentant un tri à bulle.
 		2. Quelle est la complexité de cet algorithme ?
-		3. Implémenter une procédure python `triBulle(tab)`.
+		3. Implémenter une procédure Python `triBulle(tab)`.
 		
 	=== "Solution"
-		A venir ! 
+		À venir ! 
 		
 
 ## Algorithme de recherche dichotomique
@@ -179,92 +179,92 @@ Dans le cas d'une {==**séquence ordonnée triée**==} de valeurs (c'est-à-dire
 
 	1. trouver l'indice de la position la plus centrale du tableau, on note `ct` l'élément à cette position ;
 	2. comparer `el` avec `ct` :
-		* si ils sont égaux, alors retourner l'indice de `ct`;
+		* s'ils sont égaux, alors retourner l'indice de `ct` ;
 		* si `el` est strictement inférieur à `ct`, on recommence l'étape 1 dans le sous-tableau gauche (les valeurs inférieures à `ct`) ;
-		* si `el` est strictement supérieur à `ct`, on recommence l'étape 1 dans le sous-tableau droit (les valeurs supérieures à `ct`)
+		* si `el` est strictement supérieur à `ct`, on recommence l'étape 1 dans le sous-tableau droit (les valeurs supérieures à `ct`) ;
 	3. si à un moment on cherche dans un sous-tableau vide, c'est que `el` n'est pas dans `T`.
 
 ### Exemple débranché
 
 On cherche dans le tableau ci-dessous la valeur `12` :
 
-=== "Etape 0"
+=== "Étape 0"
 
 	On part d'un tableau trié donné
 
-	![Etape 0](Dichotomie/Etape_00.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
+	![Étape 0](Dichotomie/Etape_00.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
 
-=== "Etape 1"
+=== "Étape 1"
 
 	Entre les indices `0` et `8`, on calcule `ct` qui vaut `4`.
 
-	![Etape 1](Dichotomie/Etape_01.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
+	![Étape 1](Dichotomie/Etape_01.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
 
-=== "Etape 2"
+=== "Étape 2"
 
-	Le nombre cherché `12`, étant inférieur à `15`, on va chercher dans le sous-tableau gauche.
+	Le nombre cherché `12` étant inférieur à `15`, on va chercher dans le sous-tableau gauche.
 
-	![Etape 2](Dichotomie/Etape_02.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
+	![Étape 2](Dichotomie/Etape_02.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
 
-=== "Etape 3"
+=== "Étape 3"
 
 	Le sous-tableau commence à l'indice `0` et va jusqu'à l'indice `3`.
 
-	![Etape 3](Dichotomie/Etape_03.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
+	![Étape 3](Dichotomie/Etape_03.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
 
-=== "Etape 4"
+=== "Étape 4"
 
 	Entre les indices `0` et `3`, on calcule `ct` qui vaut `1`.
 
-	![Etape 4](Dichotomie/Etape_04.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
+	![Étape 4](Dichotomie/Etape_04.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
 
-=== "Etape 5"
+=== "Étape 5"
 
-	Le nombre cherché `12`, étant supérieur à `7`, on va chercher dans le sous-tableau droit.
+	Le nombre cherché `12` étant supérieur à `7`, on va chercher dans le sous-tableau droit.
 
-	![Etape 5](Dichotomie/Etape_05.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
+	![Étape 5](Dichotomie/Etape_05.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
 
-=== "Etape 6"
+=== "Étape 6"
 
 	Le sous-tableau commence à l'indice `2` et va jusqu'à l'indice `3`.
 
-	![Etape 6](Dichotomie/Etape_06.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
+	![Étape 6](Dichotomie/Etape_06.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
 
-=== "Etape 7"
+=== "Étape 7"
 
-	Entre les indices `2` et `3`, on calcule `ct` qui vaut `2`. Le nombre cherché `12`, étant supérieur à `9`, on va chercher dans le sous-tableau droit.
+	Entre les indices `2` et `3`, on calcule `ct` qui vaut `2`. Le nombre cherché `12` étant supérieur à `9`, on va chercher dans le sous-tableau droit.
 
-	![Etape 8](Dichotomie/Etape_08.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
+	![Étape 7](Dichotomie/Etape_07.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
 
-=== "Etape 8"
+=== "Étape 8"
 
-	Le sous-tableau commence et fini à l'indice ``3``.
+	Le sous-tableau commence et finit à l'indice `3`.
 
-	![Etape 8](Dichotomie/Etape_08.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
+	![Étape 8](Dichotomie/Etape_08.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
 
-=== "Etape 9"
+=== "Étape 9"
 
 	Donc `ct` vaut `3`.
 
-	![Etape 9](Dichotomie/Etape_09.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
+	![Étape 9](Dichotomie/Etape_09.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
 
-=== "Etape 10"
+=== "Étape 10"
 
 	On compare `12` avec `12`. Le nombre est trouvé.
 
-	![Etape 10](Dichotomie/Etape_10.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
+	![Étape 10](Dichotomie/Etape_10.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
 
-=== "Etape 11"
+=== "Étape 11"
 
 	On renvoie `ct`, soit `3`, c'est-à-dire l'indice de `12` dans le tableau.
 
-	![Etape 11](Dichotomie/Etape_11.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
+	![Étape 11](Dichotomie/Etape_11.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
 
 
 ### Complexité de l'algorithme de dichotomie
 
 
-Nous avons vu que le parcours naïf d'un tableau pour trouver une valeur donnée est dans le pire des cas en $\mathscr{0}(n)$ (**complexité linéaire**). Cela signifie que si le tableau est de taille $n$, il faudra faire un nombre d'opérations proportionnel à $n$ pour déterminer **qu'un nombre n'appartient pas au tableau**.
+Nous avons vu que le parcours naïf d'un tableau pour trouver une valeur donnée est dans le pire des cas en $\mathscr{O}(n)$ (**complexité linéaire**). Cela signifie que si le tableau est de taille $n$, il faudra faire un nombre d'opérations proportionnel à $n$ pour déterminer **qu'un nombre n'appartient pas au tableau**.
 
 La recherche dichotomique est-elle meilleure ? {==**Oui**==}, si on prend en compte le critère du {==**nombre de comparaisons effectuées**==}.
 
@@ -272,7 +272,7 @@ Dans notre exemple, le tableau est de taille $9$. Avec un algorithme naïf, il f
 
 Avec l'algorithme de recherche dichotomique, à chaque itération de l'algorithme, on travaille sur un tableau 2 fois plus petit que le précédent, ici `9->4->2->1`, et on compare une fois par sous-tableau étudié. Il n'y a donc besoin que de $4$ comparaisons. On remarque que 9 est compris entre $2^3$ et $2^4$.
 
-Sur un tableau plus grand, de taille $100$, l'algorithme naïf nécessite $100$ comparaisons. Avec l'algorithme de recherche dichotomique,on utilisera des tableaux de tailles `100 -> 50 -> 25 -> 12 -> 6 -> 3 -> 1`, soit $7$ comparaisons. On remarque que $2^6 \leqslant 100 <2^7$.
+Sur un tableau plus grand, de taille $100$, l'algorithme naïf nécessite $100$ comparaisons. Avec l'algorithme de recherche dichotomique, on utilisera des tableaux de tailles `100 -> 50 -> 25 -> 12 -> 6 -> 3 -> 1`, soit $7$ comparaisons. On remarque que $2^6 \leqslant 100 <2^7$.
 
 !!! exercice "Fonction"
 
@@ -302,7 +302,7 @@ Sur un tableau plus grand, de taille $100$, l'algorithme naïf nécessite $100$ 
 
 !!! info "Fonction $\log_2$"
 
-	La fonction **logarithme binaire** est la fonction définie de $\mathbb{R}^+$ vers $\mathbb{R}$ par $\log_2 : x \mapsto y$, avec $y$ tel que $2^y = x$.
+	La fonction **logarithme binaire** est la fonction définie de $\mathbb{R}^{+*}$ (les réels strictement positifs) vers $\mathbb{R}$ par $\log_2 : x \mapsto y$, avec $y$ tel que $2^y = x$.
 
 !!! abstract "Complexité en temps de l'algorithme de recherche dichotomique"
 
@@ -320,7 +320,7 @@ Sur un tableau plus grand, de taille $100$, l'algorithme naïf nécessite $100$ 
 
 ``` python
 def recherche_dichotomique(x : int, tab : list) -> int :
-	""" fontion renvoyant l'indice de l'élément x dans le tableau tab si celui-ci est présent
+	""" fonction renvoyant l'indice de l'élément x dans le tableau tab si celui-ci est présent
 	et -1 dans le cas où x n'est pas présent"""
 	deb = 0
 	fin = ...

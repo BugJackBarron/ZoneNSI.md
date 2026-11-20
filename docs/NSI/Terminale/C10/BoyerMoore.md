@@ -1,6 +1,6 @@
 # Recherches textuelles
 
-*Largement inspiré de [https://www.lyceum.fr/tg/nsi/5-algorithmique/5-recherche-textuelle](https://www.lyceum.fr/tg/nsi/5-algorithmique/5-recherche-textuelle){: target="blank"}*
+*Largement inspiré de [https://www.lyceum.fr/tg/nsi/5-algorithmique/5-recherche-textuelle](https://www.lyceum.fr/tg/nsi/5-algorithmique/5-recherche-textuelle){: target="_blank"}*
 
 !!! info "Le contexte"
 
@@ -8,15 +8,15 @@
 
 ## L'algorithme naïf
 
-Une méthode évidente pour trouver une sous-chaîne dans une chaîne de caractère donnée est la suivante : 
+Une méthode évidente pour trouver une sous-chaîne dans une chaîne de caractères donnée est la suivante : 
 
 * on avance dans le texte caractère par caractère ;
-* puis si le caractère considéré correspond au premier caractère du mot, nous comparerons les caractères suivants à ceux du mot. 
-* Si la recherche s'avère fructueuse on renvoie `True`, et sinon `False`
+* puis si le caractère considéré correspond au premier caractère du mot, nous comparons les caractères suivants à ceux du mot ;
+* Si la recherche s'avère fructueuse, on renvoie `True`, et sinon `False`.
 
 !!! warning "Timeit"
 
-	Nous allons comparer nos algorithmes avec les fonctions natives de Python. Pour cela nous aurons besoin de la fonction ``timeit`` suivante, que nous allons utiliser en tant que **decorateur** de nos fonctions :
+	Nous allons comparer nos algorithmes avec les fonctions natives de Python. Pour cela nous aurons besoin de la fonction ``timeit`` suivante, que nous allons utiliser en tant que **décorateur** de nos fonctions :
 
 	```` python 
 	import time
@@ -44,7 +44,7 @@ Une méthode évidente pour trouver une sous-chaîne dans une chaîne de caract�
 
 !!! question "Codage en Python"
 
-	=== "Enoncé"
+	=== "Énoncé"
 		
 		1. Coder une fonction `recherche(mot : str, chaine : str) -> bool` qui renvoie `True` si mot appartient à `chaine`, **sans utiliser le mot clé `in` de python**.
 		
@@ -62,7 +62,7 @@ Une méthode évidente pour trouver une sous-chaîne dans une chaîne de caract�
 					contenu = f.readlines()
 				return " ".join(contenu).replace("\n", "")
 			````
-		3. Comparez maintenant la recherche de la phrase suivante, en utilisant notre fonction `recherche` et le mot-clé `in`  :
+		3. Comparez maintenant la recherche de la phrase suivante, en utilisant notre fonction `recherche` et le mot-clé `in` :
 		
 			```` python
 			phrase = "Mais toutes ces pensées ne durèrent "\
@@ -81,7 +81,7 @@ Une méthode évidente pour trouver une sous-chaîne dans une chaîne de caract�
 		
 		
 	=== "Solution"
-		A venir !
+		À venir !
 
 !!! abstract "Coût de la méthode naïve"
 
@@ -105,10 +105,10 @@ Il existe une version simplifiée, développée par Nigel Horspool en 1980, que 
 !!! abstract "Principes de l'algorithme"
 
 	1. On aligne le mot (ou *motif*, ou *pattern* en anglais) sous la chaine, en partant de la gauche.
-	2. On compare les lettres du mots avec celles correspondantes de la chaine, mais **en partant de la fin du mot** (c'est contre-intuitif). Trois cas peuvent alors se produire :
+	2. On compare les lettres du mot avec celles correspondantes de la chaine, mais **en partant de la fin du mot** (c'est contre-intuitif). Trois cas peuvent alors se produire :
 		* Les lettres du mot et de la chaine correspondent, on continue alors en **remontant le motif de la droite vers la gauche**.
-		* les lettres ne correspondent pas, et la **lettre de la chaine n'est pas présente dans le motif**. On va alors décaler le motif vers la gauche d'un nombre de saut égal à sa longueur.
-		* les lettres ne correspondent pas, et **la lettre de la chaine est présente dans le motif**. On va alors décaler le motif de manière à faire correspondre la lettre de la chaine à celle du motif.
+		* Les lettres ne correspondent pas, et la **lettre de la chaine n'est pas présente dans le motif**. On va alors décaler le motif vers la droite d'un nombre de sauts égal à sa longueur.
+		* Les lettres ne correspondent pas, et **la lettre de la chaine est présente dans le motif**. On va alors décaler le motif de manière à faire correspondre la lettre de la chaine à celle du motif.
 		
 !!! example "Exemple commenté"
 
@@ -119,39 +119,39 @@ Il existe une version simplifiée, développée par Nigel Horspool en 1980, que 
 	
 	=== "1"
 		
-		![BMH1.png](BMH1.png){: style="width:40%; margin:auto;display:block;background-color: #d2dce0;" title="Boyer-Moore_Horspool, Etape 1"}
+		![BMH1.png](BMH1.png){: style="width:40%; margin:auto;display:block;background-color: #d2dce0;" title="Boyer-Moore_Horspool, Étape 1"}
 		
 		Le premier caractère du motif est placé à l'indice `i=0`. On compare alors le dernier caractère du motif, d'indice `j=2`, avec celui de la chaine d'indice `i+j`, soit 2. Ils sont différents, et le caractère de la chaîne est `R`, qui n'est pas présent dans le motif. On va donc décaler le motif de sa propre longueur, soit 3, vers la droite. Ce qui signifie que son premier caractère sera en `i = i+3`.
 		
 	=== "2"
 		
-		![BMH2.png](BMH2.png){: style="width:40%; margin:auto;display:block;background-color: #d2dce0;" title="Boyer-Moore_Horspool, Etape 2"}
+		![BMH2.png](BMH2.png){: style="width:40%; margin:auto;display:block;background-color: #d2dce0;" title="Boyer-Moore_Horspool, Étape 2"}
 		
-		Après l'étape précédente, on a `i=3` et `j=2`, et on compare le dernier caractère du motif, avec celui de la chaîne d'indice `i+j`, soit 5. Ils diffèrent, mais le caractère `A` en position 5 de la chaîne est présent dans le motif `DAB`. On va décaler le motif d'un rang, car `A` est l'avant dernier caractère de `DAB`. Ce qui signifie que son premier caractère sera en `i = i+1`.
+		Après l'étape précédente, on a `i=3` et `j=2`, et on compare le dernier caractère du motif, avec celui de la chaîne d'indice `i+j`, soit 5. Ils diffèrent, mais le caractère `A` en position 5 de la chaîne est présent dans le motif `DAB`. On va décaler le motif d'un rang, car `A` est l'avant-dernier caractère de `DAB`. Ce qui signifie que son premier caractère sera en `i = i+1`.
 		
 	=== "3"
 		
-		![BMH3.png](BMH3.png){: style="width:40%; margin:auto;display:block;background-color: #d2dce0;" title="Boyer-Moore_Horspool, Etape 3"}
+		![BMH3.png](BMH3.png){: style="width:40%; margin:auto;display:block;background-color: #d2dce0;" title="Boyer-Moore_Horspool, Étape 3"}
 		
-		Après l'étape précédente, on a `i=4` et `j=2`, et on compare le dernier caractère du motif, avec celui de la chaîne d'indice `i+j`, soit 6. Ils diffèrent, mais le caractère `D` en position 6 de la chaîne est présent dans le motif `DAB`. On va décaler le motif d'un rang, car `D` est l'avant-avant-dernier caractère de `DAB`. Ce qui signifie que son premier caractère sera en `i = i+2`.
+		Après l'étape précédente, on a `i=4` et `j=2`, et on compare le dernier caractère du motif, avec celui de la chaîne d'indice `i+j`, soit 6. Ils diffèrent, mais le caractère `D` en position 6 de la chaîne est présent dans le motif `DAB`. On va décaler le motif de deux rangs, car `D` est l'avant-avant-dernier caractère de `DAB`. Ce qui signifie que son premier caractère sera en `i = i+2`.
 	
 	=== "4"
 		
-		![BMH4.png](BMH4.png){: style="width:40%; margin:auto;display:block;background-color: #d2dce0;" title="Boyer-Moore_Horspool, Etape 4"}
+		![BMH4.png](BMH4.png){: style="width:40%; margin:auto;display:block;background-color: #d2dce0;" title="Boyer-Moore_Horspool, Étape 4"}
 		
 		Après l'étape précédente, on a `i=6` et `j=2`, et on compare le dernier caractère du motif, avec celui de la chaîne d'indice `i+j`, soit 8. Ils sont identiques, donc on ne déplace pas le motif, mais on va le remonter vers la gauche, en décrémentant de 1 la valeur de `j`.
 		
 	=== "5"
 		
-		![BMH5.png](BMH5.png){: style="width:40%; margin:auto;display:block;background-color: #d2dce0;" title="Boyer-Moore_Horspool, Etape 5"}
+		![BMH5.png](BMH5.png){: style="width:40%; margin:auto;display:block;background-color: #d2dce0;" title="Boyer-Moore_Horspool, Étape 5"}
 		
-		Après l'étape précédente, on a `i=6` et `j=1`, et on compare l'avant-dernier caractère du motif , avec celui de la chaîne d'indice `i+j`, soit 7. Ils sont identiques, donc on ne déplace pas le motif, mais on va le remonter vers la gauche, en décrémentant de 1 la valeur de `j`.
+		Après l'étape précédente, on a `i=6` et `j=1`, et on compare l'avant-dernier caractère du motif, avec celui de la chaîne d'indice `i+j`, soit 7. Ils sont identiques, donc on ne déplace pas le motif, mais on va le remonter vers la gauche, en décrémentant de 1 la valeur de `j`.
 		
 	=== "6"
 		
-		![BMH6.png](BMH6.png){: style="width:40%; margin:auto;display:block;background-color: #d2dce0;" title="Boyer-Moore_Horspool, Etape 6"}
+		![BMH6.png](BMH6.png){: style="width:40%; margin:auto;display:block;background-color: #d2dce0;" title="Boyer-Moore_Horspool, Étape 6"}
 		
-		Après l'étape précédente, on a `i=6` et `j=0`, et on compare le premier caractère du motif , avec celui de la chaîne d'indice `i+j`, soit 6. Ils sont identiques, donc on ne déplace pas le motif, mais on va le remonter vers la gauche, en décrémentant de 1 la valeur de `j`. Mais `j` devenant négatif, c'est qu'on a fini la comparaison, et le motif a été trouvé. Il a donc suffit de faire 6 comparaisons pour trouver le motif, alors que 9 auraient été nécessaires avec la méthode naïve.
+		Après l'étape précédente, on a `i=6` et `j=0`, et on compare le premier caractère du motif, avec celui de la chaîne d'indice `i+j`, soit 6. Ils sont identiques, donc on ne déplace pas le motif, mais on va le remonter vers la gauche, en décrémentant de 1 la valeur de `j`. Mais `j` devenant négatif, c'est qu'on a fini la comparaison, et le motif a été trouvé. Il a donc suffi de faire 6 comparaisons pour trouver le motif, alors que 9 auraient été nécessaires avec la méthode naïve.
 
 
 !!! question "Tester avec un autre motif"
@@ -198,12 +198,12 @@ Il existe une version simplifiée, développée par Nigel Horspool en 1980, que 
 			
 		return False
 	
-	assert recherche_BMH('abracadabra', 'dab')
-	assert recherche_BMH('abracadabra', 'abra')
-	assert recherche_BMH('abracadabra', 'obra') is False
-	assert recherche_BMH('abracadabra', 'bara') is False
-	assert recherche_BMH('maman est là', 'maman')
-	assert recherche_BMH('bonjour maman', 'maman')
-	assert recherche_BMH('bonjour maman', 'papa') is False
+	assert recherche_BMH('dab', 'abracadabra')
+	assert recherche_BMH('abra', 'abracadabra')
+	assert recherche_BMH('obra', 'abracadabra') is False
+	assert recherche_BMH('bara', 'abracadabra') is False
+	assert recherche_BMH('maman', 'maman est là')
+	assert recherche_BMH('maman', 'bonjour maman')
+	assert recherche_BMH('papa', 'bonjour maman') is False
 	````
 	

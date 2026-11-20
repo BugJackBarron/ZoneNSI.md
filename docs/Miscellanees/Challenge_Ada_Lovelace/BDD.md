@@ -3,24 +3,24 @@
 ## Une brève introduction aux bases de données
 
 !!! info "Vocabulaire"
-    Une base de donnée peut être représentée comme un ensemble de {==**tables**==}, où chaque table possède plusieurs {==**colonnes**==} nommées.
+    Une base de données peut être représentée comme un ensemble de {==**tables**==}, où chaque table possède plusieurs {==**colonnes**==} nommées.
 
     Une donnée est alors {==**une ligne**==} d'une des tables.
 
-Prenons par exemple la base de donnée suivante concernant des groupes de musiques:
+Prenons par exemple la base de données suivante concernant des groupes de musique :
 
 ![Exemple BDD](../../NSI/Terminale/C04/modeleRelationnel1.png){: style="width:60%; margin:auto;display:block;background-color: #d2dce0;"}
 
 Il y a 4 tables :
 
 * la table `chanteur`, comportant 3 colonnes :
-    * `idc` : un numéro d'identifiant (un nombre entier `int` ou `INTEGER`);
-    * `nom` : le nom du chanteur (une chaine de caractères `string`ou `VARCHAR`) ;
-    * `prenom` : le prénom du chanteur (une chaine de caractères `string`ou `VARCHAR`) ;
+    * `idc` : un numéro d'identifiant (un nombre entier `int` ou `INTEGER`) ;
+    * `nom` : le nom du chanteur (une chaine de caractères `string` ou `VARCHAR`) ;
+    * `prenom` : le prénom du chanteur (une chaine de caractères `string` ou `VARCHAR`) ;
 * la table `groupe`, comportant 3 colonnes :
-    * `idG` : : un numéro d'identifiant (un nombre entier `int` ou `INTEGER`);
-    * `nom` : le nom du groupe (une chaine de caractères `string`ou `VARCHAR`) ;
-    * `id_style` : un numéro d'identifiant lié à la table `style` (un nombre entier `int` ou `INTEGER`);
+    * `idG` : un numéro d'identifiant (un nombre entier `int` ou `INTEGER`) ;
+    * `nom` : le nom du groupe (une chaine de caractères `string` ou `VARCHAR`) ;
+    * `id_style` : un numéro d'identifiant lié à la table `style` (un nombre entier `int` ou `INTEGER`) ;
 * la table `style` avec deux colonnes qu'on ne détaillera pas ici ;
 * la table `album` avec quatre colonnes qu'on ne détaillera pas ici.
 
@@ -36,8 +36,8 @@ En liant les tables les unes aux autres grâce aux identifiants, on peut alors s
 
 Le langage `SQL` est un langage spécifique inventé pour communiquer avec des bases de données à l'aide de {==**requêtes**==}. Les requêtes peuvent être de différentes natures :
 
-* interroger une table de la base de donnée, par exemple renvoyer les noms de tous les chanteurs ou chercher tous les albums du groupe d'identifiant `5` ;
-* interroger plusieurs tables de la base de donnée en les liant, par exemple pour renvoyer tous les noms des groupes dont `Josh Homme`est le chanteur ;
+* interroger une table de la base de données, par exemple renvoyer les noms de tous les chanteurs ou chercher tous les albums du groupe d'identifiant `5` ;
+* interroger plusieurs tables de la base de données en les liant, par exemple pour renvoyer tous les noms des groupes dont `Josh Homme` est le chanteur ;
 * insérer une nouvelle ligne de données dans une table ;
 * modifier les données d'une ligne d'une table ;
 * supprimer une ligne d'une table.
@@ -63,12 +63,12 @@ Rechercher les titres des albums dont Josh Homme est le chanteur :
 
 ``` SQL
 SELECT Album.Titre 
-FROM Album JOIN Chanteur ON Album.id_Chanteur == Chanteur.idC
-WHERE Chanteur. nom = "Homme" and Chanteur.prenom = "Josh"
+FROM Album JOIN Chanteur ON Album.id_Chanteur = Chanteur.idC
+WHERE Chanteur.nom = "Homme" and Chanteur.prenom = "Josh"
 ```
 #### Insérer des données dans une table
 
-Insérer deux nouveaux styles dans la table `Style` :
+Insérer trois nouveaux styles dans la table `Style` :
 
 ``` SQL
 INSERT INTO Style VALUES 
@@ -109,9 +109,9 @@ WHERE Titre='Fortitude';
 ```
 ## Utilisation de PHP
 
-`PHP` (*Personnal Home Page*) est un langage de programmation utilisé principalement sur le web, côté {==**serveur**==}, ce qui signifie qu'il travaille du côté de la machine serveur, pour fabriquer la page web demandée par le {==**client**==}. Un code en PHP peut être intégré au sein d'une page `HTML` grâce à une balise spéciale : `< ?PHP .... ?>`
+`PHP` (*Personal Home Page*) est un langage de programmation utilisé principalement sur le web, côté {==**serveur**==}, ce qui signifie qu'il travaille du côté de la machine serveur, pour fabriquer la page web demandée par le {==**client**==}. Un code en PHP peut être intégré au sein d'une page `HTML` grâce à une balise spéciale : `< ?PHP .... ?>`
 
-!!! info "A lire"
+!!! info "À lire"
 
     On pourra simplement considérer que, pour construire une page web **liée à `PHP`** :
 
@@ -125,12 +125,12 @@ WHERE Titre='Fortitude';
     ```
 
     * on a du code `HTML` classique, avec une balise `<p>` ;
-    * au sein de ce code, on à la balise `<?PHP ... ?>`, qui introduit du code ;
+    * au sein de ce code, on a la balise `<?PHP ... ?>`, qui introduit du code ;
     * le code PHP consiste à écrire dans le `HTML` (commande `echo`) le contenu de la variable `$name`.
 
 ### Les variables
 
-En PHP, les variables sont crées grâce au symbole `$`. On peut définir des variables comme montré ci-dessous :
+En PHP, les variables sont créées grâce au symbole `$`. On peut définir des variables comme montré ci-dessous :
 
 ```PHP 
 <?php
@@ -148,8 +148,8 @@ On peut alors utiliser les variables comme dans tout autre langage :
 ``` PHP
 <?php
 $double_age = $age * 2 ; // la variable vaudra alors 50
-$nom_complet = $nom.' '.$prenom //Operation de concaténation avec .
-// La chaine de caractere associée à $nom_complet est alors 
+$nom_complet = $nom.' '.$prenom ; //Opération de concaténation avec .
+// La chaine de caractères associée à $nom_complet est alors 
 // 'Lovelace Ada'
 ?>
 ```

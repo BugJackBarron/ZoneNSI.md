@@ -9,20 +9,20 @@
 
 => nationaux équivalents
 
-L1 info rennes 1 => 15,3% étudiantes
-L3 info => 19,3% d' étudiantes
+L1 info Rennes 1 => 15,3% étudiantes
+L3 info => 19,3% d'étudiantes
 INSA => 23,9%
 
 => entreprises informatiques
 
-50% des entreprises n'emploie pas de femmes
-22% de femmes dans les effectifs gloibaux
+50% des entreprises n'emploient pas de femmes
+22% de femmes dans les effectifs globaux
 10% de candidatures féminines
 8% taux d'embauche
 
 => en 2022-2023 
 
-*1G 14,5% 
+* 1G 14,5 % 
 * En TG
     * 11,'% maths NSI
     * 14,7% en NSI

@@ -1,13 +1,13 @@
 # Projet Web : Flask et Bases de Données
 
-Avant ce cours, vous devez reprendre si nécessaire le cours sur Flask situé dans le cours de première [Transmission Client-Serveur](../../../Premiere/C08/Client_Serveur){:target="_blank"}
+Avant ce cours, vous devez reprendre si nécessaire le cours sur Flask situé dans le cours de première [Transmission Client-Serveur](../../Premiere/C08/Client_Serveur.md){:target="_blank"}
 
 ## TP : Ajouter des bases de données à Flask
 
 !!! warning "SQLAlchemy"
-    Dans la production d'un site plus professionnel, il serait déconseillé d'utiliser la méthode présentée dans cette page. Le module [`SQLAlchemy`](https://www.sqlalchemy.org/){:target="_blank"} permet une liaison plus sécurisée et plus rapide d'une application `Flask` avec une base de donnée relationnelle.
+    Dans la production d'un site plus professionnel, il serait déconseillé d'utiliser la méthode présentée dans cette page. Le module [`SQLAlchemy`](https://www.sqlalchemy.org/){:target="_blank"} permet une liaison plus sécurisée et plus rapide d'une application `Flask` avec une base de données relationnelle.
 
-    Cependant, pour des raisons pédagogiques, nous utiliserons le module `SQLite` qui permet d'interagir avec une base de donnée par l'intermédiaire de chaines de caractères.
+    Cependant, pour des raisons pédagogiques, nous utiliserons le module `SQLite` qui permet d'interagir avec une base de données par l'intermédiaire de chaines de caractères.
 
 !!! info "Un exemple de site web avec base de données : Chat"
     On souhaite créer un site web de chat utilisant l'architecture de base de données suivante (la clé primaire est en gras, les clés étrangères précédées d'un symbole `#`) :
@@ -19,7 +19,7 @@ Avant ce cours, vous devez reprendre si nécessaire le cours sur Flask situé da
 
     L'application contiendra plusieurs pages :
 
-    1. Une page `index.html` qui présentera les 10 derniers messages du chat, et permettant à un·e utilisateur·trice connecté de déposer un nouveau message.
+    1. Une page `index.html` qui présentera les 10 derniers messages du chat, et permettant à un·e utilisateur·trice connecté·e de déposer un nouveau message.
     2. Une page `connexion.html` permettant à un·e utilisateur·trice de se connecter.
     3. Une page `inscription.html` permettant à un·e nouvel·le utilisateur·trice de s'inscrire.
     4. Une page `moderation.html`, permettant à un·e administrateur·trice de supprimer un message.
@@ -30,9 +30,9 @@ Avant ce cours, vous devez reprendre si nécessaire le cours sur Flask situé da
 On crée un dossier `Le_Chat`, qui contiendra deux sous-dossiers :
 
 * `templates` : qui contiendra tous les *gabarits* `html` des différentes pages du site ;
-* `static` : qui contiendra tous les fichiers «fixes», comme par exemples les feuilles de style `CSS`.
+* `static` : qui contiendra tous les fichiers « fixes », comme par exemple les feuilles de style `CSS`.
 
-Puis, dans le dossier `Le_Chat`, on crée le fichier minimal `le_chat.py`suivant :
+Puis, dans le dossier `Le_Chat`, on crée le fichier minimal `le_chat.py` suivant :
 
 ``` python
 from flask import Flask, render_template, request, session, redirect, url_for, flash
@@ -51,12 +51,12 @@ if __name__ == "__main__" :
 ```
 
 !!! info "Les imports de Flask"
-    Nous avons déjà croisé les imports `Flask`, `render_template` et `request`. Les quatre autres imports seront détaillés par la suite, mais en voici une description sommaire
+    Nous avons déjà croisé les imports `Flask`, `render_template` et `request`. Les quatre autres imports seront détaillés par la suite, mais en voici une description sommaire :
 
     * `session` : permet de créer une variable de session (équivalente à un cookie) qui autorisera à garder certaines informations de l'utilisateur de pages en pages.
     * `redirect` : permet de rediriger une connexion vers une URL.
-    * `url_for` : créé une URL à partir d'une route (le nom donné dans le décorateur `@app.route()`). Très pratique pour éviter d'avoir à taper à la main des URL complexes, et d'avoir à les changer quand le site web est déployé en production.
-    * `flash`: permet de faire apparaitre des messages spécifiques dans une zone dédiée.
+    * `url_for` : crée une URL à partir d'une route (le nom donné dans le décorateur `@app.route()`). Très pratique pour éviter d'avoir à taper à la main des URL complexes, et d'avoir à les changer quand le site web est déployé en production.
+    * `flash` : permet de faire apparaitre des messages spécifiques dans une zone dédiée.
 
 
 !!! warning "Risque de Bug"
@@ -101,7 +101,7 @@ CREATE TABLE IF NOT EXISTS Message (
 conn.commit()
 
 #Insertion d'un utilisateur de base admin
-## Bien entendu, dans une véritable création de base de donnée, l'utilisateur admin ne
+## Bien entendu, dans une véritable création de base de données, l'utilisateur admin ne
 ## devrait pas avoir un mot de passe si faible et en clair
 
 cursor.execute('''INSERT INTO Utilisateur(pseudo, email, password, id_autorisation)
@@ -114,7 +114,7 @@ conn.close()
 
 print("Base de données et tables créées avec succès.")
 ```
-Une fois le code exécuté, une base de donnée est créée, et vous pouvez la regarder avec un logiciel tel `DBBrowser for SQLite`.
+Une fois le code exécuté, une base de données est créée, et vous pouvez la regarder avec un logiciel tel `DBBrowser for SQLite`.
 
 
 
@@ -125,9 +125,9 @@ Une fois le code exécuté, une base de donnée est créée, et vous pouvez la r
 
 !!! question "Héritage de template"
     Nous souhaiterions forcément avoir une certaine cohérence entre les différentes pages de notre site, par exemple avoir le même bandeau d'entête, le même pied de page, la même feuille de style CSS.
-    Une des possibilités pourrait être de faire de simples copié-collé de page html en page html. Mais toute modification souhaitée devra être alors répétée sur chaque page, ce qi peut devenir très rapidement lassant, voire conduire à des erreurs plus importantes.
+    Une des possibilités pourrait être de faire de simples copié-collé de page html en page html. Mais toute modification souhaitée devra être alors répétée sur chaque page, ce qui peut devenir très rapidement lassant, voire conduire à des erreurs plus importantes.
 
-    Pour pallier à ce problème, Flask, et la syntaxe `JINJA2` utilisent le concept d'{==**héritage de template**==} : on va créer une pseudo page `JINJA/html` qui contiendra les parties communes à toutes les pages du site, mais aussi une ou des zones nommées spécifiques qui pourront être réécrites par d'autres pages html.
+    Pour pallier ce problème, Flask, et la syntaxe `JINJA2` utilisent le concept d'{==**héritage de template**==} : on va créer une pseudo page `JINJA/html` qui contiendra les parties communes à toutes les pages du site, mais aussi une ou des zones nommées spécifiques qui pourront être réécrites par d'autres pages html.
 
 Commençons par créer une première page `base.html`, qui sera sauvegardée dans le dossier `templates`.
 
@@ -142,7 +142,7 @@ Commençons par créer une première page `base.html`, qui sera sauvegardée dan
     
     <header>
         
-        <h1>Bienvenu sur Le Chat !</h1>
+        <h1>Bienvenue sur Le Chat !</h1>
         <a href="">S'enregistrer</a>
         <a href="{{ "{{" }} url_for('connexion') {{ "}}" }}">Se connecter</a>
     </header>
@@ -161,11 +161,11 @@ Commençons par créer une première page `base.html`, qui sera sauvegardée dan
 
 Cette page contient deux blocs nommés :
 
-* `title` : dans la page de base, le titre est «Le Chat».
+* `title` : dans la page de base, le titre est « Chat App ».
 
 * `contenu` : dans la page de base, le contenu est vide.
 
-Nous pouvons ensuite créer deux pages `html`, une pour l'accueil (`ìndex.html`) et une pour la connexion (`connexion.html`). Ces deux pages héritent du template `base.html`, et par conséquent ne nécessitent pas de recopier les lignes déjà présentes dans `base.html` :
+Nous pouvons ensuite créer deux pages `html`, une pour l'accueil (`index.html`) et une pour la connexion (`connexion.html`). Ces deux pages héritent du template `base.html`, et par conséquent ne nécessitent pas de recopier les lignes déjà présentes dans `base.html` :
 
 ``` HTML title="index.html"
 
@@ -173,7 +173,7 @@ Nous pouvons ensuite créer deux pages `html`, une pour l'accueil (`ìndex.html`
 
 {{ "{" }}% block contenu % {{ "}" }}
 
-<h2>Bienvenu sur le site du Chat !</h2>
+<h2>Bienvenue sur le site du Chat !</h2>
 <p>Bientôt les messages s'afficheront ici !</p>
 
 {{ "{" }}% endblock %{{ "}" }}
@@ -184,7 +184,7 @@ Nous pouvons ensuite créer deux pages `html`, une pour l'accueil (`ìndex.html`
 
 {{ "{" }}% extends "base.html" %{{ "}" }}
 
-{{ "{" }}% block titre %{{ "}" }}
+{{ "{" }}% block title %{{ "}" }}
 Login
 {{ "{" }}% endblock %{{ "}" }}
 
@@ -204,7 +204,7 @@ Login
 
 Il faut maintenant relier ensemble tous les éléments :
 
-* dans le code python, nous allons modifier la fonction `ìndex` afin qu'elle utilise le gabarit `index.html`, grâce à la fonction `render_template` : 
+* dans le code python, nous allons modifier la fonction `index` afin qu'elle utilise le gabarit `index.html`, grâce à la fonction `render_template` : 
 
     ``` python
     def index() :
@@ -219,7 +219,7 @@ Il faut maintenant relier ensemble tous les éléments :
     Elle signifie que l'hyperlien créé doit faire appel à une route `connexion`. Il faut donc créer cette route et la fonction python qui va avec :
 
     ``` python
-    @app.route('connexion')
+    @app.route('/connexion')
     def connexion() :
         return render_template('connexion.html')
     ```
@@ -234,7 +234,7 @@ Il faut donc créer cette route, qui a pour objectif de vérifier si l'utilisate
 
 
 ``` python
-@app.route('check_login', methods=['GET', 'POST'])
+@app.route('/check_login', methods=['GET', 'POST'])
 def check_login() :
     if request.method == 'POST':
         pseudo = request.form['pseudo']
@@ -247,7 +247,7 @@ def check_login() :
         conn.close()
 
         if user:
-            flash('Connexion réussie!', 'success')
+            flash('Connexion réussie !', 'success')
             
             return redirect(url_for('index'))
         else:
@@ -286,7 +286,7 @@ On voit ici certains éléments de la syntaxe `Jinja 2` :
 
 Désormais, quand un·e utilisateur·trice essaye de se connecter, qu'iel réussisse ou qu'iel échoue, iel aura un message spécifique (qui pourra être formaté par du CSS plus tard). Pour en connaitre plus sur les messages, voir [cette page](https://flask.palletsprojects.com/en/stable/patterns/flashing/){:target="_blank"}.
 
-#### Utiliser les variables de sessions
+#### Utiliser les variables de session
 
 !!! info "Protocole HTTP et cookies"
     HTTP est sans mémoire (*stateless*) : il n'y a aucun lien entre deux requêtes successives. Cela pose évidemment problème dès que des données doivent être conservées de pages en pages, comme par exemple un panier sur un site de e-commerce. Il existe donc deux possibilités pour résoudre cette difficulté :
@@ -298,25 +298,25 @@ Désormais, quand un·e utilisateur·trice essaye de se connecter, qu'iel réuss
 
 `Flask` utilise le principe des cookies, pratiquement en utilisant un dictionnaire spécifique nommé `session`. Il est possible de stocker à peu près n'importe quel objet Python dans le dictionnaire.
 
-Pour mémoriser, l'utilisateur connecté, nous allons stocker dans le dictionnaire `session` deux paires clés/valeurs contenant le pseudo et le numéro
+Pour mémoriser l'utilisateur connecté, nous allons stocker dans le dictionnaire `session` deux paires clés/valeurs contenant le pseudo et le numéro
 d'autorisation (pour repérer qui dispose des droits d'administration).
 
 Ainsi nous modifions la fonction `check_login`, plus particulièrement le moment où l'identification a été reconnue. La variable `user` contient donc à l'indice 0 le pseudo, et à l'indice 1 le numéro d'autorisation :
 
 ``` python 
 if user:
-    flash('Connexion réussie!', 'success')
+    flash('Connexion réussie !', 'success')
     session['pseudo'] = user[0]
     session['autorisation'] = user[1]
     return redirect(url_for('index'))
 ```
-Désormais, il est possible d'utiliser les variables `session['pseudo']` et `session['autorisation']`dans tout le code, en prenant garde à ce qu'elles existent réellement.
+Désormais, il est possible d'utiliser les variables `session['pseudo']` et `session['autorisation']` dans tout le code, en prenant garde à ce qu'elles existent réellement.
 
 Par exemple on peut modifier le code du gabarit `base.html` en changeant le `header` ainsi :
 
 ``` HTML
 <header>
-    <h1>Bienvenu sur Le Chat !</h1>
+    <h1>Bienvenue sur Le Chat !</h1>
     {{"{"}}% if session['pseudo'] %{{"}"}}
         <span> Bonjour {{"{{"}} session['pseudo'] {{"}}"}} !</span>    
         <a href="">Se déconnecter</a>    
@@ -329,8 +329,8 @@ Par exemple on peut modifier le code du gabarit `base.html` en changeant le `hea
 
 Un·e utilisateur·trice connecté·e verra donc son pseudo s'afficher.
 
-!!! question "A faire"
-    Vous devez créer une route `deconnexion` qui permet à un·e utilisateur·trice connecté·e de se déconnecter, en utilisant simplement la ligne suivante : `session.pop('pseudo', default=None)`. N'oubliez pas de supprimer aussi les autorisations ! Une déconnexion réussie devra amener à la page d'index.
+!!! question "À faire"
+    Vous devez créer une route `deconnexion` qui permet à un·e utilisateur·trice connecté·e de se déconnecter, en utilisant simplement la ligne suivante : `session.pop('pseudo', None)`. N'oubliez pas de supprimer aussi les autorisations ! Une déconnexion réussie devra amener à la page d'index.
 
 ### Rendre l'application fonctionnelle
 
@@ -338,7 +338,7 @@ Avec tout ce que nous avons appris, il est temps de rentrer dans le vif du sujet
 
 #### Inscription des utilisateurs
 
-On crée une route `inscription`, et la fonction qui lui est associée. Celle ci renverra le gabarit `inscription.html` à condition qu'il n'existe pas d'utilisateur·trice connecté·e·s.
+On crée une route `inscription`, et la fonction qui lui est associée. Celle-ci renverra le gabarit `inscription.html` à condition qu'il n'existe pas d'utilisateur·trice connecté·e·s.
 
 ```python 
 @app.route('/inscription')
@@ -353,7 +353,7 @@ def inscription() :
 ``` HTML title="inscription.html"
 {{"{"}}% extends "base.html" %{{"}"}}
 
-{{"{"}}% block titre %{{"}"}}
+{{"{"}}% block title %{{"}"}}
 Inscription
 {{"{"}}% endblock %{{"}"}}
 
@@ -374,7 +374,7 @@ Inscription
 {{"{"}}% endblock %{{"}"}}
 
 ``` 
-Il faut maintenant crée une route `check_signin`, qui effectuera les vérifications nécessaires :
+Il faut maintenant créer une route `check_signin`, qui effectuera les vérifications nécessaires :
 
 * le pseudo est-il déjà utilisé ?
 * les deux mots de passe sont-ils identiques ?
@@ -426,7 +426,7 @@ def check_signin():
 
 #### Ajouter les messages
 
-Il reste maintenant l'essentiel : permettre la lecture et l'ajout de messages par les personnes connectées. Pour cela, on va modifier le gabarit `index.html` ainsi que la route racine `\`, puis créer une route `add_post`.
+Il reste maintenant l'essentiel : permettre la lecture et l'ajout de messages par les personnes connectées. Pour cela, on va modifier le gabarit `index.html` ainsi que la route racine `/`, puis créer une route `add_post`.
 
 D'abord la modification du bloc `contenu` du gabarit `index.html`, pour qu'il affiche les derniers messages, ainsi qu'un champ de formulaire si un·e utilisateur·trice est connecté·e :
 
@@ -474,7 +474,7 @@ def add_post() :
         text = request.form['message']
         conn = sqlite3.connect('chat.db')
         cursor = conn.cursor()
-        cursor.execute("INSERT INTO Message(id_auteur, message) VALUES (?, ?)", (session['user_id'], text))
+        cursor.execute("INSERT INTO Message(id_auteur, message) VALUES ((SELECT id FROM Utilisateur WHERE pseudo = ?), ?)", (session['pseudo'], text))
         conn.commit()        
         conn.close()
     return redirect(url_for('index'))
@@ -482,7 +482,7 @@ def add_post() :
 On notera l'utilisation de `redirect`, qui n'a pas encore été évoquée. Par l'utilisation de `return redirect(url_for('index'))`, on force l'application à recharger complètement la route correspondant à la fonction `index`.
 
 !!! warning "Un défaut"
-    Un des défauts de cette manière de faire est qu'une personne connectée doit rafraichir «à la main» sa page si elle veut voir les derniers messages apparaitre. Une solution possible est d'utiliser Javascript et en particulier le format JSON pour automatiser le rafraichissement d'une partie de la page. Une vidéo intéressante, mais en anglais, est disponible [ici](https://www.youtube.com/watch?v=ATEGpAb8GWI){:target="_blank"}
+    Un des défauts de cette manière de faire est qu'une personne connectée doit rafraichir « à la main » sa page si elle veut voir les derniers messages apparaitre. Une solution possible est d'utiliser Javascript et en particulier le format JSON pour automatiser le rafraichissement d'une partie de la page. Une vidéo intéressante, mais en anglais, est disponible [ici](https://www.youtube.com/watch?v=ATEGpAb8GWI){:target="_blank"}
 
 ### Ajouter du CSS
 
@@ -502,15 +502,15 @@ Puis dans le gabarit `base.html`, on insère la ligne suivante dans les méta-do
 ``` 
 Toutes les pages de notre projet héritant du template `base.html`, le CSS sera appliqué sur chaque page.
 
-!!! info "Fichier statiques"
+!!! info "Fichiers statiques"
 
-    Pour les utilisations d'images, ou de tout autre fichier pouvant être utilisé par plusieurs pages de votre projet, il est nécessaire d'utiliser la syntaxe `url_for` pour écrire l'URL du fichier, afin qu'elle soit compatible quel que soit la machine utilisée. En travaillant ainsi, vous garantissez que même lors d'un déploiement réel, les url resteront correctes.
+    Pour les utilisations d'images, ou de tout autre fichier pouvant être utilisé par plusieurs pages de votre projet, il est nécessaire d'utiliser la syntaxe `url_for` pour écrire l'URL du fichier, afin qu'elle soit compatible quelle que soit la machine utilisée. En travaillant ainsi, vous garantissez que même lors d'un déploiement réel, les url resteront correctes.
 
 ### Partie Facultative : page de modération
 
 Pour l'instant, avoir des droits d'administration ne sert à rien. Nous allons modifier ce point en créant une page `moderation.html` qui permettra de supprimer un ou des messages.
 
-On modifie d'abord le template `base.html` afin de faire apparaitre dans le «header» une page spécifique si l'utilisateur·trice connecté·e possède les droits d'administration Le code suivant est à placer après la ligne de déconnexion :
+On modifie d'abord le template `base.html` afin de faire apparaitre dans le « header » une page spécifique si l'utilisateur·trice connecté·e possède les droits d'administration. Le code suivant est à placer après la ligne de déconnexion :
 
 ``` HTML
 {{"{"}}% if session['autorisation'] == 0 %{{"}"}}
@@ -518,10 +518,10 @@ On modifie d'abord le template `base.html` afin de faire apparaitre dans le «he
 {{"{"}}% endif %{{"}"}}
 ```
 
-On crée ensuite une route `moderation` qui va contenir avoir plusieurs particularités :
+On crée ensuite une route `moderation` qui va avoir plusieurs particularités :
 
 * elle ne doit être accessible que par des personnes ayant les droits d'administration.
-* elle doit afficher tous les messages par ordre chronologique inverse, sous la forme d'une liste de case à cocher dans un formulaire de type `POST`, chaque élément à cocher devant avoir pour valeur l'`id` (la clé primaire) du message dans la base de donnée (pour permettre la suppression).
+* elle doit afficher tous les messages par ordre chronologique inverse, sous la forme d'une liste de cases à cocher dans un formulaire de type `POST`, chaque élément à cocher devant avoir pour valeur l'`id` (la clé primaire) du message dans la base de données (pour permettre la suppression).
 * le formulaire doit renvoyer *vers la page `moderation` elle-même*, afin de permettre à la personne administratrice de poursuivre les suppressions.
 
 ``` python 
@@ -590,7 +590,7 @@ Vous devez construire une application Flask utilisant une base de données, sur 
 * des pages de modification de données ;
 * éventuellement un système d'inscription pour des utilisateurs (mais ce n'est pas obligé).
 
-La grille de notation est flous, car les projets sont en général très différents les uns des autres, mais gardez en tête les points suivants :
+La grille de notation est floue, car les projets sont en général très différents les uns des autres, mais gardez en tête les points suivants :
 
 * les différents fichiers doivent être bien organisés et leurs noms faciles à comprendre ;
 * le code Python doit être a minima commenté ;

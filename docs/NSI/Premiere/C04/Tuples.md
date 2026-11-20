@@ -15,10 +15,10 @@
 
 Nous étudierons deux types de séquences particulières en Python : les tuples et les tableaux (listes).
 
-## Premier types de séquences : les tuples
+## Premier type de séquences : les tuples
 
 !!! abstract "Tuples"
-	En Python, un {==**tuple**==} est une séquence, qui est définie **entre parenthèses**, et dont les éléments sont séparés par des **virgules**, et dont les **indices commencent à $0$**. Les éléments peuvent être de même nature ( `int`, `float`, `str`, `bool` et même `tuple`), ou bien de natures variées.
+	En Python, un {==**tuple**==} est une séquence, qui est définie **entre parenthèses**, et dont les éléments sont séparés par des **virgules**, et dont les **indices commencent à $0$**. Les éléments peuvent être de même nature (`int`, `float`, `str`, `bool` et même `tuple`), ou bien de natures variées.
 	
 	Un tuple possède une **longueur**, qui est le nombre d'éléments le composant. Elle est obtenue grâce à la fonction *built-in* `len()`.
  
@@ -57,10 +57,10 @@ Le dernier indice est donc $2$, mais la **longueur** de `mon_autre_tuple` est bi
 
 !!! question "Exercice 1"
 
-	=== "Enoncé"
+	=== "Énoncé"
 
 		1. Sachant que `un_tuple_bizarre = (2, 3.1, "toto", True)`, quelle est la valeur renvoyée par `un_tuple_bizarre[1]` ?
-		2. A quelle valeur est associée le nom `a` après exécution du code suivant ?
+		2. À quelle valeur est associé le nom `a` après exécution du code suivant ?
 			```` python
 			mon_tuple = (2, 7, 5, 8, 6, 9, 4, 3, 1, 12)
 			a = mon_tuple[6]	  
@@ -85,7 +85,7 @@ Le dernier indice est donc $2$, mais la **longueur** de `mon_autre_tuple` est bi
 		
 		1. c'est 3.1
 		2. `a` est associé à la valeur 4.
-		3. Pour obtenir la valeur 1, il faut saisir `a[8]`
+		3. Pour obtenir la valeur 1, il faut saisir `mon_tuple[8]`
 		4. On obtient 12, c'est-à-dire le dernier élément du tuple.
 		5. On obtient l'erreur `IndexError: tuple index out of range`, ce qui signifie qu'on recherche quelque chose en dehors du tuple, ce qui est une erreur `IndexError`.
 		6. On essaye de donner la valeur 42 à l'élément d'indice 5 du tuple, ce qui est impossible :
@@ -94,7 +94,7 @@ Le dernier indice est donc $2$, mais la **longueur** de `mon_autre_tuple` est bi
 		 
 !!! question "Exercice 2"
 	
-	=== "Enoncé"
+	=== "Énoncé"
 		1. Essayez et commentez le code suivant :
 			```` python
 			mon_tuple = ("le", "bonjour", "monde")
@@ -117,13 +117,13 @@ Le dernier indice est donc $2$, mais la **longueur** de `mon_autre_tuple` est bi
 	
 		1. On obtient : `Bonjour le monde !`
 		2. On obtient : `5 + 8 = 13`
-		3. La variable `personnage` contient la chaîne de caractères `"Luke Skywalker"`, la variable `acteur`contient `"Mark Hamill"`, etc.
+		3. La variable `personnage` contient la chaîne de caractères `"Luke Skywalker"`, la variable `acteur` contient `"Mark Hamill"`, etc.
 			
-!!! tips "Tuple unpacking"
+!!! tip "Tuple unpacking"
 	La méthode utilisée dans l'exercice précédent s'appelle le {==**tuple unpacking**==}, soit &laquo; désempaquetage &raquo; de tuple. Elle est très souvent utilisée pour décomposer des tuples renvoyés comme valeur de retour d'une fonction.
 	
 !!! question "Exercice 3"
-	=== "Enoncé" 
+	=== "Énoncé" 
 		Essayez et commentez le code suivant :
 		```` python
 		def euclide(a, b) :
@@ -135,7 +135,7 @@ Le dernier indice est donc $2$, mais la **longueur** de `mon_autre_tuple` est bi
 		````
 	=== "Solution"
 	
-		Quotient est un élément de type `int`, chacune des variables `dividende`, `diviseur`, etc... contient la valeur qui lui est associée. le tuple a été décompacté (**unpack**).
+		Quotient est un élément de type `int`, chacune des variables `dividende`, `diviseur`, etc... contient la valeur qui lui est associée. Le tuple a été décompacté (**unpack**).
 
 ## Parcourir une séquence
 
@@ -145,30 +145,30 @@ Le dernier indice est donc $2$, mais la **longueur** de `mon_autre_tuple` est bi
 	* par les indices ;
 	* par les éléments.
 	
-	En python ces deux types de parcours sont effectués par l'intermédiaire d'une boucle `for`.
+	En Python ces deux types de parcours sont effectués par l'intermédiaire d'une boucle `for`.
  
-!!! tips "Parcours par les indices"
+!!! tip "Parcours par les indices"
 	```` python
 	mon_tuple = (1, 3, 5, 7)
 	for i in range(0,len(mon_tuple)) :
 		print(mon_tuple[i])
 	````
 	
-	* Pour rappel, la fonction `range(a,b)` itère sur les entiers naturels de $a$ inclus à $b$ exclu. Ici, la parcours se fait donc pour $i$ allant de $0$ à `len(mon\tuple)`, soit $4$.
+	* Pour rappel, la fonction `range(a,b)` itère sur les entiers naturels de $a$ inclus à $b$ exclu. Ici, le parcours se fait donc pour $i$ allant de $0$ à `len(mon_tuple)-1`, soit $3$ (la borne `len(mon_tuple)`, qui vaut $4$, étant exclue).
 	* La valeur de départ de la fonction `range` étant $0$, on aurait pu l'omettre.
 
-!!! tips "Parcours par les éléments"
-	Le parcours par indice est possible en Python, et parfois nécessaire. Mais il existe  une possibilité de parcours de la séquence plus directe :
+!!! tip "Parcours par les éléments"
+	Le parcours par indice est possible en Python, et parfois nécessaire. Mais il existe une possibilité de parcours de la séquence plus directe :
 	```` python
 	mon_tuple = (1, 3, 5, 7)
 	for element in mon_tuple :
 		print(element)
 	````
-	A chaque tour de boucle, le nom `element` va être associé à une valeur du tuple.
+	À chaque tour de boucle, le nom `element` va être associé à une valeur du tuple.
 
 	* le nom `element` n'est qu'un choix de ma part, j'aurais tout aussi bien pu écrire `toto`.
 	* Ce type de boucle existe aussi dans d'autres langages, et porte souvent le nom de boucle `foreach`.
-	* Un inconvénient est que vous n'avez que l'élément, et que par conséquent il vous manque son indice. Heureusement, une fonction Python (`enumerate`), peut permettre de combiner les deux types de boucles :
+	* Un inconvénient est que vous n'avez que l'élément, et que par conséquent il vous manque son indice. Heureusement, une fonction Python (`enumerate`) peut permettre de combiner les deux types de boucles :
 		```` python
 		mon_tuple = (1, 3, 5, 7)
 		for indice, element in enumerate(mon_tuple) :
@@ -177,7 +177,7 @@ Le dernier indice est donc $2$, mais la **longueur** de `mon_autre_tuple` est bi
 
 !!! question "Exercice 4"
 
-	=== "Enoncé"
+	=== "Énoncé"
 		1. Essayez et commentez le code suivant :
 			```` python
 			mon_tuple = (12, 15, 34, 23, 11, 15, 36)
@@ -200,7 +200,7 @@ Le dernier indice est donc $2$, mais la **longueur** de `mon_autre_tuple` est bi
 					print(mon_tuple[i])
 			````
 		4. Que faut-il écrire pour obtenir les termes impairs du tuple ?
-		5. Que faut-il écrire pour obtenir les termes de rang impairs du tuple ?
+		5. Que faut-il écrire pour obtenir les termes de rang impair du tuple ?
 	
 	=== "Solutions"
 	
@@ -234,20 +234,20 @@ Le dernier indice est donc $2$, mais la **longueur** de `mon_autre_tuple` est bi
 
 !!! question "Algorithmes de parcours"
 	
-	=== "Enoncé"
+	=== "Énoncé"
 		Pour chacune des questions ci-dessous, je vous demande :
 			
-		* de vous mettre par 2;
+		* de vous mettre par 2 ;
 		* de chercher d'abord à la main, sur papier ;
-		* de décrire l'algorithme demandé en langage naturel;
+		* de décrire l'algorithme demandé en langage naturel ;
 		* enfin d'en proposer une version Python.
 
 
-		Pour chacune des questions suivants, on suppose que les **tuples donnés sont des tuples de nombres, entiers ou flottants, et que ces tuples sont non vides**.
+		Pour chacune des questions suivantes, on suppose que les **tuples donnés sont des tuples de nombres, entiers ou flottants, et que ces tuples sont non vides**.
 
 
 		1. Trouver un algorithme puis écrire une fonction Python `maximum(t)` qui prend un tuple en entrée et renvoie le plus grand nombre de ce tuple, *sans utiliser la fonction built-in `max`*.
-		2.Trouver un algorithme puis écrire une fonction Python `minimum(t)` qui prend un tuple en entrée et renvoie le plus petit nombre de ce tuple, *sans utiliser la fonction built-in `min`*.
+		2. Trouver un algorithme puis écrire une fonction Python `minimum(t)` qui prend un tuple en entrée et renvoie le plus petit nombre de ce tuple, *sans utiliser la fonction built-in `min`*.
 		3. Trouver un algorithme puis écrire une fonction Python `somme(t)` qui prend un tuple en entrée et renvoie la somme des valeurs de ce tuple, *sans utiliser la fonction built-in `sum`*.
 		4. Trouver un algorithme puis écrire une fonction Python `moyenne(t)` qui prend un tuple en entrée et renvoie la moyenne des valeurs de ce tuple, *sans utiliser la fonction built-in `sum`*.
 		5. Trouver un algorithme puis écrire une fonction Python `palindrome(t)` qui prend un tuple en entrée et renvoie `True` si le tuple est un palindrome, et `False` sinon.
@@ -255,8 +255,8 @@ Le dernier indice est donc $2$, mais la **longueur** de `mon_autre_tuple` est bi
 			!!! info "Palindrome"
 				Un palindrome est une séquence qui peut se lire dans les deux sens sans changer ses valeurs :
 				
-				* $(6, 4, 3, 4, 6)$ est un palindrome;
-				* $(2, 4, 4, 2)$ est un palindrome;
+				* $(6, 4, 3, 4, 6)$ est un palindrome ;
+				* $(2, 4, 4, 2)$ est un palindrome ;
 				* $(12)$ est un palindrome ;
 				* $(3, 4, 5, 3)$ n'est pas un palindrome.
 	
@@ -271,7 +271,7 @@ Le dernier indice est donc $2$, mais la **longueur** de `mon_autre_tuple` est bi
 				for e in t :
 					if e>maxi :
 						maxi = e
-				return e
+				return maxi
 			````
 		2. Code :
 			```` python
@@ -280,7 +280,7 @@ Le dernier indice est donc $2$, mais la **longueur** de `mon_autre_tuple` est bi
 				for e in t :
 					if e<mini :
 						mini = e
-				return e
+				return mini
 			````
 		3. Code :
 			```` python
@@ -305,6 +305,6 @@ Le dernier indice est donc $2$, mais la **longueur** de `mon_autre_tuple` est bi
 			````
 
 !!! quote "Une citation"
-	&laquo; Les tentatives de création de machines pensantes nous seront d’une grande aide pour 	découvrir comment nous pensons nous-mêmes. &raquo;
+	&laquo; Les tentatives de création de machines pensantes nous seront d’une grande aide pour découvrir comment nous pensons nous-mêmes. &raquo;
 
-	De Alan Turing, Conférence à la BBC - 15 Mai 1951
+	De Alan Turing, Conférence à la BBC - 15 mai 1951

@@ -19,8 +19,6 @@
 		````
 	* un objet de type `list` est {==**mutable**==}, ce qui signifie qu'on peut changer sa valeur *après sa création*[^mut], ce qui n'est pas le cas d'un `tuple` :
 
-	[^mut]: [Voir ici](https://bouquinpython.readthedocs.io/fr/latest/mutabilite.html){target="_blank"}
-
 		=== "Code"
 			```` python
 			>>> mon_tab = [45, 24, -35, -12]
@@ -39,12 +37,12 @@
 			
 	Les types `list` et `tuple` partagent sinon les mêmes propriétés : indices, accès aux éléments, longueur avec `len()`, parcours séquentiel avec `for`...
 	
-	En particulier les algorithmes vus précédemment sont aussi valable pour un tableau.
+	En particulier les algorithmes vus précédemment sont aussi valables pour un tableau.
 
 
-!!! question "Algorithme de recherche séquentiel"
+!!! question "Algorithme de recherche séquentielle"
 
-	=== "Enoncé"
+	=== "Énoncé"
 		On veut construire une fonction `chercheElement(elem, monTab)` qui renvoie :
 
 		* l'indice de *la première occurrence* de `elem` si `elem` est présent dans le tableau `monTab` ;
@@ -58,7 +56,7 @@
 
 	=== "Solution"
 		
-		A venir !
+		À venir !
 
 ??? info "Méthode *built-in* `index` en Python"
 	La fonction précédente est déjà implémentée en Python, avec une différence : elle renvoie une erreur si l'élément cherché n'est pas dans le tableau.
@@ -135,7 +133,7 @@
 		[39, 40, 41]
 		````
 		
-	7. **Concaténer des tableaux:**
+	7. **Concaténer des tableaux :**
 	
 		```` python
 		>>> [1, 2, 3] + [7, 8, 9]
@@ -144,7 +142,7 @@
 		
 !!! question "Exercice"
 
-	=== "Enoncé"
+	=== "Énoncé"
 	
 		En utilisant les méthodes présentées ci-dessus :
 		
@@ -155,15 +153,15 @@
 			[0, 1, 4, 9]
 			````
 			
-		2. Écrire une fonction `imagesf(deb,fin)` qui renvoie le tableau  des images des nombres entiers compris entre `deb` et `fin` par la fonction $f :x \mapsto 3x^2-2x+1$.
+		2. Écrire une fonction `imagesf(deb,fin)` qui renvoie le tableau des images des nombres entiers compris entre `deb` et `fin` par la fonction $f :x \mapsto 3x^2-2x+1$.
 			
 			```` python
-			>>> imagef(-2,3)
+			>>> imagesf(-2,3)
 			[17, 6, 1, 2, 9, 22]
 			````
 			
-		3. Écrire une fonction `genereListe(n)` qui renvoie un tableau de $n$ nombres aléatoires compris entre $1$ et $n^2$. ( On pourra importer une fois le module `random` et utiliser la fonction`random.randint(a,b)` qui renvoie un nombre aléatoire entre $a$ et $b$ inclus).
-		4. Ecrire une fonction `insere(monTab, val, i)` qui renvoie une liste dans laquelle est inseré l'élément `val` à l'indice `i` au sein des éléments de `monTab`, en supposant que `i<len(monTab)`.
+		3. Écrire une fonction `genereListe(n)` qui renvoie un tableau de $n$ nombres aléatoires compris entre $1$ et $n^2$. (On pourra importer une fois le module `random` et utiliser la fonction `random.randint(a,b)` qui renvoie un nombre aléatoire entre $a$ et $b$ inclus).
+		4. Écrire une fonction `insere(monTab, val, i)` qui renvoie une liste dans laquelle est inséré l'élément `val` à l'indice `i` au sein des éléments de `monTab`, en supposant que `i<len(monTab)`.
 		
 			```` python
 			>>> insere([1, 2, 3, 4],5,2)
@@ -179,7 +177,7 @@
 			0
 			````
 			
-		6. Écrire une fonction `compterIndices(monTab,val)` permettant de renvoyer un tableau des indices des  occurrences de `val` dans `monTab`.
+		6. Écrire une fonction `compterIndices(monTab,val)` permettant de renvoyer un tableau des indices des occurrences de `val` dans `monTab`.
 			
 			```` python
 			>>> compterIndices([4, 6, 8, 6, 7, 6, 9], 6)
@@ -192,14 +190,14 @@
 		
 			```` python
 			>>> separer([45, 21, 56 ,12, 1, 8, 30, 22, 6, 33], 30)
-			[21, 12, 1, 8, 30, 22, 6], [45, 56, 33]
+			([21, 12, 1, 8, 30, 22, 6], [45, 56, 33])
 			````
 			
 		8. Écrire une fonction `plusProche(monTab,val)` permettant de rechercher la plus proche valeur d'un nombre dans une liste :
 			
 			```` python 
 			>>> plusProche([45, 21, 56 ,12, 1, 8, 30, 22, 6, 33], 20)
-			21.
+			21
 			````
 
 	=== "Solution"
@@ -208,7 +206,7 @@
 			```` python
 			def carre(n) :
 				t = []
-				for i in range(n+1) :
+				for i in range(n) :
 					t.append(i**2)
 				return t
 			````
@@ -228,9 +226,9 @@ Jusqu'à présent nous avons défini nos listes {==**par extension**==}, c'est-�
 !!! info "Compréhensions de listes"
 	Une des spécificités de Python est la capacité à construire des listes (et des tuples) par compréhension. Cette capacité est partagée avec d'autres langages, comme `Haskell`.
 
-!!! question "premières compréhensions"
+!!! question "Premières compréhensions"
 
-	=== "Enoncé"
+	=== "Énoncé"
 		1. Quel est le tableau associé à `monTab` ?
 		
 			```` python
@@ -263,9 +261,11 @@ Jusqu'à présent nous avons défini nos listes {==**par extension**==}, c'est-�
 
 !!! question "Réduire le code"
 
-	=== "Enoncé"
-		Comme vous avez pu le constater, les compréhensions sont rapides à écrire. Et certaines fonctions de l'exercice n°2 peuvent être considérablement réduites : les fonctions `carre`, `imagef` et `genereListe`. 
+	=== "Énoncé"
+		Comme vous avez pu le constater, les compréhensions sont rapides à écrire. Et certaines fonctions de l'exercice n°2 peuvent être considérablement réduites : les fonctions `carre`, `imagesf` et `genereListe`. 
 		Utilisez les compréhensions pour réduire leur taille.
 
 	=== "Solution"
-		A venir !
+		À venir !
+
+[^mut]: [Voir ici](https://bouquinpython.readthedocs.io/fr/latest/mutabilite.html){target="_blank"}

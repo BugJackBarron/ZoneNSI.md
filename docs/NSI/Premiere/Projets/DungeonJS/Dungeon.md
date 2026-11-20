@@ -2,7 +2,7 @@
 
 ## Principe du projet 
 
-Le principe est de réaliser un jeu d'aventure textuel, basé sur le principe des « Livres dont vous êtes le héro » : dans **une unique page html**, on progressera à travers une aventure où le/la joueur×euse devra effectuer divers choix qui influenceront la suite de l'aventure. 
+Le principe est de réaliser un jeu d'aventure textuel, basé sur le principe des « Livres dont vous êtes le héros » : dans **une unique page html**, on progressera à travers une aventure où le/la joueur×euse devra effectuer divers choix qui influenceront la suite de l'aventure. 
 
 La page devra contenir une zone dans laquelle le texte évoluera en fonction de choix effectués par le/la joueur×euse. Les actions seront représentées sous la forme de boutons. Par ailleurs, selon les actions, certaines caractéristiques chiffrées du personnage principal de l'histoire (Points de vie, niveau, etc.) varieront, et ces caractéristiques seront affichées à l'écran.
 
@@ -53,11 +53,11 @@ Les fichiers d'exemples sont visibles sur Capytale par le code [331d-2710811](ht
 ## Grille de notation
 
 
-| intitulé | barême | Détails |
+| intitulé | barème | Détails |
 | :---: | :---: | :--- |
 | Jeu fonctionnel | 5 pts | L'histoire peut être suivie et se termine (en bien ou en mal) |
 | Code HTML | 3 pts | Code HTML correct ne renvoyant pas d'erreurs sur [W3C Validator](https://validator.w3.org/#validate_by_upload){: target="_blank"}|
-| Code CSS | 2 pts | Code correct ne renvoyant pas d'erreurs sur [W3C CSS Validator](https://jigsaw.w3.org/css-validator/#validate_by_upload){: target = "_blank"} |
+| Code CSS | 2 pts | Code correct ne renvoyant pas d'erreurs sur [W3C CSS Validator](https://jigsaw.w3.org/css-validator/#validate_by_upload){: target="_blank"} |
 | Code Javascript | 5 pts | Le code doit être lisible et commenté. |
 | Passage d'étapes | 2 pts | Passage d'étapes sans erreurs (bonne utilisation de boutons) |
 | Caractéristiques évolutives | 3 pts | Des caractéristiques (variables numériques) évoluent en fonction des actions et influencent l'histoire |

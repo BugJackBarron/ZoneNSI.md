@@ -22,7 +22,7 @@
 
 	`SQL` renvoie alors *une table temporaire* contenant les données demandées.
 	
-!!!example "Exemple 1 : Projection"
+!!! example "Exemple 1 : Projection"
 	Pour récupérer les colonnes `titre` et `isbn` de la table `livre` :
 	```` SQL
 	SELECT 
@@ -30,7 +30,7 @@
 	FROM
 		livre;
 	````
-	Pour récupérer l'intégralité des colonnes, on peut utiliser l'opérateur {==**joker**==}`*` :
+	Pour récupérer l'intégralité des colonnes, on peut utiliser l'opérateur {==**joker**==} `*` :
 	```` SQL
 	SELECT 
 		*
@@ -38,7 +38,7 @@
 		auteur;
 	````
 	
-!!! tips "Renommer les colonnes"
+!!! tip "Renommer les colonnes"
 	Il est possible dans une opération de projection de renommer les colonnes obtenues, grâce à l'opérateur `AS` :
 	```` SQL
 	SELECT 
@@ -90,7 +90,7 @@
 			editeur='Dargaud';
 		````
 		
-!!! tips "Requête sur les chaines de caractères"
+!!! tip "Requête sur les chaines de caractères"
 	Si on veut chercher tous les livres dont le titre contient la chaine `Astérix`, il faudra utiliser une clause comme la suivante :
 	
 	```` SQL
@@ -103,7 +103,7 @@
 	````
 	
 	La chaine de caractères `'%Astérix%'` s'appelle un {==**motif**==}. L'opération `s LIKE m` renverra `True` si la chaine de caractères `s` correspond au motif `m`.
-	Le caractère `%` est un {==**joker**==} qui peut-être substitué par **n'importe quelle chaine**. Il existe aussi l'opérateur `_` (underscore) qui lui représente **n'importe quel caractère**. Ainsi, pour chercher tous les auteurs dont le nom commence par F, se termine par R et fait 6 caractères de long :	
+	Le caractère `%` est un {==**joker**==} qui peut être substitué par **n'importe quelle chaine**. Il existe aussi l'opérateur `_` (underscore) qui lui représente **n'importe quel caractère**. Ainsi, pour chercher tous les auteurs dont le nom commence par F, se termine par R et fait 6 caractères de long :	
 	
 	````SQL
 		SELECT
@@ -127,7 +127,7 @@
 	
 ## Fonctions d'agrégations
 
-Il existe un certain nombre de fonctions permettant d'effectuer des opérations sur des colonnes. Ces fonctions s'appellent {==**fonctions d'agrégations**==}, et renvoie un résultat sous la forme d'une table d'une ligne et d'une colonne. Voici les plus utiles :
+Il existe un certain nombre de fonctions permettant d'effectuer des opérations sur des colonnes. Ces fonctions s'appellent {==**fonctions d'agrégations**==}, et renvoient un résultat sous la forme d'une table d'une ligne et d'une colonne. Voici les plus utiles :
 
 ### Fonction `COUNT`
 
@@ -151,7 +151,7 @@ Il existe un certain nombre de fonctions permettant d'effectuer des opérations 
 		FROM
 			auteur;
 		````
-	* Compter le nombre de titres contenant le chaîne `Astérix`
+	* Compter le nombre de titres contenant la chaîne `Astérix` :
 		```` SQL
 		SELECT 
 			count(titre)
@@ -180,8 +180,8 @@ Il existe un certain nombre de fonctions permettant d'effectuer des opérations 
 	WHERE isbn = '978-2864972662';
 	````
 	
-!!! tips "Alias de colonne"
-	Avec la fonction `COUNT`, les titres des colonnes renvoyés ne sont pas forcément parlant. Il est possible de les changer en leur fournissant un **alias** par l'intermédiaire de `AS` :
+!!! tip "Alias de colonne"
+	Avec la fonction `COUNT`, les titres des colonnes renvoyés ne sont pas forcément parlants. Il est possible de les changer en leur fournissant un **alias** par l'intermédiaire de `AS` :
 
 	```` SQL
 	SELECT 
@@ -195,7 +195,7 @@ Il existe un certain nombre de fonctions permettant d'effectuer des opérations 
 
 Les fonctions suivantes ne peuvent s'appliquer que sur des colonnes dont le type est numérique :
 
-* `SUM` : effectue la {==**somme**==} de toutes les valeurs de la colonne sélectionnée correspondant aux conditions données
+* `SUM` : effectue la {==**somme**==} de toutes les valeurs de la colonne sélectionnée correspondant aux conditions données ;
 * `AVG` (*average*) :  effectue la {==**moyenne**==} de toutes les valeurs de la colonne sélectionnée correspondant aux conditions données.
 
 ```` SQL
@@ -205,7 +205,7 @@ SELECT AVG(annee) as moyenne FROM livre ;
 
 ### Fonctions `MIN` et `MAX`
 
-Ces deux fonctions s'appliquent sur n'importe quel type, l'ordre sur les chaines de caractères étant l'ordre lexicographique. :
+Ces deux fonctions s'appliquent sur n'importe quel type, l'ordre sur les chaines de caractères étant l'ordre lexicographique :
 
 ```` SQL
 SELECT MIN(nom) FROM auteur ;
@@ -216,8 +216,8 @@ SELECT MAX(annee) FROM livre;
 
 ## Tri et suppression des doublons
 
-### Tri des colonnes 
-Les résultats d'une requête SQL sont en général fournis dans l'ordre dans lequel ils sont trouvés. Il est cependant possible d'**ordonner** les colonnes grâce à la clause `ORDER BY` et les mots clés `ASC`(*ascending*) et `DESC`(*descending*):
+### Tri des lignes 
+Les résultats d'une requête SQL sont en général fournis dans l'ordre dans lequel ils sont trouvés. Il est cependant possible d'**ordonner** les lignes grâce à la clause `ORDER BY` et les mots clés `ASC` (*ascending*) et `DESC` (*descending*) :
 
 * par ordre croissant :
 
@@ -239,7 +239,7 @@ Les résultats d'une requête SQL sont en général fournis dans l'ordre dans le
 		auteur
 	ORDER BY nom DESC;
 	````
-### Elimination des doublons
+### Élimination des doublons
 
 Effectuons la requête suivante :
 
@@ -258,7 +258,7 @@ On récupère alors en résultat la table suivante : ![sans doublons](sansDoublo
 
 !!! warning "Attention"
 
-	Attention toutefois ! Une requête telle que la suivante n'élimineras pas les doublons de prénom :
+	Attention toutefois ! Une requête telle que la suivante n'éliminera pas les doublons de prénom :
 	
 	```` SQL
 	SELECT DISTINCT prenom, nom FROM auteur WHERE prenom LIKE 'M%';
@@ -268,7 +268,7 @@ On récupère alors en résultat la table suivante : ![sans doublons](sansDoublo
 ## Application
 
 !!! question "Exercice"
-	Effectuer la première partie ainsi que les requêtes **sans jointures** du notebook [jeux olympiques](https://capytale2.ac-paris.fr/web/c/062e-4748066){target="_blank"}(Code `062e-4748066`) (merci M. Leleu).
+	Effectuer la première partie ainsi que les requêtes **sans jointures** du notebook [jeux olympiques](https://capytale2.ac-paris.fr/web/c/062e-4748066){target="_blank"} (Code `062e-4748066`) (merci M. Leleu).
 
 
 

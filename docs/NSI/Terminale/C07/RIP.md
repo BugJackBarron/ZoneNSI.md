@@ -20,16 +20,16 @@ Chaque routeur reçoit en permanence (toutes les 30 secondes environ) de ses voi
 
 ### Débranche tout !
 
-Chacun d'entre vous se verra remettre un numéro de routeur, ainsi que la connaissance de ses voisins proches. Nous allons simuler l'exécution de l'algorithme de Bellman-Ford, en construisant petit-à-petit vos tables de routages. Le fichier LibreOffice utilisé est téléchargeable [ici](Activite_debranchee.odt){: target="_blank"}.
+Chacun d'entre vous se verra remettre un numéro de routeur, ainsi que la connaissance de ses voisins proches. Nous allons simuler l'exécution de l'algorithme de Bellman-Ford, en construisant petit à petit vos tables de routage. Le fichier LibreOffice utilisé est téléchargeable [ici](Activite_debranchee.odt){: target="_blank"}.
 
 
 ### Un exemple d'application
 
 Considérons le réseau suivant, pour lequel on admettra la norme suivante :
 
-* Le poste client et le poste serveur se voient attribués respectivement la première adresse de la plage de leur réseau (soit respectivement `192.168.0.1` et `172.16.180.1`).
+* Le poste client et le poste serveur se voient attribuer respectivement la première adresse de la plage de leur réseau (soit respectivement `192.168.0.1` et `172.16.180.1`).
 * Les routeurs d'accès `R1` et `R6` ont sur leurs interfaces réseaux les dernières adresses IP de la plage de leurs réseaux (soit respectivement `192.168.0.254` et `172.16.180.254`).
-* Entre deux interfaces internes, le routeur **de plus bas indice** possède la première adresse et le routeur de dernier indice la seconde adresse : par exemple entre `R2` et `R5`, les interfaces sont connectées par le réseau `10.1.4.0/30`, donc l'interface de `R2` est `10.1.4.1` et celle de `R5` est `10.1.4.2` (car l'indice 2 de `R2`est plus petit que l'indice 5 de `R5`).
+* Entre deux interfaces internes, le routeur **de plus bas indice** possède la première adresse et le routeur de dernier indice la seconde adresse : par exemple entre `R2` et `R5`, les interfaces sont connectées par le réseau `10.1.4.0/30`, donc l'interface de `R2` est `10.1.4.1` et celle de `R5` est `10.1.4.2` (car l'indice 2 de `R2` est plus petit que l'indice 5 de `R5`).
 * Tous les routeurs suivent le protocole RIP.
 
 ![RoutageManuel6R.png](RoutageManuel6R.png){: style="width:100%; margin:auto;display:block;background-color: #d2dce0;"}
@@ -37,7 +37,7 @@ Considérons le réseau suivant, pour lequel on admettra la norme suivante :
 
 #### Initialisation 
 
-Au démarrage, les routeurs ne connaissent que leur voisin immédiat. Les tables de routages pour les routeurs `R1`, `R2` et `R3` sont donc :
+Au démarrage, les routeurs ne connaissent que leur voisin immédiat. Les tables de routage pour les routeurs `R1`, `R2` et `R3` sont donc :
 
 ![RIP1.png](RIP1.png){: style="width:50%; margin:auto;display:block;background-color: #d2dce0;"}
 
@@ -50,7 +50,7 @@ Au démarrage, les routeurs ne connaissent que leur voisin immédiat. Les tables
 	* Il découvre une route vers un réseau **connu**, **plus longue** que celle qu'il possède dans sa table : il ignore cette route.
 	* Il reçoit une route vers un réseau **connu** en provenance d'un routeur **déjà existant dans sa table** : il met à jour sa table car la topologie du réseau a été modifiée.
 	
-	Quand il mets à jour les distances reçues, il {==**ajoute 1**==} à celles-ci, pour prendre en compte le *hop* (saut) supplémentaire effectué pour l'atteindre.
+	Quand il met à jour les distances reçues, il {==**ajoute 1**==} à celles-ci, pour prendre en compte le *hop* (saut) supplémentaire effectué pour l'atteindre.
 	
 #### Étape 1
 
@@ -58,7 +58,7 @@ Au démarrage, les routeurs ne connaissent que leur voisin immédiat. Les tables
 
 	![RIP2.png](RIP2.png){: style="width:50%; margin:auto;display:block;background-color: #d2dce0;"}
 	
-* R3 reçoit les routes de R2, et celles de R5. On peut constater qu'il est possible d'atteindre de deux manières différentes les routeurs R2 et R5, car R3 ne réalise pas que les interfaces `10.1.2.1` et `10.1.4.1` sont toutes deux des interfaces de R2. De même il sait rejoindre de deux manières ayant la même métrique le réseau `10.1.4.0/30`, donc il garde la première arrivée (ici on suppose d'il a reçu les informations de R2 avant celles de R5)
+* R3 reçoit les routes de R2, et celles de R5. On peut constater qu'il est possible d'atteindre de deux manières différentes les routeurs R2 et R5, car R3 ne réalise pas que les interfaces `10.1.2.1` et `10.1.4.1` sont toutes deux des interfaces de R2. De même il sait rejoindre de deux manières ayant la même métrique le réseau `10.1.4.0/30`, donc il garde la première arrivée (ici on suppose qu'il a reçu les informations de R2 avant celles de R5).
 
 	![RIP3.png](RIP3.png){: style="width:50%; margin:auto;display:block;background-color: #d2dce0;"}
 
@@ -74,7 +74,7 @@ Au démarrage, les routeurs ne connaissent que leur voisin immédiat. Les tables
 
 	![RIP5.png](RIP5.png){: style="width:50%; margin:auto;display:block;background-color: #d2dce0;"}
 	
-* R2 reçoit les nouvelles routes de R3 et de R5 :
+* R3 reçoit les nouvelles routes de R2 et de R5 :
 
 	![RIP6.png](RIP6.png){: style="width:50%; margin:auto;display:block;background-color: #d2dce0;"}
 	
@@ -91,8 +91,8 @@ Cette dernière table de R2 sera transmise à l'étape suivante à R1, et une li
 
 Un des inconvénients du protocole RIP est qu'il génère un trafic important entre voisins, chacun envoyant sa table de routage à tous ses voisins à intervalles réguliers. 	
 
-En conséquences, le protocole RIP est configuré pour se limiter à un {==**nombre maximum de 15 sauts**==}, ce qui le réserve à des réseaux de petites taille.
+En conséquence, le protocole RIP est configuré pour se limiter à un {==**nombre maximum de 15 sauts**==}, ce qui le réserve à des réseaux de petite taille.
 
-L'avantage de cette limite est qu'elle permet d'éviter les {==**éventuelles boucles de routage**==} (comme R2 => R3 => R5 => R2), en utilisant le TTL qui ne doit pas dépasser 15, afin qu'un paquet qui tourne en rond soit détruit.
+L'avantage de cette limite est qu'elle permet d'éviter les {==**éventuelles boucles de routage**==} (comme R2 => R3 => R5 => R2), car la métrique d'une route (le nombre de sauts) ne peut pas dépasser 15 : une route qui « tourne en rond » voit sa distance augmenter à chaque échange jusqu'à atteindre 16, valeur considérée comme infinie, et elle est alors abandonnée.
 
 De même, si un routeur ne reçoit pas d'informations d'un de ses voisins directs au bout d'un ordre de temps de trois minutes, il considère que ce routeur est hors service et lui affecte une distance de 16, qui est alors considérée dans ce protocole comme une distance infinie. En conséquence, tous ses voisins recalculeront leurs vecteurs en évitant le lien qui est tombé.

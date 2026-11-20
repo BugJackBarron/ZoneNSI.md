@@ -2,7 +2,7 @@
 
 ## Présentation du jeu 
 
-**Les tours de Hanoï** sont un jeu de réflexion imaginé par le mathématicien français [Édouard Lucas](https://fr.wikipedia.org/wiki/Édouard_Lucas){:target = "_blank"}.
+**Les tours de Hanoï** sont un jeu de réflexion imaginé par le mathématicien français [Édouard Lucas](https://fr.wikipedia.org/wiki/Édouard_Lucas){:target="_blank"}.
 
 Il consiste à déplacer des disques de différents diamètres d'une « tour de départ » à une « tour d'arrivée » en passant par une « tour intermédiaire », et ce en un minimum de coups, en respectant les deux règles suivantes :
 
@@ -11,7 +11,7 @@ Il consiste à déplacer des disques de différents diamètres d'une « tour de 
 
 ![Tour_Hanoi_1.png](Tour_Hanoi_1.png){: style="width:50%; margin:auto;display:block;background-color: #d2dce0;"}
 
-Voici un site vous permettant de tester le jeu : [Tour de Hanoi](http://championmath.free.fr/tourhanoi.htm){: target="_blank"}
+Voici un site vous permettant de tester le jeu : [Tour de Hanoï](http://championmath.free.fr/tourhanoi.htm){: target="_blank"}
 
 ## Algorithme de résolution non-récursif
 
@@ -49,49 +49,49 @@ Le nombre minimal de déplacements pour `n` disques est $2^n - 1$.
 
 !!! example "Exemple avec 3 disques"
 
-    === "Etape 0"
+    === "Étape 0"
 
         ![Etape_0.png](Etape_0.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
 
         Les trois disques sont sur la tour de départ.
 
-    === "Etape 1"
+    === "Étape 1"
 
         ![Etape_1.png](Etape_1.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
 
         On déplace le petit disque sur la tour d'arrivée (`D->A`).
 
-    === "Etape 2"
+    === "Étape 2"
 
         ![Etape_2.png](Etape_2.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
 
         On déplace le disque moyen sur la tour intermédiaire.
 
-    === "Etape 3"
+    === "Étape 3"
 
         ![Etape_3.png](Etape_3.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
 
         On déplace le petit disque sur la tour intermédiaire (`A->I`).
 
-    === "Etape 4"
+    === "Étape 4"
 
         ![Etape_4.png](Etape_4.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
 
         On déplace le grand disque sur la tour d'arrivée.
 
-    === "Etape 5"
+    === "Étape 5"
 
         ![Etape_5.png](Etape_5.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
 
         On déplace le petit disque sur la tour de départ (`I->D`).
 
-    === "Etape 6"
+    === "Étape 6"
 
         ![Etape_6.png](Etape_6.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
 
         On déplace le disque moyen sur la tour d'arrivée.
 
-    === "Etape 7"
+    === "Étape 7"
 
         ![Etape_7.png](Etape_7.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
 
@@ -170,8 +170,8 @@ L'interface de la classe `HanoiGame` est la suivante :
 
     ``` 
     D : 
-    I :  1  <-   2  
-    A : 3
+    I :  0  <-   1  
+    A : 2
     ```
     Cet affichage correspond à la situation suivante :
 
@@ -190,18 +190,18 @@ L'interface de la classe `HanoiGame` est la suivante :
     ...
     Etape 4
     D :
-    I :  1  <-   2  
-    A : 3
+    I :  0  <-   1  
+    A : 2
 
     Etape 5
-    D : 1
-    I : 2
-    A : 3
+    D : 0
+    I : 1
+    A : 2
 
     Etape 6
-    D : 1
+    D : 0
     I :
-    A :  2  <-   3
+    A :  1  <-   2
     ...
     ```
     Si l'argument `verbose` est `False`, la méthode n'affiche rien.
@@ -213,7 +213,7 @@ L'interface de la classe `HanoiGame` est la suivante :
 
 Pour déplacer une tour de `n` disques de la tour `D` à la tour `A`, il faut :
 
-=== "Etape 1"
+=== "Étape 1"
 
     ![Recur_0.png](Recur_0.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
 
@@ -221,13 +221,13 @@ Pour déplacer une tour de `n` disques de la tour `D` à la tour `A`, il faut :
      Déplacer `n-1` disques de la tour `D` à la tour `I` ;
 
 
-=== "Etape 2"
+=== "Étape 2"
 
     ![Recur_1.png](Recur_1.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
 
     Déplacer le dernier disque de la tour `D` à la tour `A` ;
 
-=== "Etape 3"
+=== "Étape 3"
 
     ![Recur_2.png](Recur_2.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;"}
 

@@ -7,12 +7,12 @@ Le programme de Terminale NSI se trouve [ici](https://cache.media.eduscol.educat
 La note du baccalauréat en NSI est composée de deux parties :
 
 * Une épreuve pratique, notée sur 20, et comptant pour 25% de la note finale.
-* Une épreuve écrite, elle aussi notée sur 20, et comptant pour 75% de la note finale
+* Une épreuve écrite, elle aussi notée sur 20, et comptant pour 75% de la note finale.
 
 
 ### Épreuve pratique
 
-Pour l'instant, **aucune date officielle n'est tombée** concernant l'épreuve pratique de NSI pour la session de Bac 2027. Nous pouvons cependant supposer qu'elle aura lieu en en juin, **avant les épreuves écrites**.
+Pour l'instant, **aucune date officielle n'est tombée** concernant l'épreuve pratique de NSI pour la session de Bac 2027. Nous pouvons cependant supposer qu'elle aura lieu en juin, **avant les épreuves écrites**.
 
 Il s'agit d'une épreuve dont la durée est de 1h, et consistant en un travail devant machine (sans connexion Internet !), sur un thème donné, pour travailler les 4 compétences *PACO* :
 
@@ -21,7 +21,7 @@ Il s'agit d'une épreuve dont la durée est de 1h, et consistant en un travail d
 * Compréhension
 * Oral
 
-Une base de donnée des sujets d'Épreuve Pratique NSI 2026 est disponible [ici](https://sujets.examens-concours.gouv.fr/delos/public/bgt/nsi){:target="_blank"}. Les sujets de l'épreuve 2027 devraient être connus à partir des mois de Mars/Avril.
+Une base de données des sujets d'Épreuve Pratique NSI 2026 est disponible [ici](https://sujets.examens-concours.gouv.fr/delos/public/bgt/nsi){:target="_blank"}. Les sujets de l'épreuve 2027 devraient être connus à partir des mois de mars/avril.
 
 ### Épreuve écrite
 
@@ -51,7 +51,7 @@ L'épreuve en elle-même est composée de deux parties :
 * 10 minutes de présentation de la part du candidat, sans intervention ou interruption du jury ;
 * 10 minutes de dialogue avec le jury sur la question traitée.
 
-Une grille indicative de la notation au Grand Oral est diponible [ici](http://svt.ac-amiens.fr/IMG/pdf/grille_evaluation.pdf){target="_blank"}
+Une grille indicative de la notation au Grand Oral est disponible [ici](http://svt.ac-amiens.fr/IMG/pdf/grille_evaluation.pdf){target="_blank"}.
 
 {==**Il est nécessaire de travailler bien en amont du mois de juin sur cette épreuve**==}, vous devrez, dans l'ordre :
 

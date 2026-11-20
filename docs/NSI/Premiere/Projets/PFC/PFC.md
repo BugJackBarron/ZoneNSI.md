@@ -1,19 +1,19 @@
-# Projet Pierre-Feuille-Ciseau
+# Projet Pierre-Feuille-Ciseaux
 
-!!! warning "principe du projet"
+!!! warning "Principe du projet"
 
     * **LA NOTE MAXIMALE DE CE PROJET EST DE 13 SANS LA PARTIE FACULTATIVE !** 
-	* Vous travaillerez par binomes sur ce projet (ou exceptionnellement par trinome).
+	* Vous travaillerez par binômes sur ce projet (ou exceptionnellement par trinômes).
 	* Vous rendrez le code complet + votre dossier personnel pour le 09 novembre 2022 au plus tard.
 	* Vous aurez un temps en classe pour réaliser le projet, mais ce temps  ne sera pas suffisant ! Vous devrez vous coordonner pour arriver à vos fins !
 
 ## Description du projet
 
-L'objectifv est d'implémenter un jeude &laquo; Pierre - Feuille- Ciseaux &raquo; entre un joueur/une joueuse humaine et l'ordinateur.
+L'objectif est d'implémenter un jeu de &laquo; Pierre - Feuille - Ciseaux &raquo; entre un joueur/une joueuse humaine et l'ordinateur.
 
 Le joueur/la joueuse choisit parmi les trois possibilités, puis l'ordinateur choisit au hasard une des trois possibilités. 
 
-Le gagnant gagne 1 point, si il y a égalité aucun ne marque.
+Le gagnant gagne 1 point, s'il y a égalité aucun ne marque.
 
 Le jeu se termine dès qu'un des participant·e·s atteint 5 points.
 
@@ -29,7 +29,7 @@ Il faudra créer :
 * une fonction `une_manche` qui gère une manche de jeu ;
 * une fonction `main_game` qui gère une partie complète.
 
-!!! tips "Partie facultative"
+!!! tip "Partie facultative"
 
     Il est possible de complexifier le jeu avec 5 possibilités, comme dans le jeu de `Pierre - Feuille - Ciseaux - Lezard - Spock`, présenté [ici par Sheldon Cooper](https://www.youtube.com/watch?v=x5Q6-wMx-K8){: target="_blank"}.
 
@@ -37,7 +37,7 @@ Il faudra créer :
 
 ## Grille de notation
 
-| intitulé | barême | Détails |
+| intitulé | barème | Détails |
 | :---: | :---: | :--- |
 | fonction `choix_joueur`| 2 pts | Les assertions sont explicites |
 | fonction `choix_ordinateur`| 2 pts | Les assertions sont explicites |
@@ -47,5 +47,5 @@ Il faudra créer :
 | Code clair et commenté | 2 pts | |
 | Cohérence des choix de noms de variables | 2 pts | |
 | Esthétique du jeu | 1 pt | | 
-| RCPLS  | 2pts | Jeu selon les règlmes [TBBT](https://fr.wikipedia.org/wiki/The_Big_Bang_Theory){: target="_blank"}
+| RCPLS  | 2 pts | Jeu selon les règles [TBBT](https://fr.wikipedia.org/wiki/The_Big_Bang_Theory){: target="_blank"}
 

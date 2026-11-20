@@ -1,4 +1,4 @@
-    
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -38,27 +38,7 @@
 
     
     
-        
       
-    
-        <!-- favicons -->
-        <!--
-        <link rel="shortcut icon" href="../assets/images/favicon.ico" type="image/x-icon">
-        <link rel="icon" href="../assets/images/favicon_32x32.png" sizes="32x32">
-        <link rel="icon" href="../assets/images/favicon_96x96.png" sizes="96x96">
-        <link rel="icon" href="../assets/images/favicon_144x144.png" sizes="144x144">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/styles/atom-one-light.min.css">
-        -->
-        <!-- Load CDNs : Pyodide (Python in WASM), Ace (Editor) and JQuery (Terminal) -->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/highlight.min.js"></script>    
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ace.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.js"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.asm.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/js-md5"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/js/jquery.terminal.min.js"></script>
-        <link href="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/css/jquery.terminal.min.css" rel="stylesheet">
     
     
       
@@ -72,8 +52,6 @@
     
       <link rel="stylesheet" href="../../../../extra.css">
     
-      <link rel="stylesheet" href="../../../../xtra/stylesheets/pyoditeur.css">
-    
       <link rel="stylesheet" href="../../../../assets/mkdocs_puml/puml.css">
     
       <link rel="stylesheet" href="../../../../assets/mkdocs_puml/interaction.css">
@@ -83,11 +61,6 @@
       
 
     
-    
-    
-    
-    
-    <input id="ace_palette" autocomplete="off" class="md-toggle" data-ace-dark-mode="tomorrow_night_bright" data-ace-light-mode="crimson_editor" type="checkbox"></input>
     
     
   </head>
@@ -5047,6 +5020,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Miscellanees/Rust/concept_generaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Concepts généraux de Rust
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5082,7 +5078,6 @@
             <div class="md-content" data-md-component="content">
               <article class="md-content__inner md-typeset">
                 
-    
                   
 
 
@@ -5094,33 +5089,33 @@
 <p>L'algorithme dit des <mark class="critic"><strong><span class="arithmatex">\(k\)</span> plus proches voisins</strong></mark> (<em><span class="arithmatex">\(k\)</span> nearest neighbours</em>), abrégé en algorithme <code>KNN</code>, est un algorithme utilisé en intelligence artificielle, plus particulièrement en apprentissage supervisé. C'est un algorithme utilisé entre autres pour <em>classifier</em> des données connaissant des exemples déjà classés.</p>
 <p>Le principe est le suivant :</p>
 <ul>
-<li>un jeu des données d'apprentissage est fourni, c'est-à-dire un ensemble de couples <code>(Données, Classe)</code> ;</li>
-<li>Pour déterminer la <em>classe</em> d'une nouvelle d'un nouvel objet à partir de ses données, on va utiliser une formule de distance, et calculer la distance entre l'objet à classer et tous les objets du jeu de données. Une fois ces calculs effectués, on classera l'objet comme ayant la <strong>classe majoritaire</strong> parmi ses <span class="arithmatex">\(k\)</span> plus proches voisins, où <span class="arithmatex">\(k\)</span> est un entier déterminé à l'avance.</li>
+<li>un jeu de données d'apprentissage est fourni, c'est-à-dire un ensemble de couples <code>(Données, Classe)</code> ;</li>
+<li>Pour déterminer la <em>classe</em> d'un nouvel objet à partir de ses données, on va utiliser une formule de distance, et calculer la distance entre l'objet à classer et tous les objets du jeu de données. Une fois ces calculs effectués, on classera l'objet comme ayant la <strong>classe majoritaire</strong> parmi ses <span class="arithmatex">\(k\)</span> plus proches voisins, où <span class="arithmatex">\(k\)</span> est un entier déterminé à l'avance.</li>
 </ul>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Classement d'un personnage de MMORPG</p>
 <p>On dispose dans un jeu de deux classes de personnages : Magicien et Guerrier.
-les personnages sont représentés par deux caractéristiques : la force et l'intelligence. On représente dans un repère les personnages de la manière suivante :</p>
+Les personnages sont représentés par deux caractéristiques : la force et l'intelligence. On représente dans un repère les personnages de la manière suivante :</p>
 <ul>
 <li>un Magicien par un carré bleu ;</li>
 <li>un Guerrier par un rond rouge.</li>
 </ul>
 <p>On souhaiterait attribuer automatiquement une classe à un nouveau personnage dont la force est de 25 et l'intelligence de 26, représenté par une étoile verte sur le schéma ci-dessous, en utilisant la distance euclidienne classique :</p>
 <p><img alt="KNN.png" src="../KNN.png" style="width:50%; margin:auto;display:block;background-color: #d2dce0;"></p>
-<p>Dans l'exemple ci-dessus, on constate que La valeur de <span class="arithmatex">\(k\)</span> influence grandement la classe obtenue :</p>
+<p>Dans l'exemple ci-dessus, on constate que la valeur de <span class="arithmatex">\(k\)</span> influence grandement la classe obtenue :</p>
 <ul>
-<li>Avec <span class="arithmatex">\(k=3\)</span>, c'est-à-dire les trois plus proche voisins, on obtiens deux carrés et un rond, donc la classe obtenue est <strong>Magicien</strong>.</li>
+<li>Avec <span class="arithmatex">\(k=3\)</span>, c'est-à-dire les trois plus proches voisins, on obtient deux carrés et un rond, donc la classe obtenue est <strong>Magicien</strong>.</li>
 <li>Avec <span class="arithmatex">\(k=5\)</span>, on obtient 2 carrés et trois ronds, donc la classe obtenue est Guerrier.</li>
 </ul>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Importance des paramètres</p>
-<p>En tant qu'algorithme d'apprentissage supervisé, l'algorithme des KNN peut -être particulièrement efficace, mais il faut prendre conscience de l'impact de certains paramètres :</p>
+<p>En tant qu'algorithme d'apprentissage supervisé, l'algorithme des KNN peut être particulièrement efficace, mais il faut prendre conscience de l'impact de certains paramètres :</p>
 <ul>
 <li>la taille et la pertinence du <mark class="critic"><strong>dataset</strong></mark> (jeu de données) est un facteur primordial ;</li>
 <li>la formule de la distance utilisée importe aussi beaucoup. C'est elle qui au final détermine les voisins les plus proches, et il faut parfois pondérer certains éléments pour obtenir une distance significative ;</li>
-<li>la valeur de <span class="arithmatex">\(k\)</span> doit être choisie avec soin : trop petite, elle ne permet pas une prise en compte de variations, mal choisie elle peut amener à des indécisions (avec <span class="arithmatex">\(k=4\)</span> dans l'exemple précédent, il était impossible de décider), trop grande et le choix est alors seulement liée à la taille du dataset.</li>
+<li>la valeur de <span class="arithmatex">\(k\)</span> doit être choisie avec soin : trop petite, elle ne permet pas une prise en compte de variations, mal choisie elle peut amener à des indécisions (avec <span class="arithmatex">\(k=4\)</span> dans l'exemple précédent, il était impossible de décider), trop grande et le choix est alors seulement lié à la taille du dataset.</li>
 </ul>
 <p>Il est donc souvent nécessaire d'ajuster ces différents paramètres pour obtenir une classification qui soit efficace.</p>
 </div>
@@ -5132,9 +5127,9 @@ les personnages sont représentés par deux caractéristiques : la force et l'in
 <li>le prénom ;</li>
 <li>l'âge ;</li>
 <li>le sexe biologique ;</li>
-<li>la pression artérielle systolique (maximale), mesurée en « millimètre de mercure »</li>
-<li>le taux global de cholestérol, en mg/dL</li>
-<li>le statut par rapport au Tabac</li>
+<li>la pression artérielle systolique (maximale), mesurée en « millimètre de mercure » ;</li>
+<li>le taux global de cholestérol, en mg/dL ;</li>
+<li>le statut par rapport au tabac.</li>
 </ul>
 <p>L'objectif est de classer les patient×e×s en deux catégories : les patient×e×s à profil « sain », et celles/ceux à profil « à risque ».</p>
 <p>On dispose des informations suivantes, qui constitueront les données d'apprentissage :</p>
@@ -5167,7 +5162,7 @@ les personnages sont représentés par deux caractéristiques : la force et l'in
 <td style="text-align: center;">145</td>
 <td style="text-align: center;">240</td>
 <td style="text-align: center;">Non</td>
-<td style="text-align: left;">A risque</td>
+<td style="text-align: left;">À risque</td>
 </tr>
 <tr>
 <td style="text-align: left;">Robert</td>
@@ -5247,7 +5242,7 @@ les personnages sont représentés par deux caractéristiques : la force et l'in
 <div class="admonition question">
 <p class="admonition-title">Modélisation des patients</p>
 <ol>
-<li>Créer une classe <code>Patient</code> permettant de modéliser les éléments présents dans le tableau ci-dessus, et utilisant 7 attributs : <code>prenom</code>, <code>sexe</code>, <code>age</code>, <code>pression</code>, <code>cholesterol</code>, <code>fumeur</code>, <code>diagnostic</code>, tous fournis dans cette ordre à la méthode constructeur, sachant que par défaut <code>diagnostic</code> doit être passé à <code>None</code>.</li>
+<li>Créer une classe <code>Patient</code> permettant de modéliser les éléments présents dans le tableau ci-dessus, et utilisant 7 attributs : <code>prenom</code>, <code>sexe</code>, <code>age</code>, <code>pression</code>, <code>cholesterol</code>, <code>fumeur</code>, <code>diagnostic</code>, tous fournis dans cet ordre à la méthode constructeur, sachant que par défaut <code>diagnostic</code> doit être passé à <code>None</code>.</li>
 <li>Ajouter une méthode <code>__repr__</code> à la classe <code>Patient</code> permettant d'afficher les attributs d'une instance.</li>
 </ol>
 </div>
@@ -5266,7 +5261,7 @@ les personnages sont représentés par deux caractéristiques : la force et l'in
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="p">]</span>
 </code></pre></div>
 <div class="admonition question">
-<p class="admonition-title">Premier diagnostique</p>
+<p class="admonition-title">Premier diagnostic</p>
 <ol>
 <li>Créer une classe <code>DiagnostiqueurKNN</code> telle que :<ul>
 <li>sa méthode constructeur prend deux paramètres : une liste <code>patients_connus</code> d'objets de classe <code>Patient</code>, et une valeur entière <code>k</code>, valant par défaut 3.</li>
@@ -5274,17 +5269,17 @@ les personnages sont représentés par deux caractéristiques : la force et l'in
 </ul>
 </li>
 <li>
-<p>Ajouter une méthode <code>distance</code> prenant deux paramètres <code>patient_1</code>et <code>patient_2</code>, qui renvoie une valeur entière égale à </p>
+<p>Ajouter une méthode <code>distance</code> prenant deux paramètres <code>patient_1</code> et <code>patient_2</code>, qui renvoie une valeur entière égale à </p>
 <div class="arithmatex">\[
 d = (P_1-P_2)^2 + (C_1 - C_2)^2
 \]</div>
 <p>où <span class="arithmatex">\(P_i\)</span> est la pression artérielle du patient <span class="arithmatex">\(i\)</span>, et <span class="arithmatex">\(C_i\)</span> est le taux de cholestérol du patient <span class="arithmatex">\(i\)</span>.</p>
 </li>
 <li>
-<p>Ajouter une méthode <code>classer_patient</code>, qui prend en paramètre un <code>patient</code> de classe <code>Patient</code> et renvoie la chaine de caractère correspondant au classement du patient après avoir utilisé l'algorithme KNN avec l'ensemble des patients connus. Dans le cas d'une indétermination, on devra lever une erreur de type <code>ValueError</code> précisant que la valeur de <code>k</code>doit être modifiée.</p>
+<p>Ajouter une méthode <code>classer_patient</code>, qui prend en paramètre un <code>patient</code> de classe <code>Patient</code> et renvoie la chaine de caractères correspondant au classement du patient après avoir utilisé l'algorithme KNN avec l'ensemble des patients connus. Dans le cas d'une indétermination, on devra lever une erreur de type <code>ValueError</code> précisant que la valeur de <code>k</code> doit être modifiée.</p>
 </li>
 <li>
-<p>Tester ensuite le classement des patients avec les exemples ci-dessous, enj changeant la valeur de <code>k</code> :</p>
+<p>Tester ensuite le classement des patients avec les exemples ci-dessous, en changeant la valeur de <code>k</code> :</p>
 <table>
 <thead>
 <tr>
@@ -5343,7 +5338,7 @@ d_2=w_P⋅(\dfrac{P_1−P_2}{max(P1,P2)})^2+w_C⋅(\dfrac{C_1−C_2}{max(C_1, C2
 \]</div>
 <p>où <span class="arithmatex">\(P_i\)</span> et <span class="arithmatex">\(C_i\)</span> sont définis à l'identique de la 1ère formule, et :</p>
 <ul>
-<li><span class="arithmatex">\(A_i\)</span> est l'age du patient <span class="arithmatex">\(i\)</span> ;</li>
+<li><span class="arithmatex">\(A_i\)</span> est l'âge du patient <span class="arithmatex">\(i\)</span> ;</li>
 <li><span class="arithmatex">\(S_i\)</span> est <span class="arithmatex">\(1\)</span> si le sexe biologique est « homme », 0 si le sexe biologique est « femme ».</li>
 </ul>
 <p>Des valeurs possibles pour les coefficients seront les suivantes :</p>
@@ -5353,11 +5348,11 @@ d_2=w_P⋅(\dfrac{P_1−P_2}{max(P1,P2)})^2+w_C⋅(\dfrac{C_1−C_2}{max(C_1, C2
 <li><span class="arithmatex">\(w_A​=0.5\)</span> pour l'âge (l'âge est pris en compte mais avec une réduction pour les jeunes),</li>
 <li><span class="arithmatex">\(w_S​=0.3\)</span> pour le sexe (les femmes sont favorisées car la distance entre femmes est réduite).</li>
 </ul>
-<p>Créer une méthode <code>distance_2</code> permettant d'utiliser cette formule, et qui prend en paramètre les coefficients <code>wP</code>, <code>wC</code>, <code>wA</code>, <code>wS</code>, ayant pour valeur par défaut celles données ci-dessus. Tester ensuite avec les même données que l'exercice précédent, en variant aussi la valeur de <span class="arithmatex">\(k\)</span>.</p>
+<p>Créer une méthode <code>distance_2</code> permettant d'utiliser cette formule, et qui prend en paramètre les coefficients <code>wP</code>, <code>wC</code>, <code>wA</code>, <code>wS</code>, ayant pour valeur par défaut celles données ci-dessus. Tester ensuite avec les mêmes données que l'exercice précédent, en variant aussi la valeur de <span class="arithmatex">\(k\)</span>.</p>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Prise en compte du facteur fumeur</p>
-<p>Le fait pour une femme de fumer enlève les avantages en terme de risque d'AVC. On va donc encore modifier notre méthode <code>distance</code> pour prendre en compte le « facteur fumeur ». On utilisera alors la fonction suivante :</p>
+<p>Le fait pour une femme de fumer enlève les avantages en termes de risque d'AVC. On va donc encore modifier notre méthode <code>distance</code> pour prendre en compte le « facteur fumeur ». On utilisera alors la fonction suivante :</p>
 <div class="arithmatex">\[
 d_3 = w_P⋅(\dfrac{P_1−P_2}{max(P1,P2)})^2+w_C⋅(\dfrac{C_1−C_2}{max(C_1, C2)})^2+w_A⋅(\dfrac{A_1−A_2}{max⁡(A1,A2)})^2 + w_S \cdot (S_1 - S_2)^2 \cdot \text{facteur_fumeur}(S_1, F_1)
 \]</div>
@@ -5385,8 +5380,6 @@ d_3 = w_P⋅(\dfrac{P_1−P_2}{max(P1,P2)})^2+w_C⋅(\dfrac{C_1−C_2}{max(C_1, 
 
 
                 
-    <script src="../../../../js/ide.js"></script> 
-    
               </article>
             </div>
           
@@ -5457,8 +5450,6 @@ d_3 = w_P⋅(\dfrac{P_1−P_2}{max(P1,P2)})^2+w_C⋅(\dfrac{C_1−C_2}{max(C_1, 
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
         <script src="https://cdn.jsdelivr.net/gh/rod2ik/cdn@main/mkdocs/javascripts/mkdocs-graphviz.js"></script>
-      
-        <script src="../../../../xtra/javascripts/interpreter.js"></script>
       
         <script src="https://logic.modulo-info.ch/simulator/lib/bundle.js"></script>
       

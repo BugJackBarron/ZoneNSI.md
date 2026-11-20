@@ -164,7 +164,7 @@ Lorsqu'on veut insérer un élément à une autre position on peut, toujours en 
 		```
 !!! question "Exercice 1 : n-ième élément"
 
-	=== "Enoncé" 
+	=== "Énoncé" 
 		
 		Créer une fonction `n_ieme_element(chaine, n)` qui renvoie la valeur du $n$-ième élément de la liste chainée passée en argument.
 		
@@ -229,7 +229,7 @@ Lorsqu'on veut insérer un élément à une autre position on peut, toujours en 
 				return Chainon(c1.valeur,concatener(c1.suivant, c2))
 		```
 		
-		La complexité dépend fortement de la longueur de la liste `c1`. par contre elle ne dépend pas de celle de `c2`.
+		La complexité dépend fortement de la longueur de la liste `c1`. Par contre elle ne dépend pas de celle de `c2`.
 		Dans cette version, les chaines `c1` et `c2` ne sont pas modifiées ! `concatener` renvoie 
 		une nouvelle liste chainée qui a copié les valeurs de `c1` avant de les lier à celles de `c2`.
 		
@@ -253,12 +253,12 @@ Lorsqu'on veut insérer un élément à une autre position on peut, toujours en 
 		![LC2](ListeChaineeConcatener2.png){: style="width : 60%;background-color: #d2dce0;"}
 		</p>
 		
-		{==**ET C'EST UNE TRES MAUVAISE IDÉE**==}
+		{==**ET C'EST UNE TRÈS MAUVAISE IDÉE**==}
 		
 		Imaginons qu'on exécute deux fois la concaténation `concatenerI(c1, c2)`, puis qu'on demande un affichage de `c1`.
 		
 		La première concaténation va donner le schéma ci-dessus, la chaine `c1` ayant pour dernier chainon le dernier chainon de `c2`.
-		A l'exécution de la deuxième concaténation, il n'y aura pas de création de nouvelle chaine, mais simplement la modification du dernier
+		À l'exécution de la deuxième concaténation, il n'y aura pas de création de nouvelle chaine, mais simplement la modification du dernier
 		chainon de l'actuel `c1` vers le premier élément de `c2`, soit... une boucle menant du dernier élément de `c2` vers le premier de `c2` :
 		
 		<p align="center">
@@ -333,7 +333,7 @@ Lorsqu'on veut insérer un élément à une autre position on peut, toujours en 
 	
 		``` python
 		def inserer(v, n, chaine) :
-			""" Insere un chainon de valeur v en position n dans 
+			""" Insère un chainon de valeur v en position n dans 
 			la liste chainée chaine.
 			"""
 			if n<0 :
@@ -429,13 +429,13 @@ Nous voici avec une structure correcte, permettant de travailler sur des listes 
 		
 		Par exemple :
 		
-		* `occurrences(12, chaine)` devra renvoyer 3 si la chaine est `12 -> 35 -> 12 ->42 -> 12 ->35 -> None`;
-		* `occurrences(27,chaine)` devra renvoyer 0 si la chaine est `12 -> 35 -> 12 ->42 -> 12 ->35 -> None`;
+		* `occurrences(12, chaine)` devra renvoyer 3 si la chaine est `12 -> 35 -> 12 ->42 -> 12 ->35 -> None` ;
+		* `occurrences(27,chaine)` devra renvoyer 0 si la chaine est `12 -> 35 -> 12 ->42 -> 12 ->35 -> None` ;
 		* `occurrences(42,chaine)` devra renvoyer 1 si la chaine est `12 -> 35 -> 12 ->42 -> 12 ->35 -> None`.
 		
 	=== "Solution"
 	
-		A venir !
+		À venir !
 
 
 !!! question "Exercice 7 : Trouver la première occurrence"
@@ -446,36 +446,36 @@ Nous voici avec une structure correcte, permettant de travailler sur des listes 
 		
 		Par exemple :
 		
-		* `premiere_occurrence(12, chaine)` devra renvoyer 0 si la chaine est `12 -> 35 -> 12 ->42 -> 12 ->35 -> None`;
-		* `premiere_occurrence(27,chaine)` devra renvoyer -1 si la chaine est `12 -> 35 -> 12 ->42 -> 12 ->35 -> None`;
+		* `premiere_occurrence(12, chaine)` devra renvoyer 0 si la chaine est `12 -> 35 -> 12 ->42 -> 12 ->35 -> None` ;
+		* `premiere_occurrence(27,chaine)` devra renvoyer -1 si la chaine est `12 -> 35 -> 12 ->42 -> 12 ->35 -> None` ;
 		* `premiere_occurrence(42,chaine)` devra renvoyer 3 si la chaine est `12 -> 35 -> 12 ->42 -> 12 ->35 -> None`.
 		
 	=== "Solution"
 	
-		A venir !
+		À venir !
 		
 !!! question "Exercice 8 : chaines identiques"
 
-	=== "Enoncé" 
+	=== "Énoncé" 
 		
 		Créer une fonction `identique(c1, c2)` qui renvoie `True` si les deux chaines contiennent les mêmes valeurs dans le même ordre, et `False` sinon.
 				
 		
 	=== "Solution"
 	
-		A venir !
+		À venir !
 
 ## Encapsulation
 
 On va désormais **encapsuler** l'implémentation précédente dans une autre classe, nommée `ListeC` dont l'interface est la suivante :
 
-1. la construction d'un objet `ListeC` vide correspond à un objet `None`;
+1. la construction d'un objet `ListeC` vide correspond à un objet `None` ;
 2. une méthode `is_empty` doit renvoyer un booléen correspondant au statut vide ou non vide de la liste ;
 3. une méthode `push` permet d'ajouter une valeur en tête de la liste ;
 4. la méthode `__str__` doit renvoyer une chaine correcte (telle que celle de la classe `Chainon`) ;
 5. l'appel à la fonction `len` doit renvoyer la longueur de la liste ;
 6. on doit pouvoir atteindre le i-ème élément d'un objet `lc` par l'intermédiaire de `lc[i]` ;
-7. l'opérateur `+` utilisé entre deux objets de type `ListeC` doit renvoyer un nouvel objet crée par concaténation.
+7. l'opérateur `+` utilisé entre deux objets de type `ListeC` doit renvoyer un nouvel objet créé par concaténation.
 
 
 Ainsi, un utilisateur du module n'aura pas à se préoccuper des différences d'implémentations présentées dans la partie précédente :
@@ -692,4 +692,4 @@ False
 		* `insert(v,i)` qui insère dans la liste la valeur `v` à la position `i`.
 	
 	=== "Solution"
-		A venir !
+		À venir !

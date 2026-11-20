@@ -6,7 +6,7 @@
 2. Ouvrir le fichier téléchargé avec un tableur (LibreOffice.calc ou Excel)
 
 !!! info "Fichier csv"
-    Le fichier téléchargé est un fichier d'extension `.csv` (*Comma Separated Values*), c'est-à-dire un fichier texte où les données sont organisées sous forme de tableau et sont séparées par des virgules ou des points.
+    Le fichier téléchargé est un fichier d'extension `.csv` (*Comma Separated Values*), c'est-à-dire un fichier texte où les données sont organisées sous forme de tableau et sont séparées par des virgules ou des points-virgules.
 
 3. On appelle **descripteurs** les entêtes des colonnes. Donner les intitulés des descripteurs des colonnes A, B, C, G et H.
 4. Dans le menu `Données`, cliquer sur `Auto-Filtre` (dans LibreOffice) ou `Filtrer` (dans Excel). Observez ce qu'il se passe. Quelles sont les modifications apportées au fichier ?

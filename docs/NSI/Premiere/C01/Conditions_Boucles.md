@@ -4,15 +4,15 @@
 
 Imaginons un jeu de **Devine nombre** (un grand classique des débuts en informatique). Dans ce jeu, l'ordinateur détermine au hasard un nombre entier entre 1 et 100, et l'utilisateur·trice doit deviner ce nombre, en proposant plusieurs solutions, et à chaque étape l'ordinateur doit donner des indications du type `"le nombre à trouver est plus petit"`, etc.
 
-Pour représenter ce jeu, nous pouvons établir un diagramme `UML` (*Unified Modeling Language *) tel que celui ci-dessous :
+Pour représenter ce jeu, nous pouvons établir un diagramme `UML` (*Unified Modeling Language*) tel que celui ci-dessous :
 
 ```puml
 @startuml
 start
 :Affecter un nombre aléatoire entre 1 et 100 à la variable `a_trouver`;
 :Définir la variable `trouve` à Faux;
-while (`trouve` est il Vrai ?)  is (Non)
-    :Demande à utilisateur un nombre entier et le stocker dans la variable `nb` ;
+while (`trouve` est-il Vrai ?)  is (Non)
+    :Demander à l'utilisateur un nombre entier et le stocker dans la variable `nb` ;
     if (`nb` est égal à `a_trouver`) then (oui)
         :Affecter Vrai à `trouve`;        
     else (non)
@@ -42,17 +42,17 @@ Ces deux types de structures sont au fondement de toute la programmation, et son
 Pour déterminer un branchement conditionnel, on doit souvent comparer deux variables. Pour cela on utilise les comparateurs suivants :
 
 * `==` : comparateur d'égalité ;
-* `!=` : comparateur de différence;
+* `!=` : comparateur de différence ;
 * `<`, `<=`, `>`, `>=` : comparateurs d'ordre ;
 
 
-!!! warning "Evaluation des opérateurs de comparaisons et d'inclusion"
+!!! warning "Évaluation des opérateurs de comparaisons et d'inclusion"
     Les expressions contenant ces opérateurs sont évaluées par l'interpréteur Python comme des valeurs de type **booléen** ( donc `True` ou `False`). 
 
 
 !!! example "Exemples"
 
-    * Egalité :
+    * Égalité :
 
         ``` python
         >>> 5 == 2+3
@@ -102,9 +102,9 @@ Pour déterminer un branchement conditionnel, on doit souvent comparer deux vari
 
 ### Opérateurs d'appartenance
 
-Pour certains branchements conditionnels, on aura besoin d'opérateurs d'appartenances :
+Pour certains branchements conditionnels, on aura besoin d'opérateurs d'appartenance :
 
-* `in` : teste si un objet appartient à une séquence (liste, tuple, chaine de caractère, ...) ;
+* `in` : teste si un objet appartient à une séquence (liste, tuple, chaine de caractères, ...) ;
 * `not in` : teste si un objet n'appartient pas à une séquence.
 
 De même que pour les opérateurs de comparaisons, les expressions utilisant des opérateurs d'appartenance sont évaluées en tant que booléens.
@@ -130,7 +130,7 @@ De même que pour les opérateurs de comparaisons, les expressions utilisant des
 
 Il est souvent nécessaire de vérifier que plusieurs conditions soient vérifiées en même temps, ou bien qu'au moins une condition parmi plusieurs soit vérifiée. On utilisera aussi souvent la négation d'une condition.
 
-Pour combiner ainsi plusieurs conditions ensembles, on va utiliser la {==**logique booléenne**==} et les opérateurs `NON`, `ET` et `OU`:
+Pour combiner ainsi plusieurs conditions ensemble, on va utiliser la {==**logique booléenne**==} et les opérateurs `NON`, `ET` et `OU` :
 
 * `NON` opérateur qui renvoie ``Vrai`` si la condition passée est `Faux`, et réciproquement. En python on utilise l'opérateur `not` :
 
@@ -192,11 +192,14 @@ Pour combiner ainsi plusieurs conditions ensembles, on va utiliser la {==**logiq
     ````
     {== C'est une erreur courante chez les débutants en programmation, mais qu'il faut éviter à tout prix ! ==}
 
-    En effet, testons plusieurs fois les lignes suivantes dans le terminal ci-dessous, en utilisant les valeurs suivantes pour `a` : `0`, `1` et `5`.
+    En effet, exécutons plusieurs fois le programme suivant, en saisissant successivement les valeurs `0`, `1` et `5` pour `a` :
 
-    {{ IDEv('Bad_Or') }}
+    ```python
+    a = int(input("Entrez une valeur entière pour a :"))
+    print(a == 0 or 1)
+    ```
 
-    Les trois expression ne renvoient pas `True`, `True` et `False` comme on pourrait s'y attendre, mais `1`, `1` et `1` (Ce qui est équivalent à trois `True`).
+    Les trois exécutions n'affichent pas `True`, `True` et `False` comme on pourrait s'y attendre, mais `True`, `1` et `1` (`1` étant considéré comme vrai, cela revient à trois fois « vrai »).
 
     En effet les expressions utilisant l'opérateur `or` ou l'opérateur `and` sont évaluées en utilisant deux booléens :
 
@@ -207,14 +210,14 @@ Pour combiner ainsi plusieurs conditions ensembles, on va utiliser la {==**logiq
     * `a == 0` comme booléen ;
     * puis `1` comme booléen. Or en Python `1` est évalué comme `True`. 
     
-    Donc quelle que soit la valeur de `a`, le deuxième *opérande* de l'opérateur `or` sera `True`. D'après la table de vérité, le résultat sera donc toujours `True`.
+    Donc quelle que soit la valeur de `a`, le deuxième *opérande* de l'opérateur `or` sera évalué comme `True`. D'après la table de vérité, le résultat sera donc toujours considéré comme vrai (Python renvoie `True` si `a == 0` est vrai, et sinon la valeur du deuxième opérande, c'est-à-dire `1`).
     
 !!! warning "Une bonne pratique"
 
     Concernant l'écriture d'expressions contenant `or` ou `and`, une bonne pratique est de toujours reformuler notre première idée. Avec l'exemple précédent :
 
     * **Première idée** : `a` doit être égal à `0` ou `1` ;
-    * **Reformulation** : `a`doit être égal à `0` ou `a`doit être égal à `1` ;
+    * **Reformulation** : `a` doit être égal à `0` ou `a` doit être égal à `1` ;
     * **Code Python correct :**
 
         ```` python
@@ -241,12 +244,16 @@ Pour combiner ainsi plusieurs conditions ensembles, on va utiliser la {==**logiq
         1. `nb >= 7 or nb < 11`
         1. `nb % 2 == 0 and nb > 50`
         2. `nb % 2 == 0 or nb%3 == 0`
-        3. `nb >= -13 and nb <= 25` (et en python, on a aussi la possibilité d'écrire ``13 <= nb <= 25``)
-        4. `nb < 13 or nb > 25` ou `not( nb >= -13 and nb <= 25)` ou en python  `not( 13<= nb <= 25)`
+        3. `nb >= -13 and nb <= 25` (et en python, on a aussi la possibilité d'écrire ``-13 <= nb <= 25``)
+        4. `nb < -13 or nb > 25` ou `not( nb >= -13 and nb <= 25)` ou en python  `not( -13<= nb <= 25)`
 
-        Vous pouvez tester les conditions ci-dessus en exécutant le code suivant, qui crée un objet `int` aléatoire entre -20 et 70, puis en vérifiant en affichant la valeur de `nb`
+        Vous pouvez tester les conditions ci-dessus dans Thonny en exécutant le code suivant, qui crée un objet `int` aléatoire entre -20 et 70, puis en affichant la valeur de `nb` et le résultat de chaque condition :
 
-        {{ IDEv('P2_Code1') }}
+        ```python
+        from random import randint
+
+        nb = randint(-20, 70)
+        ```
 
 
 
@@ -254,7 +261,7 @@ Pour combiner ainsi plusieurs conditions ensembles, on va utiliser la {==**logiq
 
 !!! question "Exercice"
 
-    === "Enoncé"
+    === "Énoncé"
 
         Le code suivant est-il correct d'un point de vue logique ?
 
@@ -271,16 +278,16 @@ Pour combiner ainsi plusieurs conditions ensembles, on va utiliser la {==**logiq
         ```
 
 
-??? tips "Pour les cracks : évaluation au plus court"
+??? tip "Pour les cracks : évaluation au plus court"
 
     Dans une évaluation de condition possédant un ou plusieurs opérateurs `and` et `or`, l'interpréteur python évalue de gauche vers la droite. Si les évaluations déjà effectuées permettent déjà de donner le booléen réponse, l'interpréteur python s'arrête automatiquement. Ainsi :
 
-    * `5 < 7 or 5 < 9` : `5 < 7` renvoie `True`, et l'opérateur `or` renvoie `True` dès qu'une des deux condition est vérifiée. La condition  `5 < 9` n'est donc pas évaluée, ce serait inutile.
+    * `5 < 7 or 5 < 9` : `5 < 7` renvoie `True`, et l'opérateur `or` renvoie `True` dès qu'une des deux conditions est vérifiée. La condition  `5 < 9` n'est donc pas évaluée, ce serait inutile.
     * `5 < 7 and 5 < 9` : `5 < 7` renvoie `True`, et l'opérateur `and` renvoie `True` dès que les deux conditions sont vérifiées. La condition  `5 < 9` est donc obligatoirement évaluée.
-    * `5 < 2 and 5 < 9` : `5 < 2` renvoie `False`, et l'opérateur `and` renvoie `False` dès qu'une des deux condition n'est pas vérifiée. La condition  `5 < 2` n'est donc pas évaluée, ce serait inutile.
+    * `5 < 2 and 5 < 9` : `5 < 2` renvoie `False`, et l'opérateur `and` renvoie `False` dès qu'une des deux conditions n'est pas vérifiée. La condition  `5 < 9` n'est donc pas évaluée, ce serait inutile.
     * `5 < 9 and 5 < 2` : `5 < 9` renvoie `True`, et l'opérateur `and` doit obligatoirement évaluer `5 < 2` pour conclure.
 
-    Les deux derniers exemples montrent l'importance de l'ordre dans les opérations booléennes, certains ordre permettant de gagner du temps de calcul.
+    Les deux derniers exemples montrent l'importance de l'ordre dans les opérations booléennes, certains ordres permettant de gagner du temps de calcul.
 
 ## Structures conditionnelles 
 
@@ -330,7 +337,7 @@ print("FIN")
 ```
 
 
-On peut aussi noter qu'il est possible dans certaines situations de se passer des instructions `elif` et `else`, mais cela peut conduire à certains **effets de bords** qui peuvent être parfois dommageables. Testez par exemple le code suivant :
+On peut aussi noter qu'il est possible dans certaines situations de se passer des instructions `elif` et `else`, mais cela peut conduire à certains **effets de bord** qui peuvent être parfois dommageables. Testez par exemple le code suivant :
 
 
 ```python
@@ -377,11 +384,11 @@ Et ce n'est pas un multiple de 2 !
 
 !!! question "Premières étapes de Devine Nombre"
 
-    On veut réaliser un jeu de «Devine Nombre», dans lequel l'ordinateur tirera un nombre au hasard entre 1 et 100, et dans lequel le joueur/la joueuse proposera plusieurs possibilités, et aura un feedback du type «Trop grand» ou «Trop petit». L'objectif est de deviner le plus rapidement possible le nombre sélectionné par l'ordinateur.
+    On veut réaliser un jeu de « Devine Nombre », dans lequel l'ordinateur tirera un nombre au hasard entre 1 et 100, et dans lequel le joueur/la joueuse proposera plusieurs possibilités, et aura un feedback du type « Trop grand » ou « Trop petit ». L'objectif est de deviner le plus rapidement possible le nombre sélectionné par l'ordinateur.
 
     Pour l'instant, nous allons nous concentrer sur une seule étape : le joueur/la joueuse donne un nombre, et l'ordinateur lui répond.
 
-    Vous aurez besoin de tirer au hasard un nombre entre 1 et 100. Pour ce faire, vous devrez, dans le code insérer les deux lignes suivantes :
+    Vous aurez besoin de tirer au hasard un nombre entre 1 et 100. Pour ce faire, vous devrez, dans le code, insérer les deux lignes suivantes :
 
     ```python
     import random
@@ -390,19 +397,19 @@ Et ce n'est pas un multiple de 2 !
     ```
     Vous aurez alors un nombre sélectionné au hasard affecté à la variable `a_trouver`.
 
-    Ecrivez alors sous ces lignes des lignes de code qui demandent à l'utilisateur·trice une saisie et qui compare cette saisie au nombre à trouver.
+    Écrivez alors sous ces lignes des lignes de code qui demandent à l'utilisateur·trice une saisie et qui comparent cette saisie au nombre à trouver.
 
     Vous sauvegarderez votre script sous le nom `devine_nombre.py`.
 
 
 ## Boucles
 
-Il existe deux types de boucles, les boucles non bornées, qui se répètent tant qu'une condition est vérifiée, et les boucles bornées, qui se répètent le code un nombre de fois déterminé à l'avance.
+Il existe deux types de boucles, les boucles non bornées, qui se répètent tant qu'une condition est vérifiée, et les boucles bornées, qui répètent le code un nombre de fois déterminé à l'avance.
 
 ### Boucle non bornée `while`
 
-!!! abstract "Boucle bornée"
-    On utilise une boucle bornée lorsqu'on veut ré-exécuter un bloc de code **tant qu'une condition est vérifiée**.
+!!! abstract "Boucle non bornée"
+    On utilise une boucle non bornée lorsqu'on veut ré-exécuter un bloc de code **tant qu'une condition est vérifiée**.
 
 La boucle `while` (appelée `Tant que` en pseudo-code), possède la structure suivante en Python :
 
@@ -425,7 +432,7 @@ while nb//2 >=1  :
     nb=nb//2
 print(f"Votre nombre est supérieur ou égal à 2 puissance {puissance} et\
     inférieur à 2 puissance {puissance+1}")
-# Notez l'utilisation de  pour éviter d'avoir une ligne trop longue.
+# Notez l'utilisation de \ pour éviter d'avoir une ligne trop longue.
 ```
 
 
@@ -438,7 +445,7 @@ print(f"Votre nombre est supérieur ou égal à 2 puissance {puissance} et\
     Écrire un script Python qui demande à l'utilisateur×trice une hauteur de départ (en cm) puis donne le nombre de rebonds de la balle.
 
 !!! question "Finalisation de Devine Nombre"
-    A partir du diagramme UML donné en début de cours, compléter et modifier le fichier `devine_nombre.py` afin d'avoir un jeu complet.
+    À partir du diagramme UML donné en début de cours, compléter et modifier le fichier `devine_nombre.py` afin d'avoir un jeu complet.
 
 ### Boucle bornée : `for`
 
@@ -449,9 +456,9 @@ print(f"Votre nombre est supérieur ou égal à 2 puissance {puissance} et\
 
 Dans de nombreux langages de programmation, une boucle `for` (`Pour` en pseudo-code) fonctionne en :
 
-* Créant un **compteur** ( ou **itérateur**), nommé traditionnellement `i` ;
+* créant un **compteur** ( ou **itérateur**), nommé traditionnellement `i` ;
 * en **initialisant** ce compteur à une valeur de départ ;
-* en augmentant à chaque tour de boucle le compteur d'une certaine valeur appelée le **pas** (**step** en anglais);
+* en augmentant à chaque tour de boucle le compteur d'une certaine valeur appelée le **pas** (**step** en anglais) ;
 * en continuant tant qu'une certaine valeur **limite** n'est pas atteinte (ou qu'une condition est respectée).
 
 En Python, on utilisera la structure suivante :
@@ -462,8 +469,8 @@ for i in range(depart, limite, pas) :
 ```
 où :
 
-* `i` est le {==**compteur**==} (ou ==itérateur==). C'est une variable donc on peut choisir son nom selon les règles de nommages habituelles ;
-* `depart` est la valeur de départ à laquelle est initialisée `i` ;
+* `i` est le {==**compteur**==} (ou ==itérateur==). C'est une variable donc on peut choisir son nom selon les règles de nommage habituelles ;
+* `depart` est la valeur de départ à laquelle est initialisé `i` ;
 * `limite` est la valeur telle que si `i` est {==**supérieure ou égale**==} à cette valeur, la boucle s'arrête.
 * `pas` est le pas, c'est-à-dire la valeur d'augmentation de `i` à chaque tour.
 
@@ -489,13 +496,13 @@ Même s'il s'agit d'une simplification abusive de ma part, vous pouvez considér
     ```` python
     i = 12
     while i < 24 :
-        print(i)
+        print(i, end=" ")
         i = i + 3
     ````
 
 !!! question "Exercice"
 
-    === "Enoncé"
+    === "Énoncé"
         On considère le code suivant :
 
         ``` python
@@ -509,10 +516,10 @@ Même s'il s'agit d'une simplification abusive de ma part, vous pouvez considér
 
     === "Solution"
 
-        Il y aura une exécution du bloc de code pour chacune des valeurs suivante de ``toto`` : $15$, $20$ et $25$. Lorsque `toto` prend la valeur `30`, la boucle est arrêtée et le bloc n'est pas exécuté.
+        Il y aura une exécution du bloc de code pour chacune des valeurs suivantes de ``toto`` : $15$, $20$ et $25$. Lorsque `toto` prend la valeur `30`, la boucle est arrêtée et le bloc n'est pas exécuté.
 
 
-!!! tips "Raccourcis d'écriture"
+!!! tip "Raccourcis d'écriture"
     Il existe des facilités de programmation qui permettent de simplifier l'écriture de la fonction `range` :
 
     * Si le pas est de `1`, on peut l'omettre : `range(12, 17)` est équivalent à `range(12, 17, 1)`, et crée la liste `12, 13, 14, 15, 16` ;
@@ -535,7 +542,7 @@ for lettre in texte :
 
 ```
 
-Le compteur `lettre` prendra successivement **chaque** (**each**) caractère de la chaîne `texte`, soit `U`, `n`, ` `(1 espace), `t`, ..., jusqu'à ce que le parcours de la chaîne soit terminé. 
+Le compteur `lettre` prendra successivement **chaque** (**each**) caractère de la chaîne `texte`, soit `U`, `n`, ` ` (1 espace), `t`, ..., jusqu'à ce que le parcours de la chaîne soit terminé. 
 
 Dans ce cas, on parcourt **chaque élément** d'un ensemble donné. Nous verrons plus tard dans l'année qu'on peut parcourir ainsi des listes, des tuples, etc.
 
@@ -562,7 +569,7 @@ Dans ce cas, on parcourt **chaque élément** d'un ensemble donné. Nous verrons
 
     === "Solutions"
 
-        A venir !
+        À venir !
 
 !!! question "Exercices sur les boucles `for` et `while`"
 
@@ -583,16 +590,16 @@ Dans ce cas, on parcourt **chaque élément** d'un ensemble donné. Nous verrons
         4. Écrire un programme qui affiche une suite de 12 nombres dont chaque terme soit égal au triple du nombre précédent, le nombre de départ étant choisi par l'utilisateur·trice.
         5. La suite de Syracuse est définie ainsi :
 
-            * on part d'un nombre entier choisis par l'utilisateur.trice ;
+            * on part d'un nombre entier choisi par l'utilisateur·trice ;
             * si le nombre est pair, on le divise par 2, et on recommence avec le résultat ;
             * sinon on le multiplie par 3 et on ajoute 1, et on recommence avec le résultat.
 
-            Construire un programme qui affiche les 30 premiers nombres de la suite de Syracuse à partir d'un nombre entier choisis par un·e utilisateur·trice.
+            Construire un programme qui affiche les 30 premiers nombres de la suite de Syracuse à partir d'un nombre entier choisi par un·e utilisateur·trice.
         5. Écrire un programme qui demande un nombre entier entre 1 et 10 à l'utilisateur·trice, et qui poursuit cette demande tant que l'utilisateur·trice n'a pas exactement fait ce qui lui était demandé ( on appelle ce type de programme **dumbproof**). 
 
     === "Solutions"
 
-        A venir !
+        À venir !
 
 
 !!! question "TP Turtle"

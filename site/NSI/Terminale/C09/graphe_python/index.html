@@ -1,4 +1,4 @@
-    
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -38,27 +38,7 @@
 
     
     
-        
       
-    
-        <!-- favicons -->
-        <!--
-        <link rel="shortcut icon" href="../assets/images/favicon.ico" type="image/x-icon">
-        <link rel="icon" href="../assets/images/favicon_32x32.png" sizes="32x32">
-        <link rel="icon" href="../assets/images/favicon_96x96.png" sizes="96x96">
-        <link rel="icon" href="../assets/images/favicon_144x144.png" sizes="144x144">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/styles/atom-one-light.min.css">
-        -->
-        <!-- Load CDNs : Pyodide (Python in WASM), Ace (Editor) and JQuery (Terminal) -->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/highlight.min.js"></script>    
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ace.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.js"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.asm.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/js-md5"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/js/jquery.terminal.min.js"></script>
-        <link href="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/css/jquery.terminal.min.css" rel="stylesheet">
     
     
       
@@ -72,8 +52,6 @@
     
       <link rel="stylesheet" href="../../../../extra.css">
     
-      <link rel="stylesheet" href="../../../../xtra/stylesheets/pyoditeur.css">
-    
       <link rel="stylesheet" href="../../../../assets/mkdocs_puml/puml.css">
     
       <link rel="stylesheet" href="../../../../assets/mkdocs_puml/interaction.css">
@@ -83,11 +61,6 @@
       
 
     
-    
-    
-    
-    
-    <input id="ace_palette" autocomplete="off" class="md-toggle" data-ace-dark-mode="tomorrow_night_bright" data-ace-light-mode="crimson_editor" type="checkbox"></input>
     
     
   </head>
@@ -3705,9 +3678,9 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#graphe-oriente-non-ponderes" class="md-nav__link">
+  <a href="#graphe-oriente-non-pondere" class="md-nav__link">
     <span class="md-ellipsis">
-      Graphe orienté non pondérés
+      Graphe orienté non pondéré
     </span>
   </a>
   
@@ -5074,6 +5047,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Miscellanees/Rust/concept_generaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Concepts généraux de Rust
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5109,28 +5105,27 @@
             <div class="md-content" data-md-component="content">
               <article class="md-content__inner md-typeset">
                 
-    
                   
 
 
 
 <div><h1 id="modelisation-de-graphes-en-python">Modélisation de graphes en Python</h1>
 <h2 id="interface-dun-graphe">Interface d'un graphe</h2>
-<p>Il existe de nombreuses manières d'<mark class="critic"><strong>implémenter</strong></mark> un graphe, mais dans de nombreux cas l'<mark class="critic"><strong>interface</strong></mark> recherchée est  assez simple à concevoir. A ce titre l'utilisation d'une classe semble être judicieuse. Afin de définir l'interface choisie nous devons d'abord considérér les spécifications minimales de la création d'un graphe, orienté ou non, et éventuellement pondéré :</p>
+<p>Il existe de nombreuses manières d'<mark class="critic"><strong>implémenter</strong></mark> un graphe, mais dans de nombreux cas l'<mark class="critic"><strong>interface</strong></mark> recherchée est assez simple à concevoir. À ce titre l'utilisation d'une classe semble être judicieuse. Afin de définir l'interface choisie nous devons d'abord considérer les spécifications minimales de la création d'un graphe, orienté ou non, et éventuellement pondéré :</p>
 <ol>
-<li>Obtenir un graphe vide par une méthode constructeur</li>
-<li>Etre capable d'ajouter un noeud/sommet à un graphe existant.</li>
-<li>Etre capable d'ajouter des arêtes/arcs à un graphe existant, avec <em>une éventuelle pondération</em>.</li>
+<li>Obtenir un graphe vide par une méthode constructeur.</li>
+<li>Être capable d'ajouter un noeud/sommet à un graphe existant.</li>
+<li>Être capable d'ajouter des arêtes/arcs à un graphe existant, avec <em>une éventuelle pondération</em>.</li>
 <li>Obtenir la liste des voisins d'un sommet.</li>
 </ol>
-<p>Une fois ces opérations élémentaires implémentées, nous pourrons rajouter des possibilités supplémentaires, comme par exemple</p>
+<p>Une fois ces opérations élémentaires implémentées, nous pourrons rajouter des possibilités supplémentaires, comme par exemple :</p>
 <ul>
 <li>obtenir l'ordre du graphe, sa taille ;</li>
 <li>obtenir donc le degré d'un sommet ;</li>
-<li>savoir si il existe un parcours eulérien ou un cycle eulérien dans ce graphe ;</li>
+<li>savoir s'il existe un parcours eulérien ou un cycle eulérien dans ce graphe ;</li>
 <li>parcourir ce graphe en partant d'un sommet donné ;</li>
 <li>repérer les éventuels cycles du graphe ;</li>
-<li>appliquer un algorithme spécifique, comem celui de Dijkstra par exemple.</li>
+<li>appliquer un algorithme spécifique, comme celui de Dijkstra par exemple.</li>
 </ul>
 <p>Pour commencer, nous allons donc définir une classe <code>Graph</code>, dont l'interface minimale sera la suivante (des ajustements seront possibles selon si le graphe est orienté ou non, pondéré ou non) :</p>
 <table>
@@ -5147,13 +5142,13 @@
 <td style="text-align: left;"><code>__init__</code></td>
 <td style="text-align: center;">aucun ou  ordre <code>n</code> du graphe</td>
 <td style="text-align: center;">aucune</td>
-<td style="text-align: left;">Crée un graphe vide, d'ordre <code>n</code>b si nécessaire</td>
+<td style="text-align: left;">Crée un graphe vide, d'ordre <code>n</code> si nécessaire</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>add_vertice</code></td>
-<td style="text-align: center;">aucun ou <code>label</code> du  sommet</td>
+<td style="text-align: center;">aucun ou <code>label</code> du sommet</td>
 <td style="text-align: center;">aucune</td>
-<td style="text-align: left;">Ajoute un sommet d'étiquette <code>label</code> si nécesaire</td>
+<td style="text-align: left;">Ajoute un sommet d'étiquette <code>label</code> si nécessaire</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>add_edge</code></td>
@@ -5165,13 +5160,13 @@
 <td style="text-align: left;"><code>exist_edge</code></td>
 <td style="text-align: center;"><code>s</code> et <code>e</code></td>
 <td style="text-align: center;">booléen</td>
-<td style="text-align: left;">Renvoie <code>True</code> si il existe un arc entre <code>s</code> et <code>e</code></td>
+<td style="text-align: left;">Renvoie <code>True</code> s'il existe un arc entre <code>s</code> et <code>e</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>get_neighbours</code></td>
 <td style="text-align: center;"><code>s</code></td>
 <td style="text-align: center;">itérable</td>
-<td style="text-align: left;">renvoie un <em>itérable</em> contenant les voisins de <code>s</code></td>
+<td style="text-align: left;">Renvoie un <em>itérable</em> contenant les voisins de <code>s</code></td>
 </tr>
 </tbody>
 </table>
@@ -5181,15 +5176,15 @@
 <p>Une des possibilités pour représenter un graphe est d'utiliser ce qu'on appelle une <mark class="critic"><strong>matrice d'adjacence</strong></mark>. Dans ce type de représentation, les sommets sont <strong>ordonnés</strong>, et considérés comme étiquetés par des entiers de <span class="arithmatex">\(0\)</span> à <span class="arithmatex">\(n-1\)</span>, où <span class="arithmatex">\(n\)</span> est l'ordre du graphe.</p>
 <p>Dans cette représentation, le coefficient <span class="arithmatex">\(a_{i~j}\)</span> de la matrice vaut :</p>
 <ul>
-<li><span class="arithmatex">\(0\)</span> si il n'existe pas d'arc entre les sommets <span class="arithmatex">\(i\)</span> et <span class="arithmatex">\(j\)</span> ;</li>
-<li><span class="arithmatex">\(1\)</span> ou la pondération <span class="arithmatex">\(p\)</span> si il existe un arc entre les sommets <span class="arithmatex">\(i\)</span> et <span class="arithmatex">\(j\)</span>.</li>
+<li><span class="arithmatex">\(0\)</span> s'il n'existe pas d'arc entre les sommets <span class="arithmatex">\(i\)</span> et <span class="arithmatex">\(j\)</span> ;</li>
+<li><span class="arithmatex">\(1\)</span> ou la pondération <span class="arithmatex">\(p\)</span> s'il existe un arc entre les sommets <span class="arithmatex">\(i\)</span> et <span class="arithmatex">\(j\)</span>.</li>
 </ul>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Exemples</p>
 <ul>
 <li>
-<p>la matrice d'adjacence  <span class="arithmatex">\(M = \begin{pmatrix}
+<p>la matrice d'adjacence <span class="arithmatex">\(M = \begin{pmatrix}
     0 &amp; 1 &amp; 0 &amp; 1\\
     0 &amp; 0 &amp; 1 &amp; 1\\
     0 &amp; 1 &amp; 1 &amp; 0 \\
@@ -5197,7 +5192,7 @@
     \end{pmatrix}\)</span>      correspond au graphe suivant, avec les sommets dans l'ordre numérique  <img alt="Matrice1.svg" src="../Matrice1.svg" style="width:10%;background-color: #d2dce0;"></p>
 </li>
 <li>
-<p>la matrice d'adjacence  <span class="arithmatex">\(M =  \begin{pmatrix}
+<p>la matrice d'adjacence <span class="arithmatex">\(M =   \begin{pmatrix}
     0 &amp; 1 &amp; 1 \\
     1 &amp; 0 &amp; 1 \\
     1 &amp; 1 &amp; 0 
@@ -5215,7 +5210,7 @@
 </div>
 <div class="admonition question">
 <p class="admonition-title">Associer Matrices d'adjacence et graphes</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:1"><input checked id="__tabbed_1_1" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Enoncé</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:1"><input checked id="__tabbed_1_1" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Énoncé</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <ol>
@@ -5240,7 +5235,7 @@
 10 &amp; 20 &amp; 30 \\
 100 &amp; 200 &amp; 300 \\
 \end{pmatrix}\)</span> Est-ce un graphe orienté ou non-orienté ?</li>
-<li>Quelle propriété semble posséder les matrices d'adjacence d'un graphe non-orienté ?</li>
+<li>Quelle propriété semblent posséder les matrices d'adjacence d'un graphe non-orienté ?</li>
 </ol>
 </div>
 </div>
@@ -5248,7 +5243,7 @@
 </div>
 <div class="admonition question">
 <p class="admonition-title">Implémentation en Python</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Enoncé</label><label for="__tabbed_2_2">Réponses</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Énoncé</label><label for="__tabbed_2_2">Réponses</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Le code suivant permet d'implémenter en partie l'interface voulue d'un graphe avec une matrice d'adjacence :</p>
@@ -5310,7 +5305,7 @@
 </ol>
 </div>
 <div class="tabbed-block">
-<p>A venir</p>
+<p>À venir</p>
 </div>
 </div>
 </div>
@@ -5395,18 +5390,18 @@
 <p class="admonition-title">Limites du modèle</p>
 <p>Si l'utilisation d'une matrice d'adjacence sous la forme présentée est très utile d'un point de vue mathématique (voir par exemple la propriété de l'itérée sur la page <a href="https://fr.wikipedia.org/wiki/Matrice_d%27adjacence" target="_blank">wikipedia</a>), et très facile à mettre en oeuvre, elle possède néanmoins certaines limites :</p>
 <ul>
-<li>Elle utilise une place en mémoire proportionnelle à <span class="arithmatex">\(n^2\)</span>. Pour un graphe de 1000 sommets, il faudra plus d'un million d'entiers pour stocker cette matrice d'adjacence, ce qui commence à être considérable;</li>
-<li>Pour connaître les voisins d'un sommet, il faut parcourir la totalité de la ligne correspondant à ce sommet, ce qui peut rapidement être trop long    .</li>
-<li>Les sommets sont limités à des entiers, ou à un ordre défini, et il est difficile d'intégrer de nouveau sommets qui ne respecteraient pas la convention fixée.</li>
+<li>Elle utilise une place en mémoire proportionnelle à <span class="arithmatex">\(n^2\)</span>. Pour un graphe de 1000 sommets, il faudra plus d'un million d'entiers pour stocker cette matrice d'adjacence, ce qui commence à être considérable ;</li>
+<li>Pour connaître les voisins d'un sommet, il faut parcourir la totalité de la ligne correspondant à ce sommet, ce qui peut rapidement être trop long ;</li>
+<li>Les sommets sont limités à des entiers, ou à un ordre défini, et il est difficile d'intégrer de nouveaux sommets qui ne respecteraient pas la convention fixée.</li>
 </ul>
 </div>
 <h2 id="implementation-par-un-dictionnaire">Implémentation par un dictionnaire</h2>
-<p>Pour réduire la taille prise en mémoire par la matrice d'adjacence, il est possible d'utiliser un  <mark class="critic"><strong>dictionnaire</strong></mark> de voisinage. Ce dictionnaire apportera en plus la capacité d'avoir des chaînes des caractères comme identifiant des sommets.</p>
+<p>Pour réduire la taille prise en mémoire par la matrice d'adjacence, il est possible d'utiliser un <mark class="critic"><strong>dictionnaire</strong></mark> de voisinage. Ce dictionnaire apportera en plus la capacité d'avoir des chaînes de caractères comme identifiant des sommets.</p>
 <p>Selon que le graphe soit pondéré ou non, on aura quelques différences dans l'implémentation.</p>
-<h3 id="graphe-oriente-non-ponderes">Graphe orienté non pondérés</h3>
+<h3 id="graphe-oriente-non-pondere">Graphe orienté non pondéré</h3>
 <div class="admonition question">
 <p class="admonition-title">Implémentation en Python</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">Enoncé</label><label for="__tabbed_3_2">Solution</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">Énoncé</label><label for="__tabbed_3_2">Solution</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Le code suivant permet d'implémenter en partie l'interface voulue d'un graphe orienté non pondéré avec un dictionnaire de voisinage, les voisins étant stockés dans un objet python de type <code>set</code>, qui représente un ensemble de valeurs distinctes (il n'y a pas de doublons) :</p>
@@ -5417,7 +5412,7 @@
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">add_vertice</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">s</span><span class="p">)</span> <span class="p">:</span>
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="k">if</span> <span class="n">s</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">vertices</span> <span class="p">:</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span> <span class="c1"># crée un objet set vide, et garanti l'unicité de chaque élément</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span> <span class="c1"># crée un objet set vide, et garantit l'unicité de chaque élément</span>
 <a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
 <a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">add_edge</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span> <span class="p">:</span>
 <a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">add_vertice</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
@@ -5460,7 +5455,7 @@
 </ol>
 </div>
 <div class="tabbed-block">
-<p>A venir</p>
+<p>À venir</p>
 </div>
 </div>
 </div>
@@ -5469,7 +5464,7 @@
 <p>Il existe plusieurs méthodes permettant d'ajouter une pondération sur chaque arc :</p>
 <ul>
 <li>on peut ajouter dans le dictionnaire de voisinage un tuple contenant à la fois le nom et le poids de l'arc considéré ;</li>
-<li>on peut aussi ajouter un autre dictionnaire parallèle à <code>self.adj</code> dont les clés sont les couples de sommets et les valeurs le poids de l'arc considéré.</li>
+<li>on peut aussi ajouter un autre dictionnaire parallèle à <code>self.vertices</code> dont les clés sont les couples de sommets et les valeurs le poids de l'arc considéré.</li>
 </ul>
 <div class="admonition question">
 <p class="admonition-title">Implémentation en Python avec un tuple</p>
@@ -5484,7 +5479,7 @@
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
 <a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">add_vertice</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">s</span><span class="p">)</span> <span class="p">:</span>
 <a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>        <span class="k">if</span> <span class="n">s</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">vertices</span> <span class="p">:</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span> <span class="c1"># crée un objet set vide, et graranti l'unicité de chaque élément</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span> <span class="c1"># crée un objet set vide, et garantit l'unicité de chaque élément</span>
 <a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
 <a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">add_edge</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="p">:</span>
 <a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">add_vertice</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
@@ -5522,7 +5517,7 @@
 </code></pre></div>
 <ol>
 <li>Quels sont les changements à apporter aux autres méthodes par rapport à la situation sans pondération ?</li>
-<li>Ajouter une méthode <code>get_weight</code> qui prend en argument deux sommets <code>s</code> et <code>e</code> et qui renvoie le poids associé à l'arc allant de <code>s</code> à <code>e</code>, et <code>None</code> si il n'existe pas d'arc entre <code>s</code> et <code>e</code></li>
+<li>Ajouter une méthode <code>get_weight</code> qui prend en argument deux sommets <code>s</code> et <code>e</code> et qui renvoie le poids associé à l'arc allant de <code>s</code> à <code>e</code>, et <code>None</code> s'il n'existe pas d'arc entre <code>s</code> et <code>e</code>.</li>
 </ol>
 </div>
 </div>
@@ -5530,10 +5525,10 @@
 </div>
 <div class="admonition question">
 <p class="admonition-title">Implémentation en Python avec un dictionnaire d'arcs</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked id="__tabbed_5_1" name="__tabbed_5" type="radio"><input id="__tabbed_5_2" name="__tabbed_5" type="radio"><div class="tabbed-labels"><label for="__tabbed_5_1">Énoncé</label><label for="__tabbed_5_2">réponses</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked id="__tabbed_5_1" name="__tabbed_5" type="radio"><input id="__tabbed_5_2" name="__tabbed_5" type="radio"><div class="tabbed-labels"><label for="__tabbed_5_1">Énoncé</label><label for="__tabbed_5_2">Réponses</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>Le code suivant permet d'implémenter en partie l'interface voulue d'un graphe avec un dictionnaire de voisinage et un dictionnaire d'arcs' :</p>
+<p>Le code suivant permet d'implémenter en partie l'interface voulue d'un graphe avec un dictionnaire de voisinage et un dictionnaire d'arcs :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">graphviz</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">DiGraph</span> <span class="p">:</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="p">:</span>
@@ -5581,11 +5576,11 @@
 </code></pre></div>
 <ol>
 <li>Quels sont les changements à apporter aux autres méthodes par rapport à la situation sans pondération ?</li>
-<li>Ajouter une méthode <code>get_weight</code> qui prend en argument deux sommets <code>s</code> et <code>e</code> et qui renvoie le poids associé à l'arc allant de <code>s</code> à <code>e</code>, et <code>None</code> si il n'existe pas d'arc entre <code>s</code> et <code>e</code></li>
+<li>Ajouter une méthode <code>get_weight</code> qui prend en argument deux sommets <code>s</code> et <code>e</code> et qui renvoie le poids associé à l'arc allant de <code>s</code> à <code>e</code>, et <code>None</code> s'il n'existe pas d'arc entre <code>s</code> et <code>e</code>.</li>
 </ol>
 </div>
 <div class="tabbed-block">
-<p>A venir</p>
+<p>À venir</p>
 </div>
 </div>
 </div>
@@ -5598,7 +5593,7 @@
 <p><img alt="heritage.svg" src="../heritage.svg" style="width:30%; margin:auto;display:block;background-color: #d2dce0;"></p>
 <p></p></div>
 <div style="display : inline; width : 50%;">
-<p>Dans toutes les implémentations que nous avons jusqu'ici créées, nous sommes resté sur une notion de graphe orienté. Plus précisément, pour créer un graphe non-orienté tel que celui ci-contre à partir d'une des implémentations précédentes, il faudra utiliser le code suivant :</p>
+<p>Dans toutes les implémentations que nous avons jusqu'ici créées, nous sommes restés sur une notion de graphe orienté. Plus précisément, pour créer un graphe non-orienté tel que celui ci-contre à partir d'une des implémentations précédentes, il faudra utiliser le code suivant :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">G</span> <span class="o">=</span> <span class="n">DiGraph</span><span class="p">()</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">G</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">G</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
@@ -5611,8 +5606,8 @@
 <p></p></div>
 </div>
 </div>
-<p>Bien entendu, il est possible de créer de nouveau une nouvelle classe qui implémenterait cette possibilité immédiatement. Mais il existe aussi en POO une notion fondamentale qui va nous permettre, sans changer le code de notre classe <code>DiGraph</code> actuelle et en effectuant qu'un codage minimal, de créer une nouvelle classe permettant d'implémenter spécifiquement des graphes non orientés.</p>
-<p>Il s'agit de le notion d'<mark class="critic"><strong>héritage de classe</strong></mark>. Sans rentrer dans les détails(que vous pouvez par exemple trouver <a href="https://devstory.net/11417/python-inheritance-polymorphism" target="target">ici</a>), il s'agira de créer une classe <em>fille</em> héritant de toutes les capacités de la classe <em>mère</em> - attributs et méthodes, mais dans laquelle on pourra rajouter ou modifier des caractéristiques spécifiques.</p>
+<p>Bien entendu, il est possible de créer de nouveau une nouvelle classe qui implémenterait cette possibilité immédiatement. Mais il existe aussi en POO une notion fondamentale qui va nous permettre, sans changer le code de notre classe <code>DiGraph</code> actuelle et en n'effectuant qu'un codage minimal, de créer une nouvelle classe permettant d'implémenter spécifiquement des graphes non orientés.</p>
+<p>Il s'agit de la notion d'<mark class="critic"><strong>héritage de classe</strong></mark>. Sans rentrer dans les détails (que vous pouvez par exemple trouver <a href="https://devstory.net/11417/python-inheritance-polymorphism" target="target">ici</a>), il s'agira de créer une classe <em>fille</em> héritant de toutes les capacités de la classe <em>mère</em> - attributs et méthodes, mais dans laquelle on pourra rajouter ou modifier des caractéristiques spécifiques.</p>
 <p>Ainsi, en simplifiant, on peut dire qu'un graphe non-orienté est un graphe orienté dans lequel les arcs sont doublés. Les graphes non-orientés sont donc une <strong>sous-classe</strong> des graphes orientés, d'un point de vue codage.</p>
 <p>Voici le code permettant de créer cette nouvelle classe :</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span>
@@ -5631,9 +5626,9 @@
 </code></pre></div></td></tr></table></div>
 <ul>
 <li>En ligne 1, on crée une classe <code>UndirectedGraph</code>, qui <em>dérive</em>, ou <em>hérite</em> de la classe <code>DiGraph</code>. </li>
-<li>En ligne 2, on définit la méthode constructeur des objets de classe <code>UndirectedGraph</code>.  Celle-ci se compose d'une unique ligne, disant simplement que l'initialisation d'un objet de classe <code>UndirectedGraph</code> se fait de la même manière qu'un objet de la classe <em>mère</em> <code>Graph</code>, par l'intermédiaire du mot-clé <code>super()</code>. 
-    On fait ainsi appel à la méthode constructeur de la classe <code>Graph</code> pour construire un objet de classe <code>UndirectedGraph</code>.</li>
-<li>En ligne 5, on va redéfinir la méthode <code>add_edge</code>. On appelle une telle redéfinition une <strong>surcharge</strong> de méthode. Il s'agira en fait d'appeler deux fois la méthode <code>add_edge</code> de la classe <code>Graph</code>, encore une fois en utilisant le mot-clé <code>super()</code>.</li>
+<li>En ligne 2, on définit la méthode constructeur des objets de classe <code>UndirectedGraph</code>. Celle-ci se compose d'une unique ligne, disant simplement que l'initialisation d'un objet de classe <code>UndirectedGraph</code> se fait de la même manière qu'un objet de la classe <em>mère</em> <code>DiGraph</code>, par l'intermédiaire du mot-clé <code>super()</code>. 
+    On fait ainsi appel à la méthode constructeur de la classe <code>DiGraph</code> pour construire un objet de classe <code>UndirectedGraph</code>.</li>
+<li>En ligne 5, on va redéfinir la méthode <code>add_edge</code>. On appelle une telle redéfinition une <strong>surcharge</strong> de méthode. Il s'agira en fait d'appeler deux fois la méthode <code>add_edge</code> de la classe <code>DiGraph</code>, encore une fois en utilisant le mot-clé <code>super()</code>.</li>
 </ul>
 <p>Une fois cette nouvelle classe créée, elle peut être directement utilisée <em>tout en conservant toutes les méthodes de la classe mère</em> :</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1">1</a></span>
@@ -5648,14 +5643,14 @@
 <a id="__codelineno-7-4" name="__codelineno-7-4"></a><span class="n">G</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">42</span><span class="p">)</span>
 <a id="__codelineno-7-5" name="__codelineno-7-5"></a><span class="n">G</span><span class="o">.</span><span class="n">get_neighbours</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 <a id="__codelineno-7-6" name="__codelineno-7-6"></a><span class="n">G</span><span class="o">.</span><span class="n">get_order</span><span class="p">()</span>
-<a id="__codelineno-7-7" name="__codelineno-7-7"></a><span class="n">G</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="s1">'graphe_non_orienté)</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7"></a><span class="n">G</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="s1">'graphe_non_orienté'</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
 <p>Dans le code ci-dessus, même si nous n'avons pas surchargé les méthodes <code>get_neighbours</code>, <code>get_order</code> et <code>dot</code>, elles demeurent accessibles à tout objet de classe <code>UndirectedGraph</code>, puisque directement héritées de la classe mère <code>DiGraph</code>. </p>
 <div class="admonition danger">
 <p class="admonition-title">Une limite</p>
 <p>L'utilisation de la méthode <code>dot</code> n'est pas satisfaisante, puisque nous avons l'affichage d'un graphe orienté, chaque arête étant doublée. Il faut donc recoder complètement la méthode <code>dot</code> pour qu'elle affiche correctement le graphe. </p>
-<p>Il s'agit donc d'un problème de conception (d'<strong>architecture logicielle</strong>), qui peut rapidement devenir problématique. En effet, il faut dans notre cas construire une méthode <code>dot</code> qui puisse être utilisée <strong>quelle que soit l'implémentation d la classe <code>DiGraph</code></strong>, que ce soit par l'utilisation de tuple ou de dictionnaire d'arcs.</p>
-<p>Voici une proposition d'implémentation  de la méthode <code>dot</code> qui respecte les contraintes imposées :</p>
+<p>Il s'agit donc d'un problème de conception (d'<strong>architecture logicielle</strong>), qui peut rapidement devenir problématique. En effet, il faut dans notre cas construire une méthode <code>dot</code> qui puisse être utilisée <strong>quelle que soit l'implémentation de la classe <code>DiGraph</code></strong>, que ce soit par l'utilisation de tuple ou de dictionnaire d'arcs.</p>
+<p>Voici une proposition d'implémentation de la méthode <code>dot</code> qui respecte les contraintes imposées :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">dot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">output</span> <span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">format</span> <span class="o">=</span> <span class="s1">'pdf'</span><span class="p">)</span> <span class="p">:</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="sd">"""</span>
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="sd">        Sauvegarde sous la forme d'un fichier ouput.format le graphe et l'affiche.    </span>
@@ -5680,11 +5675,11 @@
 </div>
 <div class="admonition abstract">
 <p class="admonition-title">Objets en Python</p>
-<p>En Python, tout est objet. Cette phrase n'est pas qu'une déclaration de principe, puisqu'il existe une classe générique (appelée <strong>classe abstraite</strong>) <code>Object</code>, dont dérivent toutes les autres classes, comme <code>int</code>, <code>float</code>, <code>tuple</code>,...</p>
+<p>En Python, tout est objet. Cette phrase n'est pas qu'une déclaration de principe, puisqu'il existe une classe de base <code>object</code>, dont dérivent toutes les autres classes, comme <code>int</code>, <code>float</code>, <code>tuple</code>,...</p>
 </div>
 <div class="admonition abstract">
-<p class="admonition-title">Polymorphisme</p>
-<p>Il est tout à fait possible de faire hériter une classe de plusieurs autres classes. Cette notion s'appelle le <mark class="critic"><strong>polymorphisme</strong></mark>, mais est complètement hors du programme de terminale...</p>
+<p class="admonition-title">Héritage multiple</p>
+<p>Il est tout à fait possible de faire hériter une classe de plusieurs autres classes. Cette notion s'appelle l'<mark class="critic"><strong>héritage multiple</strong></mark>, mais est complètement hors du programme de terminale...</p>
 </div>
 <h2 id="exemple-dutilisation-coloration-dun-graphe">Exemple d'utilisation : Coloration d'un graphe</h2>
 <div class="admonition abstract">
@@ -5696,30 +5691,30 @@ Même si l'énoncé de ce théorème est élémentaire, on n'en connaît pas de 
 <p>Le théorème se généralise à certaines classes de graphes non planaires. Cependant, lorsqu'on généralise le problème à un graphe quelconque, il devient <a href="https://fr.wikipedia.org/wiki/Probl%C3%A8me_NP-complet" target="_blank">NP-complet</a> de déterminer s'il est coloriable avec seulement quatre couleurs (ou même trois). 
 »</p>
 </div>
-<p>Si cette possibilité de colorier avec au maximum 4 couleurs existe, il est par contre parfois difficile  de trouver un coloriage qui corresponde réellement.</p>
+<p>Si cette possibilité de colorier avec au maximum 4 couleurs existe, il est par contre parfois difficile de trouver un coloriage qui corresponde réellement.</p>
 <p>Il est cependant possible d'utiliser un <mark class="critic"><strong>algorithme glouton</strong></mark> qui trouvera un coloriage « presque » optimal.</p>
 <div class="admonition question">
 <p class="admonition-title">Création de l'algorithme de coloriage</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked id="__tabbed_6_1" name="__tabbed_6" type="radio"><input id="__tabbed_6_2" name="__tabbed_6" type="radio"><div class="tabbed-labels"><label for="__tabbed_6_1">Enoncé</label><label for="__tabbed_6_2">Réponses</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked id="__tabbed_6_1" name="__tabbed_6" type="radio"><input id="__tabbed_6_2" name="__tabbed_6" type="radio"><div class="tabbed-labels"><label for="__tabbed_6_1">Énoncé</label><label for="__tabbed_6_2">Réponses</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>Considérons la carte des régions françaises suivantes :</p>
+<p>Considérons la carte des régions françaises suivante :</p>
 <p><img alt="france-region.jpg" src="../france-region.jpg" style="width:50%; margin:auto;display:block;background-color: #d2dce0;"></p>
-<p>et le code suivant permettant de créér un graphe non-orienté correspondant à cette carte dans le fichier <a href="../RegionFR.py" target="_blank">suivant</a> (en utilisant la classe <code>UndirectedGraph</code>).</p>
-<p>Le principe de l'algorithme et le suivant :</p>
+<p>et le code suivant permettant de créer un graphe non-orienté correspondant à cette carte dans le fichier <a href="../RegionFR.py" target="_blank">suivant</a> (en utilisant la classe <code>UndirectedGraph</code>).</p>
+<p>Le principe de l'algorithme est le suivant :</p>
 <ul>
-<li>les couleurs seront  représentées par des entiers, en partant de <span class="arithmatex">\(0\)</span> ;        </li>
-<li>on prend un sommet du graphe au hasard, on regarde les couleurs déjà données à ses voisins, et on lui donnera comme couleur la plus petite valeur non-affectée à un de  ses voisins.</li>
+<li>les couleurs seront représentées par des entiers, en partant de <span class="arithmatex">\(0\)</span> ;     </li>
+<li>on prend un sommet du graphe au hasard, on regarde les couleurs déjà données à ses voisins, et on lui donnera comme couleur la plus petite valeur non-affectée à un de ses voisins.</li>
 </ul>
 <p>Afin de créer les fonctions nécessaires :</p>
 <ol>
 <li>
-<p>Créer une fonction <code>min_neighbours_color</code> prenant deux arguments :</p>
+<p>Créer une fonction <code>min_couleurs_voisins</code> prenant deux arguments :</p>
 <ul>
-<li><code>voisins</code> : un itérable contenant une liste de noms de régions</li>
+<li><code>voisins</code> : un itérable contenant une liste de noms de régions ;</li>
 <li><code>couleur</code> : un <em>dictionnaire</em> associant à des noms de régions le numéro de couleur qui lui est associé.</li>
 </ul>
-<p>et qui renvoie la valeur de couleur la plus petite non associées aux voisins.</p>
+<p>et qui renvoie la valeur de couleur la plus petite non associée aux voisins.</p>
 <p>Par exemple :
 </p><div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">min_couleurs_voisins</span><span class="p">([</span><span class="s2">"Normandie"</span><span class="p">,</span> <span class="s2">"Pays de la Loire"</span><span class="p">],</span> <span class="p">{</span><span class="s2">"Normandie"</span> <span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Pays de la Loire"</span> <span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"Île-de-France"</span> <span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="mi">1</span>
@@ -5745,7 +5740,7 @@ Même si l'énoncé de ce théorème est élémentaire, on n'en connaît pas de 
 </ol>
 </div>
 <div class="tabbed-block">
-<p>A venir !</p>
+<p>À venir !</p>
 </div>
 </div>
 </div>
@@ -5763,8 +5758,6 @@ Même si l'énoncé de ce théorème est élémentaire, on n'en connaît pas de 
 
 
                 
-    <script src="../../../../js/ide.js"></script> 
-    
               </article>
             </div>
           
@@ -5835,8 +5828,6 @@ Même si l'énoncé de ce théorème est élémentaire, on n'en connaît pas de 
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
         <script src="https://cdn.jsdelivr.net/gh/rod2ik/cdn@main/mkdocs/javascripts/mkdocs-graphviz.js"></script>
-      
-        <script src="../../../../xtra/javascripts/interpreter.js"></script>
       
         <script src="https://logic.modulo-info.ch/simulator/lib/bundle.js"></script>
       

@@ -7,13 +7,13 @@
 	1. Téléchargez puis ouvrez le fichier [`Styles_et_modèles.odt`](Styles_et_modèles.odt) avec *Libre Office*.
 	2. Allez à la page 7 du document.
 	3. Ouvrez la fenêtre de style en appuyant sur ++f11++. 
-	4. cherchez le menu `Titre 1`, puis cliquez-droit et `Modifier`.
+	4. Cherchez le menu `Titre 1`, puis cliquez-droit et `Modifier`.
 	6. Passez la couleur de la police en rouge, puis activez un surlignage simple en jaune. Validez puis observez le document. 
 		1. Quelles parties ont été changées ? 
-		2. Y-a-t-il eu des changements sur d'autres pages ?
+		2. Y a-t-il eu des changements sur d'autres pages ?
 		3. Qu'ont en commun toutes les zones changées ?
 	7. Dans la fenêtre de style, modifiez `Corps de texte -> Liste 1` en ajoutant une lettrine, et en ajoutant au fond un dégradé de type `Radial`. Observez les modifications du document.
-	8. Allez à la page 11,  sélectionnez les éléments de la liste à puce, et changez le style de celle-ci, qui est actuellement en `Liste 1`, en `Liste 2`. Le texte at-il été changé ?
+	8. Allez à la page 11,  sélectionnez les éléments de la liste à puce, et changez le style de celle-ci, qui est actuellement en `Liste 1`, en `Liste 2`. Le texte a-t-il été changé ?
 
 
 
@@ -36,8 +36,8 @@
 
 ### Définition
 
-!!! asbtract "CSS"
-	CSS est l'acronyme de {==**Cascading Style Sheets**==}, soit *Feuilles de Styles en cascades* en français. Un fichier `CSS` est appelé  par une ou plusieurs pages `HTML` (entre autre), et associe à certaines {==**balises**==} et/ou {==**attributs**==} `html` certaines caractéristiques graphiques, à l'aide d'un {==**sélecteur**==} de balises.
+!!! abstract "CSS"
+	CSS est l'acronyme de {==**Cascading Style Sheets**==}, soit *Feuilles de Styles en cascades* en français. Un fichier `CSS` est appelé  par une ou plusieurs pages `HTML` (entre autres), et associe à certaines {==**balises**==} et/ou {==**attributs**==} `html` certaines caractéristiques graphiques, à l'aide d'un {==**sélecteur**==} de balises.
 	
 	Pour utiliser une feuille de style nommée `toto.css` dans une page `html`, il faut inclure entre les balises `<head>` et `</head>` la ligne suivante :
 
@@ -53,7 +53,7 @@
 
 ### Déclaration d'une règle CSS : vocabulaire associé et premiers exemples
 
-!!! asbtract "Vocabulaire"
+!!! abstract "Vocabulaire"
 	Au sein d'un fichier CSS, on déclare des {==**règles**==}, qui vont permettre la mise en forme d'éléments bien précis. Par exemple :
 	
 	<p align=center>
@@ -77,14 +77,14 @@ h1 {
 }
 ````
 
-Il existe des **dizaines de propriétés** et des **centaines de déclarations possibles**. Pour les trouver je vous conseille fortement le site [MDN webdocs](https://developer.mozilla.org/fr/docs/Apprendre/Commencer_avec_le_web/Les_bases_CSS) et surtourt (mais en anglais) [W3Schools](https://www.w3schools.com/css/).
+Il existe des **dizaines de propriétés** et des **centaines de déclarations possibles**. Pour les trouver je vous conseille fortement le site [MDN webdocs](https://developer.mozilla.org/fr/docs/Apprendre/Commencer_avec_le_web/Les_bases_CSS) et surtout (mais en anglais) [W3Schools](https://www.w3schools.com/css/).
 
 Vous pouvez essayer de modifier le CSS dans le [bac-à-sable suivant sur capytale](https://capytale2.ac-paris.fr/web/c-auth/list?returnto=/web/code/c50c-144590).
 
 !!! info "L'inspecteur d'objet"
 	Il est possible dans `Firefox`, comme dans de nombreux navigateurs actuels, d'afficher les informations d'une page web, y compris bien sûr les styles CSS attachés à cette page. Dans `Firefox`, vous obtiendrez cet inspecteur de style par l'intermédiaire des touches ++ctrl+shift+i++, ou bien par `Menu > Outils supplémentaires > Outils de développement web`.
 	 
-	L'intérêt de l'inspecteur est de pouvoir modifier à sa guise les attributs et valeurs CSS d'une page web et d'en voir immédiatement les effets. Les modifications sont bien entendues **locales** (elles ne sont valables que sur la copie de la page web dans votre navigateur, vous ne modifiez pas vraiment la page web réelle... Et heureusement !!!)
+	L'intérêt de l'inspecteur est de pouvoir modifier à sa guise les attributs et valeurs CSS d'une page web et d'en voir immédiatement les effets. Les modifications sont bien entendu **locales** (elles ne sont valables que sur la copie de la page web dans votre navigateur, vous ne modifiez pas vraiment la page web réelle... Et heureusement !!!)
 
 !!! question "Exercice : Modifier une page web existante"
 
@@ -102,14 +102,14 @@ Vous pouvez essayer de modifier le CSS dans le [bac-à-sable suivant sur capytal
 !!! abstract "le DOM"
 	Le {==**DOM**==}, ou *Document Object Model* est une interface de programmation pour des documents `HTML` ou `XML` qui représente le document (la page web actuelle) sous une forme qui permet aux langages de script comme le JavaScript d'y accéder et d'en manipuler le contenu et les styles.
 
-	Le DOM est ainsi une représentation structurée du document sous forme &laquo; d'arbre &raquo; crée automatiquement par le navigateur 
+	Le DOM est ainsi une représentation structurée du document sous forme &laquo; d'arbre &raquo; créé automatiquement par le navigateur.
 	
 	<p align="center">
 	![Exemple_Dom1.png](Exemple_Dom1.png){: style="display : inline-block; width:45%;"}
 	![Exemple_Dom2.png](Exemple_Dom2.png){: style="display : inline-block; width:45%;"}
 	</p>
 	
-	Pratiquement,le DOM est créé  à partir du code HTML[^1], et chaque style CSS est attaché à un noeud du DOM :
+	Pratiquement, le DOM est créé à partir du code HTML[^1], et chaque style CSS est attaché à un noeud du DOM :
 
 	[^1]: Le HTML n'a pas besoin d'être intégralement chargé pour que le CSS lui soit ajouté. Il est tout à fait possible de passer le HTML par morceaux depuis le serveur, et l'arbre du DOM se construit petit à petit. Merci Armand pour cette remarque pertinente !
 	
@@ -133,7 +133,7 @@ p {
 ````
 ### Sélecteur de classe :
 
-Il est possible de regrouper des balises, même différentes, en leur donnant un attribut `class`. Toutes les balises possédant le même attribut `class` peuvent être alors ciblées en ajoutant un point `.` précédant le nom de la classe. Par exemples :
+Il est possible de regrouper des balises, même différentes, en leur donnant un attribut `class`. Toutes les balises possédant le même attribut `class` peuvent être alors ciblées en ajoutant un point `.` précédant le nom de la classe. Par exemple :
 
 * cibler toutes les balises possédant l'attribut `class="definition"`
 
@@ -178,7 +178,7 @@ Ici on sélectionne les balises `p` qui sont directement héritées de `body` (c
 
 ### Sélecteur de descendants :
 
-Cible toutes les balises qui descendent d'un autre élément Par exemple :
+Cible toutes les balises qui descendent d'un autre élément. Par exemple :
 
 ```` CSS
 body  p  {
@@ -193,33 +193,38 @@ Ici on sélectionne toutes les balises `p` qui sont **à l'intérieur** de `<bod
 Lors de la construction de l'arbre du DOM, certaines *pseudo-classes* sont ajoutées automatiquement à certains noeuds. Il est possible d'interagir avec ces pseudo-classes :
 
 * `:first-child` : Cible un élément quand il est le premier enfant d'un autre élément.
-```` CSS
-li:first-child  {
-	background-color : yellow;
-}
-````
+
+	```` CSS
+	li:first-child  {
+		background-color : yellow;
+	}
+	````
+
 	Existe aussi en version `:last-child`, `:nth-child`, je vous laisse rechercher les possibilités  en ligne.
 
-* `:hover` : Cible un élément quand il possède la souris le survole.
-```` CSS
-h1:hover {
-	font-size :5em;
-}
-````
+* `:hover` : Cible un élément quand la souris le survole.
+
+	```` CSS
+	h1:hover {
+		font-size :5em;
+	}
+	````
 
 * `:link` : Cible un lien qui n'a pas été visité.
-```` CSS
-a:link {
-	text-color : red;
-}
-````
+
+	```` CSS
+	a:link {
+		color : red;
+	}
+	````
 
 * `:visited` : Cible un lien qui a été visité.
-```` CSS
-a:link {
-	text-color : orange;
-}
-````
+
+	```` CSS
+	a:visited {
+		color : orange;
+	}
+	````
 
 Il existe bien d'autres pseudo-classes. Comme toujours Mozilla a fait un [travail remarquable de documentation](https://developer.mozilla.org/fr/docs/Web/CSS/Pseudo-classes).
 
@@ -227,14 +232,14 @@ Il existe bien d'autres pseudo-classes. Comme toujours Mozilla a fait un [travai
 
 !!! abstract "Priorité des sélecteurs"
 
-	Il existe une priorité des sélecteurs, tout comme existe une priorité des opérations arithmétiques. Il s'agit d'une norme, donc par nature elle est à connaitre pour éviter les comportement erratiques du CSS :
+	Il existe une priorité des sélecteurs, tout comme existe une priorité des opérations arithmétiques. Il s'agit d'une norme, donc par nature elle est à connaitre pour éviter les comportements erratiques du CSS :
 	
 	1. La mise en forme définie pour le sélecteur le plus précis l'emporte (`id` est plus précis que `class` qui est plus précis que le nom de la balise).
 	2. Le dernier défini est appliqué lorsque le niveau de priorité est égal.
 
 ## Les boîtes CSS...
 
-*Cette partie est quasiment copié-collée depuis [MDN Mozilla](https://developer.mozilla.org/fr/docs/Apprendre/Commencer_avec_le_web/Les_bases_CSS).*
+*Cette partie est quasiment copiée-collée depuis [MDN Mozilla](https://developer.mozilla.org/fr/docs/Apprendre/Commencer_avec_le_web/Les_bases_CSS).*
 
 ### Une boite...
 
@@ -258,13 +263,13 @@ Chaque élément possède par défaut un type de placement :
 
 Il existe bien des subtilités concernant les éléments `inline` et `block`, qui dépassent largement le cadre de ce cours. Ce [document](https://la-cascade.io/la-difference-entre-block-et-inline/) permettra peut-être de répondre à certaines questions que vous pourriez vous poser. 
 
-!!! tips "Modifier le type d'un élément : `display`"
+!!! tip "Modifier le type d'un élément : `display`"
 	Il est possible de spécifier explicitement pour un élément son type d'apparition dans le flux de données d'une page `html`. Pour cela on utilise la propriété `display` et ses différentes valeurs :
 	
 	* `none` : retire l'élément des éléments disponibles. Cet élément ainsi que ses descendants ne sont plus accessibles.
-	* `block` : rend l'élément de type `block`;
-	* `inline` : rend l'élément de type `inline`;
-	* `grid` : insère l'élément comme élément d'une grille(ou tableau) ;
+	* `block` : rend l'élément de type `block` ;
+	* `inline` : rend l'élément de type `inline` ;
+	* `grid` : insère l'élément comme élément d'une grille (ou tableau) ;
 	* `flex` : insère l'élément comme élément de dimension flexible - outil à privilégier pour rendre la page ou le site visible sur différents appareils. La [documentation](https://developer.mozilla.org/fr/docs/Web/CSS/flex) en ligne est très bien faite.
 	
 	
@@ -277,10 +282,10 @@ En CSS, il est souvent impératif de donner des longueurs ou des bases de dimens
 
 
 * **valeur en pourcentage :** `font-size : 120\%;` définit une taille de police valant 120% de la valeur de l'élément parent. Il ne faut pas d'espace entre le nombre et le symbole %.
-*  **hauteur `em` :** cadratin ou hauteur de la fonte dans une police donnée égal à la largeur du caractère `M`. `font-size : 1.5em;` écrira le texte 50% plus gros que la taille de base utilisée, qui est par définition de `1em`.
-*  **valeur en pixels :** il est toujours possible de calculer une taille en pixels, mais l'application exacte dépend du navigateur utilisé. Par exemple `width : 50px;` mettra la largeur de l'élément à 500 pixels. À proscrire sauf cas particuliers.
+*  **hauteur `em` :** cadratin ou hauteur de la fonte dans une police donnée égale à la largeur du caractère `M`. `font-size : 1.5em;` écrira le texte 50% plus gros que la taille de base utilisée, qui est par définition de `1em`.
+*  **valeur en pixels :** il est toujours possible de calculer une taille en pixels, mais l'application exacte dépend du navigateur utilisé. Par exemple `width : 50px;` mettra la largeur de l'élément à 50 pixels. À proscrire sauf cas particuliers.
 *  **valeur en unité relative à la largeur de la fenêtre :** `margin-left : 50vw;` permettra de créer une marge à gauche de la boite valant 50% de la largeur de la fenêtre.
-*  **valeur en unité relative à la largeur de la fenêtre :** `margin-left : 50vh;` permettra de créer une marge en haut de la boite valant 50\% de la hauteur de la fenêtre.
+*  **valeur en unité relative à la hauteur de la fenêtre :** `margin-left : 50vh;` permettra de créer une marge à gauche de la boite valant 50% de la hauteur de la fenêtre.
 
 
 ## Pour aller plus loin : adaptation aux différents écrans/médias de sortie

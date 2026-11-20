@@ -2,9 +2,9 @@
 
 *La plupart des informations de cette page proviennent de :*
 
-* Numérique et Sciences Informatiques, 24 leçons avec exercices corrigés, balabonsky, Conchon, Filliâtre, Nguyen, Editions Ellipses, 2020
+* Numérique et Sciences Informatiques, 24 leçons avec exercices corrigés, Balabonski, Conchon, Filliâtre, Nguyen, Éditions Ellipses, 2020
 * Le [cours](https://glassus.github.io/terminale_nsi/T2_Programmation/2.3_Calculabilite_Decidabilite/cours/){:target="_blank"} de G. Lassus, du Lycée François Mauriac à Bordeaux
-* Le document de Serge Bays, disponible [ici](https://mathematice.fr/fichiers/nsi2/chap01b.pdf){:tagert="_blank"}
+* Le document de Serge Bays, disponible [ici](https://mathematice.fr/fichiers/nsi2/chap01b.pdf){:target="_blank"}
 
 ## Décidabilité : Histoire et définitions
 
@@ -12,12 +12,12 @@
 
     La {==**décidabilité**==} est une notion utilisée en logique. Dans le cadre d’une théorie basée sur un certain nombre d'axiomes (c'est-à-dire de propositions non démontrées) et de leurs conséquences, il s’agit de *démontrer* qu’une proposition est *vraie* ou *fausse*. Si cette démonstration est possible, on dit que la proposition est {==**décidable**==}. Sinon, on dit que la proposition est {==**indécidable**==}.
 
-    En algorithmique, un {==**problème de décision**==} est une question à laquelle on répond par «oui» ou par «non». On dit qu’un problème est {==**décidable**==} s’il existe un algorithme, c’est-à-dire une méthode qui se termine en un nombre fini d’étapes, qui permet de répondre par oui ou par non à la question posée par le problème. Sinon on dit que le problème est {==**indécidable**==}.
+    En algorithmique, un {==**problème de décision**==} est une question à laquelle on répond par « oui » ou par « non ». On dit qu’un problème est {==**décidable**==} s’il existe un algorithme, c’est-à-dire une méthode qui se termine en un nombre fini d’étapes, qui permet de répondre par oui ou par non à la question posée par le problème. Sinon on dit que le problème est {==**indécidable**==}.
 
 
 !!! example "Exemple"
 
-    Prenons le problème suivante : « Est-il possible d'écrire une fonction prenant en argument un entier `n` et renvoyant `0` si le nombre `n` est pair et `1` si le nombre ne l'est pas ? »
+    Prenons le problème suivant : « Est-il possible d'écrire une fonction prenant en argument un entier `n` et renvoyant `0` si le nombre `n` est pair et `1` si le nombre ne l'est pas ? »
 
     Il s'agit bien ici d'un **problème de décision**, et il est évidemment **décidable** quand on considère la fonction suivante :
 
@@ -43,11 +43,11 @@
 
     Kurt Gödel a démontré en 1931 **qu’il existe des propriétés mathématiques non décidables dans n’importe quel système définissant l’arithmétique.**
     
-    Turing a lui aussi répondu négativement à la question de Hilbert en utilisant l’indécidabilité d’un problème nommé {==**«le problème de l’arrêt»**==}. 
+    Turing a lui aussi répondu négativement à la question de Hilbert en utilisant l’indécidabilité d’un problème nommé {==**« le problème de l’arrêt »**==}. 
 
 !!! abstract "Turing et le problème de l'arrêt"
 
-    Dans son article de 1936, Turing montre que si le problème de la décision est décidable, alors la question de l’arrêt ou non d’une machine de Turing donnée peut être résolue par un algorithme. Autrement dit, **si la terminaison d’un programme quelconque peut être déterminée par une machine de Turing, alors les problème de la décision est décidable**.
+    Dans son article de 1936, Turing montre que si le problème de la décision est décidable, alors la question de l’arrêt ou non d’une machine de Turing donnée peut être résolue par un algorithme. Autrement dit, **si la terminaison d’un programme quelconque ne peut pas être déterminée par une machine de Turing, alors le problème de la décision n'est pas décidable**.
 
 ## Programme comme paramètre d'un programme
 
@@ -60,9 +60,9 @@ def est_pair(n : int) -> int :
 
 Ce programme prend en argument un paramètre `n` entier et renvoie `1` ou `0` selon la parité de `n`. Une représentation imagée serait celle d'une machine :
 
-* il y a une entrée, dans laquelle on introduit par exemple le nombre `16`
+* il y a une entrée, dans laquelle on introduit par exemple le nombre `16` ;
 * la machine effectue des opérations sur l'entrée, ici un modulo 2 ;
-* elle envoie dans la sortie le résultat, ici `O`.
+* elle envoie dans la sortie le résultat, ici `0`.
 
 
 ![machine est_pair](machine_1.png){: style="width:30%; margin:auto;display:block;"}
@@ -80,11 +80,11 @@ Pour exécuter le code, nous pouvons nous rendre dans un terminal et taper le co
 
 ![terminal](terminal.png){: style="width:60%; margin:auto;display:block;"}
 
-En exécutant cette ligne, on fait appel au programme `python3`, qui prend comme paramètre le fichier `est_pair.py`. Dans ce cadre, `est_pair.py` est un ensemble de caractères qui contient les instructions que le programme `python3` va interpréter, pour écrire en sortie la valeur `0`.
+En exécutant cette ligne, on fait appel au programme `python3`, qui prend comme paramètre le fichier `est_pair.py`. Dans ce cadre, `est_pair.py` est un ensemble de caractères qui contient les instructions que le programme `python3` va interpréter, pour écrire en sortie la valeur `1`.
 
 ![machine python3](machine_2.png){: style="width:30%; margin:auto;display:block;"}
 
-Mais en poussant plus loin la réflexion, le terminal est lui-même un programme, qui lit en entrée la chaine de caractères `python3 est_pair.py`, l'interprète puis exécute les instructions demandées, pour au final afficher `0`.
+Mais en poussant plus loin la réflexion, le terminal est lui-même un programme, qui lit en entrée la chaine de caractères `python3 est_pair.py`, l'interprète puis exécute les instructions demandées, pour au final afficher `1`.
 
 ![machine terminal](machine_3.png){: style="width:30%; margin:auto;display:block;"}
 
@@ -96,7 +96,7 @@ On pourrait continuer ainsi en remontant au système d'exploitation, puis au boo
 
 ??? info "Retour à l'assembleur : programme se modifiant lui-même"
 
-    Regardons le programme suivant dans le simulateur [RISC](../../Premiere/C05/simu_risc.zip){target="blank"} ( où [ici](https://peterhigginson.co.uk/RISC/){target="blank"}) :
+    Regardons le programme suivant dans le simulateur [RISC](../../Premiere/C05/simu_risc.zip){target="_blank"} (ou [ici](https://peterhigginson.co.uk/RISC/){target="_blank"}) :
 
     ```assembly
         INP R0, 0
@@ -106,7 +106,7 @@ On pourrait continuer ainsi en remontant au système d'exploitation, puis au boo
         BRA 00
     ```
     Dans ce programme, à la quatrième ligne, on stocke dans la mémoire `001` le contenu du registre `R1`. Or la mémoire `001` contenait l'instruction de la ligne 2.
-    Le problème est que le programme boucle en ligne 5, en repartant en ligne 1, donc à la mémoire `000`. il devra donc lire de nouveau l'instruction `001`, qui ne correspondra plus à celle originale, voire ne correspondra plus du tout à une instruction compréhensible par le processeur RISC... Le programme à modifié son propre code, et s'est lui-même rendu inopérant. On parle alors d' *Invalid Opcode Fault*, résultant dans un redouté [*Blue Screen of Death*](https://en.wikipedia.org/wiki/Blue_screen_of_death){target="_blank"}.
+    Le problème est que le programme boucle en ligne 5, en repartant en ligne 1, donc à la mémoire `000`. Il devra donc lire de nouveau l'instruction `001`, qui ne correspondra plus à celle originale, voire ne correspondra plus du tout à une instruction compréhensible par le processeur RISC... Le programme a modifié son propre code, et s'est lui-même rendu inopérant. On parle alors d'*Invalid Opcode Fault*, résultant dans un redouté [*Blue Screen of Death*](https://en.wikipedia.org/wiki/Blue_screen_of_death){target="_blank"}.
 
 ## Le problème de l'arrêt
 
@@ -114,8 +114,8 @@ On pourrait continuer ainsi en remontant au système d'exploitation, puis au boo
 
 !!! question ""
 
-    === "Enoncé"
-        Peut-on prédire l'arrêt ou non du programme suivant :
+    === "Énoncé"
+        Peut-on prédire l'arrêt ou non du programme suivant ?
 
         ``` python
         def countdown(n : int) -> None :
@@ -132,7 +132,7 @@ On pourrait continuer ainsi en remontant au système d'exploitation, puis au boo
         * si l'argument `n` est un entier positif, comme `5`, le programme va s'arrêter :
 
             ``` python
-            >>> count(5)
+            >>> countdown(5)
             5
             4
             3
@@ -165,7 +165,7 @@ Imaginons que nous ayons une fonction `HALT` prenant en paramètre :
 
 Cette fonction renverrait :
 
-* `True`si `prog(x)` s'arrête ;
+* `True` si `prog(x)` s'arrête ;
 * `False` si `prog(x)` ne s'arrête pas.
 
 !!! example "Exemples"
@@ -194,22 +194,22 @@ def sym(prog) :
 
 ```
 
-On constate que ce programme teste si `prog(prog)` s'arrête. On rappelle qu'un code source est une donnée et peut donc parfaitement être passée comme argument d'une fonction. Le programme à alors deux possibilités :
+On constate que ce programme teste si `prog(prog)` s'arrête. On rappelle qu'un code source est une donnée et peut donc parfaitement être passé comme argument d'une fonction. Le programme a alors deux possibilités :
 
 * si `HALT(prog, prog)` est `True`, ce qui signifie que `prog(prog)` s'arrête, alors `sym(prog)` rentre dans une boucle infinie ;
-* si `HALT(prog, prog)` est `false`, ce qui signifie que `prog(prog)` ne s'arrête pas, alors `sym(prog)` renvoie `1`.
+* si `HALT(prog, prog)` est `False`, ce qui signifie que `prog(prog)` ne s'arrête pas, alors `sym(prog)` renvoie `1`.
 
 ### Des contradictions
 
 Que se passe-t-il si on applique le code source de `sym` à elle-même, c'est-à-dire qu'on appelle `sym(sym)` :
 
 * Si `HALT(sym, sym)` est `True`, alors l'appel `sym(sym)` rentre dans la boucle infinie. Pourtant, pour obtenir ce comportement, il faut que `sym(sym)` s'arrête. Ce qui donne une contradiction.
-* Si `HALT(sym, sym)` est `false`, alors l'appel `sym(sym)` renvoie `1`. Pourtant, pour obtenir ce comportement, il faut que `sym(sym)` ne s'arrête pas. Ce qui donne une contradiction.
+* Si `HALT(sym, sym)` est `False`, alors l'appel `sym(sym)` renvoie `1`. Pourtant, pour obtenir ce comportement, il faut que `sym(sym)` ne s'arrête pas. Ce qui donne une contradiction.
 
 
 !!! warning "Conclusion"
 
-    Le programme `HALT`, sensé prédire si un programme `prog` appliqué à une donnée `x` ne peut donc pas exister. Le **problème de l'arrêt est donc indécidable**.
+    Le programme `HALT`, censé prédire si un programme `prog` appliqué à une donnée `x` s'arrête, ne peut donc pas exister. Le **problème de l'arrêt est donc indécidable**.
 
 
-    Cette question, appelée «problème de la décision», ou *Entscheidungsproblem* en allemand, est définitivement tranchée par le problème de l'arrêt : un tel théorème ne peut pas exister, puisque par exemple, aucun algorithme ne peut répondre «oui» ou «non» à la question «ce programme va-t-il s'arrêter ?».
+    Cette question, appelée « problème de la décision », ou *Entscheidungsproblem* en allemand, est définitivement tranchée par le problème de l'arrêt : un tel algorithme ne peut pas exister, puisque par exemple, aucun algorithme ne peut répondre « oui » ou « non » à la question « ce programme va-t-il s'arrêter ? ».

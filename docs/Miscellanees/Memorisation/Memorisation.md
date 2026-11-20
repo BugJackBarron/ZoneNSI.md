@@ -1,4 +1,4 @@
-# La mémoire et les procéssus de mémorisation
+# La mémoire et les processus de mémorisation
 
 Pré-TD université de Savoir : différentes mémoires environ 6 min :
 

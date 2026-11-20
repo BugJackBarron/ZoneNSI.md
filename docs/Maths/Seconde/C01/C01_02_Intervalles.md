@@ -26,13 +26,13 @@
 
 !!! info "Remarques"
 
-	* Le symbole $+\infty$ se lit " Plus l'infini ".
-	* Le symbole $-\infty$ se lit " Moins l'infini ".
+	* Le symbole $+\infty$ se lit « Plus l'infini ».
+	* Le symbole $-\infty$ se lit « Moins l'infini ».
  
 ??? question "Représenter des intervalles"
 
-	=== "Enoncé"
-		Ecrire les inégalités suivantes sous la forme d'un intervalle, puis représenter cet intervalle sur la droite des réels :
+	=== "Énoncé"
+		Écrire les inégalités suivantes sous la forme d'un intervalle, puis représenter cet intervalle sur la droite des réels :
 
 		1. $x\leqslant 5$
 		2. $x>-3$
@@ -52,7 +52,7 @@
 		
 ??? question "Appartient ou pas ?"
 
-	=== "Enoncé"
+	=== "Énoncé"
 		Compléter avec un symbole $\in$ ou $\notin$ :
 		
 		* $-2 \dots [-2; 1[$
@@ -76,7 +76,7 @@
 
 ??? question "Travailler les représentations"
 	
-	=== "Enoncé"
+	=== "Énoncé"
 		Recopier et compléter :
 		<p align="center">
 		![tab](C01_02_Exo_Intervalles.png)
@@ -84,21 +84,21 @@
 		
 	=== "Solution"
 	
-		A venir....
+		À venir...
  
 ## Unions et intersections d'intervalles
 
 !!! abstract "Définition"
 	Soient $I$ et $J$ deux intervalles.
 	
-	* L’intersection de $I$ et $J$ est l’ensemble des réels qui appartiennent à la fois à $I$ \textbf{ET} à $J$. On note cet ensemble $I \cap J$.
-	* La réunion de $I$ et $J$ est l’ensemble des réels qui appartiennent à $I$ \textbf{OU} à $J$. On note cet ensemble $I \cup J$.
+	* L’intersection de $I$ et $J$ est l’ensemble des réels qui appartiennent à la fois à $I$ **ET** à $J$. On note cet ensemble $I \cap J$.
+	* La réunion de $I$ et $J$ est l’ensemble des réels qui appartiennent à $I$ **OU** à $J$. On note cet ensemble $I \cup J$.
 
 !!! info "Remarques"
 
-	* La notation $\cap$ se lit \og inter \fg. D'où $I \cap J$ se lit \og $I$ inter $J$ \fg.
-	* La notation $\cup$ se lit \og union \fg. D'où $I \cup J$ se lit \og $I$ union $J$ \fg.
-	* Parfois, il n'y a aucun élément qui appartiennent à la fois à $I$ et $J$. L'intersection est donc \textbf{vide}, et on note $\emptyset$ l'ensemble vide. Dans ce cas $I \cap J = \emptyset$.
+	* La notation $\cap$ se lit « inter ». D'où $I \cap J$ se lit « $I$ inter $J$ ».
+	* La notation $\cup$ se lit « union ». D'où $I \cup J$ se lit « $I$ union $J$ ».
+	* Parfois, il n'y a aucun élément qui appartienne à la fois à $I$ et $J$. L'intersection est donc **vide**, et on note $\emptyset$ l'ensemble vide. Dans ce cas $I \cap J = \emptyset$.
 	
 !!! example "Exemple"
 	
@@ -118,8 +118,8 @@
 	
 ??? question "Utiliser les notations $\cap$ et $\cup$"
 
-	=== "Enoncé"
-		R\'eduire sous la forme d'un seul intervalle si possible et représenter sur la droite des réels :
+	=== "Énoncé"
+		Réduire sous la forme d'un seul intervalle si possible et représenter sur la droite des réels :
 
 		* $]-3;7] \cap ]-2;8[$
 		* $]-4;3] \cap [-2;3,5[$
@@ -140,17 +140,17 @@
 		* $]-\infty;-1] \cup ]2;6] = ]-\infty;-1] \cup ]2;6]$
 		* $[-5;3] \cap [6;8] = \emptyset$
 		
-!!! tips "Ensemble vide"
+!!! tip "Ensemble vide"
 	L'ensemble vide est noté $\emptyset$.
 		
 
 ??? question "Travailler les inéquations et les intervalles"
 
-	=== "Enoncé"
+	=== "Énoncé"
 	
 		Compléter en s'aidant de la méthode donnée dans l'exemple ci-dessous.
 
-		!!! exemple "Exemple"
+		!!! example "Exemple"
 		
 		
 			 On a les équivalences :
@@ -165,7 +165,7 @@
 		
 		1. $x \in [7;20]$ si et seulement si $7x \in \dots$
 		2. $x \in ]-1;3]$ si et seulement si $x+4 \in \dots$
-		3. $x \in [2;6]$ si et seuelemnt si $8-x \in \dots$
+		3. $x \in [2;6]$ si et seulement si $8-x \in \dots$
 		4. $x \in \dots$ si et seulement si $x+6 \in ]3 ; +\infty[$
 		5. $x \in \dots$ si et seulement si $-2x \in [4 ; +\infty[$
 		6. $x \in \dots$ si et seulement si $4x+3 \in [-6;5]$
@@ -173,45 +173,45 @@
 	=== "Solution"
 		1. $x \in [7;20]$ si et seulement si $7x \in [49;140]$
 		2. $x \in ]-1;3]$ si et seulement si $x+4 \in ]3;7]$
-		3. $x \in [2;6]$ si et seuelemnt si $8-x \in [2;6]$
+		3. $x \in [2;6]$ si et seulement si $8-x \in [2;6]$
 		4. $x \in ]-3 ; +\infty[$ si et seulement si $x+6 \in ]3 ; +\infty[$
 		5. $x \in ]-\infty ; -2]$ si et seulement si $-2x \in [4 ; +\infty[$
-		6. $x \in [-\dfrac{9}{4};2]$ si et seulement si $4x+3 \in [-6;5]$
+		6. $x \in [-\dfrac{9}{4};\dfrac{1}{2}]$ si et seulement si $4x+3 \in [-6;5]$
 
-??? question "Représenter sous  la forme d'intervalles"
+??? question "Représenter sous la forme d'intervalles"
 
-	=== "Enoncé"
-	  * $y>-3$ et $y<4$
-	  * $y>-3$ ou $y<4$
-	  * $y \leqslant \dfrac{1}{3}$ et $y \leqslant \dfrac{1}{2}$
-	  * $y \leqslant \dfrac{1}{3}$ ou $y \leqslant \dfrac{1}{2}$
+	=== "Énoncé"
+		* $y>-3$ et $y<4$
+		* $y>-3$ ou $y<4$
+		* $y \leqslant \dfrac{1}{3}$ et $y \leqslant \dfrac{1}{2}$
+		* $y \leqslant \dfrac{1}{3}$ ou $y \leqslant \dfrac{1}{2}$
 
 	=== "Solution"
-		A venir
+		À venir
 
 
 ??? question "Résolutions d'équations du premier degré"
 
-	=== "Enoncé"
+	=== "Énoncé"
 		1. Résoudre dans $\mathbb{R}$ chacune des équations suivantes :
-  
-		* $3x -6 =0$
-		* $3x -4 = 0$
-		* $-3x +64 = 19$
-		* $-2(x+5)=-8$
-		* $3x -\pi=0$
-		* $\dfrac{x-8}{3}=-4$
 
-   
-  
-		2. Lesquelles de ces 4 équations sont résolubles dans $\mathbb{Z}$ ? Dans $\mathbb{Q}$ ?
-  
+			* $3x -6 =0$
+			* $3x -4 = 0$
+			* $-3x +64 = 19$
+			* $-2(x+5)=-8$
+			* $3x -\pi=0$
+			* $\dfrac{x-8}{3}=-4$
+
+
+
+		2. Lesquelles de ces 6 équations sont résolubles dans $\mathbb{Z}$ ? Dans $\mathbb{Q}$ ?
+
 	=== "Solution"
-		A venir
+		À venir
 
 ??? question "Résolutions d'inéquations du premier degré"
 
-	=== "Enoncé"
+	=== "Énoncé"
 		Résoudre les inéquations suivantes et présenter le résultat sous la forme d'un intervalle :
  
 		* $3x -6 >0$

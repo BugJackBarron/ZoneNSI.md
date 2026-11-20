@@ -6,12 +6,12 @@
 !!! abstract "Matrices"
 	En mathématiques, on appelle {==**matrice**==} un tableau $M$ de nombres $a_{i,j}$ où $i$ est le numéro de ligne et $j$ le numéro de colonne. On parlera de matrice de dimension $m\times n$ si la matrice possède $m$ lignes et $n$ colonnes.
  
- 	![Matrice.png](Matrice.png){: style="width:20%; margin:auto;display:block;background-color: #d2dce0;"}
+	![Matrice.png](Matrice.png){: style="width:20%; margin:auto;display:block;background-color: #d2dce0;"}
 	
-	Les matrices sont des éléments esentiels de l'algèbre linéaire, et elles sont un outils efficace dans beaucoup de problèmes aussi bien mathématiques qu'informatique.
+	Les matrices sont des éléments essentiels de l'algèbre linéaire, et elles sont un outil efficace dans beaucoup de problèmes aussi bien mathématiques qu'informatiques.
  
 !!! info "Représentation informatique"
-	Pour représenter informatiquement une matrice de nombres, entiers ou flottant, on utilise un **tableau de tableau**. Ainsi la matrice $M = \begin{pmatrix}1&2&3\\4&5&6\end{pmatrix}$ sera représentée sous la forme suivante :
+	Pour représenter informatiquement une matrice de nombres, entiers ou flottants, on utilise un **tableau de tableaux**. Ainsi la matrice $M = \begin{pmatrix}1&2&3\\4&5&6\end{pmatrix}$ sera représentée sous la forme suivante :
 
 	```` python
 	M = [[1, 2, 3], [4, 5, 6]]
@@ -32,7 +32,7 @@
 	
 !!! warning "Une règle implicite"
 
-	Mathématiquement, toutes les lignes d'un matrice sont de la même dimension. Or ce n'est pas obligatoire dans une construction de liste de listes en Python. En effet une variable telle que la suivante est tout à fait possible :
+	Mathématiquement, toutes les lignes d'une matrice sont de la même dimension. Or ce n'est pas obligatoire dans une construction de liste de listes en Python. En effet une variable telle que la suivante est tout à fait possible :
 	
 	```` python
 	M = [
@@ -53,21 +53,21 @@
 			[4, 8, 12, 16, 20]
 			]
 	````
-	=== "Enoncé"
+	=== "Énoncé"
 
-		1. A quel nombre fait référence l'élément $M[1][3]$ ?
-		1. Comment obtenir le nombre $15$  ? 
-		1. A quel nombre fait référence l'élément $M[-1][2]$ ?
-		1. A quel nombre fait référence l'élément $M[0][-2]$ ?
+		1. À quel nombre fait référence l'élément $M[1][3]$ ?
+		1. Comment obtenir le nombre $15$ ? 
+		1. À quel nombre fait référence l'élément $M[-1][2]$ ?
+		1. À quel nombre fait référence l'élément $M[0][-2]$ ?
 		
 	=== "Solutions"
-		A venir !
+		À venir !
 
 ## Parcourir une matrice
 
 !!! question "Parcourir une matrice"
 
-	=== "Enoncé"
+	=== "Énoncé"
 		Pour parcourir une matrice, il faut utiliser deux boucles `for` imbriquées l'une dans l'autre :
 		
 		1. Tester le code suivant sur une matrice $M = \begin{pmatrix}1&2&3\\4&5&6\end{pmatrix}$.
@@ -102,21 +102,21 @@
 				for j, elem in enumerate(line) :
 					print(f"M[{i}][{j}] = {elem}")
 			````
-			A quoi sert la fonction `enumerate` ?
-		7. Ecrire une fonction `parcoursIndicesLignes(M)` qui effectue un parcours par indice et par ligne de la matrice qui lui est passée en argument. On pourra tester avec les matrices suivantes :
+			À quoi sert la fonction `enumerate` ?
+		7. Écrire une fonction `parcoursIndicesLignes(M)` qui effectue un parcours par indice et par ligne de la matrice qui lui est passée en argument. On pourra tester avec les matrices suivantes :
 		
 			```` python 
 			M1 = [[0]]
 			M2 = [[1, 2],
 				[3, 4]]
-			M2 = [[1, 2],
+			M3 = [[1, 2],
 				[3, 4],
 				[5, 6]]
-			M3 = [[1, 2, 3, 4, 5],
+			M4 = [[1, 2, 3, 4, 5],
 				[6, 7, 8, 9, 10]]
 			````
 	=== "Solutions"
-		A venir !
+		À venir !
 
 ## Initialisation de matrices
 
@@ -126,7 +126,7 @@
 
 !!! question "Initialisation"
 
-	=== "Enoncé"
+	=== "Énoncé"
 		
 		1. Avec un tableau à une dimension. Tester la ligne suivante :
 			```` python 
@@ -143,9 +143,9 @@
 				````python 
 				M[0][5] = 777
 				````
-			3. A quel objet est alors associé $M$ ?
+			3. À quel objet est alors associé $M$ ?
 			4. Quel est le problème ?
-			5. Tester alors le code suivant, :
+			5. Tester alors le code suivant :
 				````python 
 				M = [[0]*10 for i in range(4)]
 				````
@@ -153,19 +153,19 @@
 				````python 
 				M[0][5] = 777
 				````
-				A quoi est-alors associé le nom `M` ?
+				À quoi est alors associé le nom `M` ?
 
 ## Exercice : les carrés magiques
 				
-!!! question "Carré magiques"
+!!! question "Carrés magiques"
 
-	=== "Enoncé"
+	=== "Énoncé"
 	
-		Un carré magique d'ordre $n$ est une matrice carrée $n\times n$ telle que que la somme des nombres sur chaque ligne, sur chaque colonne et sur chaque diagonale principale soient égales.
+		Un carré magique d'ordre $n$ est une matrice carrée $n\times n$ telle que les sommes des nombres sur chaque ligne, sur chaque colonne et sur chaque diagonale principale soient égales.
 	
 		1. Vérifier que la matrice $\begin{pmatrix} 4&9&2\\3&5&7\\8&1&6\end{pmatrix}$ est bien un carré magique.
 		2. On se propose de construire une fonction vérifiant qu'une matrice de taille $n \times n$ est bien un carré magique.
-			1. Créer une fonction `estCarre(M)` qui vérifie que la matrice $M$ est bien carrée (son nombre de ligne est égal à son nombre de colonne). Cette fonction renverra `True` dans ce cas, et `False` sinon.
+			1. Créer une fonction `estCarre(M)` qui vérifie que la matrice $M$ est bien carrée (son nombre de lignes est égal à son nombre de colonnes). Cette fonction renverra `True` dans ce cas, et `False` sinon.
 			2. Créer une fonction `sommeLigne(M,i)` qui renvoie la somme des nombres de la ligne $i$ de la matrice $M$.
 			3. Créer une fonction `sommeColonne(M,i)` qui renvoie la somme des nombres de la colonne $i$ de la matrice $M$.
 			4. Créer une fonction `sommeDiagPrincipale(M)` qui renvoie la somme des nombres de la *diagonale principale* de $M$ (diagonale dont les éléments ont le même numéro de ligne et de colonne).

@@ -4,7 +4,7 @@
 
 ## Présentation
 
-Vous disposez d'un code de départ pour le mythique jeu Space Invaders, utilisant la bibliotèque `pyganme-ce` (Pygame Community Edition). Le jeu est fonctionnel, mais on vous demande d'améliorer le jeu. Votre temps étant limité, votre équipe doit donc se répartir les taches afin de développer de nouvelles fonctionnalités.
+Vous disposez d'un code de départ pour le mythique jeu Space Invaders, utilisant la bibliothèque `pygame-ce` (Pygame Community Edition). Le jeu est fonctionnel, mais on vous demande d'améliorer le jeu. Votre temps étant limité, votre équipe doit donc se répartir les tâches afin de développer de nouvelles fonctionnalités.
 
 ## Le code de départ
 
@@ -22,7 +22,7 @@ Par équipes de 3, vous devrez, en 4 séances de 1h :
 
 * comprendre et tester le code existant ;
 * concevoir et implémenter **deux fonctionnalités supplémentaires** ;
-* préparer une présentation orale avec démonstration de vos nouvelles fonctionnalités.
+* préparer une présentation orale avec démonstration de vos nouvelles fonctionnalités ;
 * présenter vos solutions et répondre aux questions des autres équipes.
 
 

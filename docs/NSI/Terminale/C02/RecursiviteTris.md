@@ -136,6 +136,7 @@
 
 	
 	1. Copiez-collez le code ci-dessous permettant d'utiliser le décorateur `@timeit` :
+
 		``` python 
 		import time                                                
 
@@ -154,6 +155,7 @@
 		!!! warning "Décorateur `@timeit`"
 			Pour utiliser le décorateur, on le place dans la ligne précédant la définition
 			de la fonction qu'on veut décorer. Par exemple :
+
 			``` python
 			@timeit
 			def tri_insertion(tab : list) :

@@ -1,4 +1,4 @@
-    
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -38,27 +38,7 @@
 
     
     
-        
       
-    
-        <!-- favicons -->
-        <!--
-        <link rel="shortcut icon" href="../assets/images/favicon.ico" type="image/x-icon">
-        <link rel="icon" href="../assets/images/favicon_32x32.png" sizes="32x32">
-        <link rel="icon" href="../assets/images/favicon_96x96.png" sizes="96x96">
-        <link rel="icon" href="../assets/images/favicon_144x144.png" sizes="144x144">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/styles/atom-one-light.min.css">
-        -->
-        <!-- Load CDNs : Pyodide (Python in WASM), Ace (Editor) and JQuery (Terminal) -->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/highlight.min.js"></script>    
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ace.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.js"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.asm.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/js-md5"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/js/jquery.terminal.min.js"></script>
-        <link href="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/css/jquery.terminal.min.css" rel="stylesheet">
     
     
       
@@ -72,8 +52,6 @@
     
       <link rel="stylesheet" href="../../../../extra.css">
     
-      <link rel="stylesheet" href="../../../../xtra/stylesheets/pyoditeur.css">
-    
       <link rel="stylesheet" href="../../../../assets/mkdocs_puml/puml.css">
     
       <link rel="stylesheet" href="../../../../assets/mkdocs_puml/interaction.css">
@@ -83,11 +61,6 @@
       
 
     
-    
-    
-    
-    
-    <input id="ace_palette" autocomplete="off" class="md-toggle" data-ace-dark-mode="tomorrow_night_bright" data-ace-light-mode="crimson_editor" type="checkbox"></input>
     
     
   </head>
@@ -5173,6 +5146,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Miscellanees/Rust/concept_generaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Concepts généraux de Rust
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5208,7 +5204,6 @@
             <div class="md-content" data-md-component="content">
               <article class="md-content__inner md-typeset">
                 
-    
                   
 
 
@@ -5228,7 +5223,7 @@
 <p>Écrire une fonction <code>affiche_cri(nom : str) -&gt; str|None</code>  qui prend comme argument le nom d'un animal, et <strong>renvoie</strong> (<em>attention ! Pas de <code>print</code> !</em>) : </p>
 <ul>
 <li>
-<p>soit une chaine de caractère telle que dans l'exemple ci-dessous :</p>
+<p>soit une chaine de caractères telle que dans l'exemple ci-dessous :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">affiche_cri</span><span class="p">(</span><span class="s2">"Vache"</span><span class="p">)</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="s2">"Le cri de l'animal Vache est Meuh !"</span> 
 </code></pre></div>
@@ -5239,11 +5234,11 @@
 </ul>
 </div>
 <div class="tabbed-block">
-<p>Le principe est de parcourir par indice la liste <code>animaux</code> , et de comparer avec l'animal cherché. Comme les indices correspondent entre les listes <code>animaux</code> et <code>cris</code>, il suffira alors de renvoyer le cri correspondant à l'indice trouvé. Si la boucle se termine, c'est que l'animal ne se retrouve pas dans cette liste, et qu'on renvoie alors la phrase correspondante :</p>
+<p>Le principe est de parcourir par indice la liste <code>animaux</code>, et de comparer avec l'animal cherché. Comme les indices correspondent entre les listes <code>animaux</code> et <code>cris</code>, il suffira alors de renvoyer la phrase contenant le cri correspondant à l'indice trouvé. Si la boucle se termine, c'est que l'animal ne se retrouve pas dans cette liste, et qu'on renvoie alors <code>None</code> :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">affiche_cri</span><span class="p">(</span><span class="n">animal</span><span class="p">)</span> <span class="p">:</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">animaux</span><span class="p">))</span> <span class="p">:</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="k">if</span> <span class="n">animaux</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="n">animal</span> <span class="p">:</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>            <span class="k">return</span> <span class="n">cris</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>            <span class="k">return</span> <span class="s2">"Le cri de l'animal "</span> <span class="o">+</span> <span class="n">animal</span> <span class="o">+</span> <span class="s2">" est "</span> <span class="o">+</span> <span class="n">cris</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="s2">" !"</span>
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="k">return</span> <span class="kc">None</span>
 </code></pre></div>
 </div>
@@ -5251,7 +5246,7 @@
 </div>
 </div>
 <p>Si cette méthode est fonctionnelle, il faut quand même se poser la question de son <mark class="critic"><strong>efficacité</strong></mark>, et plus particulièrement de son <mark class="critic"><strong>efficacité en temps</strong></mark>.         </p>
-<div class="admonition tips">
+<div class="admonition tip">
 <p class="admonition-title">Mesurer un temps d'exécution avec <code>timeit</code></p>
 <p>Le module <code>timeit</code> est un module particulièrement utile pour mesurer des temps d'exécution. Il peut être importé par la commande suivante, que je vous conseille de mettre dans l'entête de votre fichier :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">timeit</span>
@@ -5259,21 +5254,21 @@
 <p>Une fois importé, nous allons utiliser la fonction <code>timeit</code> du module pour calculer le temps d'exécution d'une instruction par la commande suivante :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">timeit</span><span class="o">.</span><span class="n">timeit</span><span class="p">(</span><span class="k">lambda</span> <span class="p">:</span> <span class="n">affiche_cri</span><span class="p">(</span><span class="s1">'Vache'</span><span class="p">),</span> <span class="n">number</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">)</span>
 </code></pre></div>
-<p>L'instruction <code>affiche_cri('Vache')</code> sera alors exécutée 1000 fois, et le temps moyen d'exécution sera affiché (mais sans le résultat d'exécution de la fonction...).</p>
+<p>L'instruction <code>affiche_cri('Vache')</code> sera alors exécutée 1000 fois, et le temps total (en secondes) de ces 1000 exécutions sera renvoyé (mais sans le résultat d'exécution de la fonction...). Pour obtenir un temps moyen, il suffit de diviser par 1000.</p>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Mesurer le temps</p>
 <p>Quel est le temps d'exécution de la fonction <code>affiche_cri</code> ? Testez sur plusieurs animaux.</p>
 </div>
 <h3 id="et-avec-plus-de-donnees">Et avec plus de données ?</h3>
-<p>Que se passe-t-il si les tableaux sont plus long ? </p>
+<p>Que se passe-t-il si les tableaux sont plus longs ? </p>
 <div class="admonition question">
 <p class="admonition-title">Deuxième exemple</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:1"><input checked id="__tabbed_2_1" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Enoncé</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:1"><input checked id="__tabbed_2_1" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Énoncé</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <ol>
-<li>Téléchargez le fichier <a href="../Etab_Parcoursup.csv" target="target">suivant</a>, et sauvegardez le dans le même dossier que votre code Python actuel.</li>
+<li>Téléchargez le fichier <a href="../Etab_Parcoursup.csv" target="_blank">suivant</a>, et sauvegardez-le dans le même dossier que votre code Python actuel.</li>
 <li>
 <p>Copiez-collez la fonction <code>extract_list</code> suivante.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">extract_list</span><span class="p">()</span> <span class="p">:</span>
@@ -5292,7 +5287,7 @@
 <p>Copiez-collez ensuite la ligne suivante dans votre code, <strong>après la fonction précédente</strong> :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">etablissements</span><span class="p">,</span> <span class="n">GPS</span> <span class="o">=</span> <span class="n">extract_list</span><span class="p">()</span>
 </code></pre></div>
-<p>Le code ci-dessous crée deux listes : </p>
+<p>Le code ci-dessus crée deux listes : </p>
 <ul>
 <li>la première contient tous les différents établissements présents sur <strong>ParcourSup</strong>,</li>
 <li>la deuxième contient les <strong>coordonnées GPS</strong> de chacun de ces établissements.</li>
@@ -5306,7 +5301,7 @@
 </ol>
 </li>
 <li>
-<p>A partir de la fonction <code>affiche_cri</code>, créez une fonction <code>affiche_GPS</code> afin qu'elle permette de récupérer les coordonnées GPS  d'un établissement dont on a saisi le nom, et qu'elle renvoie <code>None</code> si l'établissement n'est pas présent.</p>
+<p>À partir de la fonction <code>affiche_cri</code>, créez une fonction <code>affiche_GPS</code> afin qu'elle permette de récupérer les coordonnées GPS  d'un établissement dont on a saisi le nom, et qu'elle renvoie <code>None</code> si l'établissement n'est pas présent.</p>
 </li>
 <li>
 <p>Testez ensuite la ligne suivante :</p>
@@ -5336,13 +5331,13 @@
 </div>
 <h2 id="les-dictionnaires-en-python_1">Les dictionnaires en Python</h2>
 <h3 id="premiers-apercus-des-dictionnaires">Premiers aperçus des dictionnaires</h3>
-<div class="admonition asbtract">
+<div class="admonition abstract">
 <p class="admonition-title">Dictionnaires en Python</p>
 <p>Un <mark class="critic"><strong>dictionnaire</strong></mark> est une structure déclarée <strong>entre accolades</strong>, où chaque déclaration est une paire de type <code>clé : valeur</code>.
 La seule limite imposée dans les types des objets <code>clé</code> et <code>valeurs</code> est que la <code>clé</code> doit être d'un <em>type non-mutable</em> (un entier, une chaîne de caractères, un tuple, ... mais par contre pas une liste !).</p>
 </div>
 <div class="admonition example">
-<p class="admonition-title">exemple</p>
+<p class="admonition-title">Exemple</p>
 <p>On considère le code suivant :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">cris</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Vache"</span> <span class="p">:</span> <span class="s2">"Meuh"</span><span class="p">,</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>           <span class="s2">"Chien"</span> <span class="p">:</span> <span class="s2">"Wouf"</span><span class="p">,</span>
@@ -5364,7 +5359,7 @@ Par exemple dans le dictionnaire <code>cris</code>, on trouve la paire <code>"Ch
 </div>
 <div class="admonition abstract">
 <p class="admonition-title">Accès à un élément</p>
-<p>Pour accéder à une valeur <code>v</code>à partir de la clé <code>c</code> d'un dictionnaire <code>d</code>, il suffit d'utiliser la notation suivante :</p>
+<p>Pour accéder à une valeur <code>v</code> à partir de la clé <code>c</code> d'un dictionnaire <code>d</code>, il suffit d'utiliser la notation suivante :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">d</span><span class="p">[</span><span class="n">c</span><span class="p">]</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">v</span>   
 </code></pre></div>
@@ -5399,7 +5394,7 @@ ce qui signifie que <code>"Perroquet"</code> n'est pas une clé valide du dictio
 </div>
 <h3 id="manipulation-des-dictionnaires">Manipulation des dictionnaires</h3>
 <h4 id="creation-dun-dictionnaire-vide">Création d'un  dictionnaire vide</h4>
-<p>Il existe deux possibilités pour créer un dictionnaire vide, la deuxième ayant pour intérêt d'être explicite. :</p>
+<p>Il existe deux possibilités pour créer un dictionnaire vide, la deuxième ayant pour intérêt d'être explicite :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">dico1</span> <span class="o">=</span> <span class="p">{}</span>
 <a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">dico2</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
 </code></pre></div>
@@ -5421,7 +5416,7 @@ ce qui signifie que <code>"Perroquet"</code> n'est pas une clé valide du dictio
 <a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="mi">7</span>
 </code></pre></div>
 <h4 id="test-de-presence-de-cles">Test de présence de clés</h4>
-<p>Il est possible de tester l'existence d'une clé dans le dictionnaire grâce à l'<em>opérateur</em> <code>ìn</code> :</p>
+<p>Il est possible de tester l'existence d'une clé dans le dictionnaire grâce à l'<em>opérateur</em> <code>in</code> :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="s1">'Vache'</span> <span class="ow">in</span> <span class="n">cris</span>
 <a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="kc">True</span>
 <a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="o">&gt;&gt;&gt;</span> <span class="s1">'vache'</span> <span class="ow">in</span> <span class="n">cris</span>
@@ -5462,7 +5457,7 @@ On peut remarquer que la variable <code>animal</code> fait alors référence à 
 </code></pre></div>
 </li>
 <li>
-<p>On peut aussi obtenir le couple <em>clé/valeurs</em> sous la forme d'un <em>tuple</em> par l'intermédiaire de la méthode <code>items()</code> :</p>
+<p>On peut aussi obtenir le couple <em>clé/valeur</em> sous la forme d'un <em>tuple</em> par l'intermédiaire de la méthode <code>items()</code> :</p>
 <p></p><div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">cris</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
 <a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="n">dict_items</span><span class="p">([(</span><span class="s1">'Vache'</span><span class="p">,</span> <span class="s1">'Meuh'</span><span class="p">),</span> <span class="p">(</span><span class="s1">'Chien'</span><span class="p">,</span> <span class="s1">'Wouf'</span><span class="p">),</span> <span class="p">(</span><span class="s1">'Chat'</span><span class="p">,</span> <span class="s1">'Miaou'</span><span class="p">),</span> <span class="p">(</span><span class="s1">'Poule'</span><span class="p">,</span> <span class="s1">'Cot-cot'</span><span class="p">),</span> <span class="p">(</span><span class="s1">'Ane'</span><span class="p">,</span> <span class="s1">'Hi-Han'</span><span class="p">),</span> <span class="p">(</span><span class="s1">'Cochon'</span><span class="p">,</span> <span class="s1">'Gruik'</span><span class="p">),</span> <span class="p">(</span><span class="s1">'Paon'</span><span class="p">,</span> <span class="s1">'Leon'</span><span class="p">)])</span>
 </code></pre></div>
@@ -5472,7 +5467,7 @@ Et on peut encore itérer sur cet objet :
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Attention à l'utilisation de la méthode <code>items</code> </p>
-<p>Comme nous le verrons plus loin, l'objectif de l'utilisation des dictionnaires est entre autre d'accélérer certaines opérations par rapport à l'utilisation de listes ou de tuples. La méthode <code>items</code> renvoyant une liste de tuples à partir du dictionnaire, il est parfois peu judicieux de l'utiliser (voir la partie sur les tables de hachages ci-dessous). </p>
+<p>Comme nous le verrons plus loin, l'objectif de l'utilisation des dictionnaires est entre autres d'accélérer certaines opérations par rapport à l'utilisation de listes ou de tuples. La méthode <code>items</code> renvoyant une liste de tuples à partir du dictionnaire, il est parfois peu judicieux de l'utiliser (voir la partie sur les tables de hachage ci-dessous). </p>
 </div>
 </li>
 </ul>
@@ -5508,22 +5503,22 @@ Et on peut encore itérer sur cet objet :
 <a id="__codelineno-28-9" name="__codelineno-28-9" href="#__codelineno-28-9"></a>
 <a id="__codelineno-28-10" name="__codelineno-28-10" href="#__codelineno-28-10"></a><span class="n">dic_etablissements</span> <span class="o">=</span> <span class="n">extract_dict</span><span class="p">()</span>
 </code></pre></div>
-<p>Et vérifions que sa taille st bien cohérente :</p>
+<p>Et vérifions que sa taille est bien cohérente :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">dic_etablissements</span><span class="p">)</span>
 <a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="mi">6183</span> 
 </code></pre></div>
 <div class="admonition question">
 <p class="admonition-title">Un gain de vitesse ?</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked id="__tabbed_4_1" name="__tabbed_4" type="radio"><input id="__tabbed_4_2" name="__tabbed_4" type="radio"><div class="tabbed-labels"><label for="__tabbed_4_1">Enoncé</label><label for="__tabbed_4_2">Réponses</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked id="__tabbed_4_1" name="__tabbed_4" type="radio"><input id="__tabbed_4_2" name="__tabbed_4" type="radio"><div class="tabbed-labels"><label for="__tabbed_4_1">Énoncé</label><label for="__tabbed_4_2">Réponses</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <ol>
-<li>Adaptez de nouveau la fonction <code>affiche_cri_2</code> en une fonction <code>affiche_GPS_2</code>afin qu'elle permette de récupérer les coordonnées GPS  d'un établissement dont on a saisi le nom, et qu'elle renvoie <code>None</code> si l'établissement n'est pas présent.</li>
+<li>Adaptez de nouveau la fonction <code>affiche_cri_2</code> en une fonction <code>affiche_GPS_2</code> afin qu'elle permette de récupérer les coordonnées GPS  d'un établissement dont on a saisi le nom, et qu'elle renvoie <code>None</code> si l'établissement n'est pas présent.</li>
 <li>Comparez le temps d'exécution avec la fonction <code>affiche_GPS</code>.</li>
 </ol>
 </div>
 <div class="tabbed-block">
-<p>A venir !</p>
+<p>À venir !</p>
 </div>
 </div>
 </div>
@@ -5532,8 +5527,8 @@ Et on peut encore itérer sur cet objet :
 <p><em>Cette partie est hors programme. Mais elle n'en demeure pas moins intéressante !</em></p>
 <p>Si la structure de dictionnaire est plus rapide que celle d'un tableau simple, c'est parce qu'elle est construite sur le principe d'une <mark class="critic"><strong>table de hachage</strong></mark>, à l'aide d'une <mark class="critic"><strong>fonction de hachage</strong></mark>.</p>
 <p>Une <strong>fonction de hachage</strong> est une fonction qui va renvoyer une valeur qui dépendra de l'objet qui lui est passé en argument.</p>
-<p>A la création d'un dictionnaire, un tableau vide est créé. Ce tableau est un tableau classique, indexé par des entiers. Lors de l'ajout d'un élément dans un dictionnaire, la fonction de hachage calcule l'image de la clé, donc un nombre, et range dans la case correspondante du tableau nommée <strong>alvéole</strong> (ou <strong>bucket</strong> ou <strong>slot</strong>) la paire clé/valeur.</p>
-<p>Prenons comme exemple de fonction de hachage la fonction <span class="arithmatex">\(f\)</span> qui renvoie le <strong>nombre de lettres de la chaine de caractère de la clé</strong>. Avec cet exemple :</p>
+<p>À la création d'un dictionnaire, un tableau vide est créé. Ce tableau est un tableau classique, indexé par des entiers. Lors de l'ajout d'un élément dans un dictionnaire, la fonction de hachage calcule l'image de la clé, donc un nombre, et range dans la case correspondante du tableau nommée <strong>alvéole</strong> (ou <strong>bucket</strong> ou <strong>slot</strong>) la paire clé/valeur.</p>
+<p>Prenons comme exemple de fonction de hachage la fonction <span class="arithmatex">\(f\)</span> qui renvoie le <strong>nombre de lettres de la chaine de caractères de la clé</strong>. Avec cet exemple :</p>
 <ul>
 <li><span class="arithmatex">\(f('Vache') = 5\)</span>, donc le couple <code>("Vache", "Meuh")</code> est rangé dans la case d'indice 5 du tableau.</li>
 <li><span class="arithmatex">\(f('Cochon') = 6\)</span>, donc le couple <code>("Cochon", "Gruik")</code> est rangé dans la case d'indice 6 du tableau.</li>
@@ -5541,7 +5536,7 @@ Et on peut encore itérer sur cet objet :
 <li><span class="arithmatex">\(f('Chat') = 4\)</span>, donc le couple <code>("Chat", "Miaou")</code> est rangé dans la case d'indice 4 du tableau.</li>
 </ul>
 <p><img alt="Hash_Table.png" src="../Hash_Table.png" style="width:60%; margin:auto;display:block;background-color: #d2dce0;" title="Table de Hachage"></p>
-<p>Cette méthode de construction apporte un net avantage dans le temps d'accès aux éléments. En effet, comme dans un tableau normal, <mark class="critic"><strong>accéder à un  élément avec son indice est une opération en temps constant ( en <span class="arithmatex">\(\mathcal{O}(1)\)</span></strong></mark>). Et pour tester si une clé est bien dans le dictionnaire, il suffit de calculer son <strong>hash</strong> et de regarder dans le tableau si la case contient quelque chose.</p>
+<p>Cette méthode de construction apporte un net avantage dans le temps d'accès aux éléments. En effet, comme dans un tableau normal, <mark class="critic"><strong>accéder à un  élément avec son indice est une opération en temps constant (en <span class="arithmatex">\(\mathcal{O}(1)\)</span></strong></mark>). Et pour tester si une clé est bien dans le dictionnaire, il suffit de calculer son <strong>hash</strong> et de regarder dans le tableau si la case contient quelque chose.</p>
 <p>Cependant, elle implique un certain nombre de règles et de contraintes pouvant être assez gênantes :</p>
 <ol>
 <li>
@@ -5551,6 +5546,9 @@ Et on peut encore itérer sur cet objet :
 <p>Remarquez que les clés peuvent être de types différents - tant que la fonction de hachage est capable de calculer, il n'y a pas de problèmes.</p>
 <p>Mais il est impossible d'utiliser des listes comme clé :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">newDic</span><span class="p">[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]]</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="n">Traceback</span> <span class="p">(</span><span class="n">most</span> <span class="n">recent</span> <span class="n">call</span> <span class="n">last</span><span class="p">):</span>
+<a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="n">File</span> <span class="s2">"&lt;pyshell&gt;"</span><span class="p">,</span> <span class="n">line</span> <span class="mi">1</span><span class="p">,</span> <span class="ow">in</span> <span class="o">&lt;</span><span class="n">module</span><span class="o">&gt;</span>
+<a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a><span class="ne">TypeError</span><span class="p">:</span> <span class="n">unhashable</span> <span class="nb">type</span><span class="p">:</span> <span class="s1">'list'</span>
 </code></pre></div>
 </li>
 <li>
@@ -5592,17 +5590,17 @@ Et on peut encore itérer sur cet objet :
 <a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>    <span class="mi">7</span><span class="p">:</span> <span class="s1">'Juillet'</span><span class="p">,</span> <span class="mi">8</span><span class="p">:</span> <span class="s1">'Août'</span><span class="p">,</span> <span class="mi">9</span><span class="p">:</span> <span class="s1">'Septembre'</span><span class="p">,</span> <span class="mi">10</span><span class="p">:</span> <span class="s1">'Octobre'</span><span class="p">,</span> <span class="mi">11</span><span class="p">:</span> <span class="s1">'Novembre'</span><span class="p">,</span> <span class="mi">12</span><span class="p">:</span> <span class="s1">'Décembre'</span><span class="p">}</span>
 </code></pre></div>
 Compléter la fonction <code>renvoie_date</code> suivante, en utilisant le dictionnaire <code>mois</code> :
-<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">renvoie_date</span><span class="p">(</span><span class="n">jour</span> <span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">mois</span> <span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">annee</span> <span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="p">:</span>
-<a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="w">    </span><span class="sd">""" Renvoie la date sous la forme d'une chaine de caractère </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">renvoie_date</span><span class="p">(</span><span class="n">jour</span> <span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">num_mois</span> <span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">annee</span> <span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="p">:</span>
+<a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="w">    </span><span class="sd">""" Renvoie la date sous la forme d'une chaine de caractères</span>
 <a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="sd">    &gt;&gt;&gt; renvoie_date (4,5,2026)</span>
-<a id="__codelineno-34-4" name="__codelineno-34-4" href="#__codelineno-34-4"></a><span class="sd">    '4 mai 2026'</span>
+<a id="__codelineno-34-4" name="__codelineno-34-4" href="#__codelineno-34-4"></a><span class="sd">    '4 Mai 2026'</span>
 <a id="__codelineno-34-5" name="__codelineno-34-5" href="#__codelineno-34-5"></a><span class="sd">    On testera les préconditions.</span>
 <a id="__codelineno-34-6" name="__codelineno-34-6" href="#__codelineno-34-6"></a><span class="sd">    """</span> 
 <a id="__codelineno-34-7" name="__codelineno-34-7" href="#__codelineno-34-7"></a>    <span class="o">...</span>
 </code></pre></div>
 </li>
 <li>
-<p>On considère désormais le dictionnaire suivant, dont les valeurs sont elles même des dictionnaires :</p>
+<p>On considère désormais le dictionnaire suivant, dont les valeurs sont elles-mêmes des dictionnaires :</p>
 </li>
 </ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>    <span class="n">mois_multilingue</span> <span class="o">=</span> <span class="p">{</span>
@@ -5620,24 +5618,24 @@ Compléter la fonction <code>renvoie_date</code> suivante, en utilisant le dicti
 <a id="__codelineno-35-13" name="__codelineno-35-13" href="#__codelineno-35-13"></a><span class="mi">12</span><span class="p">:</span> <span class="p">{</span><span class="s1">'fra'</span><span class="p">:</span> <span class="s1">'Décembre'</span><span class="p">,</span> <span class="s1">'eng'</span><span class="p">:</span> <span class="s1">'December'</span><span class="p">,</span> <span class="s1">'esp'</span><span class="p">:</span> <span class="s1">'Diciembre'</span><span class="p">,</span> <span class="s1">'ger'</span><span class="p">:</span> <span class="s1">'Dezember'</span><span class="p">}</span>
 <a id="__codelineno-35-14" name="__codelineno-35-14" href="#__codelineno-35-14"></a>    <span class="p">}</span>
 </code></pre></div>
-<p>Compléter la fonction <code>renvoie_date</code>, en ajoutant un paramètre <code>lang</code> dont la valeur par défaut est <code>fra</code>, et qui renvoie la chaine de caractère dans la langue demandée (toujours sous la forme jour - mois - année)</p>
+<p>Compléter la fonction <code>renvoie_date</code>, en ajoutant un paramètre <code>lang</code> dont la valeur par défaut est <code>fra</code>, et qui renvoie la chaine de caractères dans la langue demandée (toujours sous la forme jour - mois - année)</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">renvoie_date</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">2026</span><span class="p">,</span><span class="n">lang</span><span class="o">=</span><span class="s1">'esp'</span><span class="p">)</span>
 <a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a><span class="s1">'4 Mayo 2026'</span>
 <a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">renvoie_date</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">2026</span><span class="p">,</span><span class="n">lang</span> <span class="o">=</span> <span class="s1">'ger'</span><span class="p">)</span>
 <a id="__codelineno-36-4" name="__codelineno-36-4" href="#__codelineno-36-4"></a><span class="s1">'11 Juni 2026'</span>
-<a id="__codelineno-36-5" name="__codelineno-36-5" href="#__codelineno-36-5"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">renvoie</span> <span class="n">date</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">2026</span><span class="p">)</span>
+<a id="__codelineno-36-5" name="__codelineno-36-5" href="#__codelineno-36-5"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">renvoie_date</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">2026</span><span class="p">)</span>
 <a id="__codelineno-36-6" name="__codelineno-36-6" href="#__codelineno-36-6"></a><span class="s1">'14 Juillet 2026'</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<p>A venir !</p>
+<p>À venir !</p>
 </div>
 </div>
 </div>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Exercice 2</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked id="__tabbed_6_1" name="__tabbed_6" type="radio"><input id="__tabbed_6_2" name="__tabbed_6" type="radio"><div class="tabbed-labels"><label for="__tabbed_6_1">Énonce</label><label for="__tabbed_6_2">Réponses</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked id="__tabbed_6_1" name="__tabbed_6" type="radio"><input id="__tabbed_6_2" name="__tabbed_6" type="radio"><div class="tabbed-labels"><label for="__tabbed_6_1">Énoncé</label><label for="__tabbed_6_2">Réponses</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <ol>
@@ -5645,8 +5643,8 @@ Compléter la fonction <code>renvoie_date</code> suivante, en utilisant le dicti
 <p>Écrire une fonction <code>occurrence(chaine : str)</code> qui prend une chaine de caractères en argument, et qui renvoie un dictionnaire contenant le nombre d'occurrences de chaque caractère.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">occurrence</span><span class="p">(</span><span class="n">chaine</span> <span class="p">:</span><span class="nb">str</span> <span class="p">)</span> <span class="o">-&gt;</span><span class="nb">dict</span> <span class="p">:</span>
 <a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a><span class="w">        </span><span class="sd">"""</span>
-<a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a><span class="sd">        Prend en argument une chaine de caractère quelconque mais non vide, et renvoi</span>
-<a id="__codelineno-37-4" name="__codelineno-37-4" href="#__codelineno-37-4"></a><span class="sd">        un dictionnaire du nombre d'occurrence de chaque caractère de la chaine,</span>
+<a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a><span class="sd">        Prend en argument une chaine de caractères quelconque mais non vide, et renvoie</span>
+<a id="__codelineno-37-4" name="__codelineno-37-4" href="#__codelineno-37-4"></a><span class="sd">        un dictionnaire du nombre d'occurrences de chaque caractère de la chaine,</span>
 <a id="__codelineno-37-5" name="__codelineno-37-5" href="#__codelineno-37-5"></a><span class="sd">        y compris les espaces et caractères spéciaux.</span>
 <a id="__codelineno-37-6" name="__codelineno-37-6" href="#__codelineno-37-6"></a><span class="sd">        Par exemple :</span>
 <a id="__codelineno-37-7" name="__codelineno-37-7" href="#__codelineno-37-7"></a><span class="sd">        &gt;&gt;&gt; occurrence("abc")</span>
@@ -5660,22 +5658,22 @@ Compléter la fonction <code>renvoie_date</code> suivante, en utilisant le dicti
 </code></pre></div>
 </li>
 <li>
-<p>Écrire une fonction <code>occurrence_mot(chaine :str)</code> qui prend en argument une chaine de caractère, et renvoie un dictionnaire contenant le nombre d'occurrence de chaque mot de la chaine .</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">occurence_mot</span><span class="p">(</span><span class="n">chaine</span> <span class="p">:</span><span class="nb">str</span> <span class="p">)</span> <span class="o">-&gt;</span><span class="nb">dict</span> <span class="p">:</span>
+<p>Écrire une fonction <code>occurrence_mot(chaine :str)</code> qui prend en argument une chaine de caractères, et renvoie un dictionnaire contenant le nombre d'occurrences de chaque mot de la chaine.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">occurrence_mot</span><span class="p">(</span><span class="n">chaine</span> <span class="p">:</span><span class="nb">str</span> <span class="p">)</span> <span class="o">-&gt;</span><span class="nb">dict</span> <span class="p">:</span>
 <a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a><span class="w">    </span><span class="sd">"""</span>
-<a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a><span class="sd">    Prend en argument une chaine de caractère quelconque mais non vide,</span>
-<a id="__codelineno-38-4" name="__codelineno-38-4" href="#__codelineno-38-4"></a><span class="sd">     et renvoie un dictionnaire du nombre d'occurrence de chaque mot</span>
+<a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a><span class="sd">    Prend en argument une chaine de caractères quelconque mais non vide,</span>
+<a id="__codelineno-38-4" name="__codelineno-38-4" href="#__codelineno-38-4"></a><span class="sd">     et renvoie un dictionnaire du nombre d'occurrences de chaque mot</span>
 <a id="__codelineno-38-5" name="__codelineno-38-5" href="#__codelineno-38-5"></a><span class="sd">     de la chaine, en minuscule. On ne passera en argument que des </span>
 <a id="__codelineno-38-6" name="__codelineno-38-6" href="#__codelineno-38-6"></a><span class="sd">     chaines sans caractères de ponctuation.</span>
 <a id="__codelineno-38-7" name="__codelineno-38-7" href="#__codelineno-38-7"></a><span class="sd">    Par exemple :</span>
-<a id="__codelineno-38-8" name="__codelineno-38-8" href="#__codelineno-38-8"></a><span class="sd">    &gt;&gt;&gt; occurence_mot("Le petit chien")</span>
+<a id="__codelineno-38-8" name="__codelineno-38-8" href="#__codelineno-38-8"></a><span class="sd">    &gt;&gt;&gt; occurrence_mot("Le petit chien")</span>
 <a id="__codelineno-38-9" name="__codelineno-38-9" href="#__codelineno-38-9"></a><span class="sd">    {'le': 1, 'petit': 1, 'chien': 1}</span>
-<a id="__codelineno-38-10" name="__codelineno-38-10" href="#__codelineno-38-10"></a><span class="sd">    &gt;&gt;&gt; occurence_mot("Le petit chien joue avec le petit chat")</span>
-<a id="__codelineno-38-11" name="__codelineno-38-11" href="#__codelineno-38-11"></a><span class="sd">    {'le': 2, 'petit': 2, 'chien': 1, "joue" : 1, "avec" : 1, "chat" : 1 }</span>
+<a id="__codelineno-38-10" name="__codelineno-38-10" href="#__codelineno-38-10"></a><span class="sd">    &gt;&gt;&gt; occurrence_mot("Le petit chien joue avec le petit chat")</span>
+<a id="__codelineno-38-11" name="__codelineno-38-11" href="#__codelineno-38-11"></a><span class="sd">    {'le': 2, 'petit': 2, 'chien': 1, 'joue': 1, 'avec': 1, 'chat': 1}</span>
 <a id="__codelineno-38-12" name="__codelineno-38-12" href="#__codelineno-38-12"></a><span class="sd">        """</span>
 <a id="__codelineno-38-13" name="__codelineno-38-13" href="#__codelineno-38-13"></a>    <span class="o">...</span>    
 </code></pre></div>
-<p><strong>Indice</strong> :  on pourra utiliser la méthode de chaine <code>split(separateur)</code> qui renvoie une liste de sous chaines créé à partir du séparateur passé en argument :</p>
+<p><strong>Indice</strong> :  on pourra utiliser la méthode de chaine <code>split(separateur)</code> qui renvoie une liste de sous-chaines créées à partir du séparateur passé en argument :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="s2">"Martine va à la plage"</span><span class="o">.</span> <span class="n">split</span><span class="p">(</span><span class="s2">" "</span><span class="p">)</span>
 <a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a><span class="p">[</span><span class="s2">"Martine"</span><span class="p">,</span> <span class="s2">"va"</span><span class="p">,</span> <span class="s2">"à"</span><span class="p">,</span> <span class="s2">"la"</span><span class="p">,</span> <span class="s2">"plage"</span><span class="p">]</span>
 </code></pre></div>
@@ -5683,7 +5681,7 @@ Compléter la fonction <code>renvoie_date</code> suivante, en utilisant le dicti
 </ol>
 </div>
 <div class="tabbed-block">
-<p>A venir !</p>
+<p>À venir !</p>
 </div>
 </div>
 </div>
@@ -5703,7 +5701,7 @@ Compléter la fonction <code>renvoie_date</code> suivante, en utilisant le dicti
 </ol>
 </div>
 <div class="tabbed-block">
-<p>A venir !</p>
+<p>À venir !</p>
 </div>
 </div>
 </div>
@@ -5721,8 +5719,6 @@ Compléter la fonction <code>renvoie_date</code> suivante, en utilisant le dicti
 
 
                 
-    <script src="../../../../js/ide.js"></script> 
-    
               </article>
             </div>
           
@@ -5793,8 +5789,6 @@ Compléter la fonction <code>renvoie_date</code> suivante, en utilisant le dicti
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
         <script src="https://cdn.jsdelivr.net/gh/rod2ik/cdn@main/mkdocs/javascripts/mkdocs-graphviz.js"></script>
-      
-        <script src="../../../../xtra/javascripts/interpreter.js"></script>
       
         <script src="https://logic.modulo-info.ch/simulator/lib/bundle.js"></script>
       

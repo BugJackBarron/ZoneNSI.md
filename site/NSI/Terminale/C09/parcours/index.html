@@ -1,4 +1,4 @@
-    
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -38,27 +38,7 @@
 
     
     
-        
       
-    
-        <!-- favicons -->
-        <!--
-        <link rel="shortcut icon" href="../assets/images/favicon.ico" type="image/x-icon">
-        <link rel="icon" href="../assets/images/favicon_32x32.png" sizes="32x32">
-        <link rel="icon" href="../assets/images/favicon_96x96.png" sizes="96x96">
-        <link rel="icon" href="../assets/images/favicon_144x144.png" sizes="144x144">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/styles/atom-one-light.min.css">
-        -->
-        <!-- Load CDNs : Pyodide (Python in WASM), Ace (Editor) and JQuery (Terminal) -->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/highlight.min.js"></script>    
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ace.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.js"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.asm.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/js-md5"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/js/jquery.terminal.min.js"></script>
-        <link href="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/css/jquery.terminal.min.css" rel="stylesheet">
     
     
       
@@ -72,8 +52,6 @@
     
       <link rel="stylesheet" href="../../../../extra.css">
     
-      <link rel="stylesheet" href="../../../../xtra/stylesheets/pyoditeur.css">
-    
       <link rel="stylesheet" href="../../../../assets/mkdocs_puml/puml.css">
     
       <link rel="stylesheet" href="../../../../assets/mkdocs_puml/interaction.css">
@@ -83,11 +61,6 @@
       
 
     
-    
-    
-    
-    
-    <input id="ace_palette" autocomplete="off" class="md-toggle" data-ace-dark-mode="tomorrow_night_bright" data-ace-light-mode="crimson_editor" type="checkbox"></input>
     
     
   </head>
@@ -5098,6 +5071,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Miscellanees/Rust/concept_generaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Concepts généraux de Rust
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5133,7 +5129,6 @@
             <div class="md-content" data-md-component="content">
               <article class="md-content__inner md-typeset">
                 
-    
                   
 
 
@@ -5141,14 +5136,14 @@
 <div><h1 id="parcours-de-graphes-et-applications">Parcours de graphes et applications</h1>
 <h2 id="parcours-en-profondeur">Parcours en profondeur</h2>
 <h3 id="comparaison-avec-un-arbre">Comparaison avec un arbre</h3>
-<p>Le <mark class="critic"><strong>parcours en profondeur</strong></mark> d'un graphe (<em>Depth First Search</em> en anglais), c'est-à-dire un parcours où on explore chaque chemin jusqu'à son extrémité finale,  est équivalent à celui pour un arbre comme présenté dans le chapitre <a href="/NSI/Terminale/C05/Def_Arbres/#parcours-en-profondeur-dfs-ou-depth-first-search" target="_blank">idoine</a>, à une subtilité prêt : dans un graphe il est possible de trouver des boucles, ce qui pourrait amener à un chemin infini :</p>
+<p>Le <mark class="critic"><strong>parcours en profondeur</strong></mark> d'un graphe (<em>Depth First Search</em> en anglais), c'est-à-dire un parcours où on explore chaque chemin jusqu'à son extrémité finale, est équivalent à celui pour un arbre comme présenté dans le chapitre <a href="../../C05/Def_Arbres/#parcours-en-profondeur-dfs-ou-depth-first-search" target="_blank">idoine</a>, à une subtilité près : dans un graphe il est possible de trouver des boucles, ce qui pourrait amener à un chemin infini :</p>
 <div class="admonition warning">
-<p class="admonition-title">le cas d'une boucle</p>
+<p class="admonition-title">Le cas d'une boucle</p>
 <p><img alt="DFS_3.svg" src="../DFS_3.svg" style="width:15%; margin:auto;display:block;background-color: #d2dce0;"></p>
 <p>Dans un parcours DFS d'un graphe comme ci-dessus, et en partant de <span class="arithmatex">\(A\)</span>, on aura un parcours dans l'ordre suivant (en considérant les voisins dans l'ordre alphabétique) :</p>
 <ul>
 <li>On ira de <span class="arithmatex">\(A\)</span> à <span class="arithmatex">\(B\)</span> puis de <span class="arithmatex">\(B\)</span> à <span class="arithmatex">\(C\)</span> ;</li>
-<li>Une fois en <span class="arithmatex">\(C\)</span>, il faut remonter au dernier sommet visité, donc <span class="arithmatex">\(B\)</span>, et regarder si il existe d'autres voisins, donc on passera ensuite à <span class="arithmatex">\(D\)</span>, puis à <span class="arithmatex">\(A\)</span>, puis à <span class="arithmatex">\(B\)</span>, etc.</li>
+<li>Une fois en <span class="arithmatex">\(C\)</span>, il faut remonter au dernier sommet visité, donc <span class="arithmatex">\(B\)</span>, et regarder s'il existe d'autres voisins, donc on passera ensuite à <span class="arithmatex">\(D\)</span>, puis à <span class="arithmatex">\(A\)</span>, puis à <span class="arithmatex">\(B\)</span>, etc.</li>
 </ul>
 <p>On obtient donc un parcours infini <span class="arithmatex">\(A -&gt; B -&gt; C -&gt; D -&gt; A -&gt; ...\)</span>, et l'algorithme ne s'arrête pas.</p>
 </div>
@@ -5156,7 +5151,7 @@
 <p>Pour que l'algorithme puisse fonctionner, il faudra donc <em>marquer</em> les sommets déjà visités, comme sur l'exemple suivant :</p>
 <p><img alt="DFS_Complet.png" src="../DFS_Complet.png" style="width:80%; margin:auto;display:block;background-color: #d2dce0;"></p>
 <p>On considèrera qu'il existe une méthode pour <em>marquer</em> les sommets, et donc qu'on n'explore plus un sommet déjà marqué.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>fonction explore_graphe(G, s) :
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>fonction explorer_graphe(G, s) :
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    Marquer(s)
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    pour chaque voisin v de s :
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        si v n'est pas marqué :
@@ -5164,7 +5159,7 @@
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Graphes avec de multiples composantes connexes</p>
-<p>Cette fonction ne permet pas d'explorer tout le graphe si celui-ci comporte pluiseurs composantes connexes,  car on explore uniquement de voisins en voisins :</p>
+<p>Cette fonction ne permet pas d'explorer tout le graphe si celui-ci comporte plusieurs composantes connexes, car on explore uniquement de voisins en voisins :</p>
 <p><img alt="DFS_4.svg" src="../DFS_4.svg" style="width:30%; margin:auto;display:block;background-color: #d2dce0;"></p>
 <p>Sur un graphe tel que ci-dessus, la fonction précédente appelée sur <span class="arithmatex">\(A\)</span> n'explorera que les sommets <span class="arithmatex">\(A\)</span>, <span class="arithmatex">\(B\)</span>, <span class="arithmatex">\(C\)</span> et <span class="arithmatex">\(D\)</span> dans cet ordre.</p>
 </div>
@@ -5176,7 +5171,7 @@
 </code></pre></div>
 <h3 id="implementation-en-python">Implémentation en Python</h3>
 <p>Pour pouvoir implémenter le parcours de graphe en profondeur, il nous faut utiliser une structure permettant de conserver les sommets visités, tout en gardant leur ordre. Une solution évidente est d'utiliser une <em>liste Python</em>, et d'utiliser en particulier sa propriété de <strong>mutabilité</strong>.</p>
-<div class="admonition asbtract">
+<div class="admonition abstract">
 <p class="admonition-title">Hors programme : paramètre mutable d'une fonction</p>
 <p>Considérons le code suivant et son exécution dans PythonTutor :</p>
 <p><iframe width="1000" height="500" frameborder="0" src="https://pythontutor.com/iframe-embed.html#code=def%20fibonacci%28n,%20lst,%20tpl%29%20%3A%0A%20%20%20%20lst.append%28n%29%0A%20%20%20%20tpl%20%3D%20*tpl,%20n%0A%20%20%20%20if%20n%20%3C2%20%3A%20%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20return%20n%0A%20%20%20%20else%20%3A%0A%20%20%20%20%20%20%20%20return%20fibonacci%28n-1,%20lst,%20tpl%29%20%2B%20fibonacci%28n-2,%20lst,%20tpl%29%0A%20%0Alst%20%3D%20%5B%5D%0Atpl%20%3D%20%28%29%0Afibonacci%284,%20lst,%20tpl%29&amp;codeDivHeight=400&amp;codeDivWidth=350&amp;cumulative=false&amp;curInstr=0&amp;heapPrimitives=nevernest&amp;origin=opt-frontend.js&amp;py=3&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false"> </iframe></p>
@@ -5184,46 +5179,46 @@
 <ul>
 <li>un objet de type <code>list</code> est mutable, et possède une méthode <code>.append</code> qui permet de lui ajouter un élément ;</li>
 <li>
-<p>un objet de type <code>tuple</code> est non-mutable. Pour ajouter un élément on est obligé de créer un nouvel objet, qu'on réaffecte au nom <code>tpl</code>   :</p>
+<p>un objet de type <code>tuple</code> est non-mutable. Pour ajouter un élément on est obligé de créer un nouvel objet, qu'on réaffecte au nom <code>tpl</code> :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">tpl</span> <span class="o">=</span> <span class="o">*</span><span class="n">tpl</span><span class="p">,</span> <span class="n">n</span>
 </code></pre></div>
 <p>On utilise ici l'opérateur <code>*</code> pour <code>unpacker</code> (décompacter) les éléments constituant le tuple <code>tpl</code>, puis ajouter l'élément <code>n</code> au nouveau tuple.</p>
 </li>
 </ul>
-<p>A la fin de l'exécution du code, alors que les méthodes semblent similaires, on constate que les objets <em>tuples</em> créés ont disparu à la fin de l'exécution de chaque instance de la fonction <code>fibonacci</code>, alors que l'objet de type <code>list</code> a lui été modifié au fur et à mesure, et <mark class="critic"><strong>que ces modifications sont conservées !</strong></mark></p>
+<p>À la fin de l'exécution du code, alors que les méthodes semblent similaires, on constate que les objets <em>tuples</em> créés ont disparu à la fin de l'exécution de chaque instance de la fonction <code>fibonacci</code>, alors que l'objet de type <code>list</code> a lui été modifié au fur et à mesure, et <mark class="critic"><strong>que ces modifications sont conservées !</strong></mark></p>
 <p>Le paramètre <code>lst</code> de la fonction <code>fibonacci</code> est donc un <mark class="critic"><strong>argument mutable</strong></mark>, ce qui :</p>
 <ul>
 <li>est parfois fort pratique ;</li>
-<li>est souvent un <mark class="critic"><strong>générateur d'effets de bords indésirés</strong></mark> !</li>
+<li>est souvent un <mark class="critic"><strong>générateur d'effets de bord indésirés</strong></mark> !</li>
 </ul>
 </div>
-<details class="asbtract">
+<details class="abstract">
 <summary>Totalement hors programme : utilisation d'une liste en paramètre non-mutable</summary>
 <p>En réalité, ce n'est pas tant la structure de liste utilisée qui est importante dans l'exemple ci-dessus, mais bien l'utilisation d'une méthode <strong>en place</strong> comme <code>append</code>. On peut en effet utiliser une liste comme un paramètre pseudo non-mutable comme dans l'exemple ci-dessous, avec la concaténation de listes :</p>
 <p><iframe width="1000" height="500" frameborder="0" src="https://pythontutor.com/iframe-embed.html#code=def%20fibonacci%28n,%20mutable,%20pseudo_non_mutable%29%20%3A%0A%20%20%20%20mutable.append%28n%29%0A%20%20%20%20pseudo_non_mutable%20%3D%20pseudo_non_mutable%20%2B%20%5Bn%5D%0A%20%20%20%20if%20n%20%3C2%20%3A%20%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20return%20n%0A%20%20%20%20else%20%3A%0A%20%20%20%20%20%20%20%20return%20fibonacci%28n-1,%20mutable,%20pseudo_non_mutable%29%20%2B%20fibonacci%28n-2,%20mutable,%20pseudo_non_mutable%29%0A%20%20%20%20%20%0Amutable%20%3D%20%5B%5D%0Apseudo_non_mutable%20%3D%20%5B%5D%0Afibonacci%284,%20mutable,%20pseudo_non_mutable%29&amp;codeDivHeight=400&amp;codeDivWidth=350&amp;cumulative=false&amp;curInstr=58&amp;heapPrimitives=nevernest&amp;origin=opt-frontend.js&amp;py=3&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false"> </iframe></p>
-<p>Au vu de mon expérience, un conseil : <strong>NE FAITES SURTOUT PAS CA</strong> ! Vous vous éviterez des heures de débuggage frustrantes !</p>
+<p>Au vu de mon expérience, un conseil : <strong>NE FAITES SURTOUT PAS ÇA</strong> ! Vous vous éviterez des heures de débuggage frustrantes !</p>
 <p>Si vous tenez à conserver un paramètre non-mutable, utilisez <strong>TOUJOURS</strong> une structure qui est construite en ce sens...</p>
 </details>
 <div class="admonition question">
 <p class="admonition-title">Implémentation en Python</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Enoncé</label><label for="__tabbed_1_2">Corrigé</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Énoncé</label><label for="__tabbed_1_2">Corrigé</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <ol>
 <li>Ajouter à la classe <code>Graph</code> (implémentation au choix) une méthode <code>get_vertices()</code> renvoyant la liste des sommets <em>dans l'ordre lexicographique</em>.</li>
-<li>Créer une fonction <code>explore_graph(G, s, explored)</code> qui explore récursivement le graphe <code>G</code> à partir du sommet <code>s</code>, connaissant un objet de type  <code>list</code> <code>explored</code> contenant la liste des sommets déjà explorés.</li>
-<li>Créer une fonction <code>DFS(G)</code> renvoyant la liste des sommets explorés, dans l'ordre d'exploration lexicographique (dans l'exemple du graphe à deux composantes connexes ci dessu, on obtiendra <code>[A, B, C, D, E, F, G, H]</code>, et dans l'exemple présenté exhaustivement, on aura <code>[A, B, D, E, C]</code>).</li>
+<li>Créer une fonction <code>explore_graph(G, s, explored)</code> qui explore récursivement le graphe <code>G</code> à partir du sommet <code>s</code>, connaissant un objet de type <code>list</code> <code>explored</code> contenant la liste des sommets déjà explorés.</li>
+<li>Créer une fonction <code>DFS(G)</code> renvoyant la liste des sommets explorés, dans l'ordre d'exploration lexicographique (dans l'exemple du graphe à deux composantes connexes ci-dessus, on obtiendra <code>[A, B, C, D, E, F, G, H]</code>, et dans l'exemple présenté exhaustivement, on aura <code>[A, B, D, E, C]</code>).</li>
 </ol>
 </div>
 <div class="tabbed-block">
-<p>A venir !</p>
+<p>À venir !</p>
 </div>
 </div>
 </div>
 </div>
 <h2 id="parcours-en-largeur">Parcours en largeur</h2>
 <h3 id="comparaison-avec-un-arbre_1">Comparaison avec un arbre</h3>
-<p>Le <mark class="critic"><strong>parcours en largeur</strong></mark> d'un graphe (<em>Breadth First Search</em> en anglais), c'est-à-dire un parcours où on explore chaque chemin jusqu'à son extrémité finale,  est équivalent à celui pour un arbre comme présenté dans le chapitre <a href="/NSI/Terminale/C05/Def_Arbres/#parcours-en-largeur" target="_blank">idoine</a>, tout en  ajoutant le même problème que pour le parcours en profondeur : il faut marquer les sommets déjà visités.</p>
+<p>Le <mark class="critic"><strong>parcours en largeur</strong></mark> d'un graphe (<em>Breadth First Search</em> en anglais), c'est-à-dire un parcours où on explore d'abord tous les voisins du sommet de départ, puis les voisins de ces voisins, et ainsi de suite (par distance croissante au sommet de départ), est équivalent à celui pour un arbre comme présenté dans le chapitre <a href="../../C05/Def_Arbres/#parcours-en-largeur" target="_blank">idoine</a>, tout en ajoutant le même problème que pour le parcours en profondeur : il faut marquer les sommets déjà visités.</p>
 <p><img alt="BFS_1.svg" src="../BFS_1.svg" style="width:15%; margin:auto;display:block;background-color: #d2dce0;"></p>
 <p>Ainsi, dans le graphe ci-dessus, l'ordre de parcours des sommets est : <span class="arithmatex">\(A, B, E, C, D, F, G, H\)</span>.</p>
 <h3 id="algorithme-en-langage-naturel_1">Algorithme en langage naturel</h3>
@@ -5248,13 +5243,13 @@
 </code></pre></div>
 <h3 id="implementation-en-python_1">Implémentation en Python</h3>
 <div class="admonition question">
-<p class="admonition-title">Percours en largeur</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Enoncé</label><label for="__tabbed_2_2">Corrigé</label></div>
+<p class="admonition-title">Parcours en largeur</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Énoncé</label><label for="__tabbed_2_2">Corrigé</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <ol>
 <li>
-<p>Créer une fonction <code>explore_width(G,s)</code> qui effectue un parcours en largeur à partir du sommet <code>s</code> du graphe <code>G</code> et renvoie les sommets dans l'ordre de visite. Pour éviter d'avoir à réimplémenter nous-même une classe <code>File</code>, nous pouvons utiliser le module <code>queue</code> de Python et les commandes suivantes :</p>
+<p>Créer une fonction <code>explore_width(G,s)</code> qui effectue un parcours en largeur à partir du sommet <code>s</code> du graphe <code>G</code> et renvoie les sommets dans l'ordre de visite. Pour éviter d'avoir à réimplémenter nous-mêmes une classe <code>File</code>, nous pouvons utiliser le module <code>queue</code> de Python et les commandes suivantes :</p>
 <ul>
 <li><code>F = queue.Queue()</code>, pour créer une file vide ;</li>
 <li><code>F.put(item)</code> : enfile <code>item</code> dans la file <code>F</code> ;</li>
@@ -5267,7 +5262,7 @@
 </ol>
 </div>
 <div class="tabbed-block">
-<p>A venir !</p>
+<p>À venir !</p>
 </div>
 </div>
 </div>
@@ -5275,14 +5270,14 @@
 <h2 id="application-recherche-de-cycle-dans-un-graphe">Application : Recherche de cycle dans un graphe</h2>
 <p>Il est parfois nécessaire de détecter dans un graphe la présence d'un cycle, comme par exemple :</p>
 <ul>
-<li>pour déterminer la longueur de cycle d'un <a href="https://en.wikipedia.org/wiki/Pseudorandom_number_generator" target="_blank">générateur de nombre pseudo-aléatoires</a> ;</li>
+<li>pour déterminer la longueur de cycle d'un <a href="https://en.wikipedia.org/wiki/Pseudorandom_number_generator" target="_blank">générateur de nombres pseudo-aléatoires</a> ;</li>
 <li>en cryptographie, en particulier pour détecter des collisions dans des fonctions de hachage cryptographiques (<a href="https://en.wikipedia.org/wiki/Cryptographic_hash_function" target="_blank">CHF</a>) ;</li>
 <li>pour détecter des boucles infinies dans certains programmes, en utilisant une représentation du programme sous la forme d'un graphe (<a href="https://fr.wikipedia.org/wiki/M%C3%A9thode_formelle_(informatique)" target="_blank">Méthodes formelles</a>) ;</li>
 <li>etc.</li>
 </ul>
 <p>Le parcours en profondeur est adapté aux recherches de cycles dans un graphe, mais il faudra lui apporter quelques modifications. En effet, dans le parcours en profondeur, on <strong>marque un noeud avant d'explorer ses voisins</strong>. Quand on retombe sur un noeud déjà marqué, on ne peut pas forcément savoir si c'est à cause de la présence d'un cycle. Prenons comme exemple les deux graphes ci-dessous :</p>
-<div class="admonition tips">
-<p class="admonition-title">Tips</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
 <p></p><div style="display:flex;">
 <div style="display : inline; width : 50%;">
 <p><img alt="Cycles_1.svg" src="../Cycles_1.svg" style="width:30%; margin:auto;display:block;background-color: #d2dce0;"></p>
@@ -5326,7 +5321,7 @@
 </div>
 </div>
 </div>
-<div class="admonition tips">
+<div class="admonition tip">
 <p class="admonition-title">Codage en Python</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-5-2"> 2</a></span>
@@ -5356,20 +5351,20 @@
 <a id="__codelineno-5-2" name="__codelineno-5-2"></a>
 <a id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="c1">### Un dictionnaire est mutable, donc on peut le modifier par appels récursifs.</span>
 <a id="__codelineno-5-4" name="__codelineno-5-4"></a>
-<a id="__codelineno-5-5" name="__codelineno-5-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">parcours_cycle</span><span class="p">(</span><span class="n">graphe</span> <span class="p">:</span> <span class="n">Graph</span><span class="p">,</span> <span class="n">couleur</span> <span class="p">:</span> <span class="nb">dict</span> <span class="p">,</span> <span class="n">s</span> <span class="p">:</span> <span class="n">Sommet</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">boolean</span> <span class="p">:</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">parcours_cycle</span><span class="p">(</span><span class="n">graphe</span> <span class="p">:</span> <span class="n">Graph</span><span class="p">,</span> <span class="n">couleur</span> <span class="p">:</span> <span class="nb">dict</span> <span class="p">,</span> <span class="n">s</span> <span class="p">:</span> <span class="n">Sommet</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span> <span class="p">:</span>
 <a id="__codelineno-5-6" name="__codelineno-5-6"></a>    <span class="k">if</span> <span class="n">couleur</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">==</span> <span class="o">...</span> <span class="p">:</span>
 <a id="__codelineno-5-7" name="__codelineno-5-7"></a>        <span class="k">return</span> <span class="kc">True</span>
 <a id="__codelineno-5-8" name="__codelineno-5-8"></a>    <span class="k">if</span> <span class="n">couleur</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">==</span> <span class="o">...</span> <span class="p">:</span>
 <a id="__codelineno-5-9" name="__codelineno-5-9"></a>        <span class="k">return</span> <span class="kc">False</span>
 <a id="__codelineno-5-10" name="__codelineno-5-10"></a>    <span class="n">couleur</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="o">...</span>
 <a id="__codelineno-5-11" name="__codelineno-5-11"></a>    <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">graphe</span><span class="o">.</span><span class="n">get_neighbours</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="p">:</span>
-<a id="__codelineno-5-12" name="__codelineno-5-12"></a>        <span class="n">got_cycle</span> <span class="o">=</span> <span class="n">parcours_cycle</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">couleur</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12"></a>        <span class="n">got_cycle</span> <span class="o">=</span> <span class="n">parcours_cycle</span><span class="p">(</span><span class="n">graphe</span><span class="p">,</span> <span class="n">couleur</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
 <a id="__codelineno-5-13" name="__codelineno-5-13"></a>        <span class="k">if</span>  <span class="n">got_cycle</span> <span class="p">:</span>
 <a id="__codelineno-5-14" name="__codelineno-5-14"></a>            <span class="k">return</span> <span class="kc">True</span>
 <a id="__codelineno-5-15" name="__codelineno-5-15"></a>    <span class="n">couleur</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="o">...</span>
 <a id="__codelineno-5-16" name="__codelineno-5-16"></a>    <span class="k">return</span> <span class="kc">False</span>
 <a id="__codelineno-5-17" name="__codelineno-5-17"></a>
-<a id="__codelineno-5-18" name="__codelineno-5-18"></a><span class="k">def</span><span class="w"> </span><span class="nf">cycle</span><span class="p">(</span><span class="n">graphe</span><span class="p">:</span> <span class="n">Graph</span> <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">boolean</span> <span class="p">:</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18"></a><span class="k">def</span><span class="w"> </span><span class="nf">cycle</span><span class="p">(</span><span class="n">graphe</span><span class="p">:</span> <span class="n">Graph</span> <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span> <span class="p">:</span>
 <a id="__codelineno-5-19" name="__codelineno-5-19"></a>    <span class="n">couleur</span> <span class="o">=</span> <span class="p">{}</span>    
 <a id="__codelineno-5-20" name="__codelineno-5-20"></a>    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="o">...</span> <span class="p">:</span>
 <a id="__codelineno-5-21" name="__codelineno-5-21"></a>        <span class="n">couleur</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="n">BLANC</span>
@@ -5392,8 +5387,6 @@
 
 
                 
-    <script src="../../../../js/ide.js"></script> 
-    
               </article>
             </div>
           
@@ -5464,8 +5457,6 @@
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
         <script src="https://cdn.jsdelivr.net/gh/rod2ik/cdn@main/mkdocs/javascripts/mkdocs-graphviz.js"></script>
-      
-        <script src="../../../../xtra/javascripts/interpreter.js"></script>
       
         <script src="https://logic.modulo-info.ch/simulator/lib/bundle.js"></script>
       

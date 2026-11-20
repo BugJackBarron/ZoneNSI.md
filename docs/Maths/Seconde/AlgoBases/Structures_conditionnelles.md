@@ -26,7 +26,7 @@
     ![SiAlorsSinon.png](SiAlorsSinon.png){: style="width:20%; margin:auto;display:block;background-color: #d2dce0;"}
 
 
-    En Python, les mot-clés sont `if` (si) et `else` (sinon) :
+    En Python, les mots-clés sont `if` (si) et `else` (sinon) :
 
     ```` python 
     A
@@ -71,8 +71,8 @@ Voici les différents tests possibles pouvant servir à écrire des conditions :
 | :---: | :--- |
 | == | égal à |
 | != | différent de |
-| < | strictement supérieur à |
-| > | strictement inférieur à |
+| < | strictement inférieur à |
+| > | strictement supérieur à |
 | <= | inférieur ou égal à |
 | >= | supérieur ou égal à |
 
@@ -126,7 +126,7 @@ Si la condition n'est pas vraie, on effectuera les blocs `A-C`
 ## Les booléens
 
 
-Une variable booléenne ne peut prendre que deux valeurs : `True`et `False`
+Une variable booléenne ne peut prendre que deux valeurs : `True` et `False`
 
 Par exemple les lignes de code suivantes sont évaluées comme des booléens :
 
@@ -222,7 +222,7 @@ On a parfois besoin de tester plusieurs conditions successivement comme dans l'e
 
 
     ```python
-    vaccine = input("Etes-vous vacciné (O/N)?") == 'O'
+    vaccine = input("Êtes-vous vacciné (O/N)?") == 'O'
     test_negatif = input("Avez-vous un test PCR négatif (O/N)?") == 'O' 
 
     if vaccine:
@@ -242,7 +242,7 @@ Le programme ci-dessous fait exactement la même chose que le précédent, mais 
 
 
 ```python
-vaccine = input("Etes-vous vacciné (O/N)?") == 'O'
+vaccine = input("Êtes-vous vacciné (O/N)?") == 'O'
 test_negatif = input("Avez-vous un test PCR négatif (O/N)?") == 'O' 
           
 if vaccine:
@@ -269,7 +269,7 @@ else:
 
     Tester ensuite votre programme avec les années 2023, 2020, 1900 et 2000.
 
-    *Indice* : Pour savoir si le contenu de la variable `n`est un multiple de `6`, on peut utiliser l'opérateur {==**modulo**==} `%` qui donne le reste de la division euclidienne. Si ce reste est égal à 0, alors le nombre associé à `n`est bien un multiple de `6` Ainsi :
+    *Indice* : Pour savoir si le contenu de la variable `n` est un multiple de `6`, on peut utiliser l'opérateur {==**modulo**==} `%` qui donne le reste de la division euclidienne. Si ce reste est égal à 0, alors le nombre associé à `n` est bien un multiple de `6`. Ainsi :
 
     ``` python
     >>> n = 18

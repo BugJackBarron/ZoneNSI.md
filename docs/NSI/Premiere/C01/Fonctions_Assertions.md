@@ -33,6 +33,7 @@ print(f"Vous avez saisi {nb}")
             print(f"Vous avez saisi {nb}")
             ```
         * Dans un second temps, le code fonctionne dans ce cas précis, mais n'est pas adaptable à d'autres situations. En effet, on doit saisir dans la liste **toutes les possibilités pouvant être saisies**, ce qui rend le code peu adaptable à une situation du style « Saisir un nombre entier entre -1000 et 1000 ». Il faut donc modifier complètement la logique de ce programme. Entre autres, il faut découper le code en plusieurs morceaux :
+
             1. On commencera d'abord à tester si quelque chose a bien été saisi, sinon il faut reposer la question.
             2. Il faut ensuite tester si la suite de caractères saisie correspond bien aux caractères des entiers, et rien qu'à ceux-ci. On pourrait aussi tester si le premier caractère est un signe « - », pour prendre en compte les entiers négatifs.
             3. Enfin, une fois certain que la saisie est bien un entier, on la *trans-type*, puis on regarde si la condition d'encadrement est correcte.
@@ -330,9 +331,9 @@ Ce qui a l'avantage d'être vraiment plus clair.
         "7x0 = 0 \n7x1 = 7 \n7x2 = 14 \n..."
         ```
 
-        **Indication :** le symbole `\n`, insère un saut de ligne dans une chaîne de caractères.
+        **Indication :** le symbole `\n` insère un saut de ligne dans une chaîne de caractères.
 
-        **Attention :** l'énoncé ne demande pas d'*imprimer*, mais bien de *renvoyer* un objet de type chaine de caractère.
+        **Attention :** l'énoncé ne demande pas d'*imprimer*, mais bien de *renvoyer* un objet de type chaine de caractères.
 
     === "Solution"
 
@@ -616,7 +617,7 @@ On peut alors appeler la fonction des différentes manières suivantes (à teste
 
 ### Commenter son code : les docstrings
 
-!!! tips "Commenter son code"
+!!! tip "Commenter son code"
 
     Une bonne habitude, à prendre immédiatement, est celle de commenter son code, c'est-à-dire d'expliquer l'implémentation de votre code sous la forme de commentaires, écrits en français (ou mieux, en anglais). Les commentaires sont **des lignes non lues par l'interpréteur Python**, commençant par le symbole *dièse* `#`.
 
@@ -647,7 +648,7 @@ La fonction `somme` contient donc une **docstring** - introduite par trois guill
 On peut alors accéder à la **docstring** d'une fonction en utilisant la fonction *built-in* `help` : testez par exemple `help(somme)`.
   
 
-!!! tips "Les docstrings"
+!!! tip "Les docstrings"
     {==**Une docstring est essentielle pour comprendre l'utilité d'une fonction ! Vous devrez en utiliser le plus souvent possible !**==}
 
 ## Notion de portée des variables  
@@ -756,7 +757,7 @@ Je rappelle que le calcul du coefficient directeur de la droite $(AB)$ se fait p
 
 $$m = \frac{y_B-y_A}{x_B-x_A}$$
 
-Ainsi nous aimerions que la fonction travaille avec 4 paramètres de type entiers  `xA, yA, xB, yB`, qu'elle renvoie le coefficient directeur de $(AB)$ sous la forme d'un flottant si ce coefficient existe, et qu'elle renvoie `None` quand il n'existe pas. On définit ici ce qu'on appelle une {==**interface**==} de la fonction :
+Ainsi nous aimerions que la fonction travaille avec 4 paramètres de type entier `xA, yA, xB, yB`, qu'elle renvoie le coefficient directeur de $(AB)$ sous la forme d'un flottant si ce coefficient existe, et qu'elle renvoie `None` quand il n'existe pas. On définit ici ce qu'on appelle une {==**interface**==} de la fonction :
 
 ```python
 def coefficient_directeur(xA : int, yA : int, xB : int, yB : int) -> float | None :
@@ -866,7 +867,7 @@ L'appel à la fonction `doctest.testmod()` déclenche les trois tests présents 
 
 *Dans tous les exercices suivants, on devra écrire pour chacune des fonctions des assertions permettant de tester les préconditions.*
 
-**Vous devrez tester les fonctions avec les jeux de tests fournis dans les docstring.**
+**Vous devrez tester les fonctions avec les jeux de tests fournis dans les docstrings.**
 
 
 Vous pourrez créer un seul fichier contenant l'ensemble des fonctions ci-dessous.

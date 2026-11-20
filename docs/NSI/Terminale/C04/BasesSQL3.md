@@ -2,7 +2,7 @@
 
 *Les exemples et exercices donnés ci-dessous sont, sauf mention contraire, disponibles directement dans un [notebook Capytale](https://capytale2.ac-paris.fr/web/c/c156-162763){target=_blank} (Code `C156-162763`).*
 
-##Modification des bases de données
+## Modification des bases de données
 
 ### Suppression de lignes
 
@@ -46,10 +46,10 @@ DELETE FROM table WHERE conditions;
 		DROP TABLE nom_table;
 		````
 		
-	* Il est impossible de supprimer une ligne dont l'absence violerait la contrainte de références (clé étrangère). Par exemple l'ordre suivant ne fonctionnera pas, car l'isbn donné est présent dans la table `emprunt` :
+	* Il est impossible de supprimer une ligne dont l'absence violerait la contrainte de référence (clé étrangère). Par exemple l'ordre suivant ne fonctionnera pas, car l'isbn donné est présent dans la table `emprunt` :
 	
 		```` SQL
-		DELETE FROM livre WHERE isbn='934701281931582';
+		DELETE FROM livre WHERE isbn='978-2371240087';
 		````
 
 !!! info "Tout ou rien"
@@ -105,7 +105,7 @@ Pour effectuer une telle requête, il faudra utiliser une ou des {==**jointures 
 
 	Prenons l'exemple de deux tables, l'une nommée `Personne` contient les noms, prénoms et âge de membres de l'ordre Jedi, et la seconde nommée `Rang` les rangs Jedi ainsi que l'âge minimum requis pour l'atteindre.
 	
-	Nous pouvons effectuer une {==**jointure**==} sur le critère de l'age, en créant une table contenant toutes les lignes des rangs ayant pu être atteints par une personne, sur le critère `Personne.Age>Rang.age` :
+	Nous pouvons effectuer une {==**jointure**==} sur le critère de l'âge, en créant une table contenant toutes les lignes des rangs ayant pu être atteints par une personne, sur le critère `Personne.Age>Rang.age` :
 	
 	<p align="center">
 	![Jointure SW](jointureSW.png){: style="width:30vw;"}
@@ -145,7 +145,7 @@ Pour effectuer une telle requête, il faudra utiliser une ou des {==**jointures 
 
 !!! example "Exemple"
 
-	On souhaite connaitre les titre et les auteurs correspondant aux livres actuellement empruntés. Il faut donc faire une jointure sur les 4 tables `livre`, `auteur`, `auteur_de` et `emprunt`. La requête a écrire va donc être plus longue que celles vues jusqu'alors :
+	On souhaite connaitre les titres et les auteurs correspondant aux livres actuellement empruntés. Il faut donc faire une jointure sur les 4 tables `livre`, `auteur`, `auteur_de` et `emprunt`. La requête à écrire va donc être plus longue que celles vues jusqu'alors :
 	
 	```` SQL
 	SELECT livre.titre, auteur.nom, auteur.prenom
@@ -155,9 +155,9 @@ Pour effectuer une telle requête, il faudra utiliser une ou des {==**jointures 
 		JOIN auteur ON auteur_de.a_id = auteur.a_id;
 	````
 	
-!!! tips "Alias des tables"
+!!! tip "Alias des tables"
 
-	Certaines requêtes deviennent rapidement pénibles à écrire. Pour simplifier un peu cette écriture, il est possible d'utiliser un alias pour les tables à l'aide du mot-clé `AS`. Ainsi l'ordre précédent peut-être écrit :
+	Certaines requêtes deviennent rapidement pénibles à écrire. Pour simplifier un peu cette écriture, il est possible d'utiliser un alias pour les tables à l'aide du mot-clé `AS`. Ainsi l'ordre précédent peut être écrit :
 	
 	```` SQL
 	SELECT l.titre, a.nom, a.prenom
@@ -183,14 +183,14 @@ WHERE tmp.annee<=2000;
 
 Ici on crée une table temporaire d'alias `tmp`, dans laquelle on stocke toutes les lignes dont l'année de publication est supérieure ou égale à 1990, puis on effectue une nouvelle sélection sur cette table temporaire en ne gardant que les lignes dont l'année de publication est inférieure ou égale à 2000.
 
-!!! tips "Analyse par un SGBD"
-	UN SGBD analysera cette requête exactement de la même manière qu'il analysera la suivante :
+!!! tip "Analyse par un SGBD"
+	Un SGBD analysera cette requête exactement de la même manière qu'il analysera la suivante :
 	
 	```` SQL
 	SELECT * FROM livre WHERE annee>=1990 AND annee<=2000;
 	````
 	
-	Il n'y aura aucune différence entre les deux en terme de vitesse de traitement.
+	Il n'y aura aucune différence entre les deux en termes de vitesse de traitement.
 	
 Il est aussi possible d'imbriquer des requêtes **dans la clause `WHERE`**, en respectant certaines conditions. Par exemple pour connaitre la liste des livres dont l'année est la plus ancienne dans la base, on va utiliser :
 
@@ -201,9 +201,9 @@ WHERE annee = (SELECT MIN(annee) FROM livre);
 ````
 
 !!! question "Écrire une requête imbriquée"
-	=== "Énonce"
+	=== "Énoncé"
 	
-		Écrire une requête SQL donnant la liste des livres publiés la même année que le livre dont le titre contient la chaine de caractère `'Jack Barron'`.
+		Écrire une requête SQL donnant la liste des livres publiés la même année que le livre dont le titre contient la chaine de caractères `'Jack Barron'`.
 		
 	=== "Solution"
 		```` SQL
@@ -215,6 +215,6 @@ WHERE annee = (SELECT MIN(annee) FROM livre);
 
 ## Exercices
 
-Effectuer les requêtes **avec jointures** du notebook [jeux olympiques](https://capytale2.ac-paris.fr/web/c/917a-165474){target="_blank"}(Code `917a-165474`) (merci M. Leleu).
+Effectuer les requêtes **avec jointures** du notebook [jeux olympiques](https://capytale2.ac-paris.fr/web/c/917a-165474){target="_blank"} (Code `917a-165474`) (merci M. Leleu).
 
 		

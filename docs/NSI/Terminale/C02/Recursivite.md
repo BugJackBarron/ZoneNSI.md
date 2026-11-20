@@ -1,4 +1,4 @@
-# Notion de fonctions récursive
+# Notion de fonctions récursives
 
 ## Activité d'introduction : de l'itératif au récursif
 
@@ -20,7 +20,7 @@
 	![suite arithmétique](Suite_Arithmetique.png)
 	</p>
 	
-	Cette suite peut-être définie par une {==**formule explicite**==} :
+	Cette suite peut être définie par une {==**formule explicite**==} :
 	
 	$$
 	u_n = u_0 + n \times r
@@ -28,18 +28,18 @@
 	
 !!! question "Exercice"
 
-	=== "Enoncé"
-		Construire une fonction `ma_suite_A_rithmetique(n)` qui  calcule le $n$-ième terme de la suite arithmétique de premier terme `3` et de raison `7`.
+	=== "Énoncé"
+		Construire une fonction `ma_suite_arithmetique(n)` qui  calcule le $n$-ième terme de la suite arithmétique de premier terme `3` et de raison `7`.
 		Quelle formule avez-vous utilisée ?
 		
 	===  "Une solution"
-		Au vu de l'énoncé, je prends le pari que la majorité d'entre vous avez utilisé la {==**formule explicite**==} avec un code de la forme suivante :
+		Au vu de l'énoncé, je prends le pari que la majorité d'entre vous a utilisé la {==**formule explicite**==} avec un code de la forme suivante :
 		
 		``` python
 		def ma_suite_arithmetique(n) :
 			return 3 + n*7
 		```
-		C'est évidemment la solution la plus simple. Dans ce cas, tout comme pour les *suites  géométrique*, il est inutile de compliquer le code, nous obtenons directement la solution par un simple calcul algébrique.
+		C'est évidemment la solution la plus simple. Dans ce cas, tout comme pour les *suites géométriques*, il est inutile de compliquer le code, nous obtenons directement la solution par un simple calcul algébrique.
 		
 !!! abstract "Encore des maths : les suites arithmético-géométriques"
 	
@@ -55,8 +55,8 @@
 	$n+1$ à partir du terme de rang $n$. 
 	
 !!! question "Exercice"
-	=== "Enoncé"
-		Construire une fonction `ma_suite_AG(n)` qui calcule le $n$-ième terme de la suite arithmético-géométriqueq de premier terme `7` et définie par :
+	=== "Énoncé"
+		Construire une fonction `ma_suite_AG(n)` qui calcule le $n$-ième terme de la suite arithmético-géométrique de premier terme `7` et définie par :
 		
 		$$
 		u_{n+1} = -2\times u_n +5
@@ -65,7 +65,7 @@
 		Quelle formule avez-vous utilisée ?
 		
 	=== "Une solution probable"
-		Ici nous n'avons qu'une formule - sauf pour les petits malins qui seront allé voir sur [wikipedia](https://fr.wikipedia.org/wiki/Suite_arithm%C3%A9tico-g%C3%A9om%C3%A9trique#Cas_o%C3%B9_a_%E2%89%A0_1) - donc on doit utiliser un processus de répétition des opérations à partir de `7`.
+		Ici nous n'avons qu'une formule - sauf pour les petits malins qui seront allés voir sur [wikipedia](https://fr.wikipedia.org/wiki/Suite_arithm%C3%A9tico-g%C3%A9om%C3%A9trique#Cas_o%C3%B9_a_%E2%89%A0_1) - donc on doit utiliser un processus de répétition des opérations à partir de `7`.
 		
 		On peut bien sûr appliquer une  boucle `pour` dans notre fonction :
 		
@@ -102,7 +102,7 @@ C'est vraiment dommage, dans le premier exercice, on utilise simplement {==**la 
 def ma_suite_AGR(n) :
 	return -2*ma_suite_AGR(n-1) + 5
 ```
-ET si on tentait le coup de tester, en prenant $n=3$ par exemple...
+Et si on tentait le coup de tester, en prenant $n=3$ par exemple...
 
 ??? bug "Késako ?"
 	Quand on teste la fonction `ma_suite_AGR(3)`, python ... calcule... puis nous renvoie une erreur :
@@ -114,13 +114,13 @@ ET si on tentait le coup de tester, en prenant $n=3$ par exemple...
 
 ## Principe de récursivité
 
-!!! tips "Fonction récursive"
+!!! tip "Fonction récursive"
 
 	Une fonction est dite {==**récursive**==} quand elle s'appelle elle-même, une ou plusieurs fois.
 	
 !!! bug "Des problèmes"
 	
-	Décomposons l'instruction l'appel à `ma_suite_AGR(3)`  : 
+	Décomposons l'appel à `ma_suite_AGR(3)`  : 
 	
 	* `ma_suite_AGR(3)` doit calculer `-2*ma_suite_AGR(2) +5`, et donc doit calculer :
 		* `ma_suite_AGR(2)`, qui doit calculer `-2*ma_suite_AGR(1) +5`, et donc doit calculer :
@@ -131,18 +131,18 @@ ET si on tentait le coup de tester, en prenant $n=3$ par exemple...
 
 	**"HELP ! Mais ça s'arrête quand !"** me direz-vous !
 	
-	Et bien jamais, en théorie, car nous n'avons pas {==**précisé de condition d'arrêt**==}.
+	Eh bien jamais, en théorie, car nous n'avons pas {==**précisé de condition d'arrêt**==}.
 
 
 	<p align ="center">
 	![Gru Recursion](Gru_Recursion.jpg)
 	</p>
 
-	Mais en réalité cette instruction s'arrêtera quand python aura levé une erreur de type `RecursionError`, qui signifie qu'une limite aura été atteinte (nous en parlerons plus tard pour lever toute ambiguité).
+	Mais en réalité cette instruction s'arrêtera quand python aura levé une erreur de type `RecursionError`, qui signifie qu'une limite aura été atteinte (nous en parlerons plus tard pour lever toute ambiguïté).
 	
 !!! done "Supprimer le problème : le cas d'arrêt ou cas de base"
 	
-	Pour supprimer le problème précédent, revenons aux maths : dans une définition par récurrence de suite, on signale **toujours** la valeur du premier terme (qui peut être $u_0$, ou $u_1$, ou même $u_{42}$ selon le problème et la définition de l'indice). Or dans notre fonction `ma_suite_AGR`, jamais nous ne précisons ce cas, c'est-à-dire que quand $n=0$, alors la suite vaut $7$. Rajoutons-donc cette condition dans la fonction :
+	Pour supprimer le problème précédent, revenons aux maths : dans une définition par récurrence de suite, on signale **toujours** la valeur du premier terme (qui peut être $u_0$, ou $u_1$, ou même $u_{42}$ selon le problème et la définition de l'indice). Or dans notre fonction `ma_suite_AGR`, jamais nous ne précisons ce cas, c'est-à-dire que quand $n=0$, alors la suite vaut $7$. Rajoutons donc cette condition dans la fonction :
 	
 	``` python
 	def ma_suite_AGR(n) :
@@ -164,14 +164,14 @@ ET si on tentait le coup de tester, en prenant $n=3$ par exemple...
 	
 	Non seulement la fonction s'arrête, mais en plus elle renvoie la bonne valeur, c'est-à-dire $u_3 = -41$.
 	
-!!! tips "Récapitulons"
+!!! tip "Récapitulons"
 	
 	Pour utiliser une {==**fonction récursive**==} correctement, il faudra distinguer :
 	
 	* le ou les {==**cas d'arrêts**==} (ou {==**cas de base**==}), c'est-à-dire des cas particuliers pour lesquels la valeur (ou l'objet) renvoyé par la fonction est connu ;
 	* le {==**cas récursif**==}, pour lequel la fonction s'appelle elle-même, une ou plusieurs fois.
 	
-!!! Example "Exemple commenté"
+!!! example "Exemple commenté"
 
 	La somme des $n$ premiers entiers est la somme :
 	
@@ -179,7 +179,7 @@ ET si on tentait le coup de tester, en prenant $n=3$ par exemple...
 	0+1+2+3+...+n
 	$$
 	
-	Comment faire pour construire une fonction récursive `sommeR(n)` qui effectue la somme des $n$ premiers entiers, avec $n$ passé en argument.
+	Comment faire pour construire une fonction récursive `sommeR(n)` qui effectue la somme des $n$ premiers entiers, avec $n$ passé en argument ?
 	
 	* Quel est le {==**cas récursif**==} ?	
 		On a $0+1+2+3+...+n = (0+1+2+3+ ...+ (n-1) ) + n$,
@@ -202,9 +202,9 @@ ET si on tentait le coup de tester, en prenant $n=3$ par exemple...
 
 !!! question "Exercice : factorielle"
 
-	=== "Enoncé"
+	=== "Énoncé"
 	
-		On rappelle que la factorielle d'un entier naturel $n$ est donné par :
+		On rappelle que la factorielle d'un entier naturel $n$ est donnée par :
 		
 		$$
 		\left\lbrace \begin{array}{rcl}
@@ -221,7 +221,7 @@ ET si on tentait le coup de tester, en prenant $n=3$ par exemple...
 		``` python linenums="1"
 		def factorielle(n) :
 			if type(n) != int or n<0 :
-				raise valueError("n must be a positive integer")
+				raise ValueError("n must be a positive integer")
 			produit = 1
 			for i in range(1,n+1) :# On peut effectivement partir de 2, et gagner un tour de boucle.
 				produit =produit*i
@@ -232,7 +232,7 @@ ET si on tentait le coup de tester, en prenant $n=3$ par exemple...
 		``` python linenums="1"
 		def factorielleR(n) :
 			if type(n) != int or n<0 :
-				raise valueError("n must be a positive integer")
+				raise ValueError("n must be a positive integer")
 			if n==0 or n==1 :
 				return 1
 			else :
@@ -241,27 +241,28 @@ ET si on tentait le coup de tester, en prenant $n=3$ par exemple...
 
 !!! question "Exercice : étoiles"
 	
-	=== "Enoncé"
+	=== "Énoncé"
 		
 		1. Implémenter une procédure[^proced] **itérative** `etoile(n)` qui écrit dans le Shell Python un triangle formé de caractères `*` tels que dans l'exemple suivant :
 
-		[^proced]: une procédure est une fonction sans valeur de retour, c'est-à-dire une fonction renvoyant toujours `None`.
-		
-		``` python
-		>>> etoileR(5)
-		*
-		**
-		***
-		****
-		*****
-		```
+			``` python
+			>>> etoileR(5)
+			*
+			**
+			***
+			****
+			*****
+			```
+
 		2. Implémenter une procédure **récursive** `etoileR(n)` qui effectue le même travail.
+
+		[^proced]: une procédure est une fonction sans valeur de retour, c'est-à-dire une fonction renvoyant toujours `None`.
 		
 	=== "Solution Itérative"
 		``` python linenums="1"
 		def etoile(n) :
 			if type(n)!= int or n<=0 :
-				raise valueError("n must be a positiv integer")
+				raise ValueError("n must be a positiv integer")
 			for i in range(1, n+1) :
 				print("*"*i)				
 		```
@@ -270,7 +271,7 @@ ET si on tentait le coup de tester, en prenant $n=3$ par exemple...
 		``` python linenums="1"
 		def etoileR(n) :
 			if type(n)!= int or n<=0 :
-				raise valueError("n must be a non null positiv integer")
+				raise ValueError("n must be a non null positiv integer")
 			if n == 1 :
 				print("*")
 			else :
@@ -291,9 +292,9 @@ ET si on tentait le coup de tester, en prenant $n=3$ par exemple...
 		5. $E = (a+b)^4$
 		
 		??? done "Solution"
-			A venir
+			À venir
 		
-	2. Complétez deux lignes supplémentaires du tableau suivant, nommé [{==**Triangle de Pascal**==}](https://fr.wikipedia.org/wiki/Triangle_de_Pascal):
+	2. Complétez deux lignes supplémentaires du tableau suivant, nommé [{==**Triangle de Pascal**==}](https://fr.wikipedia.org/wiki/Triangle_de_Pascal) :
 	
 		$$
 		\begin{array}{|l|c|c|c|c|c|c|c|c|}
@@ -312,7 +313,7 @@ ET si on tentait le coup de tester, en prenant $n=3$ par exemple...
 		
 		??? done "Solution"
 			Pour construire un nombre, il suffit d'utiliser la ligne précédente, en ajoutant le nombre
-			situé juste au dessus de lui et celui situé à la gauche de ce dernier.
+			situé juste au-dessus de lui et celui situé à la gauche de ce dernier.
 			
 			$$
 			\begin{array}{|l|c|c|c|c|c|c|c|c|}
@@ -329,28 +330,29 @@ ET si on tentait le coup de tester, en prenant $n=3$ par exemple...
 			\end{array}
 			$$
 	
-	3. On appelle coefficient binomial de rang $p$ et de degré $n$ le nombre du **Triangle de Pascal** correspondant à la $n$-ième ligne et à la $p$_ième colonne.
+	3. On appelle coefficient binomial de rang $p$ et de degré $n$ le nombre du **Triangle de Pascal** correspondant à la $n$-ième ligne et à la $p$-ième colonne.
 	Ce nombre est noté $\left(\begin{array}{c}
 	n\\
 	p\\
 	\end{array}\right)$.
 	
-		Comment exprimer récursivemment ce coefficient ?
+		Comment exprimer récursivement ce coefficient ?
 	
 		??? done "Solution"
-			A venir
+			À venir
+
 	4. Implémenter une fonction `binomeR(n, p)` qui renvoie la valeur du coefficient binomial $\left(\begin{array}{c}
 	n\\
 	p\\
 	\end{array}\right)$ du triangle de Pascal.
 	
 		??? done "Solution"
-			A venir
+			À venir
 			
 	5. *Facultatif :*  Implémenter une fonction `developpe(n)` qui renvoie la chaîne de caractères correspondant au développement de $(a+b)^n$.
 	
 		??? done "Solution"
-			A venir
+			À venir
 		
 
 !!! example "Exemple de code utilisant la récursivité"

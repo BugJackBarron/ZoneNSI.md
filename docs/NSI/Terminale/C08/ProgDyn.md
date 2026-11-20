@@ -6,22 +6,22 @@
 
 	=== "Énoncé"
 	
-		1. Combien y-a-t'il de chemin menant du point $D$ au point $A$ sur le graphique suivant, en ne se déplaçant à chaque pas que vers la droite ou vers le bas ?
+		1. Combien y a-t-il de chemins menant du point $D$ au point $A$ sur le graphique suivant, en ne se déplaçant à chaque pas que vers la droite ou vers le bas ?
 		
 			![ProgDyna.png](ProgDyna.png){: style="width:40%; margin:auto;display:block;background-color: #d2dce0;"}
 		
-		2. Combien y-a-t'il de chemin menant du point $D$ au point $A$ sur le graphique suivant, en ne se déplaçant à chaque pas que vers la droite ou vers le bas ?
+		2. Combien y a-t-il de chemins menant du point $D$ au point $A$ sur le graphique suivant, en ne se déplaçant à chaque pas que vers la droite ou vers le bas ?
 		
 			![ProgDyna2.png](ProgDyna2.png){: style="width:40%; margin:auto;display:block;background-color: #d2dce0;"}
 
 	
 	=== "Solution"
 	
-		A venir !
+		À venir !
 		
 ## La suite de Fibonacci
 
-La {==**suite de [Fibonacci](https://fr.wikipedia.org/wiki/Suite_de_Fibonacci){: target="_blank"}**==} est une suite définie par une récurrence d'ordre 2 de la manière suivante, :
+La {==**suite de [Fibonacci](https://fr.wikipedia.org/wiki/Suite_de_Fibonacci){: target="_blank"}**==} est une suite définie par une récurrence d'ordre 2 de la manière suivante :
 
 $$
 \left\lbrace\begin{array}{rcl}
@@ -43,7 +43,7 @@ $$
 
 !!! info "Notation"
 	On notera $F(n)$ le nombre de la suite de Fibonacci de rang $n$.
-	Par exemple $F(0) = 0$ et $F(6) = 13$.
+	Par exemple $F(0) = 0$ et $F(6) = 8$.
 	
 	
 Algorithmiquement parlant, la suite de Fibonacci étant une suite définie par récurrence, nous serions tentés de créer une fonction récursive pour calculer les termes $F(n)$ de la suite. Pour ce faire, nous pourrions utiliser la fonction suivante :
@@ -72,9 +72,9 @@ La question que nous devons nous poser est : est-ce un choix judicieux ?
 			end = time.perf_counter()
 			print(f" Temps : {end - start}")
 		````
-		Que constate-t'on ?
+		Que constate-t-on ?
 		
-		2. Réaliser un schéma de la pile d'appels récursif effectués lors de l'exécution de `fibo(6)`.
+		2. Réaliser un schéma de la pile d'appels récursifs effectués lors de l'exécution de `fibo(6)`.
 	
 	=== "Solutions"
 		
@@ -131,7 +131,7 @@ La question que nous devons nous poser est : est-ce un choix judicieux ?
 
 ### Premiers exemples sur la suite de Fibonacci
 
-En considérant l'algorithme précédant, on comprend bien qu'il est particulièrement inefficace de calculer plusieurs fois le même sous-calcul. Afin d'améliorer le temps de calcul de l'algorithme, nous décidons donc de {==**mémoriser les calculs déjà effectués**==} dans un tableau. Il existe deux méthodes différentes :
+En considérant l'algorithme précédent, on comprend bien qu'il est particulièrement inefficace de calculer plusieurs fois le même sous-calcul. Afin d'améliorer le temps de calcul de l'algorithme, nous décidons donc de {==**mémoriser les calculs déjà effectués**==} dans un tableau. Il existe deux méthodes différentes :
 
 !!! info "Programmation dynamique de la suite de Fibonacci"
 
@@ -189,15 +189,72 @@ En considérant l'algorithme précédant, on comprend bien qu'il est particuliè
 
 		{==**Oui, mais c'est une mauvaise pratique !**==}.
 
-		Utilisons l'éditeur ci-dessous :
+		Ajoutons des affichages à cette fonction, puis appelons-la deux fois de suite :
 
-		{{ IDEv('badFibo') }}
+		```python linenums="1"
+		def bad_fibo(n, memo = dict()) :
+		    print(f"***** Appel de bad_fibo({n}) avec id de memo {id(memo)} ")
+		    if n in memo :
+		        print(f"=> Déjà calculé !")
+		        return memo[n]
+		    elif n <= 1 :
+		        print(f"=> Premier appel de bad_fibo({n})")
+		        memo[n] = 1
+		        return memo[n]
+		    else :
+		        print(f"=> Premier appel de bad_fibo({n})")
+		        memo[n] = bad_fibo(n-1, memo)+bad_fibo(n-2, memo)
+		        return memo[n]
+
+		print("Première exécution")
+		print(bad_fibo(5))
+		print("\n"*3)
+		print("Deuxième exécution")
+		print(bad_fibo(6))
+		```
+
+		L'exécution de ce programme affiche :
+
+		```text
+		Première exécution
+		***** Appel de bad_fibo(5) avec id de memo 139571146931136
+		=> Premier appel de bad_fibo(5)
+		***** Appel de bad_fibo(4) avec id de memo 139571146931136
+		=> Premier appel de bad_fibo(4)
+		***** Appel de bad_fibo(3) avec id de memo 139571146931136
+		=> Premier appel de bad_fibo(3)
+		***** Appel de bad_fibo(2) avec id de memo 139571146931136
+		=> Premier appel de bad_fibo(2)
+		***** Appel de bad_fibo(1) avec id de memo 139571146931136
+		=> Premier appel de bad_fibo(1)
+		***** Appel de bad_fibo(0) avec id de memo 139571146931136
+		=> Premier appel de bad_fibo(0)
+		***** Appel de bad_fibo(1) avec id de memo 139571146931136
+		=> Déjà calculé !
+		***** Appel de bad_fibo(2) avec id de memo 139571146931136
+		=> Déjà calculé !
+		***** Appel de bad_fibo(3) avec id de memo 139571146931136
+		=> Déjà calculé !
+		8
+
+
+
+
+		Deuxième exécution
+		***** Appel de bad_fibo(6) avec id de memo 139571146931136
+		=> Premier appel de bad_fibo(6)
+		***** Appel de bad_fibo(5) avec id de memo 139571146931136
+		=> Déjà calculé !
+		***** Appel de bad_fibo(4) avec id de memo 139571146931136
+		=> Déjà calculé !
+		13
+		```
 		
-		* Lors de l'appel de la fonction `bad_fibo` en ligne 16, on constate que la récursivité s'enclenche **et la mémoisation**, puisque la fonction n'est en réalité qu'appelée 5 fois.
-		* Lors de l'appel suivant de la fonction `bad_fibo` en ligne 18, la récursivité s'enclenche, mais les messages nous indiquent que la mémoïsation a déjà été effectuée pour les valeurs `5` et `4`. {==**Ce n'est pas le comportement normalement attendu !**==}
+		* Lors de l'appel de la fonction `bad_fibo` en ligne 16, on constate que la récursivité s'enclenche **ainsi que la mémoïsation**, puisque chaque valeur de `0` à `5` n'est réellement calculée qu'une seule fois.
+		* Lors de l'appel suivant de la fonction `bad_fibo` en ligne 19, la récursivité s'enclenche, mais les messages nous indiquent que la mémoïsation a déjà été effectuée pour les valeurs `5` et `4`. {==**Ce n'est pas le comportement normalement attendu !**==}
 
 
-		La raison : l'utilisation d'un paramètre par défaut mutable. En observant l'affichage de l'`id`, on constate que dans les deux appels de la ligne 16 et de la ligne 18, cet identifiant est le même. cela signifie que l'objet associé au paramètre `memo` {==**n'est pas local à la fonction `bad_fibo`.**==}. En effet, quand l'interpréteur passe pour la première fois sur la ligne de définition `def bad_fibo(n, memo = dict()) :`, il crée en mémoire un objet de type `dict`, mais qui n'est pas explicitement nommé. Cet objet restera référencé dans la mémoire sans être ramassé par le *garbage collector*, le temps de l'exécution du programme.
+		La raison : l'utilisation d'un paramètre par défaut mutable. En observant l'affichage de l'`id`, on constate que dans les deux appels de la ligne 16 et de la ligne 19, cet identifiant est le même. Cela signifie que l'objet associé au paramètre `memo` {==**n'est pas local à la fonction `bad_fibo`.**==}. En effet, quand l'interpréteur passe pour la première fois sur la ligne de définition `def bad_fibo(n, memo = dict()) :`, il crée en mémoire un objet de type `dict`, mais qui n'est pas explicitement nommé. Cet objet restera référencé dans la mémoire sans être ramassé par le *garbage collector*, le temps de l'exécution du programme.
 
 		*Oui mais c'est pratique, me direz-vous !*
 
@@ -211,7 +268,7 @@ La {==**programmation dynamique**==}, introduite au début des années 1950 par 
 
 Un algorithme de programmation dynamique résout chaque sous-sous-problème une seule fois et mémorise sa réponse dans un tableau, évitant ainsi le re-calcul de la solution chaque fois qu'il résout chaque sous-sous-problème.
 
-La programmation dynamique s'applique généralement aux **problèmes d'optimisation**, comme ceux que nous avons vu l'an passé lorsque nous avons étudié les algorithmes gloutons.
+La programmation dynamique s'applique généralement aux **problèmes d'optimisation**, comme ceux que nous avons vus l'an passé lorsque nous avons étudié les algorithmes gloutons.
 
 ### Le problème du rendu de monnaie
 
@@ -220,7 +277,7 @@ La programmation dynamique s'applique généralement aux **problèmes d'optimisa
 
 #### Le problème : introduction et traitement débranché
 
-Vous avez à votre disposition un nombre illimité de pièces de 2 cts, 5 cts, 10 cts, 50 cts et 1 euro (100 cts). Vous devez rendre une certaine somme (rendu de monnaie). Le problème est le suivant : "Quel est le nombre minimum de pièces qui doivent être utilisées pour rendre la monnaie"
+Vous avez à votre disposition un nombre illimité de pièces de 2 cts, 5 cts, 10 cts, 50 cts et 1 euro (100 cts). Vous devez rendre une certaine somme (rendu de monnaie). Le problème est le suivant : "Quel est le nombre minimum de pièces qui doivent être utilisées pour rendre la monnaie ?"
 
 La résolution "gloutonne" de ce problème peut être la suivante :
 
@@ -264,7 +321,7 @@ Nous allons essayer de mettre au point un algorithme récursif donnant une solut
 				if s==0:
 					return 0
 				else:
-					mini = float('inf') # On fixe le nombre de piècé à l'infini
+					mini = float('inf') # On fixe le nombre de pièces à l'infini
 				for i in range(len(P)):
 					if ... <= s:
 						nb = 1 + ...
@@ -273,12 +330,12 @@ Nous allons essayer de mettre au point un algorithme récursif donnant une solut
 				return mini
 			````
 			
-		4. Testez la fonction avec le jeu de pièces `(2, 5, 10, 100)`, et pour des sommes augmentant à partir de 11 cts. A partir de quelle v somme le programme devient-il visiblement plus lent ?
+		4. Testez la fonction avec le jeu de pièces `(2, 5, 10, 100)`, et pour des sommes augmentant à partir de 11 cts. À partir de quelle somme le programme devient-il visiblement plus lent ?
 
 
 #### Passage en programmation dynamique
 
-On constate dans la partie précédente que la méthode précédente fait de trop nombreux appels récursifs, qui ralentissent considérablement le temps de calcul, voire plante le programme dès que la taille maximale de la pile est dépassée.
+On constate dans la partie précédente que la méthode précédente fait de trop nombreux appels récursifs, qui ralentissent considérablement le temps de calcul, voire plantent le programme dès que la taille maximale de la pile est dépassée.
 
 On va donc utiliser la *programmation dynamique* pour accélérer la vitesse de traitement du problème :
 
@@ -298,7 +355,7 @@ On va donc utiliser la *programmation dynamique* pour accélérer la vitesse de 
 							nb[n] = 1 + nb[n-p]											
 			return ...
 		````
-		1. Compléter la fonction afin qu'elle renvoie le nombre minimal de pièce pour rendre la monnaie, ou `None` s'il est impossible de rendre la monnaie.
+		1. Compléter la fonction afin qu'elle renvoie le nombre minimal de pièces pour rendre la monnaie, ou `None` s'il est impossible de rendre la monnaie.
 		
 		2. Est-ce une méthode ascendante ou descendante ?		
 		
@@ -310,4 +367,4 @@ On va donc utiliser la *programmation dynamique* pour accélérer la vitesse de 
 	=== "Énoncé"
 		Nos codes précédents ne nous permettent que de connaitre le nombre minimal de pièces nécessaire pour un rendu de monnaie donné. Nous ne connaissons par contre pas quelles pièces sont nécessaires.
 		
-		Transformez une des fonction précédente afin qu'elle renvoie les pièces nécessaires au rendu de monnaie.
+		Transformez une des fonctions précédentes afin qu'elle renvoie les pièces nécessaires au rendu de monnaie.

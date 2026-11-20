@@ -14,7 +14,7 @@
 2.  Classer les nombres restants en **cinq groupes**, en justifiant vos choix.
 
 
-!!! info "Différence entres propriétés et écritures"
+!!! info "Différence entre propriétés et écritures"
 	Un nombre peut être écrit de différentes manières, plus ou moins compliquées. Par exemple :
 	
 	$$
@@ -30,7 +30,7 @@
 !!! tip "Définitions"
 
 
-	* L'ensemble des {==**entiers naturels**==}, noté $\mathbb{N}$, est l'ensemble des nombres permettant de dénombrer une collection d'objets, de personnes, etc, c'est-à-dire la suite naturelle    $0~;~1~;~2~;~3~;~...$
+	* L'ensemble des {==**entiers naturels**==}, noté $\mathbb{N}$, est l'ensemble des nombres permettant de dénombrer une collection d'objets, de personnes, etc., c'est-à-dire la suite naturelle    $0~;~1~;~2~;~3~;~...$
 
 	* L'ensemble des {==**entiers relatifs**==}, noté $\mathbb{Z}$, est l'ensemble des entiers naturels et **leurs opposés**, c'est-à-dire la suite $...~;~-3~;~-2~;~-1~;~0~;~1~;~2~;~3~;~...$
 
@@ -45,7 +45,7 @@
 
 !!! tip "Vocabulaire et notations"
 
-	* **Appartenance** :   On dit que $5$ {==**appartient**==} à $\mathbb{N}$, et on note $5 \in \mathbb{N}$. De même $-2$ {==**n'appartient pas**==} à $\mathbb{N}$, et on note  $-12 \notin \mathbb{N}$.
+	* **Appartenance** :   On dit que $5$ {==**appartient**==} à $\mathbb{N}$, et on note $5 \in \mathbb{N}$. De même $-2$ {==**n'appartient pas**==} à $\mathbb{N}$, et on note  $-2 \notin \mathbb{N}$.
 
 	* **Inclusion** :  Tous les éléments de $\mathbb{N}$ sont aussi des éléments de $\mathbb{Z}$. On dit alors que $\mathbb{N}$ est un {==**sous-ensemble**==} de $\mathbb{Z}$ et on note alors $\mathbb{N} \subset \mathbb{Z}$ (qui se lit $\mathbb{N}$ est inclus dans $\mathbb{Z}$).
 
@@ -112,8 +112,8 @@
 	
 ## Nombres décimaux
 
-!!! tip "définition : Nombres décimaux"
-	Un {==nombre décimal==} est un nombre pouvant s'écrire sous la forme d'une {==fraction décimale==}, c'est à dire sous la forme 
+!!! tip "Définition : Nombres décimaux"
+	Un {==nombre décimal==} est un nombre pouvant s'écrire sous la forme d'une {==fraction décimale==}, c'est-à-dire sous la forme 
 	$$
 	\dfrac{a}{10^n}
 	$$ 
@@ -155,7 +155,7 @@
 
 		$0,002 = \dfrac{2}{1~000} = \dfrac{2}{10^{3}}$
 
-		$-12 = \dfrac{-12}{1} = \dfrac{-12}{10^{0}}$ ( car $a^0 =1$ pour tout nombre $a \neq 0$).
+		$-12 = \dfrac{-12}{1} = \dfrac{-12}{10^{0}}$ (car $a^0 =1$ pour tout nombre $a \neq 0$).
 
 		$\dfrac{1}{3} \notin \mathbb{D}$ car $\dfrac{1}{3} \simeq 0,333...$ (La démonstration réelle sera donnée plus tard dans l'année)
 
@@ -167,7 +167,7 @@
 
 		$10^{-5} = \dfrac{1}{10^5}$ (par définition des exposants négatifs $a^{-n} = \dfrac{1}{a^n}$ pour tout $n \in \mathbb{Z}$ si $a \neq 0$)
 
-		$-10^5 = - 100~000 = \dfrac{- 100~000}{1} = \dfrac{- 100~000}{10^{0}}$$
+		$-10^5 = - 100~000 = \dfrac{- 100~000}{1} = \dfrac{- 100~000}{10^{0}}$
 
 		$\dfrac{3.10^5}{10^7} = \dfrac{3}{10^2}$ par division des puissances ($\dfrac{a^m}{a^n} = a^{m-n}$ pour tout $m,n \in \Z$)
 
@@ -201,7 +201,7 @@
 
 !!! info "Remarques"
 	-   Les nombres rationnels non décimaux possèdent une {==**écriture décimale infinie périodique**==}, c'est-à-dire avec une série de chiffres qui
-		se répètent à l'infini. Par exemple $\dfrac{1}{7} = 0,14285714285714...$ (on constate la répétition de la séquence {==142857}).
+		se répètent à l'infini. Par exemple $\dfrac{1}{7} = 0,14285714285714...$ (on constate la répétition de la séquence {==142857==}).
 
 	-   Réciproquement, si un nombre possède une écriture décimale infinie périodique, alors c'est un rationnel.
 
@@ -249,7 +249,7 @@
 	=== "Solution"
 		$A = \dfrac {5}{7} - \dfrac{3}{11} = \dfrac {5\times 11}{7\times 11} - \dfrac{3\times 7}{11\times 7} = \dfrac {55}{77} - \dfrac{21}{77} = \dfrac{34}{77}$
 		
-		$B = -\dfrac {4}{3} + \dfrac{7}{8} = -\dfrac {4 \times 8}{3 \times 8} + \dfrac{7 \times 3}{8 \times 3} = -\dfrac {32}{24} + \dfrac{21}{24} -\dfrac {11}{24}$
+		$B = -\dfrac {4}{3} + \dfrac{7}{8} = -\dfrac {4 \times 8}{3 \times 8} + \dfrac{7 \times 3}{8 \times 3} = -\dfrac {32}{24} + \dfrac{21}{24} = -\dfrac {11}{24}$
 		
 		$C = \dfrac {3}{8} - \dfrac{5}{12} = \dfrac {3\times 3}{8\times 3} - \dfrac{5 \times 2}{12 \times 2} = \dfrac {9}{24} - \dfrac{10}{24}  = - \dfrac{1}{24}$
 		
@@ -261,7 +261,7 @@
 		
 		$G = \dfrac {4}{7} \div \dfrac{8}{21} = \dfrac {4}{7} \times \dfrac{21}{8} = \dfrac{4 \times 21}{7 \times 8} = \dfrac{ 4 \times 3 \times 7}{7 \times 2 \times 4} = \dfrac{3}{2}$
 		
-		$H = \dfrac{~~\dfrac{3}{4}~~}{\dfrac{18}{20}} = \dfrac{3}{4}\div\dfrac{18}{20} = \dfrac{3}{4}\div\dfrac{20}{18} = \dfrac{3 \times 4 \times 5}{ 4 \times 3 \times 6} = \dfrac{5}{6}$.
+		$H = \dfrac{~~\dfrac{3}{4}~~}{\dfrac{18}{20}} = \dfrac{3}{4}\div\dfrac{18}{20} = \dfrac{3}{4}\times\dfrac{20}{18} = \dfrac{3 \times 4 \times 5}{ 4 \times 3 \times 6} = \dfrac{5}{6}$.
 		
 		$I = \dfrac{~~7~~}{\dfrac{5}{3}} = 7 \div \dfrac{5}{3} = 7 \times \dfrac{3}{5} = \dfrac{21}{5}$
 		
@@ -273,7 +273,7 @@
 !!! tip "Définition : Nombres réels"
 	Un {==nombre réel==} est un nombre exprimant une longueur, ou l'opposé d'un nombre exprimant une longueur.
 	
-	L'ensemble des nombres rationnels est noté $\mathbb{R}$.
+	L'ensemble des nombres réels est noté $\mathbb{R}$.
 
 
 !!! info "Remarques"
@@ -281,24 +281,24 @@
 
 	-   Par définition, tous les nombres rationnels sont des réels. On a alors {== $\mathbb{Q} \subset \mathbb{R}$ ==}.
 
-	-   Certains nombres réels ne sont pas rationnels. Par exemple $\pi$ n'est pas rationnel, tout comme $\sqrt{2}$ ( on le montrera en     exercice ). Ces nombres sont dits {== **irrationnels** ==}.
+	-   Certains nombres réels ne sont pas rationnels. Par exemple $\pi$ n'est pas rationnel, tout comme $\sqrt{2}$ (on le montrera en exercice). Ces nombres sont dits {== **irrationnels** ==}.
 
 !!! tip "Propriété : Ensembles de nombres"
-	Des remarques précédentes, on à la propriété :
+	Des remarques précédentes, on a la propriété :
 	
     $$
 	\mathbb{N} \subset \mathbb{Z} \subset \mathbb{D} \subset \mathbb{Q} \subset \mathbb{R}
 	$$
 	
 	<p align="center">
-	![Diagramme de Veyn](C01_02_Ensembles_Nombres.png){ width=30% : .imagepng}
+	![Diagramme de Venn](C01_02_Ensembles_Nombres.png){ width=30% .imagepng}
 	</p>
 
 !!! tip "Propriété : Droite des réels"
-	Tout nombre réel est représenté par l'abscisse d'un point sur la droite numérique ( appelée aussi **droite des réels** ).
+	Tout nombre réel est représenté par l'abscisse d'un point sur la droite numérique (appelée aussi **droite des réels**).
 	
 	<p align="center">
-	![image](C01_02_Droite_Reels.png){width=30% : .imagepng}
+	![image](C01_02_Droite_Reels.png){width=30% .imagepng}
 	</p>
 	
 ??? example "Application : Représenter sur la droite des réels"
@@ -306,13 +306,13 @@
 
 	1.  Déterminer l'abscisse de chacun des points de la droite ci-dessous :
 
-    <p align="center">
-    ![image](C01_02_Exo_Droite.png){width=50% : .imagepng}
-    </p>
+		<p align="center">
+		![image](C01_02_Exo_Droite.png){width=50% .imagepng}
+		</p>
 
-	2.  Représenter la droite des réels ( unité : 5 ) et y placer le plus précisément possible les nombres suivants :
+	2.  Représenter la droite des réels (unité : 5) et y placer le plus précisément possible les nombres suivants :
 	
-    $$
-	3 ~;~ -0,75 ~;~ \dfrac{5}{4} ~;~\dfrac{-2}{5} ~;~ \dfrac{7}{3} ~;~ \sqrt{2}
-	$$
+		$$
+		3 ~;~ -0,75 ~;~ \dfrac{5}{4} ~;~\dfrac{-2}{5} ~;~ \dfrac{7}{3} ~;~ \sqrt{2}
+		$$
 

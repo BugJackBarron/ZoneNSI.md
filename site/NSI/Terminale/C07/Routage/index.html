@@ -1,4 +1,4 @@
-    
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -38,27 +38,7 @@
 
     
     
-        
       
-    
-        <!-- favicons -->
-        <!--
-        <link rel="shortcut icon" href="../assets/images/favicon.ico" type="image/x-icon">
-        <link rel="icon" href="../assets/images/favicon_32x32.png" sizes="32x32">
-        <link rel="icon" href="../assets/images/favicon_96x96.png" sizes="96x96">
-        <link rel="icon" href="../assets/images/favicon_144x144.png" sizes="144x144">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/styles/atom-one-light.min.css">
-        -->
-        <!-- Load CDNs : Pyodide (Python in WASM), Ace (Editor) and JQuery (Terminal) -->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/highlight.min.js"></script>    
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ace.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.js"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.asm.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/js-md5"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/js/jquery.terminal.min.js"></script>
-        <link href="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/css/jquery.terminal.min.css" rel="stylesheet">
     
     
       
@@ -72,8 +52,6 @@
     
       <link rel="stylesheet" href="../../../../extra.css">
     
-      <link rel="stylesheet" href="../../../../xtra/stylesheets/pyoditeur.css">
-    
       <link rel="stylesheet" href="../../../../assets/mkdocs_puml/puml.css">
     
       <link rel="stylesheet" href="../../../../assets/mkdocs_puml/interaction.css">
@@ -83,11 +61,6 @@
       
 
     
-    
-    
-    
-    
-    <input id="ace_palette" autocomplete="off" class="md-toggle" data-ace-dark-mode="tomorrow_night_bright" data-ace-light-mode="crimson_editor" type="checkbox"></input>
     
     
   </head>
@@ -109,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#protocoles-de-routages" class="md-skip">
+        <a href="#protocoles-de-routage" class="md-skip">
           Skip to content
         </a>
       
@@ -3464,7 +3437,7 @@
           <li class="md-nav__item">
   <a href="#la-commande-tracert-ou-traceroute-sous-linux" class="md-nav__link">
     <span class="md-ellipsis">
-      La commande tracert (ou traceroute sous linux)
+      La commande tracert (ou traceroute sous Linux)
     </span>
   </a>
   
@@ -5071,6 +5044,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Miscellanees/Rust/concept_generaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Concepts généraux de Rust
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5106,41 +5102,40 @@
             <div class="md-content" data-md-component="content">
               <article class="md-content__inner md-typeset">
                 
-    
                   
 
 
 
-<div><h1 id="protocoles-de-routages">Protocoles de routages</h1>
+<div><h1 id="protocoles-de-routage">Protocoles de routage</h1>
 <p>Il est fortement conseillé d'avoir repris le cours de <a href="../../../../SNT/Reseaux/TCP_IP/">SNT sur les réseaux</a> avant d'entamer cette partie.</p>
 <h2 id="chacun-sa-route">Chacun sa route...</h2>
 <h3 id="la-commande-ping">La commande <code>ping</code></h3>
-<p>Nous connaissons la commande <code>ping</code> qui permet d'envoyer des paquets <code>ICMP</code> (<em>Internet Control Message Protocol</em>) à une adresse de destination. Le but de ce protocole <code>ICMP</code> est d'échanger des informations d'états et des messages d'erreurs. Par exemple, le commande <code>ping</code> sur l'adresse <code>8.8.8.8</code> (DNS de Google), donne depuis chez moi :</p>
+<p>Nous connaissons la commande <code>ping</code> qui permet d'envoyer des paquets <code>ICMP</code> (<em>Internet Control Message Protocol</em>) à une adresse de destination. Le but de ce protocole <code>ICMP</code> est d'échanger des informations d'état et des messages d'erreur. Par exemple, la commande <code>ping</code> sur l'adresse <code>8.8.8.8</code> (DNS de Google), donne depuis chez moi :</p>
 <p><img alt="Ping1.png" src="../Ping1.png" style="width:60%; margin:auto;display:block;background-color: #d2dce0;"></p>
 <p>Parmi les informations données par la commande <code>ping</code>, on a bien entendu le temps d'aller-retour entre l'ordinateur émetteur et l'ordinateur cible, le nombre de paquets envoyés et reçus, mais aussi une information dont nous n'avons pas encore parlé : le <code>TTL</code> (<em>Time To Live</em> - attention seulement en IPV4).</p>
 <div class="admonition abstract">
 <p class="admonition-title">TTL</p>
 <p>La durée de vie <code>TTL</code> correspond à la durée pendant laquelle un paquet de données est valide. 
-La valeur initiale est au maximum de 255. Habituellement, les implémentations ont une TTL initiale de 31, 63 ou 127. Pour chaque noeud de réseau (en gros un <em>routeur</em>) par lequel passe le paquet de données, le TTL est décrémenté de 1. On parle dans ce cas de <mark class="critic"><strong>hops</strong></mark>. Si la TTL baisse jusque 0, le paquet de données est rejeté.</p>
+La valeur initiale est au maximum de 255. Habituellement, les implémentations ont un TTL initial de 64 (Linux, macOS), 128 (Windows) ou 255. Pour chaque nœud de réseau (en gros un <em>routeur</em>) par lequel passe le paquet de données, le TTL est décrémenté de 1. On parle dans ce cas de <mark class="critic"><strong>hops</strong></mark>. Si le TTL baisse jusqu'à 0, le paquet de données est rejeté.</p>
 <p>En pratique, le TTL qui vous est communiqué correspond généralement à la <strong>valeur initiale</strong> de l’ordinateur distant, dont on aura <strong>déduit le nombre de passages par un routeur</strong>.</p>
-<p>Si vous avez par exemple un TTL de 58, vous pouvez en déduire que le paquet de réponse avait été émis avec une valeur initiale de 63, et que sur le chemin du retour, il est passé par 5 machines.</p>
+<p>Si vous avez par exemple un TTL de 58, vous pouvez en déduire que le paquet de réponse avait été émis avec une valeur initiale de 64, et que sur le chemin du retour, il est passé par 6 machines.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Attention, nous ne sommes pas certain de ce point... Il pourrait tout aussi bien avoir été émis avec une valeur initiale de 127, et donc être passé par 69 routeurs... Le TTL n'est donc qu'une indication...</p>
+<p>Attention, nous ne sommes pas certains de ce point... Il pourrait tout aussi bien avoir été émis avec une valeur initiale de 128, et donc être passé par 70 routeurs... Le TTL n'est donc qu'une indication...</p>
 </div>
 </div>
-<p>Dans notre exemple, on peut supposer qu'avec un TTL de 119, on est passé par 8 machines pour aller de chez moi jusqu'au DNS de Google.</p>
+<p>Dans notre exemple, on peut supposer qu'avec un TTL de 119, on est passé par 9 machines pour aller de chez moi jusqu'au DNS de Google.</p>
 <div class="admonition question">
 <p class="admonition-title">Tester <code>ping</code></p>
 <ol>
-<li>Depuis l'invite de commande de windows  :<ol>
+<li>Depuis l'invite de commande de Windows :<ol>
 <li>Tester la commande <code>ping 8.8.8.8</code>. Quel est le TTL, que peut-on supposer ?</li>
 <li>Tester la commande <code>ping -4 www.zonensi.fr</code>. Que se passe-t-il ?</li>
 <li>Tester la commande <code>ping -6 www.zonensi.fr</code>. Que se passe-t-il ?</li>
 </ol>
 </li>
 <li>Depuis l'invite de commande Linux :<ol>
-<li>Tester la commande <code>ping 8.8.8.8</code>. Quelle différence y-a-t'il avec la commande windows ?</li>
+<li>Tester la commande <code>ping 8.8.8.8</code>. Quelle différence y a-t-il avec la commande Windows ?</li>
 <li>Tester la commande <code>ping -c 5 8.8.8.8</code>. Que se passe-t-il ?</li>
 <li>Tester la commande <code>ping -t 5 8.8.8.8</code>. Que se passe-t-il ?</li>
 <li>Tester la commande <code>ping -c 5 -t 10 8.8.8.8</code>. Que se passe-t-il ?</li>
@@ -5148,34 +5143,34 @@ La valeur initiale est au maximum de 255. Habituellement, les implémentations o
 </li>
 </ol>
 </div>
-<details class="tips">
+<details class="tip">
 <summary>Fixer le TTL</summary>
 <p>L'option <code>-t</code> pour la commande <code>ping</code>, sous Linux, permet de fixer un nombre maximum de <strong>hops</strong> possibles. Si la destination est plus lointaine que ce nombre, on aura alors l'erreur <code>Time to live exceeded</code>.
 Cette possibilité existe aussi sous Windows mais :</p>
 <ul>
 <li>l'option <code>-t</code> désactive par défaut la limite de 4 paquets <code>ICMP</code>, et envoie donc en continu (comme la commande de base sous Linux) ;</li>
-<li>l'option <code>-c</code> fixe le nombre maximal de <strong>hops</strong>, mais nécessite d'être dans une console en mode administrateur pour être utilisée (ce qui n'est pas possible au Lycée).</li>
+<li>l'option <code>-i</code> fixe le nombre maximal de <strong>hops</strong>, mais nécessite d'être dans une console en mode administrateur pour être utilisée (ce qui n'est pas possible au Lycée).</li>
 </ul>
 </details>
-<h3 id="la-commande-tracert-ou-traceroute-sous-linux">La commande <code>tracert</code> (ou <code>traceroute</code> sous linux)</h3>
+<h3 id="la-commande-tracert-ou-traceroute-sous-linux">La commande <code>tracert</code> (ou <code>traceroute</code> sous Linux)</h3>
 <p>Il est possible de globalement connaitre les différents routeurs par lesquels passe un paquet IP, en utilisant le principe précédent :</p>
 <ul>
 <li>On envoie un paquet avec un <code>TTL</code> de 1, le premier routeur atteint va décrémenter et atteindre 0, il va donc envoyer un message signalant qu'il a détruit le paquet en question. Dans ce message, il y aura bien entendu son adresse <code>IP</code>.</li>
 <li>On fait de même avec un <code>TTL</code> de 2, le premier routeur décrémente le <code>TTL</code>, le second le décrémente encore une fois, et comme il atteint 0, il détruit le paquet et renvoie un message d'erreur, avec bien entendu son adresse <code>IP</code>.</li>
 <li>On continue ainsi en augmentant le <code>TTL</code>.</li>
 </ul>
-<p>La commande permettant d'appliquer cette méthode est <code>tracert</code> sous windows (<code>traceroute</code>sous Linux) :</p>
+<p>La commande permettant d'appliquer cette méthode est <code>tracert</code> sous Windows (<code>traceroute</code> sous Linux) :</p>
 <p><img alt="Tracert.png" src="../Tracert.png" style="width:60%; margin:auto;display:block;background-color: #d2dce0;"></p>
 <p>On constate ici qu'on a bien un passage par 8 machines (7 routeurs plus mon propre PC) :</p>
 <ul>
-<li>le premier routeur d'ip <code>192.168.1.254</code> (adresse classique des passerelles chez Free, c'est-à-dire de ma box);</li>
-<li>le second <code>194.149.164.68</code>, qui correspond à un routeur Free  (on peut le vérifier avec l'outil <a href="https://www.crawl-tools.com/fr/whois-client/" target="target">who is</a>);</li>
+<li>le premier routeur d'ip <code>192.168.1.254</code> (adresse classique des passerelles chez Free, c'est-à-dire de ma box) ;</li>
+<li>le second <code>194.149.164.68</code>, qui correspond à un routeur Free  (on peut le vérifier avec l'outil <a href="https://www.crawl-tools.com/fr/whois-client/" target="_blank">who is</a>) ;</li>
 <li>etc... jusqu'à atteindre le DNS Google d'IP <code>8.8.8.8</code></li>
 </ul>
 <div class="admonition question">
 <p class="admonition-title">Tester la commande</p>
 <ol>
-<li>Depuis l'invite de commande windows (non-testé depuis le lycée... On pourrait avoir des surprises...) :<ol>
+<li>Depuis l'invite de commande Windows (non-testé depuis le lycée... On pourrait avoir des surprises...) :<ol>
 <li>Tester la commande <code>tracert 8.8.8.8</code>.</li>
 <li>Tester la commande <code>tracert 95.142.174.138</code></li>
 <li>Tester la commande <code>tracert www.toutatice.fr</code>. Que se passe-t-il ?</li>
@@ -5195,12 +5190,12 @@ Cette possibilité existe aussi sous Windows mais :</p>
 <p>En IPV4, donc sur 4 octets, une adresse IP et un masque de sous-réseau sont représentés par une série de 32 bits. Pour déterminer le numéro de réseau d'une machine, une opération logique <code>ET</code> est effectuée bit à bit entre l'IP et le masque.</p>
 <div class="admonition example">
 <p class="admonition-title">Exemple</p>
-<p>Considérons une machine d'IP <code>194.152.20.12</code>, qui correspond donc à la suite binaire <code>11000010.10011000.00010100.00001100</code>, et de  masque '157.132.140.128' soit la suite binaire <code>10011101.10000100.10001100.10000000</code>. L'opération logique <code>ET</code> entre ces deux suites donne :</p>
+<p>Considérons une machine d'IP <code>194.152.20.12</code>, qui correspond donc à la suite binaire <code>11000010.10011000.00010100.00001100</code>, et de  masque <code>157.132.140.128</code> soit la suite binaire <code>10011101.10000100.10001100.10000000</code>. L'opération logique <code>ET</code> entre ces deux suites donne :</p>
 <p><img alt="masqueET.png" src="../masqueET.png" style="width:60%; margin:auto;display:block;background-color: #d2dce0;"></p>
 <p>Soit une adresse réseau <code>128.128.4.0</code>.</p>
 </div>
 <p>Historiquement, le masque de sous-réseau pouvait être une suite quelconque de 0 et de 1, comme dans l'exemple précédent. Mais ceci n'est absolument pas pratique !</p>
-<p>Il a donc été décidé que la norme serait qu'un masque de sous-réseau serait constitué <mark class="critic"><strong>d'une suite contiguë de 1 suivis de 0</strong></mark> comme, par exemple, <code>11111111.11111111.11100000.00000000</code>. Ceci permet entre-autres de simplifier l'écriture des masques en donnant l'IP suivie d'un nombre représentant le nombre de bits de poids fort ayant pour valeur 1.</p>
+<p>Il a donc été décidé que la norme serait qu'un masque de sous-réseau serait constitué <mark class="critic"><strong>d'une suite contiguë de 1 suivis de 0</strong></mark> comme, par exemple, <code>11111111.11111111.11100000.00000000</code>. Ceci permet entre autres de simplifier l'écriture des masques en donnant l'IP suivie d'un nombre représentant le nombre de bits de poids fort ayant pour valeur 1.</p>
 <p>Ainsi au lieu d'écrire :</p>
 <ul>
 <li>IP : <code>192.168.20.4</code></li>
@@ -5214,13 +5209,13 @@ Cette possibilité existe aussi sous Windows mais :</p>
 <div class="admonition question">
 <p class="admonition-title">Exercice</p>
 <ol>
-<li>On considère une machine dont l'IP est <code>192.168.20.4/19</code>. Quel est l'adresse du réseau de cette machine ?</li>
-<li>On considère une machine dont l'IP est <code>192.168.20.4/8</code>. Quel est l'adresse du réseau de cette machine ?</li>
-<li>On considère une machine dont l'IP est <code>192.168.20.4/16</code>. Quel est l'adresse du réseau de cette machine ?</li>
-<li>On considère une machine dont l'IP est <code>192.168.20.4/24</code>. Quel est l'adresse du réseau de cette machine ?</li>
+<li>On considère une machine dont l'IP est <code>192.168.20.4/19</code>. Quelle est l'adresse du réseau de cette machine ?</li>
+<li>On considère une machine dont l'IP est <code>192.168.20.4/8</code>. Quelle est l'adresse du réseau de cette machine ?</li>
+<li>On considère une machine dont l'IP est <code>192.168.20.4/16</code>. Quelle est l'adresse du réseau de cette machine ?</li>
+<li>On considère une machine dont l'IP est <code>192.168.20.4/24</code>. Quelle est l'adresse du réseau de cette machine ?</li>
 </ol>
 </div>
-<details class="tips">
+<details class="tip">
 <summary>Simplification d'écriture</summary>
 <p>Dans le cadre d'exercices de NSI, on cherchera souvent à simplifier les calculs, c'est pourquoi on trouvera souvent des adresses IP sous la forme : </p>
 <ul>
@@ -5230,7 +5225,7 @@ Cette possibilité existe aussi sous Windows mais :</p>
 </ul>
 </details>
 <h3 id="un-exemple-avec-routage-manuel-sur-3-routeurs">Un exemple avec routage manuel sur 3 routeurs</h3>
-<p>On considère les réseaux suivants (téléchargeable <a href="../Exo_Routage_1.fls" target="_blank">ici</a>) dans le logiciel <code>Filius</code>, pour lesquels les routeurs R1, R2 et R3 <strong>ne sont pas en routage automatique</strong>.</p>
+<p>On considère les réseaux suivants (téléchargeables <a href="../Exo_Routage_1.fls" target="_blank">ici</a>) dans le logiciel <code>Filius</code>, pour lesquels les routeurs R1, R2 et R3 <strong>ne sont pas en routage automatique</strong>.</p>
 <p><img alt="RoutageManuel3R.png" src="../RoutageManuel3R.png" style="width:100%; margin:auto;display:block;background-color: #d2dce0;"></p>
 <ul>
 <li>Les routeurs R1 et R3 sont appelés <mark class="critic"><strong>routeurs d'accès</strong></mark>, car ils sont en bordure de réseaux.</li>
@@ -5254,34 +5249,34 @@ Cette possibilité existe aussi sous Windows mais :</p>
 <ol>
 <li>Ajoutez une ligne à la table de routage de R1.</li>
 <li>
-<p>Dans celle ci, complétez les champs :</p>
+<p>Dans celle-ci, complétez les champs :</p>
 <ul>
 <li><em>IP de destination</em> : <code>192.168.1.0/24</code></li>
 <li><em>Masque</em> : <code>255.255.255.0</code></li>
-<li><em>Paserelle suivante</em> : <code>1.0.0.2</code></li>
+<li><em>Passerelle suivante</em> : <code>1.0.0.2</code></li>
 <li><em>Via l'interface</em> : <code>1.0.0.1</code></li>
 </ul>
 </li>
 <li>
-<p>Testez à partir de P1 et la commande <code>ping 192.168.1.0</code>. Le paquet est-il transmis à P2 ? <em>Vous pouvez ouvrir les fenêtres d'échanges de données nécessaires</em>.</p>
+<p>Testez à partir de P1 et la commande <code>ping 192.168.1.1</code>. Le paquet est-il transmis à P2 ? <em>Vous pouvez ouvrir les fenêtres d'échanges de données nécessaires</em>.</p>
 </li>
-<li>Complétez les tables de routages de R2 et et R3 pour que la commande <code>ping</code> fonctionne correctement.</li>
+<li>Complétez les tables de routage de R2 et R3 pour que la commande <code>ping</code> fonctionne correctement.</li>
 </ol>
 </li>
 <li>
-<p>Nous allons modifier la <mark class="critic"><strong>topologie</strong></mark> du réseau, en ajoutant un  routeur R4 et un portable P3 de la manière suivante (le portable P1 et le routeur R1 sont inchangés) :</p>
+<p>Nous allons modifier la <mark class="critic"><strong>topologie</strong></mark> du réseau, en ajoutant un routeur R4 et un portable P3 de la manière suivante (le portable P1 et le routeur R1 sont inchangés) :</p>
 <p><img alt="RoutageManuel4R.png" src="../RoutageManuel4R.png" style="width:70%; margin:auto;display:block;background-color: #d2dce0;"></p>
-<div class="admonition tips">
-<p class="admonition-title">Tips</p>
-<p>Si vous êtes à cours de prises réseaux sur certains routeurs, vous pouvez en ajouter de nouvelles via le bouton <code>Gérer les connexions</code></p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Si vous êtes à court de prises réseau sur certains routeurs, vous pouvez en ajouter de nouvelles via le bouton <code>Gérer les connexions</code></p>
 </div>
-<p>Modifiez les tables de routages nécessaires pour que les 3 portables puissent communiquer.</p>
+<p>Modifiez les tables de routage nécessaires pour que les 3 portables puissent communiquer.</p>
 </li>
 </ol>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Routage manuel</p>
-<p>Même pour des réseaux de petites taille, il est difficile de maintenir des tables de routages manuellement. Dès que le nombre de routeurs internes augmente, arrivent d'autres questions :</p>
+<p>Même pour des réseaux de petite taille, il est difficile de maintenir des tables de routage manuellement. Dès que le nombre de routeurs internes augmente, arrivent d'autres questions :</p>
 <p><img alt="RoutageManuel6R.png" src="../RoutageManuel6R.png" style="width:100%; margin:auto;display:block;background-color: #d2dce0;"></p>
 <p>Dans une situation comme celle-ci, plusieurs routes permettent à un paquet de transiter du routeur <code>R1</code> au routeur <code>R6</code>.</p>
 <ul>
@@ -5305,8 +5300,6 @@ Cette possibilité existe aussi sous Windows mais :</p>
 
 
                 
-    <script src="../../../../js/ide.js"></script> 
-    
               </article>
             </div>
           
@@ -5377,8 +5370,6 @@ Cette possibilité existe aussi sous Windows mais :</p>
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
         <script src="https://cdn.jsdelivr.net/gh/rod2ik/cdn@main/mkdocs/javascripts/mkdocs-graphviz.js"></script>
-      
-        <script src="../../../../xtra/javascripts/interpreter.js"></script>
       
         <script src="https://logic.modulo-info.ch/simulator/lib/bundle.js"></script>
       

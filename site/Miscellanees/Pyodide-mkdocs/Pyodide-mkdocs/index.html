@@ -1,4 +1,4 @@
-    
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -38,27 +38,7 @@
 
     
     
-        
       
-    
-        <!-- favicons -->
-        <!--
-        <link rel="shortcut icon" href="../assets/images/favicon.ico" type="image/x-icon">
-        <link rel="icon" href="../assets/images/favicon_32x32.png" sizes="32x32">
-        <link rel="icon" href="../assets/images/favicon_96x96.png" sizes="96x96">
-        <link rel="icon" href="../assets/images/favicon_144x144.png" sizes="144x144">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/styles/atom-one-light.min.css">
-        -->
-        <!-- Load CDNs : Pyodide (Python in WASM), Ace (Editor) and JQuery (Terminal) -->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/highlight.min.js"></script>    
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ace.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.js"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.asm.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/js-md5"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/js/jquery.terminal.min.js"></script>
-        <link href="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/css/jquery.terminal.min.css" rel="stylesheet">
     
     
       
@@ -72,8 +52,6 @@
     
       <link rel="stylesheet" href="../../../extra.css">
     
-      <link rel="stylesheet" href="../../../xtra/stylesheets/pyoditeur.css">
-    
       <link rel="stylesheet" href="../../../assets/mkdocs_puml/puml.css">
     
       <link rel="stylesheet" href="../../../assets/mkdocs_puml/interaction.css">
@@ -83,11 +61,6 @@
       
 
     
-    
-    
-    
-    
-    <input id="ace_palette" autocomplete="off" class="md-toggle" data-ace-dark-mode="tomorrow_night_bright" data-ace-light-mode="crimson_editor" type="checkbox"></input>
     
     
   </head>
@@ -4973,6 +4946,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Rust/concept_generaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Concepts généraux de Rust
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5008,13 +5004,12 @@
             <div class="md-content" data-md-component="content">
               <article class="md-content__inner md-typeset">
                 
-    
                   
 
 
 
 <div><h1 id="installation-de-pyodide-mkdocs">Installation de Pyodide-mkdocs</h1>
-<p>Depuis <a href="https://bouillotvincent.gitlab.io/pyodide-mkdocs/" target='_blank"'>https://bouillotvincent.gitlab.io/pyodide-mkdocs/</a>, suivre à la lettre le tutoriel.</p>
+<p>Depuis <a href="https://bouillotvincent.gitlab.io/pyodide-mkdocs/" target="_blank">https://bouillotvincent.gitlab.io/pyodide-mkdocs/</a>, suivre à la lettre le tutoriel.</p>
 <p>Modifier <code>main.py</code> :</p>
 <ul>
 <li>ajouter <code>from math import log10</code></li>
@@ -5034,25 +5029,24 @@ convert_url_to_utf8(env.variables.page.abs_url).split('/')[1:-2])) #Changer le 2
 </li>
 <li>
 <p>Plein de hacks pour les boutons :</p>
-<p>```` pythonlen_path = len(convert_url_to_utf8(env.variables.page.abs_url).split('/'))
-    fix_url = env.macros.fix_url
-    if len_path&gt; 1 :
-        path_img = "/"+'../'*(len(convert_url_to_utf8(env.variables.page.abs_url).split('/'))-3)
-    else : 
-        path_img =""
-    if '127.0.0.1' not in env.variables.config['site_url'] :
-        path_img = fix_url(path_img)
-    path_file = '/'.join(filter(lambda folder: folder != "",        convert_url_to_utf8(env.variables.page.abs_url).split('/')[1:-2]))
-</p><div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>et 
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>```` python
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>div_edit += tooltip_button(f"""'interpretACE("editor_{tc}","{mode}")'""", f"""&lt;img src="{path_img}images/buttons/icons8-play-64.png"&gt;&lt;span class="tooltiptext"&gt;Lancer&lt;/span&gt;""")
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    div_edit += create_unittest_button(tc, nom_script, path_file, mode, MAX) + blank_space(1)
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    div_edit += tooltip_button(f"""\'downloadFile("editor_{tc}","{nom_script}")\'""", f"""&lt;img src="{path_img}images/buttons/icons8-download-64.png"&gt;&lt;span class="tooltiptext"&gt;Télécharger&lt;/span&gt;""")+ blank_space()
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    div_edit += create_upload_button(tc) + blank_space(1)
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    div_edit += tooltip_button(f"""\'reload("{tc}")\'""", f"""&lt;img src="{path_img}images/buttons/icons8-restart-64.png"&gt;&lt;span class="tooltiptext"&gt;Recharger&lt;/span&gt;""") + blank_space()
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    div_edit += tooltip_button(f"""\'saveEditor("{tc}")\'""", f"""&lt;img src="{path_img}images/buttons/icons8-save-64.png"&gt;&lt;span class="tooltiptext"&gt;Sauvegarder&lt;/span&gt;""")
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    div_edit += '&lt;/div&gt;'
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">len_path</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">convert_url_to_utf8</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">variables</span><span class="o">.</span><span class="n">page</span><span class="o">.</span><span class="n">abs_url</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'/'</span><span class="p">))</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">fix_url</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">macros</span><span class="o">.</span><span class="n">fix_url</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="k">if</span> <span class="n">len_path</span><span class="o">&gt;</span> <span class="mi">1</span> <span class="p">:</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>        <span class="n">path_img</span> <span class="o">=</span> <span class="s2">"/"</span><span class="o">+</span><span class="s1">'../'</span><span class="o">*</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">convert_url_to_utf8</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">variables</span><span class="o">.</span><span class="n">page</span><span class="o">.</span><span class="n">abs_url</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'/'</span><span class="p">))</span><span class="o">-</span><span class="mi">3</span><span class="p">)</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="k">else</span> <span class="p">:</span> 
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>        <span class="n">path_img</span> <span class="o">=</span><span class="s2">""</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="k">if</span> <span class="s1">'127.0.0.1'</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">env</span><span class="o">.</span><span class="n">variables</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s1">'site_url'</span><span class="p">]</span> <span class="p">:</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>        <span class="n">path_img</span> <span class="o">=</span> <span class="n">fix_url</span><span class="p">(</span><span class="n">path_img</span><span class="p">)</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">path_file</span> <span class="o">=</span> <span class="s1">'/'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">filter</span><span class="p">(</span><span class="k">lambda</span> <span class="n">folder</span><span class="p">:</span> <span class="n">folder</span> <span class="o">!=</span> <span class="s2">""</span><span class="p">,</span>        <span class="n">convert_url_to_utf8</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">variables</span><span class="o">.</span><span class="n">page</span><span class="o">.</span><span class="n">abs_url</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">2</span><span class="p">]))</span>
+</code></pre></div>
+<p>et </p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">div_edit</span> <span class="o">+=</span> <span class="n">tooltip_button</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""'interpretACE("editor_</span><span class="si">{</span><span class="n">tc</span><span class="si">}</span><span class="s2">","</span><span class="si">{</span><span class="n">mode</span><span class="si">}</span><span class="s2">")'"""</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"""&lt;img src="</span><span class="si">{</span><span class="n">path_img</span><span class="si">}</span><span class="s2">images/buttons/icons8-play-64.png"&gt;&lt;span class="tooltiptext"&gt;Lancer&lt;/span&gt;"""</span><span class="p">)</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">div_edit</span> <span class="o">+=</span> <span class="n">create_unittest_button</span><span class="p">(</span><span class="n">tc</span><span class="p">,</span> <span class="n">nom_script</span><span class="p">,</span> <span class="n">path_file</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span> <span class="n">MAX</span><span class="p">)</span> <span class="o">+</span> <span class="n">blank_space</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">div_edit</span> <span class="o">+=</span> <span class="n">tooltip_button</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""</span><span class="se">\'</span><span class="s2">downloadFile("editor_</span><span class="si">{</span><span class="n">tc</span><span class="si">}</span><span class="s2">","</span><span class="si">{</span><span class="n">nom_script</span><span class="si">}</span><span class="s2">")</span><span class="se">\'</span><span class="s2">"""</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"""&lt;img src="</span><span class="si">{</span><span class="n">path_img</span><span class="si">}</span><span class="s2">images/buttons/icons8-download-64.png"&gt;&lt;span class="tooltiptext"&gt;Télécharger&lt;/span&gt;"""</span><span class="p">)</span><span class="o">+</span> <span class="n">blank_space</span><span class="p">()</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">div_edit</span> <span class="o">+=</span> <span class="n">create_upload_button</span><span class="p">(</span><span class="n">tc</span><span class="p">)</span> <span class="o">+</span> <span class="n">blank_space</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">div_edit</span> <span class="o">+=</span> <span class="n">tooltip_button</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""</span><span class="se">\'</span><span class="s2">reload("</span><span class="si">{</span><span class="n">tc</span><span class="si">}</span><span class="s2">")</span><span class="se">\'</span><span class="s2">"""</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"""&lt;img src="</span><span class="si">{</span><span class="n">path_img</span><span class="si">}</span><span class="s2">images/buttons/icons8-restart-64.png"&gt;&lt;span class="tooltiptext"&gt;Recharger&lt;/span&gt;"""</span><span class="p">)</span> <span class="o">+</span> <span class="n">blank_space</span><span class="p">()</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">div_edit</span> <span class="o">+=</span> <span class="n">tooltip_button</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""</span><span class="se">\'</span><span class="s2">saveEditor("</span><span class="si">{</span><span class="n">tc</span><span class="si">}</span><span class="s2">")</span><span class="se">\'</span><span class="s2">"""</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"""&lt;img src="</span><span class="si">{</span><span class="n">path_img</span><span class="si">}</span><span class="s2">images/buttons/icons8-save-64.png"&gt;&lt;span class="tooltiptext"&gt;Sauvegarder&lt;/span&gt;"""</span><span class="p">)</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">div_edit</span> <span class="o">+=</span> <span class="s1">'&lt;/div&gt;'</span>
 </code></pre></div>
 <p><del class="critic"> NE PAS OUBLIER DE CHANGER POUR TESTS ET UPLOAD </del></p>
 </li>
@@ -5070,8 +5064,6 @@ convert_url_to_utf8(env.variables.page.abs_url).split('/')[1:-2])) #Changer le 2
 
 
                 
-    <script src="../../../js/ide.js"></script> 
-    
               </article>
             </div>
           
@@ -5142,8 +5134,6 @@ convert_url_to_utf8(env.variables.page.abs_url).split('/')[1:-2])) #Changer le 2
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
         <script src="https://cdn.jsdelivr.net/gh/rod2ik/cdn@main/mkdocs/javascripts/mkdocs-graphviz.js"></script>
-      
-        <script src="../../../xtra/javascripts/interpreter.js"></script>
       
         <script src="https://logic.modulo-info.ch/simulator/lib/bundle.js"></script>
       

@@ -1,4 +1,4 @@
-    
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -38,27 +38,7 @@
 
     
     
-        
       
-    
-        <!-- favicons -->
-        <!--
-        <link rel="shortcut icon" href="../assets/images/favicon.ico" type="image/x-icon">
-        <link rel="icon" href="../assets/images/favicon_32x32.png" sizes="32x32">
-        <link rel="icon" href="../assets/images/favicon_96x96.png" sizes="96x96">
-        <link rel="icon" href="../assets/images/favicon_144x144.png" sizes="144x144">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/styles/atom-one-light.min.css">
-        -->
-        <!-- Load CDNs : Pyodide (Python in WASM), Ace (Editor) and JQuery (Terminal) -->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/highlight.min.js"></script>    
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ace.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.js"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.asm.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/js-md5"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/js/jquery.terminal.min.js"></script>
-        <link href="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/css/jquery.terminal.min.css" rel="stylesheet">
     
     
       
@@ -72,8 +52,6 @@
     
       <link rel="stylesheet" href="../../extra.css">
     
-      <link rel="stylesheet" href="../../xtra/stylesheets/pyoditeur.css">
-    
       <link rel="stylesheet" href="../../assets/mkdocs_puml/puml.css">
     
       <link rel="stylesheet" href="../../assets/mkdocs_puml/interaction.css">
@@ -83,11 +61,6 @@
       
 
     
-    
-    
-    
-    
-    <input id="ace_palette" autocomplete="off" class="md-toggle" data-ace-dark-mode="tomorrow_night_bright" data-ace-light-mode="crimson_editor" type="checkbox"></input>
     
     
   </head>
@@ -5087,6 +5060,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Miscellanees/Rust/concept_generaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Concepts généraux de Rust
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5122,7 +5118,6 @@
             <div class="md-content" data-md-component="content">
               <article class="md-content__inner md-typeset">
                 
-    
                   
 
 
@@ -5130,18 +5125,18 @@
 <div><h1 id="stockage-et-transferts-de-donnees">Stockage et transferts de données</h1>
 <div class="admonition abstract">
 <p class="admonition-title">Science informatique</p>
-<p>La science informatique est définie comme la <strong>«science du traitement automatisé de l'information»</strong>.</p>
+<p>La science informatique est définie comme la <strong>« science du traitement automatisé de l'information »</strong>.</p>
 </div>
 <p>Avant de traiter des informations, encore faut-il les organiser et les stocker de manière efficace. Nous verrons dans ce TP comment sont structurées et stockées des données de tous types.</p>
 <h2 id="unites-dinformations">Unités d'informations</h2>
 <h3 id="la-notation-binaire-pour-les-entiers">La notation binaire pour les entiers</h3>
-<p>Historiquement, on trouve des utilisations de symboles binaires depuis les antiquités chinoises et indiennes : on trouve des utilisations dans les hexagrammes du <em>Yi Jing</em> en Chine (-750), et le mathématicien indien Pingala présente une table représentant les nombres 0 à 7 en binaire (troisième ou deuxième siècle av J.C.). Mais c'est à <strong>Leibniz</strong> au XVIIIème s., qui montre la compatibilité du système binaire avec les quatre opérations, et surtout au mathématicien George Boole, qui publie en 1847 une algèbre binaire dite depuis <mark class="critic"><strong>booléenne</strong></mark>, qu'on doit la théorie liée à l'utilisation de la notation binaire avec uniquement des <code>0</code> et des <code>1</code>.</p>
+<p>Historiquement, on trouve des utilisations de symboles binaires depuis les antiquités chinoises et indiennes : on trouve des utilisations dans les hexagrammes du <em>Yi Jing</em> en Chine (-750), et le mathématicien indien Pingala présente une table représentant les nombres 0 à 7 en binaire (troisième ou deuxième siècle av. J.-C.). Mais c'est à <strong>Leibniz</strong> au XVIIIe s., qui montre la compatibilité du système binaire avec les quatre opérations, et surtout au mathématicien George Boole, qui publie en 1847 une algèbre binaire dite depuis <mark class="critic"><strong>booléenne</strong></mark>, qu'on doit la théorie liée à l'utilisation de la notation binaire avec uniquement des <code>0</code> et des <code>1</code>.</p>
 <div class="admonition abstract">
 <p class="admonition-title">Les chiffres binaires (<em>binary digits</em>)</p>
 <p>Un nombre écrit en binaire est écrit comme une suite de <code>0</code> et de <code>1</code>, chaque chiffre binaire (en anglais <em>binary digit</em>, ou <mark class="critic"><strong>bit</strong></mark>), ayant la valeur d'une puissance de 2 selon sa position dans le nombre, tout comme on décompose un nombre selon les puissances de 10 en notation décimale :</p>
 <div class="arithmatex">\[
 \begin{align}
-(10~0101)_2 &amp;= 1 \times 2^5 + 0\times 2^4 + 0 \times 2^3 + 1\times 2^2 + 0 \times 2^0 + 1\times 2^0\\
+(10~0101)_2 &amp;= 1 \times 2^5 + 0\times 2^4 + 0 \times 2^3 + 1\times 2^2 + 0 \times 2^1 + 1\times 2^0\\
 &amp;=1 \times 32 +0 \times 16 + 0\times 8 + 1 \times 4 + 0\times 2 +1\times 1\\
 &amp;= 32 + 4 + 1\\
 &amp;= 37\\
@@ -5154,7 +5149,7 @@
 <li>Écrire les 10 premiers entiers (de 0 à 9) sous forme binaire.</li>
 <li>Déterminer l'écriture décimale de <span class="arithmatex">\((10~1010)_2\)</span>.</li>
 <li>Déterminer l'écriture décimale de <span class="arithmatex">\((1111~1111)_2\)</span>.</li>
-<li>Comment faire pour trouver l'écriture binaire du nombre <span class="arithmatex">\(164\)</span>.</li>
+<li>Comment faire pour trouver l'écriture binaire du nombre <span class="arithmatex">\(164\)</span> ?</li>
 </ol>
 </div>
 <div class="admonition warning">
@@ -5173,21 +5168,25 @@
 <ol>
 <li>Combien d'informations différentes peuvent être représentées par 2 bits ? 4 bits ? 8 bits ? 10 bits ?</li>
 <li>Quel est le nombre minimal de bits nécessaire pour représenter l'alphabet latin en majuscule, sans accents et autres signes diacritiques ?</li>
-<li>Combien de bits sont nécessaires pour représenter tous les caractères de l'alphabet français, en y incluant les signes de ponctuations et les chiffres ?</li>
+<li>Combien de bits sont nécessaires pour représenter tous les caractères de l'alphabet français, en y incluant les signes de ponctuation et les chiffres ?</li>
 <li>De manière générale, un nombre entier naturel <span class="arithmatex">\(N\)</span> nécessitera <span class="arithmatex">\(n\)</span> bits, où <span class="arithmatex">\(n\)</span> est l'entier naturel tel que <span class="arithmatex">\(2^{n-1}\leqslant N &lt; 2^n\)</span>. <ol>
 <li>Combien de bits sont nécessaires pour représenter en binaire le nombre <span class="arithmatex">\(500\)</span> ?</li>
 <li>Combien de bits sont nécessaires pour représenter en binaire le nombre <span class="arithmatex">\(10~000\)</span> ?</li>
 <li>Quel est le plus grand nombre représentable avec <span class="arithmatex">\(24\)</span> bits ?</li>
 </ol>
 </li>
-<li>Il est possible d'utiliser la fonction <span class="arithmatex">\(ln\)</span> (<em>logarithme népérien</em>) pour obtenir le nombre <span class="arithmatex">\(n\)</span> de bits nécessaires pour représenter un nombre entier naturel donné <span class="arithmatex">\(N\)</span>, par la formule </li>
-</ol>
+<li>
+<p>Il est possible d'utiliser la fonction <span class="arithmatex">\(ln\)</span> (<em>logarithme népérien</em>) pour obtenir le nombre <span class="arithmatex">\(n\)</span> de bits nécessaires pour représenter un nombre entier naturel donné <span class="arithmatex">\(N\)</span>, par la formule </p>
 <div class="arithmatex">\[
 n = E\left(\dfrac{\ln(N)}{\ln(2)}\right) +1
 \]</div>
-<p>où <span class="arithmatex">\(E\)</span> est la fonction renvoyant la partie entière d'un nombre donné.
-    1. Combien de bits sont nécessaires pour représenter <span class="arithmatex">\(10^6\)</span> ?
-    2. Combien de bits sont nécessaires pour représenter <span class="arithmatex">\(10^9\)</span> ?</p>
+<p>où <span class="arithmatex">\(E\)</span> est la fonction renvoyant la partie entière d'un nombre donné.</p>
+<ol>
+<li>Combien de bits sont nécessaires pour représenter <span class="arithmatex">\(10^6\)</span> ?</li>
+<li>Combien de bits sont nécessaires pour représenter <span class="arithmatex">\(10^9\)</span> ?</li>
+</ol>
+</li>
+</ol>
 </div>
 <div class="admonition abstract">
 <p class="admonition-title">Octets</p>
@@ -5248,14 +5247,14 @@ n = E\left(\dfrac{\ln(N)}{\ln(2)}\right) +1
 <li>Quel est le code utilisé pour la lettre <code>Z</code> ?</li>
 <li>Quel est le code utilisé pour la lettre <code>Y</code> ?</li>
 <li>Quel est le code utilisé pour la lettre <code>W</code> ?</li>
-<li>Quel pourrait alors être le code pour <code>T</code>?</li>
+<li>Quel pourrait alors être le code pour <code>T</code> ?</li>
 <li>Comment sont encodés les espaces ?</li>
-<li>Comment sont encodés les parenthèses ouvrantes et fermantes ?</li>
+<li>Comment sont encodées les parenthèses ouvrantes et fermantes ?</li>
 </ol>
 </div>
 <div class="admonition abstract">
 <p class="admonition-title">Standardisation</p>
-<p>Si au départ chaque constructeur de machines lectrices de cartes perforées utilisait ses propres cartes, il est devenu assez vite clair qu'une standardisation devait être nécessaire. Cette standardisation est entrée en collision avec la standardisation des <em>bus de données</em>, c'est-à-dire des tailles des mots acceptés par les processeurs (en anglais <em>bytes</em>). Au départ les machines pouvaient accepter des <em>bytes</em> de 5, 6, 7, 8 ou même 9 bits, mais le procédé de standardisation a amené a une généralisation de l'octet comme unité de base.</p>
+<p>Si au départ chaque constructeur de machines lectrices de cartes perforées utilisait ses propres cartes, il est devenu assez vite clair qu'une standardisation devait être nécessaire. Cette standardisation est entrée en collision avec la standardisation des <em>bus de données</em>, c'est-à-dire des tailles des mots acceptés par les processeurs (en anglais <em>bytes</em>). Au départ les machines pouvaient accepter des <em>bytes</em> de 5, 6, 7, 8 ou même 9 bits, mais le procédé de standardisation a amené à une généralisation de l'octet comme unité de base.</p>
 <p>Sur les cartes perforées IBM, on utilisait alors les lignes numérotées de 0 à 7 pour représenter un octet, le numéro de ligne donnant le poids de chaque bit. Par exemple l'octet <code>1100 0001</code> aurait consisté en une colonne trouée en ligne 0, 6 et 7.</p>
 </div>
 <div class="admonition abstract">
@@ -5267,8 +5266,8 @@ n = E\left(\dfrac{\ln(N)}{\ln(2)}\right) +1
 <div class="admonition question">
 <p class="admonition-title">Questions IV</p>
 <ol>
-<li>Combien d'octets sont alors possible sur une carte standard d'IBM ?</li>
-<li>Quelle quantité de données, en octet, pouvait être représentée dans un casier de 2000 cartes perforées ?</li>
+<li>Combien d'octets sont alors possibles sur une carte standard d'IBM ?</li>
+<li>Quelle quantité de données, en octets, pouvait être représentée dans un casier de 2000 cartes perforées ?</li>
 <li>Une carte mesurant 17/100 de mm d'épaisseur, quelle est l'épaisseur d'un casier ? </li>
 <li>Quelles lignes doivent être perforées pour représenter le caractère <code>d</code> ?</li>
 <li>Combien de cartes sont nécessaires pour écrire un texte de 1 000 caractères, ce qui revient à une page A4 complète ?</li>
@@ -5277,7 +5276,7 @@ n = E\left(\dfrac{\ln(N)}{\ln(2)}\right) +1
 </div>
 <div class="admonition info">
 <p class="admonition-title">Les cartes perforées aujourd'hui</p>
-<p>Si les cartes perforées ne sont plus utilisées aujourd'hui pour stocker des données informatiques, elles ont cependant encore été utilisée il y a un, comme lors de l'élection présidentielle américaine de 2002. Bien qu'elles aient représenté une évolution considérable dans la manière de stocker l'information, les nombreux défauts des cartes et leur sensibilité aux erreurs humaines ont amené à leur abandon progressif au profit de mémoires électroniques plus fiables et permettant de stocker des quantités d'informations de plus en plus importantes.</p>
+<p>Si les cartes perforées ne sont plus utilisées aujourd'hui pour stocker des données informatiques, elles ont cependant encore été utilisées il y a un, comme lors de l'élection présidentielle américaine de 2002. Bien qu'elles aient représenté une évolution considérable dans la manière de stocker l'information, les nombreux défauts des cartes et leur sensibilité aux erreurs humaines ont amené à leur abandon progressif au profit de mémoires électroniques plus fiables et permettant de stocker des quantités d'informations de plus en plus importantes.</p>
 </div>
 <h2 id="comparaisons-de-quantites-dinformations">Comparaisons de quantités d'informations</h2>
 <h3 id="le-texte">Le texte</h3>
@@ -5285,7 +5284,7 @@ n = E\left(\dfrac{\ln(N)}{\ln(2)}\right) +1
 <p class="admonition-title">L'Unicode</p>
 <p>Avec la démocratisation d'internet, de nombreux standards différents sont apparus pour gérer toutes les langues et tous les alphabets. Le problème : la même séquence de bits représentait différents caractères selon les alphabets, les langues, etc.</p>
 <p>La norme Unicode a été développée pour répondre à ce problème, et englober l'intégralité des signes possibles.</p>
-<p>Le code <code>UTF-8</code> est l'implémentation de la norme Unicode aujourd'hui la plus utilisée. En unicode, un caractère est codé sur 1, 2, 3 ou 4 octets. «La principale caractéristique d'<code>UTF-8</code> est qu'elle est rétro-compatible avec le standard <code>ASCII</code>, c'est-à-dire que tout caractère <code>ASCII</code> se code en <code>UTF-8</code> sous forme d'un unique octet, identique au code <code>ASCII</code>. Par exemple « A » (A majuscule) a pour code <code>ASCII</code> 65 (0x41) et se code en <code>UTF-8</code> par l'octet 65. Chaque caractère dont le point de code est supérieur à 127 (0x7F) (caractère non <code>ASCII</code>) se code sur 2 à 4 octets. Le caractère « € » (euro) se code par exemple sur 3 octets : 226, 130, et 172 (0xE2, 0x82 et 0xAC).»<sup id="fnref:utf8"><a class="footnote-ref" href="#fn:utf8">2</a></sup></p>
+<p>Le code <code>UTF-8</code> est l'implémentation de la norme Unicode aujourd'hui la plus utilisée. En unicode, un caractère est codé sur 1, 2, 3 ou 4 octets. « La principale caractéristique d'<code>UTF-8</code> est qu'elle est rétro-compatible avec le standard <code>ASCII</code>, c'est-à-dire que tout caractère <code>ASCII</code> se code en <code>UTF-8</code> sous forme d'un unique octet, identique au code <code>ASCII</code>. Par exemple « A » (A majuscule) a pour code <code>ASCII</code> 65 (0x41) et se code en <code>UTF-8</code> par l'octet 65. Chaque caractère dont le point de code est supérieur à 127 (0x7F) (caractère non <code>ASCII</code>) se code sur 2 à 4 octets. Le caractère « € » (euro) se code par exemple sur 3 octets : 226, 130, et 172 (0xE2, 0x82 et 0xAC). »<sup id="fnref:utf8"><a class="footnote-ref" href="#fn:utf8">2</a></sup></p>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Questions V</p>
@@ -5293,9 +5292,9 @@ n = E\left(\dfrac{\ln(N)}{\ln(2)}\right) +1
 <ol>
 <li>Quelle est la taille en ko d'une page de 1 000 caractères ?</li>
 <li>Quelle est la taille en Mo d'un livre de 1 000 pages ?</li>
-<li>Quelle est la taille de Go d'une bibliothèque de 1000 livres ?</li>
-<li>Un volume de l'Encyclopedia Britannica contient 8 millions de caractères. Quelle serait sa taille en octet (sans les images) ?</li>
-<li>A votre avis, quelle est la taille de Wikipedia en Anglais, sans les images ?<sup id="fnref:wiki"><a class="footnote-ref" href="#fn:wiki">3</a></sup></li>
+<li>Quelle est la taille en Go d'une bibliothèque de 1000 livres ?</li>
+<li>Un volume de l'Encyclopedia Britannica contient 8 millions de caractères. Quelle serait sa taille en octets (sans les images) ?</li>
+<li>À votre avis, quelle est la taille de Wikipedia en Anglais, sans les images ?<sup id="fnref:wiki"><a class="footnote-ref" href="#fn:wiki">3</a></sup></li>
 </ol>
 </div>
 <h3 id="les-images">Les images</h3>
@@ -5312,31 +5311,32 @@ n = E\left(\dfrac{\ln(N)}{\ln(2)}\right) +1
 <div class="admonition question">
 <p class="admonition-title">Questions VI</p>
 <ol>
-<li>Sur la console Vectrex<sup id="fnref:vectrex"><a class="footnote-ref" href="#fn:vectrex">4</a></sup>, sortie en 1982, l'écran monochrome noir et blanc offrait une résolution de 360x480 pixels. Quel était la taille en octets d'une image sur cet écran ?</li>
-<li>Sur la console NES<sup id="fnref:NES"><a class="footnote-ref" href="#fn:NES">5</a></sup>, sortie en 1986, la résolution était de 256x240 pixels, mais 52 couleurs étaient possibles, codées sur 1 octet (pour simplifier). Quelle était la taille en octet d'une image ?</li>
+<li>Sur la console Vectrex<sup id="fnref:vectrex"><a class="footnote-ref" href="#fn:vectrex">4</a></sup>, sortie en 1982, l'écran monochrome noir et blanc offrait une résolution de 360x480 pixels. Quelle était la taille en octets d'une image sur cet écran ?</li>
+<li>Sur la console NES<sup id="fnref:NES"><a class="footnote-ref" href="#fn:NES">5</a></sup>, sortie en 1986, la résolution était de 256x240 pixels, mais 52 couleurs étaient possibles, codées sur 1 octet (pour simplifier). Quelle était la taille en octets d'une image ?</li>
 <li>Combien de nuances de couleurs sont disponibles pour un appareil utilisant un codage RGB ?</li>
 <li>En 2007, le Nokia N95 possède une optique photo en 5 Mégapixels en mode RGB. Quelle était la taille en octets d'une photo ?</li>
-<li>La résolution d'un écran d'ordinateur actuel est souvent de 1920x1080 pixels (Full HD). Quel est le poids en octet d'un fond d'écran en mode RGBA ? A combien de livres de la partie précédente cela revient-il ?</li>
+<li>La résolution d'un écran d'ordinateur actuel est souvent de 1920x1080 pixels (Full HD). Quel est le poids en octets d'un fond d'écran en mode RGBA ? À combien de livres de la partie précédente cela revient-il ?</li>
 </ol>
 </div>
 <h3 id="la-video">La vidéo</h3>
-<p>Une vidéo, ce n'est rien de plus que des images qui se succèdent à une certaine cadence, un nombre d'images par seconde, où FPS (<em>Frame per second</em>).</p>
+<p>Une vidéo, ce n'est rien de plus que des images qui se succèdent à une certaine cadence, un nombre d'images par seconde, ou FPS (<em>Frame per second</em>).</p>
 <div class="admonition question">
 <p class="admonition-title">Questions VII</p>
 <ol>
-<li>Quel est le poids d'une vidéo non-compressée d'une minute en Full HD en mode RGB avec 25 images par secondes ?</li>
+<li>Quel est le poids d'une vidéo non-compressée d'une minute en Full HD en mode RGB avec 25 images par seconde ?</li>
 <li>Un DVD contient au maximum 8.5 Go en double-couche. Quelle durée de film en Full HD/RGB peut-il supporter théoriquement ?</li>
-<li>En 4K, la résolution est de 3840x2160 pixels en RGB. Le film «le Hobbit : La bataille des cinq armées» dure 164 minutes en version longue. Quelle quantité théorique d'information faut-il pour contenir ce film ?</li>
-<li>Quelle est la quantité d'octet serait théoriquement nécessaire pour jouer 30 minutes sur un jeu en 60 FPS avec une résolution Full HD ?</li>
-<li>J'ai scrollé 1h30 aujourd'hui sur TikTok, en regardant des vidéos FullHD RGB en 25 images par secondes. Combien de livres aurais-je pu télécharger avec la même consommation ?</li>
+<li>En 4K, la résolution est de 3840x2160 pixels en RGB. Le film « Le Hobbit : la Bataille des cinq armées » dure 164 minutes en version longue. Quelle quantité théorique d'information faut-il pour contenir ce film ?</li>
+<li>Quelle quantité d'octets serait théoriquement nécessaire pour jouer 30 minutes sur un jeu en 60 FPS avec une résolution Full HD ?</li>
+<li>J'ai scrollé 1h30 aujourd'hui sur TikTok, en regardant des vidéos FullHD RGB en 25 images par seconde. Combien de livres aurais-je pu télécharger avec la même consommation ?</li>
 </ol>
 </div>
 <div class="admonition info">
 <p class="admonition-title">Compression de données</p>
 <p>Bien entendu tout ceci est théorique, puisque des algorithmes de compression de données sont utilisés en permanence pour ce qui est du texte, des images ou des vidéos.</p>
 <p>Par exemple, le format <code>png</code> est en fait issu d'un algorithme de compression de données <strong>sans pertes</strong> (on peut retrouver toutes les informations de l'image originale). Le format <code>jpg</code> est un format de compression <strong>avec pertes</strong>, donc donnant un résultat utilisant moins de ressources, mais qui a le défaut de ne pas permettre d’obtenir toutes les  informations de l'image originale.</p>
-<p>Pour ce qui est de la vidéo, l'importance de la compression est phénoménale à l'heure actuelle, et des entreprises mènent une guerre de brevet dans ce domaine (voir l'excellente <a href="https://www.youtube.com/watch?v=Kv4FzAdxclA" target="_blank">vidéo</a> de la chaine <code>_UNDERSCORE</code> avec J.B. Kempf de VLC ).</p>
+<p>Pour ce qui est de la vidéo, l'importance de la compression est phénoménale à l'heure actuelle, et des entreprises mènent une guerre de brevets dans ce domaine (voir l'excellente <a href="https://www.youtube.com/watch?v=Kv4FzAdxclA" target="_blank">vidéo</a> de la chaine <code>_UNDERSCORE</code> avec J.B. Kempf de VLC)</p>
 </div>
+<p>.</p>
 <div class="footnote">
 <hr>
 <ol>
@@ -5370,8 +5370,6 @@ n = E\left(\dfrac{\ln(N)}{\ln(2)}\right) +1
 
 
                 
-    <script src="../../js/ide.js"></script> 
-    
               </article>
             </div>
           
@@ -5442,8 +5440,6 @@ n = E\left(\dfrac{\ln(N)}{\ln(2)}\right) +1
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
         <script src="https://cdn.jsdelivr.net/gh/rod2ik/cdn@main/mkdocs/javascripts/mkdocs-graphviz.js"></script>
-      
-        <script src="../../xtra/javascripts/interpreter.js"></script>
       
         <script src="https://logic.modulo-info.ch/simulator/lib/bundle.js"></script>
       

@@ -17,7 +17,7 @@ Et après avoir relancé le terminal, on vérifie avec :
 ``` bash
 rustc --version
 ```
-Ca marche direct. On vérifie quelques points avec les commandes suivantes
+Ça marche direct. On vérifie quelques points avec les commandes suivantes :
 
 * Mise à jour
     ```bash
@@ -31,7 +31,7 @@ Ca marche direct. On vérifie quelques points avec les commandes suivantes
 
 La page de référence des différents outils : [https://rust-lang.org/tools/](https://rust-lang.org/tools/){target="_blank"}.
 
-DOnc ++ctrl+shift+x++ pour ouvrir les extensions, et on installe `rust-analyser`. 
+Donc ++ctrl+shift+x++ pour ouvrir les extensions, et on installe `rust-analyzer`. 
 
 Bon, il y aura encore du travail de configuration à faire pour le debugging, mais on verra ça plus loin.
 
@@ -46,16 +46,16 @@ cargo new hello_world
 ```
 Cette action :
 
- * créé un dossier `hello_world`
+ * crée un dossier `hello_world`
  * le peuple avec :
     * un dossier `src` contenant le fichier `main.rs` ;
-        ```rust
+        ```rust linenums="1"
         fn main() {
-        println!("Hello, world!");
+            println!("Hello, world!");
         }
         ```
     * un fichier `.gitignore` contenant uniquement un dossier `/target` ;
-    * un fichier `cargo.toml` (cargo manifest)
+    * un fichier `Cargo.toml` (cargo manifest)
 
 Ensuite, toujours depuis le terminal, en étant dans le dossier `hello_world` :
 
@@ -67,7 +67,7 @@ Il y a eu compilation, création du dossier `target` et d'un fichier `Cargo.lock
 
 Dans le dossier `target`, on trouve un dossier `debug`, qui contient beaucoup de choses, dont l'exécutable `hello_world`.
 
-On peut l'exécuter directement depuis le console :
+On peut l'exécuter directement depuis la console :
 
 ```bash
 target/debug/hello_world
@@ -83,9 +83,9 @@ Hello, world!
 
 ### IntelliSense
 
-Bon, j'ai dit pas d'IA, mais l'extension `rust-analyser` propose des informations de code détaillées et des «smart suggestions» (comme ils disent). 
+Bon, j'ai dit pas d'IA, mais l'extension `rust-analyzer` propose des informations de code détaillées et des «smart suggestions» (comme ils disent). 
 
-En ouvrant le fichier `main.rs`, on voit apparaitre `rust-anaylser`dans la barre en bas de VSCodium.
+En ouvrant le fichier `main.rs`, on voit apparaitre `rust-analyzer` dans la barre en bas de VSCodium.
 
 Donc plein d'options sur le typage, l'auto-complétion, etc. On verra ça plus tard.
 
@@ -95,11 +95,11 @@ Sur Linux, il faut installer l'extension `CodeLLDB`, puis redémarrer les extens
 
 Bon, premier problème : j'ai ouvert le dossier `RUST` dans VSCodium, et pas le dossier `RUST/hello_world`, et donc ça ne fonctionne pas, car le debugging cherche un fichier `Cargo.toml` depuis ce dossier et dans ses dossiers parents. Il faut donc ouvrir réellement le dossier du projet, ici `RUST\hello_world`. Une fois le dossier changé, le debugging se lance.
 
-Une dernière configuration : ++ctrl+,++, on autorise les breakpoint partout (*breakpoint everywhere*).
+Une dernière configuration : ++ctrl+,++, on autorise les breakpoints partout (*breakpoint everywhere*).
 
-Et ça ne marche pas, les points d'arrêts ne sont pas reconnus...
+Et ça ne marche pas, les points d'arrêt ne sont pas reconnus...
 
-Selon mon ami Claude, c'est un problème de lien symbolique... J'ai ouvert le dossier depuis mon raccourcis `Documents`, qui est lui-même un lien symbolique. Donc il faut préférer l'ouvrir directement depuis le bon point de montage.
+Selon mon ami Claude, c'est un problème de lien symbolique... J'ai ouvert le dossier depuis mon raccourci `Documents`, qui est lui-même un lien symbolique. Donc il faut préférer l'ouvrir directement depuis le bon point de montage.
 
 Claude me propose de mettre la correction suivante dans `.vscode/launch.json` : 
 
@@ -114,17 +114,17 @@ A priori, c'est donc ok pour la configuration de VSCodium.
 ### Quelques remarques sur la syntaxe Rust
 
 Le code du fichier `main.rs` est le suivant :
-```rust
+```rust linenums="1"
 fn main() {
     println!("Hello, world!");
 }
 ```
 Donc :
 
-* `fn`définit une fonction nommée `main` sans paramètres. 
-* Le  corps de la fonction est repéré par une paire d'accolades `{}`.
+* `fn` définit une fonction nommée `main` sans paramètres. 
+* Le corps de la fonction est repéré par une paire d'accolades `{}`.
 * `println!` est une macro (?) pas une fonction, a priori c'est le `!` qui fait la différence entre les deux.
-* `"Hello, world!"` est une chaine de caratères.
+* `"Hello, world!"` est une chaîne de caractères.
 * Il y a un `;` à la fin de la ligne, qui signifie la fin de l'expression.
 
 ### Encore un point de compilation
@@ -134,13 +134,13 @@ Si depuis le dossier `hello_world` j'exécute la commande suivante :
 ``` bash
 rustc src/main.rs
 ``` 
-je compile le fichier et crée un exécutable appelé `main` (sou Linux) directement dans le dossier `hello_world`, que je peux exécuter avec la commande `./main`.
+je compile le fichier et crée un exécutable appelé `main` (sous Linux) directement dans le dossier `hello_world`, que je peux exécuter avec la commande `./main`.
 
 ### Cargo
 
 Quelques commandes `cargo` :
 
-* `cargo new projet` : créee un nouveau projet nommé `projet`, avec toute la structure précédemment vue ;
+* `cargo new projet` : crée un nouveau projet nommé `projet`, avec toute la structure précédemment vue ;
 * `cargo build` : compile le projet et crée un exécutable dans le répertoire `debug`.
 * `cargo run` : compile le projet et l'exécute.
 * `cargo check` : vérifie si le projet est compilable mais ne crée pas l'exécutable.

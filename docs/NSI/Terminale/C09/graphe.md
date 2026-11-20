@@ -2,14 +2,14 @@
 
 !!! info "Problème des sept ponts de Königsberg"
 
-	La ville de Königsberg (aujourd'hui Kaliningrad) est construite autour de deux îles situées sur le Pregel et reliées entre elles par un pont. Six autres ponts relient les rives de la rivière à l'une ou l'autre des deux îles, comme représentés sur le plan ci-dessus. 
+	La ville de Königsberg (aujourd'hui Kaliningrad) est construite autour de deux îles situées sur le Pregel et reliées entre elles par un pont. Six autres ponts relient les rives de la rivière à l'une ou l'autre des deux îles, comme représentés sur le plan ci-dessous. 
 	
 	![Koenigsberg.png](Koenigsberg.png){: style="width:50%; margin:auto;display:block;background-color: #d2dce0;"}
 	
 	
 	Le problème consiste à déterminer s'il existe ou non une promenade dans les rues de Königsberg permettant, à partir d'un point de départ au choix, de passer une et une seule fois par chaque pont, et de revenir à son point de départ, étant entendu qu'on ne peut traverser le Pregel qu'en passant sur les ponts. 
 	
-	Le mathématicien [Leonhard Euler](https://fr.wikipedia.org/wiki/Leonhard_Euler){: target="_blank"} donna la solution de ce problème en utilisant les prémices de ce qu'on appelera {==**Théorie des graphes**==}
+	Le mathématicien [Leonhard Euler](https://fr.wikipedia.org/wiki/Leonhard_Euler){: target="_blank"} donna la solution de ce problème en utilisant les prémices de ce qu'on appellera {==**Théorie des graphes**==}.
 	
 
 
@@ -19,7 +19,7 @@
 
 !!! abstract "Graphe non orienté et vocabulaire"
 
-	Un Graphe $G$ est la donnée de d'un ensemble fini de {==**nœuds**==}(*nodes* en anglais) ou {==**sommets**==} (*vertices* en anglais) reliés entre eux par des liens (*edges* en anglais).
+	Un Graphe $G$ est la donnée d'un ensemble fini de {==**nœuds**==} (*nodes* en anglais) ou {==**sommets**==} (*vertices* en anglais) reliés entre eux par des liens (*edges* en anglais).
 	
 	Si les liens sont :
 	
@@ -36,7 +36,7 @@
 
 	* Les ponts pouvant être franchis dans les deux sens, le graphe est **non-orienté**.
 	* Les différentes zones (berges et iles) sont les sommets $A, B, C, D$ du graphe.
-	* les différents ponts sont les arêtes $a, b, c, d, e, f, g$.
+	* Les différents ponts sont les arêtes $a, b, c, d, e, f, g$.
 	
 	On dira qu'il s'agit d'une représentation, car la forme du graphe n'est pas importante. Les dessins ci-dessous représentent le même graphe :
 	
@@ -65,14 +65,14 @@
 	
 	![Etat processus](https://upload.wikimedia.org/wikipedia/commons/6/68/Diagrammedétatdunprocessus_1.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;" title="État processus, image wikipedia"}
 	
-	* Le graphe est **orienté**
-	* Les différentes états sont les sommets `départ`, `Prêt`, `Elu`, `Bloqué` et `terminé`.
-	* les différentes transitions sont les arcs `Réveil`, `Élection`, `Blocage`, `Déblocage` et `Fin`.
+	* Le graphe est **orienté**.
+	* Les différents états sont les sommets `départ`, `Prêt`, `Elu`, `Bloqué` et `terminé`.
+	* Les différentes transitions sont les arcs `Réveil`, `Élection`, `Blocage`, `Déblocage` et `Fin`.
 	
 	
 !!! abstract "Voisinage"
 
-	Si il existe un arc d'un sommet $s$ à un sommet $t$, on dit que $t$ est **adjacent** à $s$, où que $t$ est un {==**voisin**==} de $s$.
+	S'il existe un arc d'un sommet $s$ à un sommet $t$, on dit que $t$ est **adjacent** à $s$, ou que $t$ est un {==**voisin**==} de $s$.
 
 
 !!! example "Exemple"	
@@ -85,15 +85,15 @@
 	* `C` n'a aucun voisin ;
 	* `D` a pour voisin `A`.
 	
-!!! abtsract "Divers vocabulaire"	
+!!! abstract "Divers vocabulaire"	
 
 	* {==**L'ordre**==} d'un graphe $G$ est le nombre de sommets qui composent ce graphe, et est noté $n = ord(G)$.
 	* La {==**taille**==} d'un graphe est le nombre d'arcs/arêtes qui le composent.
 	* Le {==**degré d'un sommet**==} est le nombre d'arêtes dont ce sommet est une extrémité.
 	* On dira qu'un graphe est {==**complet**==} si tous ses sommets sont adjacents les uns avec les autres.
-	* On dira qu'un sommet est {==**isolé**==} s'il n'est relié a aucun autre sommet.
-	* On parlera de {==**boucle**==} lorsqu'un arc ou une arête a ses deux extrémités sur le meme sommet.
-	* Un graphe est **simple** lorsqu’ un graphe n’a aucune boucle et si deux arêtes ne relient jamais les mêmes paires de sommets.
+	* On dira qu'un sommet est {==**isolé**==} s'il n'est relié à aucun autre sommet.
+	* On parlera de {==**boucle**==} lorsqu'un arc ou une arête a ses deux extrémités sur le même sommet.
+	* Un graphe est **simple** lorsqu’il n’a aucune boucle et si deux arêtes ne relient jamais les mêmes paires de sommets.
   
 !!! example "Exemple : graphe de recherche de texte"
  
@@ -102,9 +102,9 @@
 	![Graphe Bob](AutomateBobGraph.svg){: style="width:60%;margin:auto;display:block;background-color: #d2dce0;" title="Recherche Bob"}
 	
 	* Ce graphe est d'ordre 4 et de taille 9.
-	* Le noeud `2` est de degré 4
-	* Ce graphe n'est pas complet car le noeud `2` n'est pas pas relié à `1`.
-	* Il y a une boucle au noeud `0`, qui est donc d'ordre 6.
+	* Le noeud `2` est de degré 4.
+	* Ce graphe n'est pas complet car il n'y a pas d'arc allant du noeud `2` vers le noeud `1` (seulement de `1` vers `2`).
+	* Il y a une boucle au noeud `0`, qui est donc de degré 6.
 	* Aucun sommet n'est isolé.
 	
 
@@ -116,35 +116,35 @@
 
 		![Carte rail](Rail.JPG){: style="width:60%;margin:auto;display:block;background-color: #d2dce0;" title="Les aventuriers du rail version Europe, Days of Wonder"}
 		
-		Une telle carte peut-être modélisée par un graphe. On en donne ci-dessous une partie en ayant extrait une partie des liaisons ferroviaires
+		Une telle carte peut être modélisée par un graphe. On en donne ci-dessous une partie en ayant extrait une partie des liaisons ferroviaires :
 
 		![Graphe rail](Rail_graphe.png){: style="width:40%;margin:auto;display:block;background-color: #d2dce0;" title="Graphe Les aventuriers du rail version Europe, Days of Wonder"}
 
-		1. A quoi correspond chacun des sommets ? chaque arête ?
+		1. À quoi correspond chacun des sommets ? chaque arête ?
 		1. Quel est l’ordre du graphe ? Quelle est sa taille ?
 		1. Quel est le degré de Paris ? de Rome ? de Marseille ?
 		1. Comment peut-on interpréter les résultats de la question 3 ?
 		1. Ce graphe est-il complet ?
 		
 	=== "Réponses"
-		A venir !
+		À venir !
 
 !!! question "Région Midi-Pyrénées"
 
-	=== "Enoncé"
-		On donne ci-dessous un extrait de la carte de la France administrative ( avant remaniement des régions...). On s’intéresse à la région Midi-Pyrénées et aux huit départements qui la composent. On s'intéresse aux frontières communes entre les départements de cette région.
+	=== "Énoncé"
+		On donne ci-dessous un extrait de la carte de la France administrative (avant remaniement des régions...). On s’intéresse à la région Midi-Pyrénées et aux huit départements qui la composent. On s'intéresse aux frontières communes entre les départements de cette région.
 
 		![Midi_Pyrenees.png](Midi_Pyrenees.png){: style="width:60%;margin:auto;display:block;background-color: #d2dce0;" title="découpage départemental région Midi-Pyrénées"}
 		
 		1. Représenter cette carte par un graphe mettant en évidence ce découpage.
-		1. A quoi correspond chacun des sommets ? chaque arête ?
+		1. À quoi correspond chacun des sommets ? chaque arête ?
 		1. Quel est l'ordre du graphe ? sa taille ?
 		1. Ce graphe est-il complet ?
 		1. Déterminer le degré de chaque sommet.
 
-!!! question "Une conjecture su les graphes non-orientés"
+!!! question "Une conjecture sur les graphes non-orientés"
 
-	=== "Enoncé"
+	=== "Énoncé"
 		1. On considère l’échiquier $3 \times 3$ ci-dessous dans lequel on s’intéresse au déplacement du cavalier noir.
 	
 			![Echiquier.png](Echiquier.png){: style="width:20%;margin:auto;display:block;background-color: #d2dce0;" title="Echiquier"}
@@ -159,10 +159,10 @@
 
 			![Conjecture.png](Conjecture.png){: style="width:60%;margin:auto;display:block;background-color: #d2dce0;" title="Graphes simples"}
 			
-	=== "réponses"
-		A venir !
+	=== "Réponses"
+		À venir !
 		
-!!! abstract "Lemme dit &laquo; des poignées de main&raquo;"
+!!! abstract "Lemme dit &laquo; des poignées de main &raquo;"
 
 	=== "Théorème"
 		La somme des degrés des sommets d’un graphe non orienté est égale **au double** du nombre d’arêtes du graphe. 
@@ -172,19 +172,19 @@
 !!! question "Les poignées de main"
 
 	=== "Énoncé"
-		 Les vingt-quatre maires des vingt-quatre communes de l’île de la Réunion se sont donné rendez-vous lors de l’assemblée générale de l’Association des Maires du Département de la Réunion (AMDR). À cette occasion, chaque maire serre la main de tous les autres maires. Quel est le nombre de poignées de mains échangées ?
+		 Les vingt-quatre maires des vingt-quatre communes de l’île de la Réunion se sont donné rendez-vous lors de l’assemblée générale de l’Association des Maires du Département de la Réunion (AMDR). À cette occasion, chaque maire serre la main de tous les autres maires. Quel est le nombre de poignées de main échangées ?
 		 
 	=== "Solution"
-		A venir !
+		À venir !
 
 
 ## Hors programme : le langage `dot`
 
 Il existe un ensemble d'outils informatiques spécialement dédiés à la création de graphes : `GraphViz`. Il en existe de nombreuses versions, mais vous pouvez en trouver une version en ligne [ici](https://bit.ly/3EOF2x9){: target="_blank"}, avec le graphe de l'exemple précédent comme exemple d'utilisation du langage.
 
-!!! question "pour s'amuser un peu"
+!!! question "Pour s'amuser un peu"
 
-	===  "Enoncé"
+	=== "Énoncé"
 	
 		Créer le graphe orienté suivant :
 		
@@ -204,15 +204,15 @@ Parfois il est nécessaire d'associer une valeur aux arcs/arêtes d'un graphe (o
 Nous avons déjà rencontré ces graphes par exemple dans la partie routage, où les liaisons entre routeurs possèdent :
 
 * soit une distance ;
-* soit une vitesse;
+* soit une vitesse.
 
 Les valeurs de pondérations sont données directement à côté des arcs/arêtes sur le graphe.
 
-!!! exemple "Exemple"
+!!! example "Exemple"
 
 	Le graphe pondéré suivant représente les distances routières minimales entre les villes de Paris (`P`), Lyon (`L`), Marseille (`M`), Nantes (`N`), Bordeaux (`B`) et Toulouse (`T`).
 	
-	![Routes.png](Routes.png){: style="width:30%;margin:auto;display:block;background-color: #d2dce0;" title="Graphe pondérés"}
+	![Routes.png](Routes.png){: style="width:30%;margin:auto;display:block;background-color: #d2dce0;" title="Graphe pondéré"}
 
 
 ## Chemins et cycles
@@ -220,9 +220,9 @@ Les valeurs de pondérations sont données directement à côté des arcs/arête
 !!! abstract "Chemins et cycles"
 	Dans un graphe donné, une {==**chaîne**==} (graphe non-orienté) ou un {==**chemin**==} (graphe orienté) reliant un sommet $u$ à un sommet $v$ est une séquence finie de sommets reliés deux à deux par des arcs/arêtes et menant de $u$ à $v$.
 	
-	Un chemin est dit {==**simple**==} s'il n'emprunte pas deux fois le même arc/arête, et {==**élémentaire**==} si il ne passe pas deux fois par le même sommet.
+	Un chemin est dit {==**simple**==} s'il n'emprunte pas deux fois le même arc/arête, et {==**élémentaire**==} s'il ne passe pas deux fois par le même sommet.
 	
-	Un chemin *simple* reliant  un sommet à lui même et contenant au moins un arc est appelé un {==**cycle**==}(graphe non-orienté) ou un {==**circuit**==}(graphe orienté).
+	Un chemin *simple* reliant un sommet à lui-même et contenant au moins un arc est appelé un {==**cycle**==} (graphe non-orienté) ou un {==**circuit**==} (graphe orienté).
 	
 !!! example "Exemple"
 
@@ -259,15 +259,15 @@ Les valeurs de pondérations sont données directement à côté des arcs/arête
 
 !!! abstract "Connexité"
 
-	Un graphe *non-orienté* est dit {==**connexe**==} si il existe un chemin entre deux sommets quelconque du graphe (autrement dit il est en un seul morceau).
+	Un graphe *non-orienté* est dit {==**connexe**==} s'il existe un chemin entre deux sommets quelconques du graphe (autrement dit il est en un seul morceau).
 	
-	Lorsqu'un graphe non-orienté est composé de plusieurs morceaux, on chaque morceau  est appelé une {==**composante connexe**==} du graphe.
+	Lorsqu'un graphe non-orienté est composé de plusieurs morceaux, chaque morceau est appelé une {==**composante connexe**==} du graphe.
 	
 !!! example "Exemple"
 	
 	![ExempleConnexite.svg](ExempleConnexite.svg){: style="width:30%;margin:auto;display:block;background-color: #d2dce0;" title="Graphe exemple connexité"}
 	
-	Le graphe ci-dessus n'est pas connexe, mais possède deux composantes connexes : ${0;1;2;3;4}$ et ${5;6;7;8}$.
+	Le graphe ci-dessus n'est pas connexe, mais possède deux composantes connexes : $\{0;1;2;3;4\}$ et $\{5;6;7;8\}$.
 	
 !!! warning
 
@@ -280,12 +280,12 @@ Les valeurs de pondérations sont données directement à côté des arcs/arête
 
 	Une {==**Chaîne/Chemin Eulérien(ne)**==} ou {==**Parcours Eulérien**==} est une chaîne/chemin qui passe une fois et une seule par chaque arête du graphe.
 	
-	Un {==**Cycle/Circuit Eulérien**==}, ou une {==**Tournée Eulérienne**==}, est un cycle qui parcoure toutes les arêtes/arcs du graphe une et une seule fois (en revenant au sommet initial)
+	Un {==**Cycle/Circuit Eulérien**==}, ou une {==**Tournée Eulérienne**==}, est un cycle qui parcourt toutes les arêtes/arcs du graphe une et une seule fois (en revenant au sommet initial).
 	
 !!! question "Trouver des Chemins Eulériens"
 
 	=== "Énoncé"
-		Pour chacun des graphes suivants, trouver lorsque c'est possible une chaîne eulérienne / un parcours eulérien ( ce qui revient à tracer le graphe sans lever le stylo, en ne passant qu'une et une seule fois par chaque arête) : 
+		Pour chacun des graphes suivants, trouver lorsque c'est possible une chaîne eulérienne / un parcours eulérien (ce qui revient à tracer le graphe sans lever le stylo, en ne passant qu'une et une seule fois par chaque arête) : 
 		
 		<div style="display:flex;">
 		<div style="display : inline; width : 20%;">
@@ -316,7 +316,7 @@ Les valeurs de pondérations sont données directement à côté des arcs/arête
 		</div>
 	
 	=== "Réponses"
-		A venir !
+		À venir !
 		
 !!! abstract "Théorème d'Euler"
 

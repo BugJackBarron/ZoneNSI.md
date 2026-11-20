@@ -16,28 +16,28 @@ Cette progression n'est valable que pour les élèves de seconde I du Lycée Pav
 | 3 | Généralités sur les fonctions    |         |         |  |   |
 | 4 | Configuration du plan et orthogonalité    |         |         |  |   |
 | 5 | Calcul littéral    |         |         |  |   |
-| 6 | Fonctions de références 1 (affines et carrés)    |         |         |  |   |
+| 6 | Fonctions de référence 1 (affines et carrés)    |         |         |  |   |
 | 7 | Géométrie repérée    |         |         |  |   |
 | 8 | Arithmétique    |         |         |  |   |
 | 9 | Pourcentages    |         |         |  |   |
-| 10 | Fonctions de références 2    |         |         |  |   |
+| 10 | Fonctions de référence 2    |         |         |  |   |
 | 11 | Probabilités    |         |         |  |   |
-| 12 | Equations cartésiennes et systèmes    |         |         |  |   |
+| 12 | Équations cartésiennes et systèmes    |         |         |  |   |
 | 13 | Statistiques   |         |  |   |
-| 14 | Echantillonage  |         |  |   |
+| 14 | Échantillonnage  |         |  |   |
 
-A toutes ces notions, il faut rajouter les bases d'algorithmique et de programmation en Python :
+À toutes ces notions, il faut rajouter les bases d'algorithmique et de programmation en Python :
 
 * Types de variables ;
 * Affectations de variables ;
-* Structures conditionnelles :
+* Structures conditionnelles ;
 * Boucles bornées et non-bornées.
 
 
 
-## Epreuves communes
+## Épreuves communes
 
 Deux épreuves communes sont prévues pour l'année 2021-2022 :
 
-* la première juste avant les vacances de la toussaint, sur les chapitres 1 à 3
+* la première juste avant les vacances de la Toussaint, sur les chapitres 1 à 3
 * La deuxième avant les vacances de février, sur les chapitres 1 à 7.

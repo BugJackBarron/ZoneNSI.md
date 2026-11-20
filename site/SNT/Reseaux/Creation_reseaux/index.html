@@ -1,4 +1,4 @@
-    
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -38,27 +38,7 @@
 
     
     
-        
       
-    
-        <!-- favicons -->
-        <!--
-        <link rel="shortcut icon" href="../assets/images/favicon.ico" type="image/x-icon">
-        <link rel="icon" href="../assets/images/favicon_32x32.png" sizes="32x32">
-        <link rel="icon" href="../assets/images/favicon_96x96.png" sizes="96x96">
-        <link rel="icon" href="../assets/images/favicon_144x144.png" sizes="144x144">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/styles/atom-one-light.min.css">
-        -->
-        <!-- Load CDNs : Pyodide (Python in WASM), Ace (Editor) and JQuery (Terminal) -->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/highlight.min.js"></script>    
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ace.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.js"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.asm.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/js-md5"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/js/jquery.terminal.min.js"></script>
-        <link href="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/css/jquery.terminal.min.css" rel="stylesheet">
     
     
       
@@ -72,8 +52,6 @@
     
       <link rel="stylesheet" href="../../../extra.css">
     
-      <link rel="stylesheet" href="../../../xtra/stylesheets/pyoditeur.css">
-    
       <link rel="stylesheet" href="../../../assets/mkdocs_puml/puml.css">
     
       <link rel="stylesheet" href="../../../assets/mkdocs_puml/interaction.css">
@@ -83,11 +61,6 @@
       
 
     
-    
-    
-    
-    
-    <input id="ace_palette" autocomplete="off" class="md-toggle" data-ace-dark-mode="tomorrow_night_bright" data-ace-light-mode="crimson_editor" type="checkbox"></input>
     
     
   </head>
@@ -5030,6 +5003,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Miscellanees/Rust/concept_generaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Concepts généraux de Rust
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5065,7 +5061,6 @@
             <div class="md-content" data-md-component="content">
               <article class="md-content__inner md-typeset">
                 
-    
                   
 
 
@@ -5074,31 +5069,31 @@
 <p>Nous avons vu dans la partie précédente l'importance du <strong>protocole TCP/IP</strong> dans la communication entre plusieurs ordinateurs <strong>d'un même réseau</strong>.</p>
 <div class="admonition info">
 <p class="admonition-title">Adresses MAC</p>
-<p>En fait, au sein d'un même réseau, les adresses IP ne sont pas essentielles. Ce sont en fait les adresses MAC - théoriquement uniques - qui sont échangées entre les machines. Mais pour des raisons de simplifications nous resterons sur les adresses IP.</p>
+<p>En fait, au sein d'un même réseau, les adresses IP ne sont pas essentielles. Ce sont en fait les adresses MAC - théoriquement uniques - qui sont échangées entre les machines. Mais pour des raisons de simplification nous resterons sur les adresses IP.</p>
 </div>
 <p>Créer un réseau est donc une chose relativement aisée. Mais comment relier deux réseaux existants entre eux ? Comment interconnecter plusieurs de ces réseaux, pour obtenir le réseau des réseaux, communément appelé <strong>Internet</strong> ?</p>
 <h2 id="adresses-ip-et-masques-de-sous-reseau">Adresses IP et masques de sous-réseau</h2>
 <div class="admonition info">
 <p class="admonition-title">Masque de sous-réseau</p>
-<p>Dans le protocole <code>TCP/IP</code>, l'adresse IP n'est pas seulement l'adresse de la machine. <strong>Il s'agit aussi de l 'adresse du réseau</strong>. Plus spécifiquement, une adresse IP est toujours accompagnée de ce qu'on appelle un <strong>masque réseau</strong>.
-Il s'agit d'un nombre binaire sur 4 octets ( comme les adresses IP ), qui peut être représenté sous la même forme qu'une adresse IP.</p>
+<p>Dans le protocole <code>TCP/IP</code>, l'adresse IP n'est pas seulement l'adresse de la machine. <strong>Il s'agit aussi de l'adresse du réseau</strong>. Plus spécifiquement, une adresse IP est toujours accompagnée de ce qu'on appelle un <strong>masque réseau</strong>.
+Il s'agit d'un nombre binaire sur 4 octets (comme les adresses IP), qui peut être représenté sous la même forme qu'une adresse IP.</p>
 <p>Généralement, les masques sont de la forme :</p>
 <ul>
 <li><code>255.0.0.0</code> ;</li>
 <li><code>255.255.0.0</code> ;</li>
-<li><code>255.255.255.0</code> .</li>
+<li><code>255.255.255.0</code>.</li>
 </ul>
 <details class="info">
 <summary>Pour les curieux</summary>
-<p>Un masque réseau IPV4 est une série de 32 bits (8x4 donc 32 bits), telle que les bits de gauche soient tous des 1 et ceux de droite tous des zéros. Par exemple <code>11111111.11111111.00000000.00000000</code> est un masque, <code>11111111.11111111.11110000.00000000</code> est aussi un masque, mais <code>11111111.11111111.00001111.00000000</code> n'en est pas un.</p>
-<p>La question n'est pas ici de rentrer dans une technique de calculs binaires assez complexe, mais de vous faire comprendre comment fonctionne globalement un masque. Il faut juste retenir que le nombre <span class="arithmatex">\(255\)</span> en base 10 s'écrit en binaire <code>11111111</code>, et que le nombre <span class="arithmatex">\(0\)</span> s'écrit <code>00000000</code>
-Donc nous allons supposer que seul les 3 premiers octets peuvent être pleins de 1,c'est à dire :</p>
+<p>Un masque réseau IPv4 est une série de 32 bits (8x4 donc 32 bits), telle que les bits de gauche soient tous des 1 et ceux de droite tous des zéros. Par exemple <code>11111111.11111111.00000000.00000000</code> est un masque, <code>11111111.11111111.11110000.00000000</code> est aussi un masque, mais <code>11111111.11111111.00001111.00000000</code> n'en est pas un.</p>
+<p>La question n'est pas ici de rentrer dans une technique de calculs binaires assez complexe, mais de vous faire comprendre comment fonctionne globalement un masque. Il faut juste retenir que le nombre <span class="arithmatex">\(255\)</span> en base 10 s'écrit en binaire <code>11111111</code>, et que le nombre <span class="arithmatex">\(0\)</span> s'écrit <code>00000000</code>.
+Donc nous allons supposer que seuls les 3 premiers octets peuvent être pleins de 1, c'est-à-dire :</p>
 <ul>
-<li><code>255.0.0.0</code> (soit <code>11111111.00000000.00000000.00000000</code>);</li>
-<li><code>255.255.0.0</code> (soit <code>11111111.11111111.00000000.00000000</code>);</li>
+<li><code>255.0.0.0</code> (soit <code>11111111.00000000.00000000.00000000</code>) ;</li>
+<li><code>255.255.0.0</code> (soit <code>11111111.11111111.00000000.00000000</code>) ;</li>
 <li><code>255.255.255.0</code> (soit <code>11111111.11111111.11111111.00000000</code>).</li>
 </ul>
-<p>Ce n'est pas exact, car en réalité le masque n'est pas obligé de compléter intégralement un octet. On peut ainsi avoir des masques de type <code>11111111.11100000.00000000.00000000</code>, où le deuxième octet n'est que partiellement complété - ce qui donne alors un masque <code>255.204.0.0</code>. Mais ce type de masque a pour conséquence de rendre certains calculs très fastidieux pour les humains, qui comptent en base décimale, alors que les machines, qui comptent en binaire réussissent facilement ces calculs.</p>
+<p>Ce n'est pas exact, car en réalité le masque n'est pas obligé de compléter intégralement un octet. On peut ainsi avoir des masques de type <code>11111111.11100000.00000000.00000000</code>, où le deuxième octet n'est que partiellement complété - ce qui donne alors un masque <code>255.224.0.0</code>. Mais ce type de masque a pour conséquence de rendre certains calculs très fastidieux pour les humains, qui comptent en base décimale, alors que les machines, qui comptent en binaire, réussissent facilement ces calculs.</p>
 </details>
 </div>
 <div class="admonition question">
@@ -5107,18 +5102,18 @@ Donc nous allons supposer que seul les 3 premiers octets peuvent être pleins de
 <li>Placer deux ordinateurs dans l'espace de travail <code>Filius</code>.</li>
 <li>Configurez :<ol>
 <li>le premier avec comme adresse IP <code>192.168.0.10</code> et comme masque <code>255.255.255.0</code> ;</li>
-<li>le second avec avec comme adresse IP <code>192.168.1.10</code> et comme masque <code>255.255.0.0</code>.</li>
+<li>le second avec comme adresse IP <code>192.168.1.10</code> et comme masque <code>255.255.0.0</code>.</li>
 </ol>
 </li>
-<li>Installez sur chacun des pc le programme <em>Ligne de commande</em>.</li>
+<li>Installez sur chacun des PC le programme <em>Ligne de commande</em>.</li>
 <li>Sur la machine <code>192.168.0.10</code>, essayez de joindre avec la commande <code>ping</code> la machine <code>192.168.1.10</code>. Que se passe-t-il ?</li>
 <li>Sur la machine <code>192.168.1.10</code>, essayez de joindre avec la commande <code>ping</code> la machine <code>192.168.0.10</code>. Que se passe-t-il ?</li>
 </ol>
 </div>
 <div class="admonition abstract">
 <p class="admonition-title">Masque de réseau et IP</p>
-<p>Le masque de réseau permet de déterminer quelle partie de l'adresse IP est celle du réseau, et quelle partie est celle de la machine. Ainsi la machine dont l'IP est <code>172.16.180.1</code> avec la masque <code>255.255.0.0</code> a pour adresse de réseau <code>172.16.0.0</code> et pour adresse de machine <code>172.16.180.1</code>
-Une machine ne pourra communiquer par principe qu'avec les machines possédant la même  adresse de réseau.</p>
+<p>Le masque de réseau permet de déterminer quelle partie de l'adresse IP est celle du réseau, et quelle partie est celle de la machine. Ainsi la machine dont l'IP est <code>172.16.180.1</code> avec le masque <code>255.255.0.0</code> a pour adresse de réseau <code>172.16.0.0</code> et pour adresse de machine <code>0.0.180.1</code>.
+Une machine ne pourra communiquer par principe qu'avec les machines possédant la même adresse de réseau.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Exemple</p>
@@ -5129,7 +5124,7 @@ Une machine ne pourra communiquer par principe qu'avec les machines possédant l
 <div class="admonition abstract">
 <p class="admonition-title">Routeur</p>
 <p>Un <strong>routeur</strong> est une machine possédant plusieurs cartes réseaux et étant capable de faire des liens (<mark class="critic"><strong>des routes</strong></mark>) entre différents réseaux.
-Un routeur possède une adresse IP pour <strong>chacun des réseaux duquel il fait partie</strong>, et est considéré comme faisant partie de chacun des réseaux auquel il est relié.</p>
+Un routeur possède une adresse IP pour <strong>chacun des réseaux dont il fait partie</strong>, et est considéré comme faisant partie de chacun des réseaux auxquels il est relié.</p>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Exercice</p>
@@ -5141,42 +5136,42 @@ Un routeur possède une adresse IP pour <strong>chacun des réseaux duquel il fa
 <p>Répondez à chacune des questions suivantes :</p>
 <ol>
 <li>Quel est le numéro de réseau du premier réseau ? Du second réseau ?</li>
-<li>Créez dans <code>Filius</code> ces deux réseaux, le réseau <code>192.168.0.X</code>. étant situé à gauche de l'écran, et le réseau <code>172.180.X.X</code> étant à droite.</li>
+<li>Créez dans <code>Filius</code> ces deux réseaux, le réseau <code>192.168.0.X</code> étant situé à gauche de l'écran, et le réseau <code>172.180.X.X</code> étant à droite.</li>
 <li>Installez la ligne de commande sur une des machines de chacun des réseaux, et vérifiez si vous pouvez utiliser correctement la commande <code>ping</code>.</li>
-<li>Placez un routeur au milieu, avec deux interfaces, et joignez le par un câble à chaque switch.</li>
+<li>Placez un routeur au milieu, avec deux interfaces, et joignez-le par un câble à chaque switch.</li>
 <li>
-<p>Le routeur étant une machine du réseau, il faut lui adresser une IP compatible pour chacun de ces réseaux. Vous lui donnerez comme IP <code>192.168.0.254</code> pour le premier, et <code>172.180.100.254</code> pour le second .
+<p>Le routeur étant une machine du réseau, il faut lui adresser une IP compatible pour chacun de ces réseaux. Vous lui donnerez comme IP <code>192.168.0.254</code> pour le premier, et <code>172.180.100.254</code> pour le second.
     Testez la commande <code>ping</code> entre deux postes des deux réseaux. Que se passe-t-il ?</p>
 <div class="admonition abstract">
 <p class="admonition-title">Passerelle</p>
-<p>Une machine basique n'est normalement pas capable de résoudre (c'est-à-dire identifier) des adresses IP n'appartenant pas à son réseau. Elle délègue ce travail à une machine particulière, appelée <strong>passerelle</strong> (ou \emph{Gateway}). Cette machine particulière peut être une machine du réseau, comme un serveur spécifique, ou bien directement un routeur.</p>
+<p>Une machine basique n'est normalement pas capable de résoudre (c'est-à-dire identifier) des adresses IP n'appartenant pas à son réseau. Elle délègue ce travail à une machine particulière, appelée <strong>passerelle</strong> (ou <em>Gateway</em>). Cette machine particulière peut être une machine du réseau, comme un serveur spécifique, ou bien directement un routeur.</p>
 </div>
 </li>
 <li>
-<p>Configurez les machines du réseau <code>192.168.0.X</code>  pour qu'elles aient comme passerelle l'IP du routeur, c'est-à-dire <code>192.168.0.254</code>. Faites de même avec le réseau <code>172.180.X.X</code>.
+<p>Configurez les machines du réseau <code>192.168.0.X</code> pour qu'elles aient comme passerelle l'IP du routeur, c'est-à-dire <code>192.168.0.254</code>. Faites de même avec le réseau <code>172.180.X.X</code>.
     Testez de nouveau la commande <code>ping</code>. Que se passe-t-il ?</p>
 </li>
 <li>Installez sur une machine du réseau <code>192.168.0.X</code> un serveur web, et testez sur les machines du réseau <code>172.180.X.X</code> l'affichage de la page web d'accueil du serveur.</li>
 </ol>
 </div>
 <h2 id="multiples-reseaux-multiples-routeurs">Multiples réseaux, multiples routeurs</h2>
-<p>*Cette partie est très largement inspirée du travail de <a href="https://pixees.fr/informatiquelycee/n_site/snt_internet_routage.html">David Roche</a>.</p>
+<p><em>Cette partie est très largement inspirée du travail de <a href="https://pixees.fr/informatiquelycee/n_site/snt_internet_routage.html">David Roche</a>.</em></p>
 <div class="admonition abstract">
 <p class="admonition-title">Internet</p>
-<p>D'après <a href="https://fr.wikipedia.org/wiki/Internet">wikipédia</a> ;
+<p>D'après <a href="https://fr.wikipedia.org/wiki/Internet">wikipédia</a> :
 « Internet est le réseau informatique mondial accessible au public. C'est un réseau de réseaux, à commutation de paquets, sans centre névralgique, composé de millions de réseaux aussi bien publics que privés, universitaires, commerciaux et gouvernementaux, eux-mêmes regroupés en réseaux autonomes (il y en avait plus de 91 000 en 2019). » </p>
 </div>
 <p>Nous avons vu comment relier deux réseaux différents. Internet fonctionne donc de la même manière, mais avec plusieurs milliers de réseaux reliés entre eux par l'intermédiaire de nombreux routeurs, privés ou publics.</p>
 <div class="admonition question">
 <p class="admonition-title">Exercice</p>
-<p>Dans <code>Filius</code> ouvrez le fichier <code>snt_sim_res.fls</code> situé dans les documents en consultations de votre répertoire de classe.
+<p>Dans <code>Filius</code> ouvrez le fichier <code>snt_sim_res.fls</code> situé dans les documents en consultation de votre répertoire de classe.
 Ce fichier représente une petite portion d'Internet simplifiée à l'extrême :</p>
 <p><img alt="N2_DiagRes.png" src="../N2_DiagRes.png" style="width:100%; margin:auto;display:block;background-color: #d2dce0;"></p>
 <p>Il contient :</p>
 <ul>
 <li><span class="arithmatex">\(15\)</span> ordinateurs : <span class="arithmatex">\(M1\)</span> à <span class="arithmatex">\(M15\)</span> ;</li>
 <li><span class="arithmatex">\(6\)</span> switchs : <span class="arithmatex">\(R1\)</span> à <span class="arithmatex">\(R6\)</span> ;</li>
-<li>$8 $routeurs : <span class="arithmatex">\(A, B, C, D, E, F, G\)</span> et <span class="arithmatex">\(H\)</span>.</li>
+<li><span class="arithmatex">\(8\)</span> routeurs : <span class="arithmatex">\(A, B, C, D, E, F, G\)</span> et <span class="arithmatex">\(H\)</span>.</li>
 </ul>
 <p>Voici quelques exemples de communications entre 2 ordinateurs. Pour chacun des suivants, donnez les trajets (c'est-à-dire les machines) suivis par les paquets de données :</p>
 <ol>
@@ -5198,7 +5193,7 @@ M13 \rightarrow R6 \rightarrow Routeur~G \rightarrow Routeur~F \rightarrow Route
 M13 \rightarrow R6 \rightarrow Routeur~G \rightarrow Routeur~F \rightarrow Routeur~H \rightarrow Routeur~C \rightarrow Routeur~D\\
 \rightarrow Routeur~E \rightarrow R4 \rightarrow M9
 \]</div>
-<p>On pourrait penser que le chemin « <span class="arithmatex">\(Routeur~F \rightarrow Routeur~E\)</span>» est plus rapide et donc préférable au chemin « <span class="arithmatex">\(Routeur~F \rightarrow Routeur~H\)</span>», cela est sans doute vrai, mais imaginez qu'il y ait un problème technique entre le Routeur F et le Routeur E, l'existence du chemin « <span class="arithmatex">\(Routeur~F \rightarrow Routeur~H\)</span>» permettra tout de même d'établir une communication entre <span class="arithmatex">\(M13\)</span> et <span class="arithmatex">\(M9\)</span>. Parfois, on entend certains politiques ou journalistes évoquer « la coupure d'internet », peut être comprendrez-vous mieux maintenant que cela n'a aucun sens, car même si une autorité quelconque décidait de couper une partie des infrastructures, les paquets pourraient passer par un autre chemin. C'est ce à quoi font référence les termes « sans centre névralgique » dans la définition de wikipédia.</p>
+<p>On pourrait penser que le chemin « <span class="arithmatex">\(Routeur~F \rightarrow Routeur~E\)</span>» est plus rapide et donc préférable au chemin « <span class="arithmatex">\(Routeur~F \rightarrow Routeur~H\)</span>», cela est sans doute vrai, mais imaginez qu'il y ait un problème technique entre le Routeur F et le Routeur E, l'existence du chemin « <span class="arithmatex">\(Routeur~F \rightarrow Routeur~H\)</span>» permettra tout de même d'établir une communication entre <span class="arithmatex">\(M13\)</span> et <span class="arithmatex">\(M9\)</span>. Parfois, on entend certains politiques ou journalistes évoquer « la coupure d'internet », peut-être comprendrez-vous mieux maintenant que cela n'a aucun sens, car même si une autorité quelconque décidait de couper une partie des infrastructures, les paquets pourraient passer par un autre chemin. C'est ce à quoi font référence les termes « sans centre névralgique » dans la définition de wikipédia.</p>
 </div></div>
 
 
@@ -5213,8 +5208,6 @@ M13 \rightarrow R6 \rightarrow Routeur~G \rightarrow Routeur~F \rightarrow Route
 
 
                 
-    <script src="../../../js/ide.js"></script> 
-    
               </article>
             </div>
           
@@ -5285,8 +5278,6 @@ M13 \rightarrow R6 \rightarrow Routeur~G \rightarrow Routeur~F \rightarrow Route
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
         <script src="https://cdn.jsdelivr.net/gh/rod2ik/cdn@main/mkdocs/javascripts/mkdocs-graphviz.js"></script>
-      
-        <script src="../../../xtra/javascripts/interpreter.js"></script>
       
         <script src="https://logic.modulo-info.ch/simulator/lib/bundle.js"></script>
       

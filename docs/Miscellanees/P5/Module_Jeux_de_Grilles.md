@@ -1,6 +1,6 @@
 # Module Jeux de Grille pour P5 Capytale
 
-Ce module, disponible [ici](https://github.com/LuxuriousCobra/gitStage/tree/main/Projet%20jeux%20de%20grilles){target="_blank"} a été créé par Stanislas Le Quellec lors de son stage de 3ème année de Licence d'info à l'ISTIc de Rennes. Il a pour objectif de simplifier la création de jeux de grilles (morpion, reversi, etc.) avec la version du module `p5` disponible sur Capytale.
+Ce module, disponible [ici](https://github.com/LuxuriousCobra/gitStage/tree/main/Projet%20jeux%20de%20grilles){target="_blank"} a été créé par Stanislas Le Quellec lors de son stage de 3ème année de Licence d'info à l'ISTIC de Rennes. Il a pour objectif de simplifier la création de jeux de grilles (morpion, reversi, etc.) avec la version du module `p5` disponible sur Capytale.
 
 En voici un descriptif succinct :
 
@@ -59,4 +59,4 @@ Voir le fichier sur [Capytale](https://capytale2.ac-paris.fr/web/c/1eb9-7136590)
 
 !!! danger "Problèmes"
 
-    Il y a encore un certain nombres de limites au module. Elles seront corrigées au fur et à mesure des problèmes rencontrés.
+    Il y a encore un certain nombre de limites au module. Elles seront corrigées au fur et à mesure des problèmes rencontrés.

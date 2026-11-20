@@ -1,8 +1,8 @@
 # Réseaux, Trames et Paquets
 
-*Les textes et illustrations sont extraites de [pixees.fr](pixees.fr){: target="_blank"}*.
+*Les textes et illustrations sont extraits de [pixees.fr](https://pixees.fr){: target="_blank"}*.
 
-Un bon point de départ est de connaître le oprincipe de `TCP/IP` et le vocabulaire de base du réseau, qu'on peut retrouver, ainsi que la manipulation du logiciel `Filius`, dans la partie du site sur [le réseau en SNT](../../../SNT/Reseaux/TCP_IP.md){: target="_blank"}
+Un bon point de départ est de connaître le principe de `TCP/IP` et le vocabulaire de base du réseau, qu'on peut retrouver, ainsi que la manipulation du logiciel `Filius`, dans la partie du site sur [le réseau en SNT](../../../SNT/Reseaux/TCP_IP.md){: target="_blank"}
 
 
 ## Le principe d'encapsulation
@@ -13,17 +13,17 @@ Pour mieux comprendre ce que représente la communication en couches, imaginez l
 
 ![Philosophes.png](Philosophes.png){: style="width:70%; margin:auto;display:block;background-color: #d2dce0;" title="Réseaux, Andrew Tanenbaum et David Wetherall, 5ème édition, Pearson"}
 
-Le premier philosophe souhaite communiquer à son homologue distant sa passion pour *Oryctolagus cuniculus*. Il transmet un message (en anglais) à son traducteur de vive voix (interface 2/3), en indiquant &laquo; I like rabbits &raquo;. Comme les traducteurs se sont accordés sur une langue commune, en l'occurrence le néerlandais, le message est converti en &laquo; Ik vind konijnen leuk &raquo;.Le choix de cette langue fait partie du protocole de couche 2 et appartient aux seulement aux traducteurs.
+Le premier philosophe souhaite communiquer à son homologue distant sa passion pour *Oryctolagus cuniculus*. Il transmet un message (en anglais) à son traducteur de vive voix (interface 2/3), en indiquant &laquo; I like rabbits &raquo;. Comme les traducteurs se sont accordés sur une langue commune, en l'occurrence le néerlandais, le message est converti en &laquo; Ik vind konijnen leuk &raquo;. Le choix de cette langue fait partie du protocole de couche 2 et appartient seulement aux traducteurs.
 
-Le traducteur écrit le message et le passe à sa secrétaire (interface 1/2) pour transmission. de la même manière les secrétaires se sont entendues pour correspondre par email (protocole de couche 1).
+Le traducteur écrit le message et le passe à sa secrétaire (interface 1/2) pour transmission. De la même manière, les secrétaires se sont entendues pour correspondre par email (protocole de couche 1).
 
 Quand le message parvient à l'autre secrétaire, il est transmis au traducteur local, qui le traduit en français et le transmet au deuxième philosophe.
 
-Notez que les protocoles sont complètement indépendants les uns des autres tant que les interfaces ne sont pas changées. Les traducteurs pourraient passer au finnois, pourvu qu'ils soient tous les deux d'accord et qu'aucun ne change ses interfaces avec les couches 1 et 3. De même, les secrétaires pourraient choisir le téléphone ou les signaux de fumées, sans déranger, ni même aviser, les autres couches. Chaque processus peut ajouter certaines informations à l'intention du processus pair uniquement, et celles-ci ne seront pas transmises à la couche supérieure.
+Notez que les protocoles sont complètement indépendants les uns des autres tant que les interfaces ne sont pas changées. Les traducteurs pourraient passer au finnois, pourvu qu'ils soient tous les deux d'accord et qu'aucun ne change ses interfaces avec les couches 1 et 3. De même, les secrétaires pourraient choisir le téléphone ou les signaux de fumée, sans déranger, ni même aviser, les autres couches. Chaque processus peut ajouter certaines informations à l'intention du processus pair uniquement, et celles-ci ne seront pas transmises à la couche supérieure.
 
 ## Trames Ethernet
 
-Les paquets IP ne peuvent pas transiter sur un réseau tel quel, ils vont eux aussi être encapsulés avant de pouvoir &laquo; voyager&raquo; sur le réseau. L'encapsulation des paquets IP produit ce que l'on appelle une trame. Il n'est pas question d'étudier en détail ce qu'est une trame, vous devez juste savoir qu'il existe de nombreux types de trames : ATM, token ring, PPP, Ethernet, Wifi... Nous allons uniquement évoquer la dernière : la trame Ethernet (en sachant que la trame Wifi ressemble beaucoup à la trame Ethernet).
+Les paquets IP ne peuvent pas transiter sur un réseau tels quels, ils vont eux aussi être encapsulés avant de pouvoir &laquo; voyager &raquo; sur le réseau. L'encapsulation des paquets IP produit ce que l'on appelle une trame. Il n'est pas question d'étudier en détail ce qu'est une trame, vous devez juste savoir qu'il existe de nombreux types de trames : ATM, token ring, PPP, Ethernet, Wifi... Nous allons uniquement évoquer la dernière : la trame Ethernet (en sachant que la trame Wifi ressemble beaucoup à la trame Ethernet).
 
 Nous avons vu que le paquet IP contient les adresses IP de l'émetteur et du récepteur :
 
@@ -34,15 +34,15 @@ Le paquet IP étant encapsulé par la trame Ethernet, les adresses IP ne sont pl
 ![Capsule_Ethernet.png](Capsule_Ethernet.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;" title="Réseaux, Andrew Tanenbaum et David Wetherall, 5ème édition, Pearson"}
 
 
-Une adresse MAC est codée sur 6 octets,et est écrite traditionnellement hexadécimal, chaque octet étant séparés par 2 points (exemple d'adresse MAC : `00:E0:4C:68:02:11`).
+Une adresse MAC est codée sur 6 octets, et est écrite traditionnellement en hexadécimal, chaque octet étant séparé par 2 points (exemple d'adresse MAC : `00:E0:4C:68:02:11`).
 
-L'adresse MAC est liée au matériel, chaque carte réseau (Ethernet ou Wifi) possède sa propre adresse MAC, il n'existe pas dans le monde, 2 cartes réseau (Ethernet ou Wifi) qui possèdent la même adresse MAC. Les 3 premiers octets d'une adresse MAC (`00:E0:4C` dans l'exemple ci-dessus) désignent le constructeur du matériel, par exemple, `00:E0:4C` désigne le constructeur &laquo; Realtek semiconductor corp&raquo;.
+L'adresse MAC est liée au matériel, chaque carte réseau (Ethernet ou Wifi) possède sa propre adresse MAC, il n'existe pas dans le monde, 2 cartes réseau (Ethernet ou Wifi) qui possèdent la même adresse MAC. Les 3 premiers octets d'une adresse MAC (`00:E0:4C` dans l'exemple ci-dessus) désignent le constructeur du matériel, par exemple, `00:E0:4C` désigne le constructeur &laquo; Realtek semiconductor corp &raquo;.
 
 Au moment de l'encapsulation d'un paquet IP, l'ordinateur émetteur va utiliser un protocole nommé **ARP** (*Address Resolution Protocol*) qui va permettre de déterminer l'adresse MAC de l'ordinateur destinataire, en effectuant une requête de type **broadcast** (requête destinée à tous les ordinateurs du réseau) du type :  &laquo; j'aimerais connaitre l'adresse MAC de l'ordinateur ayant pour IP `XXX.XXX.XXX.XXX` &raquo;. Une fois qu'il a obtenu une réponse à cette requête ARP, l'ordinateur émetteur encapsule le paquet IP dans une trame Ethernet et envoie cette trame sur le réseau. 
 
 ## L'encapsulation TCP
 
-En fait, TCP effectue lui aussi une encapsulation, les données encapsulées par TCP peuvent être de plusieurs natures : requêtes et réponses HTTP, ou **FTP** (*File Transfer Protocol*), **SMTP** (*Send Message Transfert Protocol*), **DNS**, etc...
+En fait, TCP effectue lui aussi une encapsulation, les données encapsulées par TCP peuvent être de plusieurs natures : requêtes et réponses HTTP, ou **FTP** (*File Transfer Protocol*), **SMTP** (*Simple Mail Transfer Protocol*), **DNS**, etc...
 
 En conservant l'exemple d'une requête HTTP, on a donc :
 
@@ -54,16 +54,16 @@ Le modèle TCP/IP est donc un modèle en couches :
 
 ![TCP_Modele.png](TCP_Modele.png){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;" title="Réseaux, Andrew Tanenbaum et David Wetherall, 5ème édition, Pearson"}
 
-La couche du &laquo; dessous &raquo; encapsule la couche située &laquo; au dessus &raquo;.On nomme ce système de couche &laquo; **modèle de couches TCP/IP**&raquo; car ce modèle repose principalement sur TCP et IP.
+La couche du &laquo; dessous &raquo; encapsule la couche située &laquo; au-dessus &raquo;. On nomme ce système de couches &laquo; **modèle de couches TCP/IP** &raquo; car ce modèle repose principalement sur TCP et IP.
 
-Il existe aussi un modèle théorique, dit **modèle OSI** (*Open System Interconnectioon*), qui est un modèle conçu à la demande de l'ISO comme une première étape vers la normalisation internationale des protocoles utilisés dans les diverses couches. Une description en est donnée dans la figure ci-dessous :
+Il existe aussi un modèle théorique, dit **modèle OSI** (*Open System Interconnection*), qui est un modèle conçu à la demande de l'ISO comme une première étape vers la normalisation internationale des protocoles utilisés dans les diverses couches. Une description en est donnée dans la figure ci-dessous :
 
 ![Tanenbaum_OSI.png](Tanenbaum_OSI.png){: style="width:50%; margin:auto;display:block;background-color: #d2dce0;" title="Réseaux, Andrew Tanenbaum et David Wetherall, 5ème édition, Pearson"}
 
 
 ### Une véritable trame
 
-Le logiciel libre `Wireshark` permet la capture et l'analyse de toutes les trames pasant par les diverses interfaces réseau d'un ordinateur. Voici une copie d'écran d'une capture :
+Le logiciel libre `Wireshark` permet la capture et l'analyse de toutes les trames passant par les diverses interfaces réseau d'un ordinateur. Voici une copie d'écran d'une capture :
 
 ![Wireshark.png](Wireshark.png){: style="width:60%; margin:auto;display:block;background-color: #d2dce0;" title="Réseaux, Andrew Tanenbaum et David Wetherall, 5ème édition, Pearson"}
 
@@ -191,24 +191,24 @@ Le protocole de bit alterné est implémenté au niveau de la couche de liaison 
 
 Le principe de ce protocole est simple, considérons 2 ordinateurs en réseau : un ordinateur A qui sera l'émetteur des trames et un ordinateur B qui sera le destinataire des trames. Au moment d'émettre une trame, A va ajouter à cette trame un bit (1 ou 0) appelé drapeau (*flag* en anglais). B va envoyer un accusé de réception (*acknowledge* en anglais souvent noté **ACK**) à destination de A dès qu'il a reçu une trame en provenance de A. À cet accusé de réception on associe aussi un bit drapeau (1 ou 0).
 
-La règle est relativement simple : la première trame envoyée par A aura pour drapeau 0, dès cette trame reçue par B, ce dernier va envoyer un accusé de réception avec le drapeau 1 (ce 1 signifie &laquo; la prochaine trame que A va m'envoyer devra avoir son drapeau à 1&raquo;). Dès que A reçoit l'accusé de réception avec le drapeau à 1, il envoie la 2ème trame avec un drapeau à 1, et ainsi de suite... 
+La règle est relativement simple : la première trame envoyée par A aura pour drapeau 0, dès cette trame reçue par B, ce dernier va envoyer un accusé de réception avec le drapeau 1 (ce 1 signifie &laquo; la prochaine trame que A va m'envoyer devra avoir son drapeau à 1 &raquo;). Dès que A reçoit l'accusé de réception avec le drapeau à 1, il envoie la 2ème trame avec un drapeau à 1, et ainsi de suite... 
 
-![Bit_Alterne_1.png](Bit_Alterne_1.png){: style="width:50%; margin:auto;display:block;background-color: #d2dce0;}
+![Bit_Alterne_1.png](Bit_Alterne_1.png){: style="width:50%; margin:auto;display:block;background-color: #d2dce0;"}
 
-Le système de drapeau est complété avec un système d'horloge côté émetteur. Un &laquo;chronomètre&raquo; est déclenché à chaque envoi de trame, si au bout d'un certain temps, l'émetteur n'a pas reçu un acquittement correct (avec le bon drapeau), la trame précédemment envoyée par l'émetteur est considérée comme perdue et est de nouveau envoyée. 
+Le système de drapeau est complété avec un système d'horloge côté émetteur. Un &laquo; chronomètre &raquo; est déclenché à chaque envoi de trame, si au bout d'un certain temps, l'émetteur n'a pas reçu un acquittement correct (avec le bon drapeau), la trame précédemment envoyée par l'émetteur est considérée comme perdue et est de nouveau envoyée. 
 
 ### Exemples d'erreur
 
 
 * La trame est perdue :
 
-	![Bit_Alterne_2.png](Bit_Alterne_2.png){: style="width:50%; margin:auto;display:block;background-color: #d2dce0;})
+	![Bit_Alterne_2.png](Bit_Alterne_2.png){: style="width:50%; margin:auto;display:block;background-color: #d2dce0;"}
 
 	Au bout d'un certain temps (`TIME OUT`) A n'a pas reçu d'accusé de réception, la trame est considérée comme perdue, elle est donc renvoyée. 
 
 * L'accusé de réception est perdu :
 
-	![Bit_Alterne_3.png](Bit_Alterne_3.png){: style="width:50%; margin:auto;display:block;background-color: #d2dce0;})
+	![Bit_Alterne_3.png](Bit_Alterne_3.png){: style="width:50%; margin:auto;display:block;background-color: #d2dce0;"}
 
 	A ne reçoit pas d'accusé de réception avec le drapeau à 1, il renvoie donc la trame 1 avec le drapeau 0. B reçoit donc cette trame avec un drapeau à 0 alors qu'il attend une trame avec un drapeau à 1 (puisqu'il a envoyé un accusé de réception avec un drapeau 1), il "en déduit" que l'accusé de réception précédent n'est pas arrivé à destination : il ne tient pas compte de la trame reçue et renvoie l'accusé de réception avec le drapeau à 1. Ensuite, le processus peut se poursuivre normalement. 
 

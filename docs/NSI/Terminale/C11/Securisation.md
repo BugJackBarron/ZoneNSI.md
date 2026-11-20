@@ -25,9 +25,9 @@ Que se passe-t-il lorsque nous tapons dans la barre d'adresse de Firefox une URL
 
 !!! warning "Des limites"
 
-    Ce système, en place depuis l'invention de `TCP/IP` dans les années 1970, a vu l'intégration de chaque nouveau protocole (`FTP`, `SMTP`, etc) au sein de la couche application. Mais avec la démocratisation d'Internet, des problèmes sont rapidement apparus : si on utilise tel quel le modèle écrit ci-dessus pour effectuer des opérations bancaires ou échanger des données confidentielles, on se rend compte qu'un grand nombre d'intermédiaires (en particulier les routeurs) sont en possibilité de lire les données transmises.
+    Ce système, en place depuis l'invention de `TCP/IP` dans les années 1970, a vu l'intégration de chaque nouveau protocole (`FTP`, `SMTP`, etc.) au sein de la couche application. Mais avec la démocratisation d'Internet, des problèmes sont rapidement apparus : si on utilise tel quel le modèle écrit ci-dessus pour effectuer des opérations bancaires ou échanger des données confidentielles, on se rend compte qu'un grand nombre d'intermédiaires (en particulier les routeurs) sont en possibilité de lire les données transmises.
 
-On souhaite donc sécuriser les connexions afin que seul l'émetteur et le destinataire puissent avoir connaissance du contenu. D'où un questionnement sur trois aspects :
+On souhaite donc sécuriser les connexions afin que seuls l'émetteur et le destinataire puissent avoir connaissance du contenu. D'où un questionnement sur trois aspects :
 
 * Comment chiffrer le contenu des communications afin qu'elles ne soient lisibles que par la source et la destination (garantie de {==**confidentialité**==}) ?
 * Comment garantir que le serveur auquel on se connecte est bien celui auquel on pense se connecter (garantie d'{==**authenticité**==}) ?
@@ -37,16 +37,16 @@ Le tout devant bien entendu se faire dans le cadre d'une communication en utilis
 
 ## Quelques définitions nécessaires
 
-!!! infos "Coder/Décoder"
+!!! info "Coder/Décoder"
 
-    {==** Coder**==}, c'est représenter l'information par un ensemble de signes prédéfinis. {==**Décoder**==}, c'est interpréter un ensemble de signes pour en extraire l'information qu'ils représentent. 
+    {==**Coder**==}, c'est représenter l'information par un ensemble de signes prédéfinis. {==**Décoder**==}, c'est interpréter un ensemble de signes pour en extraire l'information qu'ils représentent. 
 
-    Coder et décoder s'emploient lorsqu'il n'y a pas de secret. Par exemple on peut coder/décoder des entiers relatifs par une suite de bits par un «codage en complément à deux».
+    Coder et décoder s'emploient lorsqu'il n'y a pas de secret. Par exemple on peut coder/décoder des entiers relatifs par une suite de bits par un « codage en complément à deux ».
 
-!!! infos "Cryptographie"
-    La {==**cryptographie**==} est une discipline veillant à protéger des messages (pour en assurer la confidentialité, l'authenticité et l'intégrité), par l'intermédiaire de {==**clés de chiffrements**==}.
+!!! info "Cryptographie"
+    La {==**cryptographie**==} est une discipline veillant à protéger des messages (pour en assurer la confidentialité, l'authenticité et l'intégrité), par l'intermédiaire de {==**clés de chiffrement**==}.
 
-    La cryptographie est utilisée depuis au moins l'antiquité.
+    La cryptographie est utilisée depuis au moins l'Antiquité.
 
     Son pendant est la {==**cryptanalyse**==}, qui est la technique qui consiste à déduire un texte en clair d’un texte chiffré **sans posséder la clé de chiffrement**. Le processus par lequel on tente de comprendre un message en particulier est appelé {==**une attaque**==}.
 
@@ -72,7 +72,7 @@ Le tout devant bien entendu se faire dans le cadre d'une communication en utilis
 
     ![Chiffre Cesar](https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Caesar3.svg/1280px-Caesar3.svg.png){: style="width:60%; margin:auto;display:block;background-color: #d2dce0;"}
     
-    On a ainsi, pour un chiffre de César avec un clé de 3, les correspondances suivantes :
+    On a ainsi, pour un chiffre de César avec une clé de 3, les correspondances suivantes :
 
     ``` python
     >>> alphabet_clair = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -83,8 +83,8 @@ Le tout devant bien entendu se faire dans le cadre d'une communication en utilis
 
     Afin de pouvoir chiffrer un message avec le code de César, il faut avoir un texte ne comportant que des lettres majuscules de l'alphabet latin, donc nettoyer le texte de tous les accents, espaces, signes de ponctuation, etc. 
 
-    1. Créer une fonction `formate_texte(texte : str) -> str` qui prend en argument un texte non formaté, et renvoie le texte sans accents, sans signes de ponctuations ni espaces, et en majuscule
-    2. Créer alors une fonction `code_Cesar(texte :str, cle : int) -> texte` qui renvoie le chiffre de César d'un texte qui lui est passé en argument, avec une clé sous la forme d'un entier entre 1 et 26 qui représente le décalage devant être obtenu. On rappelle les éléments suivants :
+    1. Créer une fonction `formate_texte(texte : str) -> str` qui prend en argument un texte non formaté, et renvoie le texte sans accents, sans signes de ponctuation ni espaces, et en majuscules.
+    2. Créer alors une fonction `code_Cesar(texte :str, cle : int) -> str` qui renvoie le chiffre de César d'un texte qui lui est passé en argument, avec une clé sous la forme d'un entier entre 1 et 26 qui représente le décalage devant être obtenu. On rappelle les éléments suivants :
 
     ``` python
     >>> ord('A')
@@ -97,7 +97,7 @@ Le tout devant bien entendu se faire dans le cadre d'une communication en utilis
 
 !!! question "Cryptanalyse d'un chiffre de César"
 
-    === "Enoncé"
+    === "Énoncé"
         Proposer un texte long chiffré au professeur. Combien de temps va-t-il mettre pour décrypter celui-ci ?
 
     === "Attaque par force brute"
@@ -114,7 +114,7 @@ Le tout devant bien entendu se faire dans le cadre d'une communication en utilis
 
     === "Attaque par analyse de fréquences"
 
-        Une étude des textes écrits en français montre que la lettre la plus fréquemment utilisée est «E» (minuscule ou majuscule). Si on sait que le texte est écrit en français, il est probable que la lettre la plus fréquente dans le code de César soit celle qui remplace le «E». Il est alors possible de tester en premier la clé correspondant à ce décalage.
+        Une étude des textes écrits en français montre que la lettre la plus fréquemment utilisée est « E » (minuscule ou majuscule). Si on sait que le texte est écrit en français, il est probable que la lettre la plus fréquente dans le code de César soit celle qui remplace le « E ». Il est alors possible de tester en premier la clé correspondant à ce décalage.
 
         ```python
         def get_freq_texte(texte : str) -> dict :
@@ -137,20 +137,20 @@ Le tout devant bien entendu se faire dans le cadre d'une communication en utilis
                 elif dico[letter] == maxi :
                     max_dico.append(letter)
             possible_keys = [ord(k)-ord('E') for k in max_dico]
-            possible_texts = [ f"Clé {k} :\n\n"+code_Cesar(crypto, 26-k) for k in possible_keys]
+            possible_texts = [ f"Clé {k} :\n\n"+code_Cesar(texte, 26-k) for k in possible_keys]
             return possible_texts
 
         ```
 
 
-??? infos "Chiffre de Vigenère"
+??? info "Chiffre de Vigenère"
 
-    Le chiffre de César est donc très facilement déchiffrable, comme tout chiffrement mono-alphabétique (où une lettre est toujours remplacée par le même symbole). Il existe d'autres méthodes de chiffrement par substitution, dits poly-alphabétiques, pour lesquels la même lettre n'est pas forcément toujours remplacée par le même symbole, tels que le [chiffre de Vigenère](https://fr.wikipedia.org/wiki/Chiffre_de_Vigen%C3%A8re){target="_blank"}. Cependant de telles méthodes ne résiste pas forcément à des [attaques par analyse de fréquences](https://ensip.gitlab.io/programmation_e2/PDF/C_P2A_50_crypto_anafreq.pdf){target="_blank"}.
+    Le chiffre de César est donc très facilement déchiffrable, comme tout chiffrement mono-alphabétique (où une lettre est toujours remplacée par le même symbole). Il existe d'autres méthodes de chiffrement par substitution, dits poly-alphabétiques, pour lesquels la même lettre n'est pas forcément toujours remplacée par le même symbole, tels que le [chiffre de Vigenère](https://fr.wikipedia.org/wiki/Chiffre_de_Vigen%C3%A8re){target="_blank"}. Cependant de telles méthodes ne résistent pas forcément à des [attaques par analyse de fréquences](https://ensip.gitlab.io/programmation_e2/PDF/C_P2A_50_crypto_anafreq.pdf){target="_blank"}.
 
 ### Chiffrement XOR 
 
-!!! abstract "XOR ( OU exclusif)"
-    L'opérateur binaire `XOR`, où *OU Exclusif*, noté $\oplus$, est un opérateur dont la table de vérité est :
+!!! abstract "XOR (OU exclusif)"
+    L'opérateur binaire `XOR`, ou *OU Exclusif*, noté $\oplus$, est un opérateur dont la table de vérité est :
 
     $$\begin{array}{|c|c|c|}
     \hline
@@ -167,7 +167,7 @@ Le tout devant bien entendu se faire dans le cadre d'une communication en utilis
 
 !!! abstract "Chiffrement XOR"
 
-    Étant donné un message, par exemple «UN MESSAGE TRÈS SECRET», et une clé de chiffrement, par exemple «NSI», on recopie plusieurs fois la clé sous le message :
+    Étant donné un message, par exemple « UN MESSAGE TRÈS SECRET », et une clé de chiffrement, par exemple « NSI », on recopie plusieurs fois la clé sous le message :
 
     ```
     UN MESSAGE TRÈS SECRET
@@ -181,7 +181,7 @@ Le tout devant bien entendu se faire dans le cadre d'une communication en utilis
     78 83 73 78 83 73 78 83 73 78 83 73 78  83 73 78 83 73 78 83 73 78
     ```
 
-    On effectue ensuite l'opération $\oplus$ entre chaque nombre du message et de la clé. par exemple pour le premier caractère :
+    On effectue ensuite l'opération $\oplus$ entre chaque nombre du message et de la clé. Par exemple pour le premier caractère :
 
     $$
     \begin{array}{cccccccccr}
@@ -202,9 +202,9 @@ Le tout devant bien entendu se faire dans le cadre d'une communication en utilis
 
 !!! question "Chiffré/déchiffré"
 
-    1. Créer une fonction `get_unicode(chaine : str) -> list` qui prend en argument une chaine de caractère et renvoie la liste des codes unicode correspondant aux caractères.
+    1. Créer une fonction `get_unicode(chaine : str) -> list` qui prend en argument une chaine de caractères et renvoie la liste des codes unicode correspondant aux caractères.
     2. Créer une fonction `get_string(liste : list) -> str` qui fait l'opération inverse de la fonction `get_unicode`.
-    3. Créer une fonction `chiffre_XOR(texte : list, cle : list) -> list` qui renvoie une liste de valeurs entières correspondant à l'application d'un `XOR` sur chacun des valeurs des deux listes `texte` et `cle`.
+    3. Créer une fonction `chiffre_XOR(texte : list, cle : list) -> list` qui renvoie une liste de valeurs entières correspondant à l'application d'un `XOR` sur chacune des valeurs des deux listes `texte` et `cle`.
 
         *Indications :*
 
@@ -218,17 +218,17 @@ Le tout devant bien entendu se faire dans le cadre d'une communication en utilis
     
     4. Vérifiez que la fonction `chiffre_XOR` permet bien de chiffrer/déchiffrer un texte avec une clé donnée.
 
-Les caractéristiques de l'opérateur `XOR`, et le fait qu'il puisse être implémenté directement dans le processeur, font qu'il est souvent utilisé dans les algorithmes de chiffrement modernes, comme [AES](https://fr.wikipedia.org/wiki/Advanced_Encryption_Standard){taget="_blank"} ou [ChaCha20](https://en.wikipedia.org/wiki/Salsa20#ChaCha_variant){target="_blank"}. Bien sûr, ces algorithmes sont nettement plus complexes que la méthode naïve que nous avons utilisée, mais leurs principes reposent sur des fonctionnements similaires.
+Les caractéristiques de l'opérateur `XOR`, et le fait qu'il puisse être implémenté directement dans le processeur, font qu'il est souvent utilisé dans les algorithmes de chiffrement modernes, comme [AES](https://fr.wikipedia.org/wiki/Advanced_Encryption_Standard){target="_blank"} ou [ChaCha20](https://en.wikipedia.org/wiki/Salsa20#ChaCha_variant){target="_blank"}. Bien sûr, ces algorithmes sont nettement plus complexes que la méthode naïve que nous avons utilisée, mais leurs principes reposent sur des fonctionnements similaires.
 
 En plus d'être relativement sûrs (voir ci-dessous), ces algorithmes sont très efficaces et permettent de chiffrer très rapidement. On peut ainsi chiffrer en direct des communications audio ou vidéo en temps réel.
 
 !!! warning "Cryptanalyse : attention à la longueur de la clé !"
 
-    Une clé trop courte peut compromettre la sécurité des données : dans le cas où un mot du message peut-être envisagé, et où la clé est de taille raisonnable (en pratique dans le code suivant, de taille maximale de 4), il est tout à fait possible de faire une attaque par force brute :
+    Une clé trop courte peut compromettre la sécurité des données : dans le cas où un mot du message peut être envisagé, et où la clé est de taille raisonnable (en pratique dans le code suivant, de taille maximale de 4), il est tout à fait possible de faire une attaque par force brute :
 
     ```python
     def all_possible(length : int) :
-        """ crée une liste de toutes les clés possible de longueur donnée"""
+        """ crée une liste de toutes les clés possibles de longueur donnée"""
         if length ==0 :
             return ['']
         poss = []
@@ -247,13 +247,14 @@ En plus d'être relativement sûrs (voir ci-dessous), ces algorithmes sont très
                 poss_keys.append(k)
         return poss_keys
     ```
+
 !!! warning "Un point sur les mots de passe : entropie de Shannon"
 
-    En informatique, la robustesse d'un mot de passe *aléatoire* est exprimée en terme d'entropie de Shannon, mesurée en bits. 
+    En informatique, la robustesse d'un mot de passe *aléatoire* est exprimée en termes d'entropie de Shannon, mesurée en bits. 
 
     D'après [wikipedia](https://fr.wikipedia.org/wiki/Robustesse_d%27un_mot_de_passe){target="_blank"}, « au lieu de mesurer la robustesse par le nombre de combinaisons de caractères qu'il faut tester pour trouver le mot de passe avec certitude, on utilise le logarithme en base 2 de ce nombre. Cette mesure est appelée l'entropie du mot de passe. Un mot de passe avec une entropie de 42 bits calculée de la sorte serait aussi robuste qu'une chaine de 42 bits choisie au hasard.
 
-    En d'autres termes, un mot de passe de 42 bits de robustesse ne serait brisé de façon certaine qu'après $2^{42} = 4 398 046 511 104$ tentatives lors d'une attaque par force brute. L'ajout d'un bit d'entropie à un mot de passe double le nombre de tentatives requises, ce qui rend la tâche de l'attaquant deux fois plus difficile.»
+    En d'autres termes, un mot de passe de 42 bits de robustesse ne serait brisé de façon certaine qu'après $2^{42} = 4 398 046 511 104$ tentatives lors d'une attaque par force brute. L'ajout d'un bit d'entropie à un mot de passe double le nombre de tentatives requises, ce qui rend la tâche de l'attaquant deux fois plus difficile. »
 
     L'entropie d'un mot de passe de taille $L$ utilisant des caractères parmi $N$ possibilités aura une entropie $H$ calculée de la manière suivante :
 
@@ -261,20 +262,20 @@ En plus d'être relativement sûrs (voir ci-dessous), ces algorithmes sont très
 
     Ce qui donne les résultats suivants :
 
-    | Nombre de symboles | A-Z (26) | a-zA-Z(52) | a-zA-Z0-9 (62) | a-zA-Z0-9,;:!... (95) |
+    | Nombre de symboles | A-Z (26) | a-zA-Z (52) | a-zA-Z0-9 (62) | a-zA-Z0-9,;:!... (95) |
     | :---: | ---: | ---: | ---: | ---: |
     | 6 caractères | 28 | 34 | 35 | 39 |
     | 10 caractères | 47 | 57 | 59 | 66 |
     | 12 caractères | 56 | 68 | 71 | 79 |
     | 20 caractères | 94 | 114 | 119 | 131 |
 
-    On constate donc qu'un mot de passe de 10 caractères latin majuscules est plus «résistant» qu'un mot de passe de 6 caractères utilisant n'importe quel symbole du clavier français... Cela signifie que le nombre de caractère est nettement plus important que la diversité de ceux-ci. On peut le voir grâce au tableau suivant :
+    On constate donc qu'un mot de passe de 10 caractères latins majuscules est plus « résistant » qu'un mot de passe de 6 caractères utilisant n'importe quel symbole du clavier français... Cela signifie que le nombre de caractères est nettement plus important que la diversité de ceux-ci. On peut le voir grâce au tableau suivant :
 
     ![https://www.francenum.gouv.fr/files/styles/ds_1_1/public/2023-05/etude-hive-systems-mots-de-passe.jpg?itok=miLuavPJ](https://www.francenum.gouv.fr/files/styles/ds_1_1/public/2023-05/etude-hive-systems-mots-de-passe.jpg){: style="width:60%; margin:auto;display:block;background-color: #d2dce0;"}
 
     Vous pouvez calculer l'entropie de vos mots de passe sur le [site suivant](https://timcutting.co.uk/tools/password-entropy){target="_blank"}.
 
-    Gardez toutefois en tête que la sécurité est maximale lorsque vous utilisez des mots de passe aléatoires de longueur suffisante, utilisant le maximum de caractères, et différents pour chaque site. Pour aider à retenir tous ces mots de passe, l'utilisation d'un gestionnaire de mots de passe, tel que [KeyPass](https://keepass.info/download.html){target="_blank"} est nécessaire. celui-ci peut-être protégé grâce à une **Pass-Phrase**, c'est à dire une phrase composée de mots (aléatoires de préférence), garantissant une grande difficulté de décryptage.
+    Gardez toutefois en tête que la sécurité est maximale lorsque vous utilisez des mots de passe aléatoires de longueur suffisante, utilisant le maximum de caractères, et différents pour chaque site. Pour aider à retenir tous ces mots de passe, l'utilisation d'un gestionnaire de mots de passe, tel que [KeePass](https://keepass.info/download.html){target="_blank"} est nécessaire. Celui-ci peut être protégé grâce à une **Pass-Phrase**, c'est-à-dire une phrase composée de mots (aléatoires de préférence), garantissant une grande difficulté de décryptage.
 
     Et le mot de la fin sera pour [xkcd](https://xkcd.com/){: target="_blank"}
 
@@ -282,7 +283,7 @@ En plus d'être relativement sûrs (voir ci-dessous), ces algorithmes sont très
 
 ## Cryptographie asymétrique
 
-Le gros problème des cryptographies symétriques est le suivant : {==**les deux protagonistes de l'échange doivent connaitre la clé, et donc se l'échanger**==}. Or ils n'ont pas de moyens de communications sécurisés pour l'instant. Il leur reste donc deux solutions :
+Le gros problème des cryptographies symétriques est le suivant : {==**les deux protagonistes de l'échange doivent connaitre la clé, et donc se l'échanger**==}. Or ils n'ont pas de moyens de communication sécurisés pour l'instant. Il leur reste donc deux solutions :
 
 * soit ils échangent la clé par un moyen de communication non sécurisé, comme des mails ou du courrier, mais un attaquant pourrait alors s'emparer de la clé et compromettre la sureté des communications futures ;
 * soit ils échangent la clé par un moyen plus sûr, mais moins pratique (sur un pont isolé par une nuit sans lune dans une mallette menottée au poignet, comme dans les films noirs des années 1950).
@@ -291,13 +292,13 @@ Pour résoudre ce problème, les scientifiques américains et britanniques dans 
 
 ### Les puzzles de Merkle
 
-La méthode du puzzle de Merkle, créé en 1974 et pour la première fois publiée en 1978, est la première méthode de chiffrement asymétrique (**non top secrète**) à clé publique.
+La méthode du puzzle de Merkle, créée en 1974 et pour la première fois publiée en 1978, est la première méthode de chiffrement asymétrique (**non top secrète**) à clé publique.
 
 
-!!! tips "Déroulé d'un échange"
-    Voici les étapes de la méthode des puzzles de Merkle, qui permette à Alice et Bob d'échanger des messages sans qu'Eve (diminutif de *eavesdropper*, ou oreille indiscrète, espion) puisse décrypter les messages :
+!!! tip "Déroulé d'un échange"
+    Voici les étapes de la méthode des puzzles de Merkle, qui permettent à Alice et Bob d'échanger des messages sans qu'Eve (diminutif de *eavesdropper*, ou oreille indiscrète, espion) puisse décrypter les messages :
 
-    === "Etape 1"
+    === "Étape 1"
 
         Alice génère un fichier de très grande taille, par exemple 100 000 lignes, où chaque ligne consiste en un **identifiant unique** et une clé de longueur suffisante :
 
@@ -312,13 +313,13 @@ La méthode du puzzle de Merkle, créé en 1974 et pour la première fois publi�
         Elle crypte ce fichier avec un chiffre `XOR`, mais en respectant les consignes suivantes :
 
         * chaque ligne est chiffrée avec une clé différente ;
-        * les clés utilisées sont de petites tailles.
+        * les clés utilisées sont de petite taille.
 
         Elle transmet ensuite le fichier à Bob.
 
         **Le fichier est probablement intercepté par Eve.**
 
-    === "Etape 2"
+    === "Étape 2"
 
         Bob reçoit le message chiffré d'Alice. Il choisit au hasard une des lignes, et l'**attaque par force brute**. Comme la clé utilisée est de petite taille, l'attaque est possible en un temps raisonnable, disons 10 minutes.
 
@@ -331,60 +332,60 @@ La méthode du puzzle de Merkle, créé en 1974 et pour la première fois publi�
 
         **Eve intercepte probablement cet identifiant**.
 
-    === "Etape 3"
+    === "Étape 3"
 
         Alice regarde dans son fichier non crypté la clé correspondant à l'identifiant transmis : `8uQw(;e3SRHaN=]QsFp%`. Avec cette clé, la communication s'engage entre Alice et Bob en **utilisant un chiffrement symétrique**.
 
-        A aucun moment la clé n'a été transmise en clair entre les deux protagonistes, qui n'ont pas eu besoin de se rencontrer non plus pour entamer une communication sécurisée.
+        À aucun moment la clé n'a été transmise en clair entre les deux protagonistes, qui n'ont pas eu besoin de se rencontrer non plus pour entamer une communication sécurisée.
 
     === "Et Eve ?"
 
-        Eve a donc en sa possession un fichier crypté de 100 000 lignes, et un identifiant en clair. Mais pour faire correspondre cet identifiant à une clé, il faut qu'elle décrypte par force brute chacune des lignes du fichier jusqu'à trouver le bon identifiant. Pour décrypter la totalité du fichier, il lui faudra donc 100 000 fois 10 minutes, soit près de 12 jours. Donc, en moyenne, Alice et Bob peuvent communiquer sereinement pendant 6 jours avec la même clé.
+        Eve a donc en sa possession un fichier crypté de 100 000 lignes, et un identifiant en clair. Mais pour faire correspondre cet identifiant à une clé, il faut qu'elle décrypte par force brute chacune des lignes du fichier jusqu'à trouver le bon identifiant. Pour décrypter la totalité du fichier, il lui faudra donc 100 000 fois 10 minutes, soit environ 694 jours (près de 2 ans). Donc, en moyenne, Alice et Bob peuvent communiquer sereinement pendant près d'un an (environ 347 jours) avec la même clé.
 
 
 ### Méthode de Diffie-Hellman
 
-La méthode des puzzles de Merkle, bien que novatrice pour son époque, n'est plus jugée suffisante de nos jours pour garantir une véritable sécurité. Cependant, elle a posé les bases d'autres méthodes, comme la méthode de Diffie-Helman, proposée en 1974 par les cryptologues américains Bailey W. Diffie et Martin Hellman.
+La méthode des puzzles de Merkle, bien que novatrice pour son époque, n'est plus jugée suffisante de nos jours pour garantir une véritable sécurité. Cependant, elle a posé les bases d'autres méthodes, comme la méthode de Diffie-Hellman, proposée en 1974 par les cryptologues américains Bailey W. Diffie et Martin Hellman.
 
-Cette méthode repose sur l'utilisation d'une fonction mathématique à deux variables. Cette fonction, souvent nommée $M$ (pour «mélange»), doit respecter les propriétés suivantes :
+Cette méthode repose sur l'utilisation d'une fonction mathématique à deux variables. Cette fonction, souvent nommée $M$ (pour « mélange »), doit respecter les propriétés suivantes :
 
 1. $M$ est connue, ce qui signifie qu'on connait l'algorithme ou la formule qui permet de calculer des images (toutes les fonctions ne sont pas calculables, voir [théorie de la calculabilité](../C12/calculabilite.md){target="_blank"}).
 2. Si on connait $M(x;y)$ et $x$, il doit être **très difficile** de retrouver $y$. Par difficile, on entend le fait que pour trouver le $y$ donnant à $M(x;y)$ une valeur donnée, il faudra essayer sur tous les entiers $y$ possibles.
 3. Pour tous entiers $x, y$ et $z$, on a $M(M(x;y);z) = M(M(x;z);y)$, autrement dit $y$ et $z$ sont commutables.
 
-Une analogie couramment utilisée pour expliquer le fonctionnement de  cette fonction $M$ est celle des pots de peinture :
+Une analogie couramment utilisée pour expliquer le fonctionnement de cette fonction $M$ est celle des pots de peinture :
 
-!!! tips "Pots de Peintures"
+!!! tip "Pots de peinture"
 
     Les images suivantes ont été extraites et modifiées depuis <a href="https://commons.wikimedia.org/wiki/File:Diffie-Hellman_Key_Exchange_(fr).svg">Idée originale : A.J. Han VinckVersion vectorielle : Flugaal Traduction : Dereckson</a>, Public domain, via Wikimedia Commons
 
-    === "Etape 1"
+    === "Étape 1"
 
-        On dispose d'un très grand nombre de pots de peinture de couleurs différentes. Alice et Bob se mettent d'accord pour choisir une couleur commune $x$, qui sera «publique», puisqu'elle peut être interceptée.
+        On dispose d'un très grand nombre de pots de peinture de couleurs différentes. Alice et Bob se mettent d'accord pour choisir une couleur commune $x$, qui sera « publique », puisqu'elle peut être interceptée.
 
         ![Etape 1](DH_01.png){: style="width:40%; margin:auto;display:block;background-color: #d2dce0;"}
 
-    === "Etape 2"
+    === "Étape 2"
 
         Alice et Bob choisissent alors chacun une couleur, respectivement $y$ et $z$, qui resteront privées et secrètes et ne seront jamais échangées.
 
         ![Etape 2](DH_02.png){: style="width:40%; margin:auto;display:block;background-color: #d2dce0;"}
 
-    === "Etape 3"
+    === "Étape 3"
 
         Alice et Bob élaborent alors leurs mélanges, en utilisant la couleur commune et leur propre couleur privée. 
 
         ![Etape 3](DH_03.png){: style="width:40%; margin:auto;display:block;background-color: #d2dce0;"}
 
-    === "Etape 4"
+    === "Étape 4"
 
         Alice et Bob échangent *en clair* leurs mélanges respectifs, qui peuvent donc être interceptés.
 
         ![Etape 4](DH_04.png){: style="width:40%; margin:auto;display:block;background-color: #d2dce0;"}
 
-    === "Etape 5"
+    === "Étape 5"
 
-        Alice et Bob ajoutent alors au mélange qu'ils ont reçu leur couleur secrète. La fonction de mélange est construite afin que les mix obtenus par Alice et Bob soient identiques. Ils ont ainsi une «couleur» commune secrète, qui peut alors leur permettre d'effectuer des échanges via un cryptage symétrique.
+        Alice et Bob ajoutent alors au mélange qu'ils ont reçu leur couleur secrète. La fonction de mélange est construite afin que les mix obtenus par Alice et Bob soient identiques. Ils ont ainsi une « couleur » commune secrète, qui peut alors leur permettre d'effectuer des échanges via un cryptage symétrique.
 
         ![Etape 5](DH_05.png){: style="width:40%; margin:auto;display:block;background-color: #d2dce0;"}
 
@@ -392,11 +393,11 @@ Une analogie couramment utilisée pour expliquer le fonctionnement de  cette fon
 
         Eve peut connaitre trois choses : la couleur commune, et chacun des mix ayant circulé en clair. Pour autant, la fonction de mélange est faite de telle manière qu'il soit extrêmement long et difficile d'extraire les couleurs secrètes même si la couleur commune est connue. 
 
-        Par ailleurs, même en mélangeant les deux mix obtenus, on n'obtiendra pas la même couleur que celle obtenue par ALice et Bob, puisque la couleur commune sera deux fois plus présente.
+        Par ailleurs, même en mélangeant les deux mix obtenus, on n'obtiendra pas la même couleur que celle obtenue par Alice et Bob, puisque la couleur commune sera deux fois plus présente.
 
         ![Etape 6](DH_06.png){: style="width:40%; margin:auto;display:block;background-color: #d2dce0;"}
 
-Le protocole d'échange de clé de Diffie-Hellman propose donc une manière élégante de régler le problème d'échange de clé posé par le chiffrement symétrique. Cependant, un problème reste à régler, il s'agit du {==**problème de l'authentification**==} : la sureté des communications dépend essentiellement sur le fait qu'Alice et Bob soient certains de communiquer avec la bonne personne.
+Le protocole d'échange de clé de Diffie-Hellman propose donc une manière élégante de régler le problème d'échange de clé posé par le chiffrement symétrique. Cependant, un problème reste à régler, il s'agit du {==**problème de l'authentification**==} : la sureté des communications dépend essentiellement du fait qu'Alice et Bob soient certains de communiquer avec la bonne personne.
 
 !!! warning "Attaque de l'homme du milieu"
 
@@ -410,7 +411,7 @@ Le protocole d'échange de clé de Diffie-Hellman propose donc une manière él�
 
 !!! abstract "Système RSA"
 
-    Le système RSA est un système de chiffrement asymétrique basé sur des paires de clés publiques et privées, pour la première fois publié en 1978. Son nom provient des initiales de ses trois inventeurs : [Ron Rivest, Adi Shamir et Len Adelman](https://fr.wikipedia.org/wiki/Chiffrement_RSA){target="_blank"}. 
+    Le système RSA est un système de chiffrement asymétrique basé sur des paires de clés publiques et privées, pour la première fois publié en 1978. Son nom provient des initiales de ses trois inventeurs : [Ron Rivest, Adi Shamir et Len Adleman](https://fr.wikipedia.org/wiki/Chiffrement_RSA){target="_blank"}. 
 
     Les mathématiques derrière le système RSA utilisent entre autres les congruences sur les entiers et le petit théorème de Fermat. Tous les calculs se font modulo un nombre entier $n$ qui est le produit de deux nombres premiers, en général très grands, car les messages clairs et chiffrés sont des entiers inférieurs à l'entier $n$. Les opérations de chiffrement et de déchiffrement consistent à élever le message à une certaine puissance modulo $n$, ce qui donne des calculs très couteux.
 
@@ -426,16 +427,16 @@ Le protocole d'échange de clé de Diffie-Hellman propose donc une manière él�
     * une clé privée $(n, d)$ ;
     * une clé publique $(n, e)$.
     
-    Bob possède la clé publique d'Alice, et découpe son message sous la forme d'entiers  $m$ inférieurs à $n$, puis applique le calcul suivant $C = m^e \pmod n$. Il transmet à Alice son code $C$.
+    Bob possède la clé publique d'Alice, et découpe son message sous la forme d'entiers $m$ inférieurs à $n$, puis applique le calcul suivant $C = m^e \pmod n$. Il transmet à Alice son code $C$.
 
-    Alice utilise sa clé privée pour effectuer le calcul $D = C^d \pmod n$. D'après le théorème d'Euler, $D = C^d \pmod n = (m^)e^d \pmod n = m \pmod n$. Le message est donc déchiffré.
+    Alice utilise sa clé privée pour effectuer le calcul $D = C^d \pmod n$. D'après le théorème d'Euler, $D = C^d \pmod n = (m^e)^d \pmod n = m \pmod n$. Le message est donc déchiffré.
 
     La sécurité du chiffrement RSA réside dans la difficulté de déterminer $d$ en ne connaissant que $n$ et $e$. En effet pour déterminer $d$, la seule méthode connue pour l'instant est de décomposer $n$ en produit $p.q$, ce qui est particulièrement lent dès que $p$ et $q$ ont été choisis suffisamment grands. Voir [ici](https://www.bibmath.net/crypto/index.php?action=affiche&quoi=moderne/rsa){target="_blank"} pour plus de détails. 
 
 Globalement, le système consiste en la mise en place d'une {==**paire de clés publiques et privées**==} pour chaque participant :
 
-* Alice possède une clé $A^{pub}$ et une clé privée $A^{pri}$.
-* Bob possède une clé $B^{pub}$ et une clé privée $B^{pri}$.
+* Alice possède une clé publique $A^{pub}$ et une clé privée $A^{pri}$.
+* Bob possède une clé publique $B^{pub}$ et une clé privée $B^{pri}$.
 
 On notera $P^x(m)$ le fait de chiffrer un message avec la clé $x$ de la personne $P$.
 
@@ -443,14 +444,14 @@ La manière exacte de créer ces clés est complexe, mais l'essentiel est de com
 
 $$A^{pub}\left(A^{pri}(m)\right) = A^{pri}\left(A^{pub}(m)\right) = m$$
 
-Ce qui signifie qu'un message chiffré avec la clé publique d'Alice peut être déchiffrer avec sa clé privée, et réciproquement.
+Ce qui signifie qu'un message chiffré avec la clé publique d'Alice peut être déchiffré avec sa clé privée, et réciproquement.
 
 D'autre part, les propriétés des clés font que :
 
 * il est impossible en connaissant $A^{pub}$ de deviner $A^{pri}$ ;
 * il est impossible en connaissant $A^{pub}(m)$ ou $A^{pri}(m)$ de deviner $m$.
 
-!!! tips "Fonctionnement d'une communication"
+!!! tip "Fonctionnement d'une communication"
 
     Si Bob veut envoyer un message secret à Alice, les deux procèdent comme suit :
 
@@ -462,21 +463,21 @@ D'autre part, les propriétés des clés font que :
 
 L'inconvénient majeur de RSA est que les {==**chiffrements et déchiffrements sont très couteux en temps de calcul**==}, et ne permettent pas des échanges sur des gros volumes de données, ou sur des flux de communications audio ou vidéo.
 
-Cependant, il est possible d'utiliser RSA à la manière de Diffie-Hellman, afin d'échanger une clé pour un algorithme de chiffrement symétrique, qui est en général un fichier de quelques milliers de bits.
+Cependant, il est possible d'utiliser RSA à la manière de Diffie-Hellman, afin d'échanger une clé pour un algorithme de chiffrement symétrique, qui est en général une clé de 128 à 256 bits.
 
 Un autre des avantages de RSA est qu'il est possible de l'utiliser comme {==**système d'authentification**==}.
 
 ### Certificats et tiers de confiance
 
-En France, l’État délivre aux citoyens une carte d'identité. Lorsque une personne se présente au bureau de poste pour retirer un colis, son identité est vérifiée par la personne au guichet par l'intermédiaire de cette carte d'identité. A priori, un bout de carton plastifié à lui seul ne permet pas de garantir réellement une authentification. Le système fonctionne parce que le bureau de poste **fait confiance** à l’État, qui a fait les vérifications nécessaires pour s'assurer de l'identité de la personne, et qui a mis en place une carte difficile à falsifier. L'État joue ici le rôle d'un {==**tiers de confiance**==}.
+En France, l’État délivre aux citoyens une carte d'identité. Lorsqu'une personne se présente au bureau de poste pour retirer un colis, son identité est vérifiée par la personne au guichet par l'intermédiaire de cette carte d'identité. A priori, un bout de carton plastifié à lui seul ne permet pas de garantir réellement une authentification. Le système fonctionne parce que le bureau de poste **fait confiance** à l’État, qui a fait les vérifications nécessaires pour s'assurer de l'identité de la personne, et qui a mis en place une carte difficile à falsifier. L'État joue ici le rôle d'un {==**tiers de confiance**==}.
 
 On retrouve le même système dans les communications sur Internet, où certains acteurs jouent le rôle de tiers de confiance. Ils fournissent des {==**certificats**==} numériques, créés à partir des clés RSA publiques des participants.
 
-!!! exemple "Exemple d'authentification"
+!!! example "Exemple d'authentification"
 
     Imaginons que Bob veuille s'assurer que c'est bien Alice avec qui il va entrer en communication, via son site web.
 
-    1. Alice fait appel à Thierry, un tiers de confiance. Thierry vérifie qu'ALice est bien la propriétaire du site, en constatant qu'elle peut administrer le site, ou bien par l'intermédiaire de factures montrant qu'elle possède le nom de domaine ainsi que le serveur qui héberge le site. Une fois ces vérifications effectuées, Thierry crée un certificat avec sa clé privée et la clé publique d'Alice :
+    1. Alice fait appel à Thierry, un tiers de confiance. Thierry vérifie qu'Alice est bien la propriétaire du site, en constatant qu'elle peut administrer le site, ou bien par l'intermédiaire de factures montrant qu'elle possède le nom de domaine ainsi que le serveur qui héberge le site. Une fois ces vérifications effectuées, Thierry crée un certificat avec sa clé privée et la clé publique d'Alice :
 
         $$ c = K_T^{pri}(K_A^{pub})$$
 
@@ -485,38 +486,38 @@ On retrouve le même système dans les communications sur Internet, où certains
 
         $$K_T^{pub}(c) = K_T^{pub}\left(K_T^{pri}(K_A^{pub})\right) = K_A^{pub}$$ 
 
-        Il compare le résultat avec la clé que lui a fourni le site d'Alice. Si il y a correspondance, il est assuré d'être en communication avec Alice. Il peut alors démarrer un échange de clé soit en utilisant RSA, soit Diffie-Hellman.
+        Il compare le résultat avec la clé que lui a fournie le site d'Alice. S'il y a correspondance, il est assuré d'être en communication avec Alice. Il peut alors démarrer un échange de clé soit en utilisant RSA, soit Diffie-Hellman.
 
 
 ## Le protocole HTTPS
 
-### Autorités de certifications
+### Autorités de certification
 
 Une {==**autorité de certification**==} (ou AC), est une entité habilitée à délivrer des certificats. Il s'agit de tiers de confiance, que l'on peut classer en trois catégories :
 
 * les entreprises spécialisées ;
-* les associations (comme *Let's Encrypt*, que nous croiserons plus tard);
+* les associations (comme *Let's Encrypt*, que nous croiserons plus tard) ;
 * les entités étatiques.
 
-Leur rôle est d'attester par l'intermédiaire de certificat qu'une entité est bien ce qu'elle prétend être. Elles sont soumises à des audits réguliers et pointilleux, dont les résultats sont publics, et il existe une hiérarchie des AC. En effet, une AC doit être elle-même certifiée par une autre AC, ce qui crée un arbre de certification jusqu'à des AC appelées **AC racines**. La fondation Mozilla reconnait à ce jour (18 Mai 2026) [120 AC racines](https://ccadb.my.salesforce-sites.com/mozilla/CACertificatesInFirefoxReport){target="_blank"}. 
+Leur rôle est d'attester par l'intermédiaire de certificats qu'une entité est bien ce qu'elle prétend être. Elles sont soumises à des audits réguliers et pointilleux, dont les résultats sont publics, et il existe une hiérarchie des AC. En effet, une AC doit être elle-même certifiée par une autre AC, ce qui crée un arbre de certification jusqu'à des AC appelées **AC racines**. La fondation Mozilla reconnait à ce jour (18 mai 2026) [120 AC racines](https://ccadb.my.salesforce-sites.com/mozilla/CACertificatesInFirefoxReport){target="_blank"}. 
 
 Le club des AC est donc très fermé, les OS et navigateurs ayant chacun les clés publiques des AC qu'ils reconnaissent (au passage, Google, Microsoft et Apple ne reconnaissent pas exactement les mêmes AC que Mozilla).
 
-### Normes de certifications X.509
+### Normes de certification X.509
 
-Les AC suivent généralement le format standard de certificat qui est à l'heure actuelle le format `X.509`. Il s'agit d'un format de fichier binaire contenant entre autre :
+Les AC suivent généralement le format standard de certificat qui est à l'heure actuelle le format `X.509`. Il s'agit d'un format de fichier binaire contenant entre autres :
 
-* l'identifiant de l'AC qui **signe**(chiffre) le certificat ;
-* les dates de validité du certificat (dates de départ et dates de fin);
+* l'identifiant de l'AC qui **signe** (chiffre) le certificat ;
+* les dates de validité du certificat (dates de départ et dates de fin) ;
 * l'identité de l'entité certifiée ;
 * la clé publique de l'entité certifiée ;
 * l'algorithme utilisé pour la signature du certificat ;
-* la signature du certificat par l'AS.
+* la signature du certificat par l'AC.
 
 On retrouve la construction présentée précédemment, mais avec quelques points techniques supplémentaires : plutôt que de vérifier la signature de chaque ligne du fichier, on utilise une {==**fonction de hachage**==} qui génère une {==**somme de contrôle**==} du fichier. Cette somme de contrôle est alors chiffrée avec la clé privée de l'AC.
 
-!!! exemple "Zonensi.fr"
-    Voici un extrait du certificat de [zonensi.fr]() :
+!!! example "Zonensi.fr"
+    Voici un extrait du certificat de [zonensi.fr](https://www.zonensi.fr) :
 
     ```
     Certificate:
@@ -542,16 +543,16 @@ On retrouve la construction présentée précédemment, mais avec quelques point
     On constate donc que :
 
     * l'AC qui a signé le certificat est [Let's Encrypt](https://letsencrypt.org/fr/){target="_blank"} ;
-    * celui-ci est valide du 15 mai 2023 au 13 Aout 2023 ;
+    * celui-ci est valide du 26 avril 2026 au 25 juillet 2026 ;
     * il certifie le domaine `zonensi.fr` ;
-    * la clé publique est une clé RSA, sur 2048 bits, et calculée à partir des informations `Modulus`et `Exponent`.
-    * l'algorithme utilisé pour créer la somme de contrôle du fichier est `sha256WithRSAEncryption` ;
+    * la clé publique est une clé RSA, sur 2048 bits, et calculée à partir des informations `Modulus` et `Exponent` ;
+    * l'algorithme utilisé pour créer la somme de contrôle du fichier et la signer est `ECDSA with SHA-384`.
 
     Quand vous vous connectez à `zonensi.fr` en `https`, votre navigateur :
 
     * récupère le certificat ;
     * la signature est le résultat du chiffrage de la somme de contrôle par la clé privée de l'AC.
-    * retire les deux dernières lignes et utilise l'algorithme `sha256WithRSAEncryption`pour calculer la somme de contrôle du certificat ;
+    * retire les deux dernières lignes et utilise l'algorithme `SHA-384` pour calculer la somme de contrôle du certificat ;
     * utilise la clé publique de *Let's Encrypt* sur la signature du certificat, et compare le résultat à la somme de contrôle calculée ;
     * en cas d'égalité, l'identité est vérifiée et on peut commencer une transaction asymétrique.
 
@@ -562,17 +563,17 @@ Les certificats des AC sont régulièrement mis à jour, aussi bien au niveau du
 
 
 
-### HTTP+ SSL/TLS = HTTPS
+### HTTP + SSL/TLS = HTTPS
 
 !!! abstract "SSL/TLS"
 
-    La {==**Transport Layer Security (TLS)**==} (et son prédécesseur **Secure Sockets Layer (SSL)**) est un protocole de sécurisation des échanges développé par l'**Internet Engineering Task Force (IETF)* (à la suite de la société *Netscape Communication Corporation*, qui a développé SSL pour son navigateur).
+    La {==**Transport Layer Security (TLS)**==} (et son prédécesseur **Secure Sockets Layer (SSL)**) est un protocole de sécurisation des échanges développé par l'**Internet Engineering Task Force (IETF)** (à la suite de la société *Netscape Communication Corporation*, qui a développé SSL pour son navigateur).
 
     On parle parfois de `SSL/TLS` pour désigner indifféremment `SSL` ou `TLS`.
 
     Actuellement les versions les plus utilisées de `TLS` sont `TLS 1.2` (publiée en 2008) et `TLS 1.3` (publiée en 2018).
 
-    `TLS` est un protocole se rajoutant entre la couche `TCP` et la couche applicative (`HTML` par exemple). Ses rôles sont :
+    `TLS` est un protocole se rajoutant entre la couche `TCP` et la couche applicative (`HTTP` par exemple). Ses rôles sont :
 
     * de garantir l'authentification du serveur ;
     * la confidentialité des données ;
@@ -582,7 +583,7 @@ Les certificats des AC sont régulièrement mis à jour, aussi bien au niveau du
 
 Le protocole `HTTPS` est donc la mise en place d'une communication `HTTP` sécurisée par `TLS`, pour laquelle le port de communication est le port 443 à la place du port 80.
 
-Une communication sécurisée par `TLS` est indiquée dans un navigateur par un cadenas dans la barre de navigation. Un clic sur le cadenas vous donneras les informations sur le la sécurisation de la connexion. Par exemple pour `https://www.zonensi.fr` :
+Une communication sécurisée par `TLS` est indiquée dans un navigateur par un cadenas dans la barre de navigation. Un clic sur le cadenas vous donnera les informations sur la sécurisation de la connexion. Par exemple pour `https://www.zonensi.fr` :
 
 ![certificat](certificat.png){: style="width:60%; margin:auto;display:block;background-color: #d2dce0;"}
 
@@ -593,10 +594,10 @@ Une communication sécurisée par `TLS` est indiquée dans un navigateur par un 
 
     On peut décrire sommairement la brique `SSL/TLS` de la manière suivante :
 
-    1. Le client envoie un message `HELLO`, qui contient quelques options (versions de TLS supportée, algorithmes supportés).
+    1. Le client envoie un message `HELLO`, qui contient quelques options (versions de TLS supportées, algorithmes supportés).
     2. Le serveur envoie un message `HELLO`, avec ses options, ainsi que son certificat au client.
-    3. Le client tente de vérifier la signature numérique du certificat, à l'aide des clés publiques des AC. Plusieurs solutions peuvent alors se produire
-    4. Si l'une d'entre elle fonctionne, le navigateur vérifie quelques autres points (entre autres les dates de validité), puis génère une clé de chiffrement symétrique, appelée **clé de session**, qu'il chiffre avec la clé publique du serveur. Une fois la clé reçue par le serveur, un échange `HTTP` chiffré est donc possible.
+    3. Le client tente de vérifier la signature numérique du certificat, à l'aide des clés publiques des AC. Plusieurs solutions peuvent alors se produire :
+    4. Si l'une d'entre elles fonctionne, le navigateur vérifie quelques autres points (entre autres les dates de validité), puis génère une clé de chiffrement symétrique, appelée **clé de session**, qu'il chiffre avec la clé publique du serveur. Une fois la clé reçue par le serveur, un échange `HTTP` chiffré est donc possible.
     5. Si aucune des clés des AC ne fonctionne, le navigateur tente alors de vérifier la signature numérique du certificat avec la clé publique du serveur. En cas de réussite, cela signifie que **le serveur a généré lui-même son certificat**. Un message d'avertissement s'affiche alors sur le navigateur, prévenant que l'identité du serveur n'a pas pu être vérifiée, et qu'il peut s'agir potentiellement d'un site frauduleux (mais il s'agit parfois simplement d'un dépassement de validité du certificat, le propriétaire du site ayant oublié de renouveler son certificat auprès d'une AC).
 
     
@@ -612,6 +613,6 @@ Une communication sécurisée par `TLS` est indiquée dans un navigateur par un 
 
 * [https://fr.wikipedia.org/wiki/Three-way_handshake](https://fr.wikipedia.org/wiki/Three-way_handshake)
 
-* Numérique et Sciences Informatique Tle : 24 leçons avec exercices corrigés, Balabonski, Conchon, Filliâtre, Nguyen, éditions Ellipses
+* Numérique et Sciences Informatiques Tle : 24 leçons avec exercices corrigés, Balabonski, Conchon, Filliâtre, Nguyen, éditions Ellipses
 
-* [Wikipedia](www.wikipedia.org){target="_blank"}, pour une très grande partie des informations ci-dessus.
+* [Wikipedia](https://www.wikipedia.org){target="_blank"}, pour une très grande partie des informations ci-dessus.

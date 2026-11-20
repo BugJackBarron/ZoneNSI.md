@@ -4,13 +4,13 @@
 
 
 !!! abstract "Utilisation malheureuse d'un module"
-	Reprenons le module `secondDegre.py` de la partie précédente, mais cette fois ci en temps qu'utilisateur·trice. Nous
+	Reprenons le module `secondDegre.py` de la partie précédente, mais cette fois-ci en tant qu'utilisateur·trice. Nous
 	connaissons l'interface qui nous a été fournie par l'auteur·trice. Pour tester le module nous lançons le script suivant, nommé `testModule.py`, et situé dans le même dossier que `secondDegre.py` :
 
 	``` python
 		import secondDegre as sD
 
-		p = input("Donnez les coefficients du polynome séparés par des virgules :")
+		p = input("Donnez les coefficients du polynôme séparés par des virgules :")
 		p = tuple(map(float,p.split(",")))
 
 		p = sD.polynome(p)
@@ -21,8 +21,8 @@
 	Copiez-collez le code ci-dessus dans un fichier `testModule.py`, puis exécutez-le en saisissant :
 	
 	1. `3,4,5` ;
-	2. `3,4,5,6` 
-	3. `0,3,4`
+	2. `3,4,5,6` ;
+	3. `0,3,4`.
 	
 	Dans chacun des cas, qu'obtient-on en sortie ? Pourquoi ?
 	
@@ -31,7 +31,7 @@
 	=== "`3,4,5`"
 		La sortie est :
 		
-			`y = 22.0(x-3) + 44.0`
+		`y = 22.0(x-3) + 44.0`
 		
 		qui est correcte.
 		
@@ -41,11 +41,11 @@
 	=== "`0,3,4`"
 		La sortie renvoie une erreur de type `TypeError`, causée dans la fonction `polynome`, mais qui là est plus sibylline : `TypeError: cannot unpack non-iterable NoneType object`. Nous allons devoir passer un certain temps à debugger, afin de comprendre ce qui s'est passé...
 
-!!! tips "Lever les bonnes erreurs"
+!!! tip "Lever les bonnes erreurs"
 	Dans l'exemple précédent, les deux erreurs, très différentes, **sont signalées par leur type**, accompagné d'un message plus ou moins clair. L'utilisateur·trice, qui ne connait pas l'implémentation,
-	  **ne peut parfois pas savoir d'où provient son erreur** (ce qui peut donner des séances de débuggage particulièrement frustrantes). Il est donc nécessaire de préciser mieux les erreurs commises par l'utilisateur·trice, pour qu'il ou elle n'ait pas à ses préoccuper des détails d'implémentation.
+	  **ne peut parfois pas savoir d'où provient son erreur** (ce qui peut donner des séances de débuggage particulièrement frustrantes). Il est donc nécessaire de préciser mieux les erreurs commises par l'utilisateur·trice, pour qu'il ou elle n'ait pas à se préoccuper des détails d'implémentation.
 	
-	Il est par exemple possible de {==**rajouter un message**==} lorsque l'erreur est levée, en la passant en paramètre directement dans l'instruction `ValueError()` ou `TypeError()`. On peut en outre améliorer le code en s'assurant que les éléments du tuple `t` sont bien `int` ou `float` :
+	Il est par exemple possible de {==**rajouter un message**==} lorsque l'erreur est levée, en le passant en paramètre directement dans l'instruction `ValueError()` ou `TypeError()`. On peut en outre améliorer le code en s'assurant que les éléments du tuple `t` sont bien `int` ou `float` :
 	``` python
 	def polynome(t) :
 		if len(t)>3 :
@@ -60,9 +60,9 @@
 		return t
 	```
 	
-## Tyes d'exceptions
+## Types d'exceptions
 
-Voici quelques exceptions courantes ainsi que leurs utilisations
+Voici quelques exceptions courantes ainsi que leurs utilisations :
 	
 | Exception | Contexte |
 | :---: | :--- |
@@ -72,12 +72,12 @@ Voici quelques exceptions courantes ainsi que leurs utilisations
 | `ZeroDivisionError` | division par zéro |
 | `TypeError` | opération appliquée à un ou des objets incompatibles |
 
-!!! tips "Lever des exceptions"
+!!! tip "Lever des exceptions"
 	Une exception peut être {==**levée**==} (c'est-à-dire volontairement déclenchée) par l'intermédiaire de l'instruction `raise`.
 
-	Dans ce cas **le programme est interrompu**, et *la pile d'erreurs* est renvoyées dans le terminal à l'utilisateur.
+	Dans ce cas **le programme est interrompu**, et *la pile d'erreurs* est renvoyée dans le terminal à l'utilisateur.
 	
-!!! question "Corriger le code"""
+!!! question "Corriger le code"
 	
 	Malgré nos corrections, il reste plusieurs possibilités d'erreurs dans l'utilisation de la fonction `polynome(t)`.
 	
@@ -95,7 +95,7 @@ Voici quelques exceptions courantes ainsi que leurs utilisations
 		TypeError: cannot unpack non-iterable int object
 		````
 			 
-		Dans le cas de deux éléments, l'erreur levée est  :
+		Dans le cas de deux éléments, l'erreur levée est :
 
 		```` python	
 		a,b,c = t
@@ -109,11 +109,11 @@ Voici quelques exceptions courantes ainsi que leurs utilisations
 		Une erreur possible, et que vous avez probablement commise, est celle
 		de passer non pas un seul argument sous la forme d'un *tuple* (ou d'une liste) mais de multiples paramètres.
 		 
-		Cette erreur déclenche alors l'exception `TypeError` car les trois arguments passés ne sont pas du bon type.
+		Cette erreur déclenche alors l'exception `TypeError` car la fonction n'attend qu'un seul argument alors que trois lui sont passés (`polynome() takes 1 positional argument but 3 were given`).
 
 	=== "Une correction possible"
 	
-		Le code suivant  est une solution possible (certainement perfectible) à la levée d'erreurs plus explicites :
+		Le code suivant est une solution possible (certainement perfectible) à la levée d'erreurs plus explicites :
 
 		```python
 		
@@ -151,9 +151,9 @@ except TypeError :
 On a ici l'utilisation d'une structure spéciale : {==**l'interception d'erreurs**==}.
 
 
-!!! tips "Interception des exceptions"
+!!! tip "Interception des exceptions"
 
-	Il arrive souvent en programmation que l'on doive utiliser une instructions ou une série d'instruction dont on sait à l'avance qu'elle peuvent générer des erreurs. La structure suivante est là pour ça :
+	Il arrive souvent en programmation que l'on doive utiliser une instruction ou une série d'instructions dont on sait à l'avance qu'elles peuvent générer des erreurs. La structure suivante est là pour ça :
 	``` python
 
 	try :
@@ -162,11 +162,11 @@ On a ici l'utilisation d'une structure spéciale : {==**l'interception d'erreurs
 		# Bloc except
 
 	```
-	Le code du bloc `try` va être exécuté, et si une erreur du type fournie en argument de l'instruction `except` est levée, alors le code du bloc `except` est exécuté.
+	Le code du bloc `try` va être exécuté, et si une erreur du type fourni en argument de l'instruction `except` est levée, alors le code du bloc `except` est exécuté.
 
 !!! example "Exemple :"
 
-	En première nous avons vu l'importance de rendre parfois un code **dumbproof**, et que cela générais parfois de nombreuses difficultés. Le simple fait de coder une fonction demandant à un utilisateur de saisir un nombre entier entre 1 et 10 inclus pouvait rapidement pénible à écrire. Les deux onglets ci-dessous donnent deux versions d'une fonction permettant de réaliser cette fonction, la version utilisée en première, et celle levant des exceptions.
+	En première nous avons vu l'importance de rendre parfois un code **dumbproof**, et que cela générait parfois de nombreuses difficultés. Le simple fait de coder une fonction demandant à un utilisateur de saisir un nombre entier entre 1 et 10 inclus pouvait rapidement devenir pénible à écrire. Les deux onglets ci-dessous donnent deux versions d'une fonction permettant de réaliser cette fonction, la version utilisée en première, et celle levant des exceptions.
 	
 	=== "Version avec des structures conditionnelles"
 		
@@ -202,7 +202,7 @@ On a ici l'utilisation d'une structure spéciale : {==**l'interception d'erreurs
 		```
 
 !!! question "Exercice"
-	Evidemment, la différence ne saute pas vraiment aux yeux... Pourquoi faire tout un plat d'une seule ligne gagnée ?
+	Évidemment, la différence ne saute pas vraiment aux yeux... Pourquoi faire tout un plat d'une seule ligne gagnée ?
 	
 	Essayez donc, pour chacune des 2 fonctions précédentes, avec les chaines de caractères suivantes (à copier-coller) :
 	
@@ -211,7 +211,7 @@ On a ici l'utilisation d'une structure spéciale : {==**l'interception d'erreurs
 	
 ??? done "Réponse"
 	
-	En fait le problème provient de la *méthode* `isnumeric()`, dont on ne contrôle pas vraiment le fonctionnement. On sait que cette méthode permet de vérifier si une chaine de caractères est bien constituée uniquement de caractères numériques. Mais sans lire réellement la documentation, qui peut se douter que les **fractions définies dans la table utf8**, ainsi que les caractères en **exposant et en indice**, sont considérés comme des valeurs numériques.
+	En fait le problème provient de la *méthode* `isnumeric()`, dont on ne contrôle pas vraiment le fonctionnement. On sait que cette méthode permet de vérifier si une chaine de caractères est bien constituée uniquement de caractères numériques. Mais sans lire réellement la documentation, qui peut se douter que les **fractions définies dans la table utf8**, ainsi que les caractères en **exposant et en indice**, sont considérés comme des valeurs numériques ?
 	
 	L'intérêt du bloc `try` est qu'il se déclenchera dès qu'il y aura une exception levée. Et cette exception a peu de chance de se produire dans le bloc `if / else `. La fonction devient **dumbproof** (mais si vous réussissez à déclencher une erreur bloquante, signalez-le moi !!).
 
@@ -231,11 +231,11 @@ On a ici l'utilisation d'une structure spéciale : {==**l'interception d'erreurs
 		...
 	```
 	
-!!! info "Etendre la gestion des exceptions"
+!!! info "Étendre la gestion des exceptions"
 
 	Il existe de nombreuses autres possibilités utilisant la levée d'exceptions, mais elles dépassent largement le programme de Terminale.
 	
-	Les plus curieux parmi vous pourront toujours aller lire la [doc Python](https://docs.python.org/3/tutorial/errors.html)", qui reste la référence absolue...
+	Les plus curieux parmi vous pourront toujours aller lire la [doc Python](https://docs.python.org/3/tutorial/errors.html), qui reste la référence absolue...
 
 ## Les assertions
 
@@ -245,13 +245,13 @@ Une autre méthode pour interrompre explicitement un programme est d'utiliser de
 assert expression booléenne, chaine de caractère avec message d'erreur
 ```
 
-Cette instruction lèvera alors une `AssertionError`, avec le message passé entre parenthèse. Mais attention, le programme sera alors interrompu !
+Cette instruction lèvera alors une `AssertionError`, avec le message passé après la virgule. Mais attention, le programme sera alors interrompu !
 
 Les assertions sont souvent utilisées pour s'assurer que les {==**préconditions**==} d'une fonction sont bien remplies, c'est-à-dire que les arguments fournis correspondent bien aux exigences du programme.
 
-!!! exemple 
+!!! example 
 	Dans le cadre d'une application graphique, on veut pouvoir déplacer un point $M(x;y)$ avec un vecteur $\vec{u} (a,b)$ avec $x,y,a,b$ entiers.
-	On veut créer une fonction `translation(p : tuple,v :tuple) -> tuple` qui prend en argument deux tuples de dimension 2, et qui renvoie le tuple obtenu en additionnant les éléments de même indice. Cependant, pour que la fonction soit utilisable, il faut impérativement que l'utilisateur ait bien fourni deux tuples de dimension 2 et d'entiers.
+	On veut créer une fonction `translation(t : tuple, v : tuple) -> tuple` qui prend en argument deux tuples de dimension 2, et qui renvoie le tuple obtenu en additionnant les éléments de même indice. Cependant, pour que la fonction soit utilisable, il faut impérativement que l'utilisateur ait bien fourni deux tuples de dimension 2 et d'entiers.
 
 	``` python
 	def translation(t : tuple , v : tuple) -> tuple :

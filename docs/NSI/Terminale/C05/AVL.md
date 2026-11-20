@@ -1,12 +1,12 @@
-# Equilibrage des arbres
+# Équilibrage des arbres
 
 ## Arbres déséquilibrés ?
 
 !!! question "Création d'arbres déséquilibrés"
 
-	=== "Enoncé"
+	=== "Énoncé"
 	
-		1. Créer quatre ABR `tree1`, `tree2`, ...,  à partir des listes suivante :
+		1. Créer quatre ABR `tree1`, `tree2`, ..., à partir des listes suivantes :
 		
 			```` python
 			l1 = [5, 2, 11, 3, 7, 13, 9]
@@ -14,7 +14,7 @@
 			l3 = [2, 3, 5, 11, 7, 13, 9]
 			l4 = [2, 3, 5, 7, 9, 11, 13]
 			````
-		2. Que peut-on dire des quatre listes précédentes.
+		2. Que peut-on dire des quatre listes précédentes ?
 		3. Afficher les 4 arbres obtenus.
 		4. En considérant que le temps de recherche dans un ABR est directement proportionnel à la hauteur du nœud recherché, le temps moyen pour trouver dans `tree1` :
 			
@@ -23,16 +23,16 @@
 			* les nœuds 3, 7 et 13 de 3 ;
 			* le nœud 9 de 4.
 			
-			le temps moyen de recherche sur cet arbre est donc $\dfrac{1+2\times 2 + 3\times 3 + 4}{7} = \dfrac{18}{7}$.
+			Le temps moyen de recherche sur cet arbre est donc $\dfrac{1+2\times 2 + 3\times 3 + 4}{7} = \dfrac{18}{7}$.
 			
 			Calculer de même le temps moyen pour les ABR `tree2`, `tree3` et `tree4`.
 			Que peut-on en conclure ?
 			
-		5. On considère l'arbre équilibré `tree2`.  Insérer maintenant les éléments suivants dans l'arbre : 17, 14, 15, 16. Comment est l'arbre obtenu ?
+		5. On considère l'arbre équilibré `tree2`. Insérer maintenant les éléments suivants dans l'arbre : 17, 14, 15, 16. Comment est l'arbre obtenu ?
 		
 	=== "Solution"
 	
-		A venir !
+		À venir !
 		
 
 
@@ -72,7 +72,7 @@ Après l'opération :
 
 * les nœuds du sous-arbre `S1` demeurent bien inférieurs au nœud `Racine` ;
 * les nœuds du sous-arbre `S2`, qui étaient tous supérieurs à `Racine` tout en étant inférieurs à `Pivot`, le demeurent toujours ; 
-* les nœuds du sous-arbre `S2` demeurent bien supérieurs au nœud `Pivot`.
+* les nœuds du sous-arbre `S3` demeurent bien supérieurs au nœud `Pivot`.
 
 Ainsi par une rotation gauche, le nouvel arbre obtenu est aussi un ABR.
 
@@ -87,23 +87,23 @@ Racine <- Pivot
 
 !!! question "Implémentation"
 
-	=== "Enoncé"
+	=== "Énoncé"
 	
 		1. Créer une méthode `rotation_gauche` pour la classe `Node`. Attention ! Pour pouvoir implémenter correctement cette méthode, **il ne faudra pas oublier de mettre à jour les parents de chaque nœud !**
-		2. Créer de mémé une méthode `rotation_droite` pour la classe `Node`, en s'aidant du schéma suivant :
+		2. Créer de même une méthode `rotation_droite` pour la classe `Node`, en s'aidant du schéma suivant :
 			
 			![P4_RotDroite.png](P4_RotDroite.png){: style="width:60%; margin:auto;display:block;background-color: #d2dce0;"}
 			
 	=== "Solution"
 	
-		A venir !
+		À venir !
 		
-### Techniques d'équilibrages :
+### Techniques d'équilibrage
 
 
 !!! question "Application manuelle"
 
-	=== "Enoncé"
+	=== "Énoncé"
 	
 		1. Appliquer **à la main** une rotation gauche sur la racine de l'arbre suivant. Le résultat est-il plus équilibré ?
 		
@@ -117,7 +117,7 @@ Racine <- Pivot
 		
 	=== "Solution"
 	
-		A venir !
+		À venir !
 		
 
 
@@ -125,7 +125,7 @@ En pratique on équilibrera un arbre à chaque insertion et à chaque délétion
 
 !!! question "Application manuelle 2"	
 
-	=== "Enoncé"
+	=== "Énoncé"
 	
 		1. On considère l'arbre suivant :
 		
@@ -139,7 +139,7 @@ En pratique on équilibrera un arbre à chaque insertion et à chaque délétion
 		
 	=== "Solution"
 	
-		A venir !
+		À venir !
 		
 L'algorithme réel d'équilibrage étant un peu trop complexe pour notre niveau, voici les codes à insérer dans les différentes classes pour obtenir un AVL :
 
@@ -147,7 +147,7 @@ L'algorithme réel d'équilibrage étant un peu trop complexe pour notre niveau,
 
 	```` python
 	def insererAVL(self, valeur):
-		if self.estVide():
+		if self.est_vide():
 			self.racine = Node(valeur)
 		else:
 			self.racine = self.racine.insererAVL(valeur)
@@ -203,4 +203,4 @@ L'algorithme réel d'équilibrage étant un peu trop complexe pour notre niveau,
 		return 1 + max(hauteur_gauche, hauteur_droit)
 	````
 	
-Désormais, en créant un ABR et en utilisant la méthode `insertionAVL`, l'arbre obtenu doit être automatiquement équilibré.
+Désormais, en créant un ABR et en utilisant la méthode `insererAVL`, l'arbre obtenu doit être automatiquement équilibré.

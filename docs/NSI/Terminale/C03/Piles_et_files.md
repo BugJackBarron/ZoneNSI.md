@@ -8,7 +8,7 @@
 
 	Une {==**pile**==} (*stack* en anglais) est une structure de données permettant de stocker un ensemble d'objets tout en respectant certaines règles d'{==**insertion**==} et de {==**délétion**==} :
 	
-	* un objet est ajouté toujours en haut de la pile (**empiler**);
+	* un objet est ajouté toujours en haut de la pile (**empiler**) ;
 	* quand on supprime un objet, il s'agit toujours du **dernier objet ajouté** (**dépiler**).
 	
 	On associe à cette structure l'image d'une *pile d'assiettes* :
@@ -71,7 +71,7 @@
 	
 	Une {==**file**==} (*queue* en anglais) est une structure de données permettant de stocker un ensemble d'objets tout en respectant certaines règles d'insertion et de délétion :
 	
-	* un objet est ajouté toujours à la fin de la file (**enfiler**);
+	* un objet est ajouté toujours à la fin de la file (**enfiler**) ;
 	* quand on supprime un objet, il s'agit toujours du **premier objet de la file** (**défiler**).
 	
 	On associe à cette structure l'image d'une *file de personnes faisant la queue* :	
@@ -166,7 +166,7 @@
 		
 !!! warning "Un code simple et efficace ?"
 
-	Certes la construction de code effectuée est simple, et ne présente aucune difficulté. Cependant certains mécanismes du type `list` en python sont cachés, comme par exemple l'**allocation dynamique de mémoire**. Cette allocation se fait à la création, puis quand la liste dépasse certaines valeurs (définies spécifiquement dans la doc : 0, 4, 8, 16, 25, 35, 46, 58, 72, 88... [voir ici](https://www.it-swarm-fr.com/fr/python/taille-de-la-liste-en-memoire/940441450/){:target = "_blank"}), la réservation mémoire pour la liste est augmentée puis la liste originelle est copiée dans le nouvel emplacement. Cela génère bien entendu une complexité en temps comme en mémoire inutile dans la plupart des cas.
+	Certes la construction de code effectuée est simple, et ne présente aucune difficulté. Cependant certains mécanismes du type `list` en python sont cachés, comme par exemple l'**allocation dynamique de mémoire**. Cette allocation se fait à la création, puis quand la liste dépasse certaines valeurs (définies spécifiquement dans la doc : 0, 4, 8, 16, 25, 35, 46, 58, 72, 88... [voir ici](https://www.it-swarm-fr.com/fr/python/taille-de-la-liste-en-memoire/940441450/){:target="_blank"}), la réservation mémoire pour la liste est augmentée puis la liste originelle est copiée dans le nouvel emplacement. Cela génère bien entendu une complexité en temps comme en mémoire inutile dans la plupart des cas.
 
 ### À partir d'une liste chainée
 
@@ -174,7 +174,7 @@ Une des possibilités les plus simples pour implémenter une pile est d'utiliser
 
 !!! question "Implémentation par les listes chainées"
 
-	=== "Enoncé"
+	=== "Énoncé"
 
 		Compléter le code suivant (avec le nom de module utilisant la classe `ListeC` du cours précédent) afin qu'il corresponde à l'interface définie pour les piles :
 		
@@ -198,7 +198,7 @@ Une des possibilités les plus simples pour implémenter une pile est d'utiliser
 		```
 	=== "Une solution"
 	
-		A venir !
+		À venir !
 	
 
 	
@@ -229,7 +229,7 @@ Une des possibilités les plus simples pour implémenter une pile est d'utiliser
 	![file](File_LC3.png){: style="width : 30%;"}
 	</p>
 	
-	=== "Enoncé"
+	=== "Énoncé"
 
 		Compléter le code suivant pour qu'il respecte l'interface définie pour une file :
 	
@@ -257,7 +257,7 @@ Une des possibilités les plus simples pour implémenter une pile est d'utiliser
 		```
 		
 	=== "Solution"
-		A venir !
+		À venir !
 		
 ### Implémentation par deux piles
 
@@ -297,7 +297,7 @@ Une des possibilités les plus simples pour implémenter une pile est d'utiliser
 				...
 		```
 	=== "Solution"
-		A venir !
+		À venir !
 
 	
 	
@@ -310,11 +310,11 @@ Une des possibilités les plus simples pour implémenter une pile est d'utiliser
 		Compléter le code de la classe `Pile` construite à partir d'une liste chainée avec les méthodes suivantes :
 		
 		1. Une méthode `consulter` permettant de connaitre l'élément au sommet de la pile **sans le dépiler**.
-		2. Une méthode `vider` permettant de vider la pile de ses éléments
+		2. Une méthode `vider` permettant de vider la pile de ses éléments.
 		3. Une méthode `taille` renvoyant la taille de la pile. Quelle est la complexité utilisée ?
 		
 	=== "Solutions"
-		A venir !
+		À venir !
 		
 !!! question "Améliorer le calcul de la taille"
 	
@@ -325,7 +325,7 @@ Une des possibilités les plus simples pour implémenter une pile est d'utiliser
 		Quelles méthodes modifier ? Quelle est alors la complexité ?
 		
 	=== "Solution"
-		A venir
+		À venir
 
 !!! question "Calculatrice à notation polonaise inversée"
 	
@@ -347,7 +347,7 @@ Une des possibilités les plus simples pour implémenter une pile est d'utiliser
 
 	Ce qui donne la notation précédente.
 	
-	On peut tester ce calcul et cette notation sur le simulateur [omega](https://getomega.dev/simulator){: target = "_blank"} de la calculatrice *Numworks*.
+	On peut tester ce calcul et cette notation sur le simulateur [omega](https://getomega.dev/simulator){: target="_blank"} de la calculatrice *Numworks*.
 	
 	La `NPI` est dite **inversée** car elle dérive de la *notation polonaise* présentée en 1924 par le mathématicien polonais *Jan Łukasiewicz,* 
 	et elle s’en différencie par l’ordre des termes, les opérandes y étant présentés avant les opérateurs.

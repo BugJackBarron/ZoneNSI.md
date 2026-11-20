@@ -40,8 +40,9 @@ Elle répète toujours les trois mêmes étapes :
 
 ```python
 while en_cours :
+    dt = horloge.tick(60)  # millisecondes écoulées depuis l'image précédente
     gerer_evenements()   # clavier, fermeture de la fenêtre
-    mettre_a_jour()      # déplacement, collisions, score
+    mettre_a_jour(dt)    # déplacement, collisions, score
     afficher()           # dessin de l'image
 ```
 

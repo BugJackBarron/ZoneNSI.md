@@ -1,4 +1,4 @@
-    
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -38,27 +38,7 @@
 
     
     
-        
       
-    
-        <!-- favicons -->
-        <!--
-        <link rel="shortcut icon" href="../assets/images/favicon.ico" type="image/x-icon">
-        <link rel="icon" href="../assets/images/favicon_32x32.png" sizes="32x32">
-        <link rel="icon" href="../assets/images/favicon_96x96.png" sizes="96x96">
-        <link rel="icon" href="../assets/images/favicon_144x144.png" sizes="144x144">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/styles/atom-one-light.min.css">
-        -->
-        <!-- Load CDNs : Pyodide (Python in WASM), Ace (Editor) and JQuery (Terminal) -->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/highlight.min.js"></script>    
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ace.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.js"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.asm.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/js-md5"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/js/jquery.terminal.min.js"></script>
-        <link href="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/css/jquery.terminal.min.css" rel="stylesheet">
     
     
       
@@ -72,8 +52,6 @@
     
       <link rel="stylesheet" href="../../../../extra.css">
     
-      <link rel="stylesheet" href="../../../../xtra/stylesheets/pyoditeur.css">
-    
       <link rel="stylesheet" href="../../../../assets/mkdocs_puml/puml.css">
     
       <link rel="stylesheet" href="../../../../assets/mkdocs_puml/interaction.css">
@@ -83,11 +61,6 @@
       
 
     
-    
-    
-    
-    
-    <input id="ace_palette" autocomplete="off" class="md-toggle" data-ace-dark-mode="tomorrow_night_bright" data-ace-light-mode="crimson_editor" type="checkbox"></input>
     
     
   </head>
@@ -5080,6 +5053,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Miscellanees/Rust/concept_generaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Concepts généraux de Rust
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5115,7 +5111,6 @@
             <div class="md-content" data-md-component="content">
               <article class="md-content__inner md-typeset">
                 
-    
                   
 
 
@@ -5146,7 +5141,7 @@
 <p class="admonition-title">Code sans mémoïsation</p>
 <p>Compléter le code de la fonction suivante :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">align_seq_rec</span><span class="p">(</span><span class="n">a</span> <span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">b</span> <span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">        </span><span class="sd">""" renvoie un alignement optimal pour les chaines a t b</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">        </span><span class="sd">""" renvoie un alignement optimal pour les chaines a et b</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="sd">        sous la forme d'un tuple dont :</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="sd">        -le premier terme correspond à la chaine a avec les tirets insérés au bon endroit ;</span>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="sd">        -le second terme correspond à la chaine b avec les tirets insérés au bon endroit ;</span>
@@ -5172,11 +5167,11 @@
 </div>
 <div class="admonition question">
 <p class="admonition-title">Code avec mémoïsation</p>
-<p>A partir de la fonction précédente, créer une fonction <code>align_seq_rec_memo</code> qui utilisera une sous-fonction récursive <code>compute</code> prenant trois arguments <code>a</code>, <code>b</code> et <code>memo</code>, où <code>memo</code> est un dictionnaire dont les clés sont les couples <code>(a, b)</code> et les valeurs les tuples <code>(c,d,n)</code>, où :</p>
+<p>À partir de la fonction précédente, créer une fonction <code>align_seq_rec_memo</code> qui utilisera une sous-fonction récursive <code>compute</code> prenant trois arguments <code>a</code>, <code>b</code> et <code>memo</code>, où <code>memo</code> est un dictionnaire dont les clés sont les couples <code>(a, b)</code> et les valeurs les tuples <code>(c,d,n)</code>, où :</p>
 <ul>
 <li><code>c</code> représente la chaine <code>a</code> avec les tirets nécessaires à l'alignement avec <code>b</code> ;</li>
 <li><code>d</code> représente la chaine <code>b</code> avec les tirets nécessaires à l'alignement avec <code>a</code> ;</li>
-<li><code>n</code>représente le nombre total de tirets.</li>
+<li><code>n</code> représente le nombre total de tirets.</li>
 </ul>
 </div>
 <div class="admonition question">
@@ -5198,11 +5193,11 @@
 </div>
 <h2 id="resolution-par-une-methode-iterative">Résolution par une méthode itérative</h2>
 <h3 id="activite-debranchee">Activité débranchée</h3>
-<p>Considérons les deux chaines de caractères <code>GENOME</code> et <code>ENORME</code>. Afin de chercher le nombre minimal d'insertion à effectuer, nous allons compléter le tableau suivant, avec la convention suivante : à l'intersection de la colonne <code>N</code> et de la première ligne <code>E</code> se trouve le nombre minimal d'insertion nécessaire pour aligner les chaines <code>EN</code> et <code>GE</code>, c'est-à-dire 2 tirets. Par convention la première ligne et la première colonne correspondent à une chaine vide.</p>
+<p>Considérons les deux chaines de caractères <code>GENOME</code> et <code>ENORME</code>. Afin de chercher le nombre minimal d'insertions à effectuer, nous allons compléter le tableau suivant, avec la convention suivante : à l'intersection de la colonne <code>N</code> et de la première ligne <code>E</code> se trouve le nombre minimal d'insertions nécessaire pour aligner les chaines <code>EN</code> et <code>GE</code>, c'est-à-dire 2 tirets. Par convention la première ligne et la première colonne correspondent à une chaine vide.</p>
 <p><img alt="tabAlign.png" src="../tabAlign.png" style="width:50%; margin:auto;display:block;background-color: #d2dce0;"></p>
 <div class="admonition question">
 <p class="admonition-title">Question</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Enoncé</label><label for="__tabbed_1_2">Réponse</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Énoncé</label><label for="__tabbed_1_2">Réponse</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>En quoi la méthode ci-dessus est-elle une méthode itérative (<mark class="critic"><strong>Bottom Up</strong></mark>) ?</p>
@@ -5217,12 +5212,12 @@
 <p>Pour compléter ensuite le reste du tableau, il faut concevoir deux cas différents :</p>
 <ol>
 <li>
-<p>Soit la case correspond aux deux même lettres, comme dans l'exemple ci-dessous :</p>
+<p>Soit la case correspond aux deux mêmes lettres, comme dans l'exemple ci-dessous :</p>
 <p><img alt="tabAlign_Cas_1.png" src="../tabAlign_Cas_1.png" style="width:30%; margin:auto;display:block;background-color: #d2dce0;"></p>
 <p>Le meilleur alignement de <code>ENO</code> et de <code>GENO</code> contient autant de tirets que le meilleur alignement de <code>EN</code> et de <code>GEN</code>, donc ici 1.</p>
 </li>
 <li>
-<p>Soit les deux lettre sont différentes, et on peut considérer deux situations :</p>
+<p>Soit les deux lettres sont différentes, et on peut considérer deux situations :</p>
 <p></p><div style="display:flex;">
 <div style="display : inline; width : 50%;">
 <p><img alt="tabAlign_Cas_2_1.png" src="../tabAlign_Cas_2_1.png" style="width:50%; margin:auto;display:block;background-color: #d2dce0;"></p>
@@ -5247,7 +5242,7 @@
 </div>
 </div>
 <h3 id="application-en-python">Application en Python</h3>
-<p>L'activité est disponible sous la forme d'un <a href="https://capytale2.ac-paris.fr/web/c/ade1-491791" target="target">notebook capytale</a></p></div>
+<p>L'activité est disponible sous la forme d'un <a href="https://capytale2.ac-paris.fr/web/c/ade1-491791" target="_blank">notebook Capytale</a></p></div>
 
 
 
@@ -5261,8 +5256,6 @@
 
 
                 
-    <script src="../../../../js/ide.js"></script> 
-    
               </article>
             </div>
           
@@ -5333,8 +5326,6 @@
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
         <script src="https://cdn.jsdelivr.net/gh/rod2ik/cdn@main/mkdocs/javascripts/mkdocs-graphviz.js"></script>
-      
-        <script src="../../../../xtra/javascripts/interpreter.js"></script>
       
         <script src="https://logic.modulo-info.ch/simulator/lib/bundle.js"></script>
       

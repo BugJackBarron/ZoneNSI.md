@@ -20,7 +20,7 @@ def facture_1(croissants : int, pains : int) -> float :
         Fonction calculant le montant de la facture totale pour un achat de croissants et
         de pains au chocolat. Les arguments sont :
         - croissants : le nombre entier de croissants commandés ;
-        - pains : le nombre entier de pains au chocolats commandés ;
+        - pains : le nombre entier de pains au chocolat commandés ;
     """
     total = 0.8 * croissants + 0.9 * pains
     return total
@@ -28,7 +28,7 @@ def facture_1(croissants : int, pains : int) -> float :
 
 1. Créer une arborescence `Maths/Python/boulangerie` dans votre dossier personnel.
 2. Ouvrir Thonny.
-3. Recopier et sauvegarder le programme ci-dessus dans un fichier un nouveau fichier vide nommé `boulangerie.py` dans le dossier `boulangerie`. **Puis exécutez le programme grâce à la flèche verte ou bien grâce à la touche ++F5++**.
+3. Recopier et sauvegarder le programme ci-dessus dans un nouveau fichier vide nommé `boulangerie.py` dans le dossier `boulangerie`. **Puis exécutez le programme grâce à la flèche verte ou bien grâce à la touche ++F5++**.
 4. Dans la console, exécuter la ligne `facture_1(3,4)` et interpréter le résultat.
 5. Quel est le prix d'un croissant ? d'un pain au chocolat ?
 6. Compléter alors le tableau ci-dessous :
@@ -44,7 +44,7 @@ def facture_1(croissants : int, pains : int) -> float :
 
 ### Deuxième situation
 
-Si la nombre total de croissant est supérieur ou égal à 10, chaque croissant est facturé 0,50 €.
+Si le nombre total de croissants est supérieur ou égal à 10, chaque croissant est facturé 0,50 €.
 
 1. Copier la fonction ci-dessous et **la compléter** dans le fichier `boulangerie.py` (n'oubliez pas de sauvegarder puis relancer) :
 
@@ -55,7 +55,7 @@ Si la nombre total de croissant est supérieur ou égal à 10, chaque croissant 
             de pains au chocolat, en prenant en compte une réduction si le nombre
             de croissants dépasse 10. Les arguments sont :
             - croissants : le nombre entier de croissants commandés ;
-            - pains : le nombre entier de pains au chocolats commandés ;
+            - pains : le nombre entier de pains au chocolat commandés ;
         """
         if ... >= 10 :
             total = ...
@@ -88,7 +88,7 @@ Dans cette troisième situation, le montant de la facture se verra attribuer une
             de pains au chocolat, en prenant en compte une réduction de 20% si le montant
             total dépasse 8€. Les arguments sont :
             - croissants : le nombre entier de croissants commandés ;
-            - pains : le nombre entier de pains au chocolats commandés ;
+            - pains : le nombre entier de pains au chocolat commandés ;
         """
         total = ... * croissants + ... * pains
         if ... >= ... :
@@ -110,7 +110,7 @@ Dans cette troisième situation, le montant de la facture se verra attribuer une
 
 !!! warning "Une faille de sécurité ! (Facultatif)"
 
-    Dans toutes les fonctions, nous avons commis des erreurs de sécurité. Quelle faille pourrait-être exploitée par un petit malin ?
+    Dans toutes les fonctions, nous avons commis des erreurs de sécurité. Quelle faille pourrait être exploitée par un petit malin ?
 
 ## Applications
 
@@ -150,7 +150,7 @@ def mystere (x : int) -> None :
             if a == b :
                 print( "Alice et Bob ont le même âge")
             if a >= 18 and b >= 18:
-                print("Alice et Bob sont tous les deux adultes."")
+                print("Alice et Bob sont tous les deux adultes.")
             if ... :
                 print("Alice est plus jeune que Bob")
             if ... : 

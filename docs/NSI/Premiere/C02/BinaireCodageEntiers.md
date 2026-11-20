@@ -6,7 +6,7 @@
 
 L'histoire de l'informatique est intrinsèquement dépendante de l'histoire de la maîtrise de l'électricité. Fondamentalement, tout ordinateur est construit à partir de circuits électroniques qui :
 
-* soit ne laissent pas passer le courant électrique (*Off*);
+* soit ne laissent pas passer le courant électrique (*Off*) ;
 * soit laissent passer le courant électrique (*On*).
 
 
@@ -111,11 +111,11 @@ Une information binaire est donc une suite de $0$ et de $1$. Cette information p
 	
 	Un octet est un groupement de $8$ bits. Il permet de représenter $2^8 = 256$ informations différentes.
 	
-	La notation internationale pour l'octet est $o$. On parlera alors de $ko$ ( $1~ko = 1000 o$ ), $Mo$ ( $1~Mo = 10^3~ko = 10^6~o$ ), $Go$ ( $1~Go = 10^3~Mo = 10^9~o$ ), etc, mais aussi de $ko/s$, $Mo/s$, etc...
+	La notation internationale pour l'octet est $o$. On parlera alors de $ko$ ( $1~ko = 1000 o$ ), $Mo$ ( $1~Mo = 10^3~ko = 10^6~o$ ), $Go$ ( $1~Go = 10^3~Mo = 10^9~o$ ), etc., mais aussi de $ko/s$, $Mo/s$, etc...
 	
 !!! info "Remarque"
   
-	Les préfixes *kilo*, *Mega*, *Giga* ..., sont bien ceux du système international, c'est-à-dire ceux pour $10^3$, $10^6$, $10^9$... On verra dans la partie suivante qu'ils sont parfois confondus avec les préfixes binaires ( *kibi*, *Mébi*, *Gibi*...), pour lesquels le facteur de changement d'unité n'est pas $10^3$ mais $2^{10} = 1024$. Ainsi $1~Mébi = 1024~kibi$.
+	Les préfixes *kilo*, *Méga*, *Giga* ..., sont bien ceux du système international, c'est-à-dire ceux pour $10^3$, $10^6$, $10^9$... On verra dans la partie suivante qu'ils sont parfois confondus avec les préfixes binaires ( *kibi*, *Mébi*, *Gibi*...), pour lesquels le facteur de changement d'unité n'est pas $10^3$ mais $2^{10} = 1024$. Ainsi $1~Mébi = 1024~kibi$.
   
  
 
@@ -131,7 +131,7 @@ Une information binaire est donc une suite de $0$ et de $1$. Cette information p
 		
 !!! question "Exercice"
 
-	=== "Enoncé"
+	=== "Énoncé"
 	
 		1. $14~763 = 1 \times 10^{\dots} + 4 \times 10^{\dots} + 7 \times 10^{\dots}+ 6\times 10^{\dots} + 3\times 10^{\dots}$
 		2. $100~042 = 1 \times 10^{\dots} + 4 \times 10^{\dots} + 2 \times 10^{\dots}$
@@ -159,7 +159,7 @@ Une information binaire est donc une suite de $0$ et de $1$. Cette information p
 
 
 !!! question "Exercice"
-	=== "Enoncé"
+	=== "Énoncé"
 
 		Considérons le nombre $(101010)_2$. Convertissez ce nombre binaire en décimal :
 		
@@ -178,7 +178,7 @@ Une information binaire est donc une suite de $0$ et de $1$. Cette information p
 
 !!! question "Exercice : Conversions de la base $2$ vers la base $10$"
 
-	=== "Enoncé"
+	=== "Énoncé"
 		Écrire les nombres suivants en base $10$ :
 		
 		1. $(101)_2$
@@ -187,11 +187,11 @@ Une information binaire est donc une suite de $0$ et de $1$. Cette information p
 
 	=== "Solution"
 	
-		A venir !
+		À venir !
 
 !!! question "Exercice : Un peu de Python"
 	
-	=== "Enoncé"
+	=== "Énoncé"
 		Compléter la fonction suivante, **sans utiliser `int(x,2)`**, afin qu'elle renvoie en base 10 le nombre $x$ passé en argument en base $2$, sous la forme d'une chaine de caractères. *Vous pouvez cependant utiliser la fonction built-in `int` afin de convertir une chaine de caractères en un entier.*
 
 		``` python
@@ -245,12 +245,12 @@ Une information binaire est donc une suite de $0$ et de $1$. Cette information p
 	
 !!! example "Exemple : Conversion de $(135)_{10}$ en base $2$"
 	
-	A venir !
+	À venir !
 	
 	
 !!! question "Conversions manuelles"
 
-	=== "Enoncé"
+	=== "Énoncé"
 		Convertir les nombres suivants en base $2$ :
 
 		1. $(26)_{10}$
@@ -260,11 +260,11 @@ Une information binaire est donc une suite de $0$ et de $1$. Cette information p
 		
 	=== "Solution"
 	
-		A venir !
+		À venir !
 		
 !!! question "Exercice : De l'algorithme au programme"
 
-	=== "Enoncé"
+	=== "Énoncé"
 		Compléter la fonction suivante en Python, qui renvoie la chaine de caractères correspondant à l'écriture de $n$ en base $2$.
 
 		``` python
@@ -285,7 +285,7 @@ Une information binaire est donc une suite de $0$ et de $1$. Cette information p
 		```
 	=== "Solution"
 	
-		A venir !
+		À venir !
 
 
 !!! abstract "Nombre de bits nécessaires"
@@ -294,7 +294,7 @@ Une information binaire est donc une suite de $0$ et de $1$. Cette information p
 	Si $n$ est l'entier tel que $2^{n-1} \leqslant x <2^n$, alors le nombre $x$ nécessitera $n$ bits pour être représenté en binaire.
 	
 !!! question "Exercice : Nombre de bits nécessaires"
-	=== "Enoncé"
+	=== "Énoncé"
 		Déterminer pour chacun des nombres ci-dessous le nombre de bits minimal qui seront nécessaires dans l'écriture binaire de ce nombre :
 
 		1. $12$
@@ -304,7 +304,7 @@ Une information binaire est donc une suite de $0$ et de $1$. Cette information p
 
 	=== "Solution"
 	
-		A venir !
+		À venir !
 
 
 
@@ -312,7 +312,7 @@ Une information binaire est donc une suite de $0$ et de $1$. Cette information p
 
 Outre que la lecture des nombres en écriture binaire par un humain est très compliquée, il faut remarquer que,
  de par la construction de ces nombres, la quantité de symboles utilisés en base $2$ est largement supérieure à
- celui utilisé en base $10$ - **$3,2$ fois plus grand** en moyenne sur les $100~000$ premiers entiers.
+ celle utilisée en base $10$ - **$3,2$ fois plus grand** en moyenne sur les $100~000$ premiers entiers.
 
 Il peut donc être utile de trouver un compromis entre la base $2$, utile pour l'ordinateur, et la base $10$, plus compréhensible par un être humain.
 
@@ -320,7 +320,7 @@ Ce compromis peut être trouvé avec le système {==**hexadécimal**==}, c'est-�
 
 
 !!! tip "Clé WIFI"
- 	Typiquement, une clé de sécurité WIFI est un nombre binaire à 128 bits (ou 256 bits). Lorsque vous vous connectez à un nouveau réseau WIFI, vous devez taper la clé sur votre ordinateur/smartphone (on élimine ici la possibilité d'un FlashCode), mais celle ci est présentée souvent sous la forme `38326f53685c2c256164712838`, déjà particulièrement pénible à taper, et les erreurs de recopiages sont faciles à  faire et difficiles à retrouver.
+	Typiquement, une clé de sécurité WIFI est un nombre binaire à 128 bits (ou 256 bits). Lorsque vous vous connectez à un nouveau réseau WIFI, vous devez taper la clé sur votre ordinateur/smartphone (on élimine ici la possibilité d'un FlashCode), mais celle-ci est présentée souvent sous la forme `38326f53685c2c256164712838`, déjà particulièrement pénible à taper, et les erreurs de recopiage sont faciles à faire et difficiles à retrouver.
 	
 	Ce nombre (ici de 104 bits), sous sa forme binaire, est celui-ci : 
 	
@@ -358,7 +358,7 @@ Ce compromis peut être trouvé avec le système {==**hexadécimal**==}, c'est-�
 		$$
 
 !!! question "Exercice"
-	=== "Enoncé"
+	=== "Énoncé"
 		Convertir de l'hexadécimal vers le décimal :
 
 		* $(FF)_{16}$
@@ -374,16 +374,16 @@ Ce compromis peut être trouvé avec le système {==**hexadécimal**==}, c'est-�
 
 !!! example "Exemple"
 
-	=== "Enoncé"
+	=== "Énoncé"
 		Convertir le nombre $244$ en hexadécimal.
 		
 	=== "Solution"
-		A venir !
+		À venir !
 
 
 !!! info "Remarques"
 
-	* À un chiffre dans la base $16$, correspond exactement $4$ chiffres dans la base $2$.
+	* À un chiffre dans la base $16$, correspondent exactement $4$ chiffres dans la base $2$.
 	* Cela signifie que pour écrire un octet en hexadécimal, **deux chiffres hexadécimaux suffisent**. C'est pour cette raison que les 
 	octets écrits en base deux sont **groupés par 4 chiffres** :
 	

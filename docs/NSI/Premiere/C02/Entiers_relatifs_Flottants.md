@@ -34,7 +34,7 @@ Il nous faut maintenant nous intéresser aux autres possibilités de nombres : {
 		7. Effectuer l'addition binaire des nombres $3$ et $-4$. Le résultat est-il logique ?
 		
 	=== "Solution"
-		A venir !
+		À venir !
 	
 !!! bug "Les problèmes de la méthode naïve"
 	On constate donc que cette méthode *naïve* n'est pas du tout efficace pour représenter des entiers relatifs :
@@ -53,7 +53,7 @@ Il nous faut maintenant nous intéresser aux autres possibilités de nombres : {
 	* Pour les nombres négatifs, par contre :
 		* On détermine l'écriture binaire de la **valeur absolue du nombre**, généralement sur un octet.
 		* On **inverse les bits** de l'écriture binaire, ce qu'on appelle le **complément à 1** (cela correspond à une opération logique `NON` sur chaque bit, donc $1$ devient $0$ et $0$ devient $1$) ;
-		* On ajoute $1$ au résultat, les dépassements (`overflow`, voir plus bas) étant ignorés - ce qui signifie qu'on reste bien sur le nombre de bits définis dans l'étape 1.
+		* On ajoute $1$ au résultat, les dépassements (`overflow`, voir plus bas) étant ignorés - ce qui signifie qu'on reste bien sur le nombre de bits défini dans l'étape 1.
 		
 !!! example "Exemple"
 
@@ -118,7 +118,7 @@ Il nous faut maintenant nous intéresser aux autres possibilités de nombres : {
 		7. Effectuer l'addition binaire de $-45$ et $13$. Est-elle compatible avec l'opération décimale ?
 		
 	=== "Solution"
-		A venir !
+		À venir !
 	
 
 	
@@ -167,7 +167,7 @@ Il nous faut maintenant nous intéresser aux autres possibilités de nombres : {
 	\end{array}
 	$$
 	
-!!! tips "Convertir de la base 10 à la base 2"
+!!! tip "Convertir de la base 10 à la base 2"
 	On cherche à convertir en binaire le nombre $13{,}6875$.
 	On commence par convertir la partie entière $13 = (1101)_2$. Il faut ensuite convertir la partie décimale $0{,}6875$. Pour y arriver on applique l'algorithme suivant :
 
@@ -191,12 +191,12 @@ Il nous faut maintenant nous intéresser aux autres possibilités de nombres : {
 		1. Trouver la représentation binaire de $(0{,}1)_{10}$. Que remarque-t-on ? 
 
 	=== "Solution"
-		A venir !
+		À venir !
 
 !!! info "Remarque"
-	Tout comme le nombre $\dfrac{1}{3}$ ne possède pas d'écriture décimale finie, certains nombres ne possèdent pas d'écritures binaires finies.
+	Tout comme le nombre $\dfrac{1}{3}$ ne possède pas d'écriture décimale finie, certains nombres ne possèdent pas d'écriture binaire finie.
 
-### Écriture scientifique des nombres en écriture binaires
+### Écriture scientifique des nombres en écriture binaire
 
 !!! info "Écriture décimale scientifique"
 	Pour écrire de très grands nombres, ou de très petits, on utilise souvent une écriture scientifique, c'est-à-dire sous la forme $a \times 10^n$, où $a \in [1;10[$ et $n\in\mathbb{Z}$. Ainsi :
@@ -215,7 +215,7 @@ Il nous faut maintenant nous intéresser aux autres possibilités de nombres : {
 
 !!! example "Exemple"
 
-	* Pour écrire le nombre $11010$ en &laquo; écriture scientifique &raquo;, il faudra décaler la virgule de $4$ rangs sur la gauche, soit une puissance positive.  Or $4 = (100)_2$. 
+	* Pour écrire le nombre $11010$ en &laquo; écriture scientifique &raquo;, il faudra décaler la virgule de $4$ rangs sur la gauche, soit une puissance positive. Or $4 = (100)_2$. 
 		Donc $11010 = 1{,}1010\times 2^{100}$.
 	* Pour écrire le nombre $0{,}001011$ en &laquo; écriture scientifique &raquo;, il faudra décaler la virgule de $3$ rangs sur la droite, soit une puissance négative, or $3 = (11)_2$. 
 		Donc $0{,}001011 = 1{,}011\times 2^{-11}$.
@@ -232,8 +232,8 @@ Il nous faut maintenant nous intéresser aux autres possibilités de nombres : {
 
 	Que cela soit en simple précision ou en double précision, la norme `IEEE 754` utilise :
 
-	* 1 bit de signe (1 si le nombre est négatif et 0 si le nombre est positif);
-	* des bits consacrés à l'{==**exposant**==} (8 bits pour la simple précision et 11 bits pour la double précision);
+	* 1 bit de signe (1 si le nombre est négatif et 0 si le nombre est positif) ;
+	* des bits consacrés à l'{==**exposant**==} (8 bits pour la simple précision et 11 bits pour la double précision) ;
 	* des bits consacrés à la {==**mantisse**==} (23 bits pour la simple précision et 52 bits pour la double précision).
     
 	![Flottant_machine.png](Flottant_machine.png){: style="width:70%; margin:auto;display:block;background-color: #d2dce0;"}
@@ -241,12 +241,12 @@ Il nous faut maintenant nous intéresser aux autres possibilités de nombres : {
 
 	Nous pouvons vérifier que l'on a bien $1 + 8 + 23 = 32$ bits pour la simple précision et $1 + 11 + 52 = 64$ bits pour la double précision. 
 
-!!! tips "Déterminer la mantisse"
+!!! tip "Déterminer la mantisse"
 	Pour écrire un nombre au format `IEEE 754`, il est nécessaire de commencer par écrire notre nombre sous &laquo; écriture scientifique &raquo; binaire, sous la forme $1{,}XXXXX \times 2^e$.
 	
 	Ainsi on sait déjà que le nombre $11010 = 1{,}1010\times 2^{100}$.
 	
-	La partie &laquo; $XXXXX$ &raquo;  du nombre, c'est-à-dire $1010$, correspond à la {==**mantisse**==}. Mais comme la mantisse doit contenir exactement $23$ bits en simple précision, il faut donc la compléter avec $23-4 = 19$ zéros à droite pour obtenir $23$ bits, soit : 
+	La partie &laquo; $XXXXX$ &raquo; du nombre, c'est-à-dire $1010$, correspond à la {==**mantisse**==}. Mais comme la mantisse doit contenir exactement $23$ bits en simple précision, il faut donc la compléter avec $23-4 = 19$ zéros à droite pour obtenir $23$ bits, soit : 
 	
 	$$
 	\mathbf{1010}0000000000000000000
@@ -259,7 +259,7 @@ Il nous faut maintenant nous intéresser aux autres possibilités de nombres : {
 	* en simple précision, on décale l'exposant de $127$ ;
 	* en double précision, on décale l'exposant de $1~023$.
 
-!!! tips "Déterminer l'exposant"
+!!! tip "Déterminer l'exposant"
 	Pour le format simple précision, $8$ bits sont consacrés à l'exposant, il est donc possible de représenter $256$ valeurs, nous allons pouvoir représenter des exposants compris entre $(-126)_{10}$ et $(+127)_{10}$ (les valeurs $-127$ et $+128$ sont des valeurs réservées, nous n'aborderons pas ce sujet ici, mais vous trouverez des précisions sur l'article [IEEE 754](https://fr.wikipedia.org/wiki/IEEE_754){: target="_blank" } de Wikipédia). Pour avoir des valeurs uniquement positives, il va falloir procéder à un **décalage** : ajouter systématiquement $127$ à la valeur de l'exposant.
 	
 	Dans notre exemple, on a $11010 = 1{,}1010\times 2^{100}$.
@@ -280,7 +280,7 @@ Il nous faut maintenant nous intéresser aux autres possibilités de nombres : {
 	* décalons la virgule : $1010{,}001 = 1{,}010001 \times 2^3$ ;
 	* l'exposant est $3$, l'exposant décalé vaut donc $3 + 127 = 130 = (1000~0010)_2$ ;
 	* nous avons donc : notre bit de signe = $1$ (nombre négatif), nos 8 bits d'exposant = $10000010$ et nos 23 bits de mantisse = $01000100000000000000000$
-	* soit en "collant" tous les "morceaux" : 
+	* soit en « collant » tous les « morceaux » : 
 	
 	$$
 	11000001001000100000000000000000
@@ -297,5 +297,5 @@ Il nous faut maintenant nous intéresser aux autres possibilités de nombres : {
 
 	=== "Solution"
 	
-		A venir !
+		À venir !
 

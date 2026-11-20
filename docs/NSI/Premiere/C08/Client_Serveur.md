@@ -1,6 +1,6 @@
 # Transmissions client-serveur
 
-*Très fortement inspiré, voir carrément recopié depuis :
+*Très fortement inspiré, voire carrément recopié depuis :
 [http://lesmathsduyeti.fr/fr/lycee/nsi-premiere/interactions-client-serveur-flask](http://lesmathsduyeti.fr/fr/lycee/nsi-premiere/interactions-client-serveur-flask){: target="_blank"}*
 
 
@@ -23,7 +23,7 @@
 	Flask est un micro framework (ou micro *infrastructure logicielle*) open-source de développement web en Python. Il est classé comme micro framework, car il est très léger. Flask a pour objectif de garder un noyau simple, mais extensible. Il n'intègre pas de système d'authentification, pas de couche d'abstraction de base de données, ni d'outil de validation de formulaires. Cependant, de nombreuses extensions permettent d'ajouter facilement des fonctionnalités.
 
 
-!!! tips "Méthodologie"
+!!! tip "Méthodologie"
 
 	1. Installer `Flask` par l'intermédiaire du gestionnaire de modules de `Thonny` `Tools > Manage packages`. 
 	2. Créer un fichier `Tuto_Flask.py` dans `Thonny`, puis taper les lignes suivantes et sauvegardez le fichier.
@@ -45,7 +45,7 @@
 		![ShellFlask.png](ShellFlask.png){: target="_blank"}
 		
 		!!! info "Bravo !"
-			Bravo, vous avez maintenant un serveur web local qui fonctionne sur votre ordinateur ! Celui-ci écoute toutes les entrées à destination de `localhost` ( ou `hôte local`), qui est le nom DNS correspondant à l'adresse IP `127.0.0.1`. ce serveur acceptera les requêtes qui lui sont envoyées sur le port TCP 5555.
+			Bravo, vous avez maintenant un serveur web local qui fonctionne sur votre ordinateur ! Celui-ci écoute toutes les entrées à destination de `localhost` ( ou `hôte local`), qui est le nom DNS correspondant à l'adresse IP `127.0.0.1`. Ce serveur acceptera les requêtes qui lui sont envoyées sur le port TCP 5555.
 				
 	1. Dans `Firefox`, tapez l'adresse `127.0.0.1:5555`.
 
@@ -55,7 +55,7 @@
 		127.0.0.1 - - [06/Jun/2024 21:26:21] "GET / HTTP/1.1" 200 -
 		````
 		
-		Nous voyons ainsi l'adresse du client (ici `127.0.0.1`) qui effectue une requête `HTTP` ( version 1.1)  de type GET. Le code 200 signifie le succès de la requête .
+		Nous voyons ainsi l'adresse du client (ici `127.0.0.1`) qui effectue une requête `HTTP` ( version 1.1)  de type GET. Le code 200 signifie le succès de la requête.
 
 	1. Dans `Firefox`, tapez l'adresse `127.0.0.1:5555/Accueil`.
 
@@ -88,7 +88,7 @@ Créer une instance d'objet `app` à l'aide du constructeur `Flask`.
 ```` python  
 @app.route('/')
 ````
-Nous utilisons ici un décorateur grâce à la commande `@` (cette notion de décorateur ne sera pas traitée en NSI). Vous devez juste comprendre la fonction qui suit ce décorateur (c'est-à-dire la fonction `index`), sera exécutée dans le cas où le serveur web recevra une requête HTTP avec une URL correspondant à la racine du site (`/`), c'est-à-dire, dans notre exemple, le cas où on saisie dans la barre d'adresse `127.0.0.1:5555/` ou `localhost:5555/` ou même simplement `localhost:5555`.
+Nous utilisons ici un décorateur grâce à la commande `@` (cette notion de décorateur ne sera pas traitée en NSI). Vous devez juste comprendre que la fonction qui suit ce décorateur (c'est-à-dire la fonction `index`), sera exécutée dans le cas où le serveur web recevra une requête HTTP avec une URL correspondant à la racine du site (`/`), c'est-à-dire, dans notre exemple, le cas où on saisit dans la barre d'adresse `127.0.0.1:5555/` ou `localhost:5555/` ou même simplement `localhost:5555`.
 
 ```` python  
 def index():
@@ -109,7 +109,7 @@ if __name__ == '__main__':
 L'objectif est de créer une nouvelle page `contact`, qui sera donc accessible par l'URL `localhost:5555/contact`.
 
 
-!!! tips "Méthodologie"
+!!! tip "Méthodologie"
 	1. Après la fonction `index`, mais avant l'instruction `if __name__ ...`, insérez le code suivant, en modifiant les informations pour y mettre les vôtres :
 	
 		```` python
@@ -122,11 +122,11 @@ L'objectif est de créer une nouvelle page `contact`, qui sera donc accessible p
 			return message
 		````
 		
-	1. Sauvegardez le fichier. Normalement, le serveur étant en mode `debug`, il devrait redémarrer et prendre en compte immédiatement vos changements (dans le cas contraire, il suffit de relancer le script Python). Rendez-vous à l'adresse de la page de contact.
+	1. Sauvegardez le fichier, puis relancez le script Python : le serveur n'étant pas lancé en mode `debug`, il ne prend pas en compte automatiquement vos changements (avec `app.run(port=5555, debug=True)`, il redémarrerait tout seul à chaque sauvegarde). Rendez-vous à l'adresse de la page de contact.
 	
-		Le code renvoyé par une fonction décorée par une route *peut donc être du code HTML*. Il peut être chargé depuis un fichier extérieur, comme nous avons déjà vu avec la fonction `open()` par exemple... Mais les créatrices et créateurs de Flask ont prévu **bien plus simple** !
+		Le code renvoyé par une fonction décorée par une route *peut donc être du code HTML*. Il peut être chargé depuis un fichier extérieur, comme nous l'avons déjà vu avec la fonction `open()` par exemple... Mais les créatrices et créateurs de Flask ont prévu **bien plus simple** !
 
-	1. Créer une page accessible depuis l'adresse `127.0.0.1:5555/loisirs` présentant en quelques mots sur vos loisirs.
+	1. Créer une page accessible depuis l'adresse `127.0.0.1:5555/loisirs` présentant en quelques mots vos loisirs.
 
 ## Le modèle MVC
 
@@ -141,13 +141,13 @@ Pour l'instant tout fonctionne, mais il y a encore des choses que l'on peut amé
 Pour cette dernière remarque, nous allons parler des {==**templates**==} (ou *gabarits* en français). Mais avant, un peu de théorie sur {==**le modèle MVC**==}.
 
 !!! abstract "MVC"
-	Nous parlons souvent de l'**architecture MVC **(ce n'est pas uniquement lié à Flask). Il s'agit d'un modèle distinguant plusieurs rôles précis d'une application, qui doivent être accomplis. Comme son nom l'indique, l'architecture {==Modèle-Vue-Contrôleur==} est composée de trois entités distinctes, chacune ayant son propre rôle à remplir. Voici un schéma qui résume cela :
+	Nous parlons souvent de l'**architecture MVC** (ce n'est pas uniquement lié à Flask). Il s'agit d'un modèle distinguant plusieurs rôles précis d'une application, qui doivent être accomplis. Comme son nom l'indique, l'architecture {==Modèle-Vue-Contrôleur==} est composée de trois entités distinctes, chacune ayant son propre rôle à remplir. Voici un schéma qui résume cela :
 
 	![MVC.png](MVC.png){: style="width:60%; margin:auto;display:block;background-color: #d2dce0;" title=""}
 
 	Le modèle MVC permet de **bien organiser son code source**. Il va vous aider à savoir quels fichiers créer, mais surtout à définir leur rôle. Le but de MVC est justement de séparer la logique du code en trois parties que l'on retrouve dans des fichiers distincts :
 	
-	* **Modèle** : cette partie gère **les données de votre site**. Son rôle est d'aller récupérer les informations &laquo; brutes &raquo; dans la base de données (nom, prénom, dernière connexion d'un utilisateur inscrit d'un site, par exemple) de les organiser et de les assembler pour qu'elles puissent ensuite être traitées par le contrôleur. On y trouve donc entre autres les requêtes aux bases de données (programme de Terminale NSI).
+	* **Modèle** : cette partie gère **les données de votre site**. Son rôle est d'aller récupérer les informations &laquo; brutes &raquo; dans la base de données (nom, prénom, dernière connexion d'un utilisateur inscrit d'un site, par exemple), de les organiser et de les assembler pour qu'elles puissent ensuite être traitées par le contrôleur. On y trouve donc entre autres les requêtes aux bases de données (programme de Terminale NSI).
 
 	* **Vue** : cette partie se concentre sur l'**affichage**. Elle ne fait presque aucun calcul et se contente de récupérer des variables pour savoir ce qu'elle doit afficher. On y trouve essentiellement du code HTML mais aussi quelques boucles et conditions python très simples, pour afficher par exemple une liste de messages. Elle utilise en particulier des **templates**, c'est-à-dire des modèles de pages HTML qui seront utilisés par la vue pour générer les pages HTML envoyées au client. On peut concevoir ces templates comme des **textes à trous** dans lesquels seront **insérées les données calculées par le contrôleur**.
 
@@ -158,7 +158,7 @@ Pour cette dernière remarque, nous allons parler des {==**templates**==} (ou *g
 
 Notre objectif est de créer une page d'accueil plus sympathique. Nous allons donc modifier la fonction `index`.
 
-!!! tips "Méthodologie"
+!!! tip "Méthodologie"
 	1. Créer un dossier `templates` dans le dossier contenant le fichier `Tuto_Flask.py`.
 	1. Dans ce dossier, créer un fichier `index.html` avec le code suivant :
 
@@ -204,7 +204,7 @@ Pour l'instant, le serveur Flask produit toujours les mêmes pages. Mais Flask p
 
 Commençons par améliorer l'affichage de notre page d'accueil en personnalisant l'affichage de la salutation.
 
-!!! tips "Méthodologie"
+!!! tip "Méthodologie"
 	1. Modifiez la page `index.html` comme cela :
 	
 		{% raw %}
@@ -276,18 +276,18 @@ Commençons par améliorer l'affichage de notre page d'accueil en personnalisant
 		{% endraw %}
 		
 		Testez l'affichage dans votre navigateur.
-	1. Modifiez la fonction `contact` et le template associé pour qu'il affiche une phrase du genre &laquo; Je suis né le xx/xx/xxxx cela fait xxxx jours &raquo;.
+	1. Modifiez la fonction `presentation` et le template associé pour qu'il affiche une phrase du genre &laquo; Je suis né le xx/xx/xxxx cela fait xxxx jours &raquo;.
 	
 		!!! info "Quelques indices"
 			Quelques indices :
 
-			* `datetime.datetime(a,m,j)` permet de créer un objet `date` de l'année `a`, mois `m` et jours `j` ;
-			* Pour récupérer le nombre de jour d'un objet date, if faut ajouter l'attribut `.day` à la suite de l'objet `date`.
+			* `datetime.datetime(a,m,j)` permet de créer un objet `date` de l'année `a`, mois `m` et jour `j` ;
+			* la soustraction de deux objets `date` donne un objet `timedelta`, dont on récupère le nombre de jours avec l'attribut `.days` (attention, l'attribut `.day` d'un objet `date` donne seulement le jour du mois).
 
 ### Utilisation d'un formulaire avec la méthode GET
 
 
-!!! tips "Méthodologie"
+!!! tip "Méthodologie"
 	1. Modifiez le fichier `index.html` en introduisant le formulaire suivant juste avant la balise `</body>` :
 	
 		```` html
@@ -301,7 +301,7 @@ Commençons par améliorer l'affichage de notre page d'accueil en personnalisant
 	1. Actualisez ou affichez la page d'accueil, et complétez le formulaire. Que se passe-t-il quand vous cliquez sur le bouton `Envoyer` ?
 	
 	 
-		C'est tout-à-fait normal ! En effet le code  :
+		C'est tout à fait normal ! En effet le code  :
 		
 		```` html
 		<form action="./resultat" method="get">
@@ -317,19 +317,19 @@ Commençons par améliorer l'affichage de notre page d'accueil en personnalisant
 		
 		Les données envoyées **apparaissent dans l'URL**. C'est la méthode `GET` - qui est une méthode générale de HTTP, qui veut cela.
 		
-		Avec cette méthode, **les données du formulaire seront encodées dans une URL**. Celle-ci est composée du nom de la page ou du script à charger avec les données de formulaire empaquetée dans une chaine. Les données sont séparées de l'adresse de la page par le code `?` et entre elles par le code `&`.
+		Avec cette méthode, **les données du formulaire seront encodées dans une URL**. Celle-ci est composée du nom de la page ou du script à charger avec les données de formulaire empaquetées dans une chaine. Les données sont séparées de l'adresse de la page par le code `?` et entre elles par le code `&`.
 
 
-		{==Imaginez si Facebook faisait ça quand vous entre votre login et votre mot de passe...==}
+		{==Imaginez si Facebook faisait ça quand vous entrez votre login et votre mot de passe...==}
 
 		!!! info "Méthode GET"
 		
 			La méthode `GET` est limitée :
 
-			* Elle ne sécurise pas du tout l'envoi de données ;
-			* Les données de formulaire doivent être uniquement des codes ASCII.
-			* La taille d'une URL est limitée à par le serveur, souvent un peu plus de 2000 caractères, en comprenant les codes d'échappement.
-			* Il est recommandé d'utiliser cette méthode dans des cas où l'on ne modifie pas de base de données pour des raisons évidentes de sécurité. Dans un cas comme le notre cela suffira car nous allons simplement lire les données pour faire un affichage.
+			* elle ne sécurise pas du tout l'envoi de données ;
+			* les données de formulaire doivent être uniquement des codes ASCII ;
+			* la taille d'une URL est limitée par le serveur, souvent un peu plus de 2000 caractères, en comprenant les codes d'échappement ;
+			* il est recommandé d'utiliser cette méthode dans des cas où l'on ne modifie pas de base de données pour des raisons évidentes de sécurité. Dans un cas comme le nôtre cela suffira car nous allons simplement lire les données pour faire un affichage.
 
 	1. Dans le fichier `Tuto_Flask.py`, ajoutez l'import 
 	
@@ -337,7 +337,7 @@ Commençons par améliorer l'affichage de notre page d'accueil en personnalisant
 		from flask import Flask,render_template,request
 		````
 		
-	1. Ajoutez la route et la fonction suivante :
+	1. Ajoutez la route et la fonction suivantes :
 
 		```` python
 		@app.route('/resultat',methods = ['GET','POST'])
@@ -355,6 +355,7 @@ Commençons par améliorer l'affichage de notre page d'accueil en personnalisant
 	1. Créer un fichier `resultat.html` dans le dossier `templates`, contenant le code HTML suivant :
 		
 		
+		{% raw %}
 		```` html
 		<!doctype html>
 		<html lang="fr">
@@ -367,7 +368,7 @@ Commençons par améliorer l'affichage de notre page d'accueil en personnalisant
 			</body>
 		</html>
 		````
-		
+		{% endraw %}
 		
 	1. Modifiez le fichier `Tuto_Flask.py`  comme ceci :
 	
@@ -389,7 +390,7 @@ Commençons par améliorer l'affichage de notre page d'accueil en personnalisant
 	 
 ### Utilisation d'un formulaire avec la méthode POST
 
-!!! tips "Méthodologie"
+!!! tip "Méthodologie"
 	1. Modifiez la méthode d'envoi du formulaire par :
 	
 		```` html
@@ -398,7 +399,7 @@ Commençons par améliorer l'affichage de notre page d'accueil en personnalisant
 	
 		Actualisez, remplissez le formulaire et cliquez sur envoyer.
  
-		C'est tout-à-fait normal de voir juste écrit &laquo; post&raquo; sur la page finale, car nous n'avons pas modifié la fonction `salutation`.
+		C'est tout à fait normal de voir juste écrit &laquo; post &raquo; sur la page finale, car nous n'avons pas modifié la fonction `salutation`.
 		Par contre vous devez observer que **les données ont bien disparu de l'URL**. Mais heureusement elles sont quand même transmises.
 	  
 	1. Modifiez dans la fonction `salutation` les deux dernières lignes par :
@@ -410,7 +411,7 @@ Commençons par améliorer l'affichage de notre page d'accueil en personnalisant
 
 		Actualisez, remplissez le formulaire, etc...
 		
-		`request.form` va s'afficher, et vous pouvez constater que rien n'a changé par rapport à la méthode POST, mis à part la méthode `.args` remplacée par `.form`.
+		`request.form` va s'afficher, et vous pouvez constater que rien n'a changé par rapport à la méthode GET, mis à part la méthode `.args` remplacée par `.form`.
    
 	1. Modifiez enfin la fonction `salutation` ainsi :
 	
@@ -431,21 +432,21 @@ Commençons par améliorer l'affichage de notre page d'accueil en personnalisant
 
 	* des codes non ASCII,
 	* des données de taille importante,
-	* et elle est recommandée pour modifier les données sur le serveur, et pour les données sensible comme expliqué par le W3C.
+	* et elle est recommandée pour modifier les données sur le serveur, et pour les données sensibles comme expliqué par le W3C.
 
 !!! info "Rendre son application accessible depuis le réseau du Lycée"
 
 	Il est possible de rendre votre application lisible depuis n'importe quelle machine du Lycée. Pour cela :
 
-	* vous lancez l'application Flask avec l'IP d'hôte `0.0.0.0` : ``flask run --host=0.0. 0.0`` ;
-	* vous communiquez à vos voisins votre adresse IP obtenue dans le terminal windows (en exécutant la commande `CMD.exe` puis en exécutant dans le terminal la commande `ipconfig`).
+	* vous lancez l'application Flask avec l'IP d'hôte `0.0.0.0`, en remplaçant dans votre script la ligne `app.run(port=5555)` par `app.run(host='0.0.0.0', port=5555)` ;
+	* vous communiquez à vos voisins votre adresse IP obtenue dans le terminal Windows (en exécutant la commande `CMD.exe` puis en exécutant dans le terminal la commande `ipconfig`).
 	
 	Ils pourront alors accéder à votre application via votre adresse IP.
 
 
 ## Une application : chiffre de César
 
-Vous devez créer une application web qui pourra coder ou décoder un texte codé avec la méthode de César. La méthode de César est expliquée [ici](https://fr.wikipedia.org/wiki/Chiffrement_par_d\%C3\%A9calage){: target="_blank"}.
+Vous devez créer une application web qui pourra coder ou décoder un texte codé avec la méthode de César. La méthode de César est expliquée [ici](https://fr.wikipedia.org/wiki/Chiffrement_par_d%C3%A9calage){: target="_blank"}.
 
 Pour réaliser cet exercice, il faut :
 
@@ -453,19 +454,19 @@ Pour réaliser cet exercice, il faut :
 * une page `codage.html` qui sera appelée après l'envoi du formulaire et qui affichera le texte codé.
 
 
-Voici le code d'une fonction permettant de coder une chaine de caractère selon le code de César :
+Voici le code d'une fonction permettant de coder une chaine de caractères selon le code de César :
 ```` python
 def cesar(texte, cle):
     """
     Fonction de codage par décalage (césar)
     Entrées : une chaine de caractères et un entier
-    Sortie : une chaine de caractère
+    Sortie : une chaine de caractères
     """
     texte_code = ""
     for char in texte:
         if char.isalpha(): #si le caractère est une lettre on décale
             nouvelIndice = ord(char) + cle
-            #Pour rester dans l'aplphabet, on décale de 26 en arrière si besoin
+            #Pour rester dans l'alphabet, on décale de 26 en arrière si besoin
             if ord(char) <= ord('z') < nouvelIndice or ord(char) <= ord('Z') < nouvelIndice: 
                 nouvelIndice -= 26
             lettrefinale = chr(nouvelIndice)
@@ -476,6 +477,6 @@ def cesar(texte, cle):
 ````
 
 
-!!! tips "Quelques liens"
+!!! tip "Quelques liens"
 	* Le [méga tutoriel Flask de Miguel Grinberg (en anglais)](https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-i-hello-world){: target="_blank"}
 	* La chaine Youtube *Pretty Printed* (en anglais), qui offre d'excellentes vidéos sur Flask, mais aussi sur son concurrent Django.

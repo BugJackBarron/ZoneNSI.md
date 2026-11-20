@@ -1,18 +1,18 @@
-# Notion de  processus
+# Notion de processus
 
-*Cette page et les suivantes du chapitre sont insiprées des pages suivantes :*
+*Cette page et les suivantes du chapitre sont inspirées des pages suivantes :*
 
 * [https://www.lecluse.fr/nsi/NSI_T/archi/process/](https://www.lecluse.fr/nsi/NSI_T/archi/process/)
 * [https://www.lyceum.fr/tg/nsi/3-architectures-materielles-systemes-dexploitation-et-reseaux/2-gestion-des-processus-par-un-systeme-dexploitation](https://www.lyceum.fr/tg/nsi/3-architectures-materielles-systemes-dexploitation-et-reseaux/2-gestion-des-processus-par-un-systeme-dexploitation)
 * [http://lycee.educinfo.org/index.php?page=creation_thread&activite=processus](http://lycee.educinfo.org/index.php?page=creation_thread&activite=processus)
 
-*et bien entendu de l'habituel* Numérique et Sciences Informatique, 24 leçons avec exercices corrigés *aux editions* Ellipses.
+*et bien entendu de l'habituel* Numérique et Sciences Informatiques, 24 leçons avec exercices corrigés *aux éditions* Ellipses.
 
 
 
 	
 	
-L'objectif de cette partie est de comprendre comment une machine peut exécuter plusieurs tâches de manière simultanées : si l'on prend l'exemple du smartphone, alors que nous regardons une vidéo, il va suivre les antennes relais et se synchroniser avec, écouter s'il y a un appel téléphonique ou des SMS qui arrive, vérifier les nouveaux courriers électroniques, mettre à jour les notifications des différents réseaux sociaux, etc.
+L'objectif de cette partie est de comprendre comment une machine peut exécuter plusieurs tâches de manière simultanée : si l'on prend l'exemple du smartphone, alors que nous regardons une vidéo, il va suivre les antennes relais et se synchroniser avec, écouter s'il y a un appel téléphonique ou des SMS qui arrivent, vérifier les nouveaux courriers électroniques, mettre à jour les notifications des différents réseaux sociaux, etc.
 
 Pour comprendre, il nous faudra nous poser les questions suivantes :
 
@@ -30,19 +30,19 @@ Pour comprendre, il nous faudra nous poser les questions suivantes :
     * un **espace mémoire** dédié à ce processus pour lui permettre de travailler sur des **données** qui lui sont propres : si vous lancez deux instances de Firefox, chacune travaillera indépendamment de l'autre avec ses propres données.
     * des **ressources matérielles** : processeur, entrées-sorties (accès à internet en utilisant la connexion Wifi).
 
-	Il ne faut donc pas confondre le fichier contenant un **programme** (portent souvent l'extension `.exe` sous windows) et le ou les processus qu'ils engendrent quand ils sont exécutés : un programme est juste un fichier contenant une suite d'instructions (`firefox.exe` par exemple) alors que les processus sont des instances de ce programme ainsi que les ressources nécessaires à leur exécution (plusieurs fenêtres de Firefox ouvertes en même temps).
+	Il ne faut donc pas confondre le fichier contenant un **programme** (qui porte souvent l'extension `.exe` sous Windows) et le ou les processus qu'il engendre quand ils sont exécutés : un programme est juste un fichier contenant une suite d'instructions (`firefox.exe` par exemple) alors que les processus sont des instances de ce programme ainsi que les ressources nécessaires à leur exécution (plusieurs fenêtres de Firefox ouvertes en même temps).
 	
 Il est possible de visualiser et gérer les processus actifs d'une machine par l'intermédiaire d'un **gestionnaire de processus**, qui est un programme spécifique au système d'exploitation :
 
-* sur windows, en utilisant ++ctrl+alt+delete++, mais pas au Lycée... La gestion des processus étant critique, seuls les administrateurs de la machine peuvent y accéder...
-* sur linux simplement par l'utilisation d'un *terminal* (la ligne de commande)
+* sur Windows, en utilisant ++ctrl+alt+delete++, mais pas au Lycée... La gestion des processus étant critique, seuls les administrateurs de la machine peuvent y accéder...
+* sur Linux simplement par l'utilisation d'un *terminal* (la ligne de commande)
 
 
 !!! question "Manipulations"
-	1. Sous linux, les programmes sont par convention situés dans les dossiers `bin` (pour *binaries* en anglais):
-		* `/bin/`: commandes de base nécessaires au démarrage et à l'utilisation d'un système minimaliste.
-		* `/sbin/`: Exécutables pour les administrateurs (abréviation de *system binaries*, soit binaires système en français).
-		* `/usr/bin/`: Binaires exécutables qui ne sont pas déjà présents dans `/bin` et donc pas indispensables à un système minimaliste.
+	1. Sous Linux, les programmes sont par convention situés dans les dossiers `bin` (pour *binaries* en anglais) :
+		* `/bin/` : commandes de base nécessaires au démarrage et à l'utilisation d'un système minimaliste.
+		* `/sbin/` : exécutables pour les administrateurs (abréviation de *system binaries*, soit binaires système en français).
+		* `/usr/bin/` : binaires exécutables qui ne sont pas déjà présents dans `/bin` et donc pas indispensables à un système minimaliste.
 		
 		Utiliser la commande `ls` pour **lister les programmes** présents dans `/usr/bin/`.
 	2. Utilisez la commande `cat /bin/ls` pour afficher le contenu du programme `ls`. On constate que le fichier est un fichier  compilé (utilisez ++ctrl+c++ pour revenir au *prompt*).
@@ -50,12 +50,12 @@ Il est possible de visualiser et gérer les processus actifs d'une machine par l
 	4. Vous pouvez visualiser les {==**processus en exécution**==} par l'intermédiaire de la commande `ps` :
 		1. `ps` simplement listera *vos propres processus utilisateurs*
 		2. `ps -l` donnera plus de détails
-		3. `ps -a -u -x` ou `ps -aux` affichera tous les processus de tous les utilisateurs(`-a`), avec le propriétaire du processus (`-u`), ainsi que les processus qui ne sont pas attachés à un  terminal (`-x`).
+		3. `ps -a -u -x` ou `ps -aux` affichera tous les processus de tous les utilisateurs (`-a`), avec le propriétaire du processus (`-u`), ainsi que les processus qui ne sont pas attachés à un  terminal (`-x`).
 		4. `ps -ef` affichera tous les processus (*every*) avec toutes les informations disponibles (*full*).
-		4. Le manuel d'utilisation de la commande `ps` est obtenu par la commande `man ps` (ou par [wikipedia](https://fr.wikipedia.org/wiki/Ps_(Unix)){: target="_blank"}, comme d'habitude).
+		5. Le manuel d'utilisation de la commande `ps` est obtenu par la commande `man ps` (ou par [wikipedia](https://fr.wikipedia.org/wiki/Ps_(Unix)){: target="_blank"}, comme d'habitude).
 
-!!! info "Et sous windows"
-	Sous OS WIndows, la commande `tasklist`paremt d'obtenir la liste des processus en cours d'exécution dans la ligne de commande . Vous trouverez les informations directement sur le site de [microsoft](https://learn.microsoft.com/fr-fr/windows-server/administration/windows-commands/tasklist){: target="_blank"}.
+!!! info "Et sous Windows"
+	Sous OS Windows, la commande `tasklist` permet d'obtenir la liste des processus en cours d'exécution dans la ligne de commande. Vous trouverez les informations directement sur le site de [microsoft](https://learn.microsoft.com/fr-fr/windows-server/administration/windows-commands/tasklist){: target="_blank"}.
 
 	Sinon, un simple ++ctrl+alt+delete++ permet de gérer les processus dans une interface graphique plus conviviale.
 
@@ -71,7 +71,7 @@ Il est possible de visualiser et gérer les processus actifs d'une machine par l
     * par un appel d'un autre processus ;
     * par une action d'un utilisateur (lancement d'application).
 	
-	Quand un processus est crée, le système d'exploitation lui alloue un identifiant unique: le {==**PID**==} (*Process Identifier*).
+	Quand un processus est créé, le système d'exploitation lui alloue un identifiant unique : le {==**PID**==} (*Process Identifier*).
 
 	Sur Linux, la création d'un processus se fait par clonage d'un autre processus au travers d'un appel système `fork()`.
 
@@ -110,9 +110,9 @@ Il est possible de visualiser et gérer les processus actifs d'une machine par l
 
 !!! question "Chercher les PID"
 
-	=== "Enoncé"
+	=== "Énoncé"
 	
-		1. A l'aide de la commande `ps -ef | more`, chercher les `PID` et `PPID` des processus :
+		1. À l'aide de la commande `ps -ef | more`, chercher les `PID` et `PPID` des processus :
 			1. `systemd`
 			2. `cron`
 		2. Ouvrez un deuxième terminal Linux puis :
@@ -120,17 +120,17 @@ Il est possible de visualiser et gérer les processus actifs d'une machine par l
 			2. Dans le 2ème, cherchez le `PID` et le `PPID` des processus `python3`
 		
 		
-!!! tips "Commande `top`"
+!!! tip "Commande `top`"
 
-	Une des commandes les plus utiles sous Linux est la commande `top`. Cette commandes affiche les processus actifs **en temps réel**.
-	L'application est plus riche qu'il n'y parait. Il faut passer un peu de temps à explorer toutes les options. Celles-ci s'activent par des raccourcis clavier. En voici quelques uns :
+	Une des commandes les plus utiles sous Linux est la commande `top`. Cette commande affiche les processus actifs **en temps réel**.
+	L'application est plus riche qu'il n'y parait. Il faut passer un peu de temps à explorer toutes les options. Celles-ci s'activent par des raccourcis clavier. En voici quelques-uns :
 
     * ++h++ : affiche l'aide
-    * ++m++ : trie la liste par ordre décroissant d'occupation mémoire. Pratique pour repérer les processus trop gourmands
-    * ++p++ : trie la liste par ordre décroissant d'occupation processeur
+    * ++shift+m++ : trie la liste par ordre décroissant d'occupation mémoire. Pratique pour repérer les processus trop gourmands
+    * ++shift+p++ : trie la liste par ordre décroissant d'occupation processeur
     * ++i++ : filtre les processus inactifs. Cela ne montre que ceux qui travaillent réellement.
     * ++k++ : permet de tuer un processus - à condition d'en être le propriétaire. Essayez de tuer `systemd` ...
-    * ++v++ : permet d'avoir la vue arborescente sur les processus.
+    * ++shift+v++ : permet d'avoir la vue arborescente sur les processus.
     * ++q++ : permet de quitter top
 	
 
@@ -151,7 +151,7 @@ Ainsi, lors de la vie d'un processus, celui-ci peut passer par trois états :
 
 * `PRET` (*ready*) : le processus est lancé et attend l'accès au processeur.
 * `ELU` (*running*) : le processus a obtenu l'accès au processeur : il peut s'exécuter.
-* `BLOQUE`(*sleeping*) : le processus est en cours d'exécution, mais attend une ressource en mémoire par exemple, il quitte le processeur pour libérer les ressources.
+* `BLOQUE` (*sleeping*) : le processus est en cours d'exécution, mais attend une ressource en mémoire par exemple, il quitte le processeur pour libérer les ressources.
 
 ![Etats processus](https://upload.wikimedia.org/wikipedia/commons/6/68/Diagrammedétatdunprocessus_1.png){: style="width:40%; margin:auto;display:block;background-color: #d2dce0;" alt="Source : wikipedia"}
 
@@ -164,7 +164,7 @@ Ainsi, lors de la vie d'un processus, celui-ci peut passer par trois états :
 	texte = input("Entrez une phrase ?")
 	print(f"La longueur de votre phrase est {len(texte)}")	
 	````
-	Lorsqu'on exécute ce programme, un processus est crée, et passe en état `PRET`. Dès qu'il a accès au processeur, il passe dans l'état `Elu`. La première instruction est alors exécutée. Or celle ci *attend une saisie au clavier*, et le processus ne peut pas continuer tant que l'utilisateur n'a pas agit. L'OS met alors en attente le processus (en état `BLOQUE`).
+	Lorsqu'on exécute ce programme, un processus est créé, et passe en état `PRET`. Dès qu'il a accès au processeur, il passe dans l'état `ELU`. La première instruction est alors exécutée. Or celle-ci *attend une saisie au clavier*, et le processus ne peut pas continuer tant que l'utilisateur n'a pas agi. L'OS met alors en attente le processus (en état `BLOQUE`).
 	
 	Lorsque l'OS, qui gère aussi les entrées et les sorties, repère une interaction avec le clavier, il va alors débloquer le processus, qui repassera en état `PRET`, puis en état `ELU` et exécutera alors la deuxième instruction. Sans autre intervention, le processus passera en état final (*stopped*), et se terminera naturellement. Il libèrera alors les ressources mémoire qu'il occupait, et {==enverra un signal à son processus parent, afin que celui-ci l'élimine de la table des processus==}.
 	
@@ -182,7 +182,7 @@ Ainsi, lors de la vie d'un processus, celui-ci peut passer par trois états :
 !!! question 
 
 	1. Lancez l'interpréteur python3 dans un terminal.
-	2. Depuis un autre terminal, repérer le `PID` correspondant à cette instance de python3 ( processus de type `ipython`)
+	2. Depuis un autre terminal, repérer le `PID` correspondant à cette instance de python3 (processus de type `python3`)
 	3. Terminer le processus.
 	
 
@@ -197,7 +197,7 @@ Ainsi, lors de la vie d'un processus, celui-ci peut passer par trois états :
 
 	Nous allons créer un processus à partir de Python. Pour cela :
 	
-	1. Téléchargez dans un terminal le fichier [long_time.py](longtime.py){:target="_blank"}, contenant les lignes suivantes :
+	1. Téléchargez dans un terminal le fichier [long_time.py](long_time.py){:target="_blank"}, contenant les lignes suivantes :
 	
 		```` python
 		import time
@@ -208,7 +208,7 @@ Ainsi, lors de la vie d'un processus, celui-ci peut passer par trois états :
 			time.sleep(0.01)
 		print("terminé")
 		````
-	2. Ouvrez un deuxième terminal .
+	2. Ouvrez un deuxième terminal.
 	3. Dans le premier, utilisez la commande `python3 long_time.py`. 
 	4. Dans le second, lancez la commande `ps `, et cherchez le processus correspondant à l'exécution du script `long_time.py`.
 	5. Tuez le processus avec la commande `kill`, et observez ce qui se passe dans les deux terminaux.
@@ -217,7 +217,7 @@ Ainsi, lors de la vie d'un processus, celui-ci peut passer par trois états :
 		
 !!! question "Utilisation de `fork()`"
 
-	1. Téléchargez le fichier [`testFork.py`](test_fork.py){:target='_blank'}, dans votre dossier personnel sous Ubuntu, à l'aide de la commande `wget` suivie du lien du fichier.
+	1. Téléchargez le fichier [`test_fork.py`](test_fork.py){:target='_blank'}, dans votre dossier personnel sous Ubuntu, à l'aide de la commande `wget` suivie du lien du fichier.
 
 		Ce fichier contient les lignes suivantes :
 	
@@ -259,26 +259,29 @@ Ainsi, lors de la vie d'un processus, celui-ci peut passer par trois états :
 		# OSError will be raised
 
 		````
-	2. Exécutez ce fichier par la commande `python3 testFork.py`. Observez dans ce terminal l'effet du script.
+	2. Exécutez ce fichier par la commande `python3 test_fork.py`. Observez dans ce terminal l'effet du script.
 	3. Dans un autre terminal, avec la commande `ps -ef`, observez les processus créés, ainsi que leurs `PID` et `PPID`.
 	4. (Si nécessaire, relancez le script !) Tuez le processus enfant. Que se passe-t-il ?
 	5. Relancez le script ! Tuez le processus parent et attendez quelques instants. Que se passe-t-il ?
 	
-!!! tips "Processus Zombies"
+!!! tip "Processus Zombies"
 
-	Parfois un processus père est tué avant que ses processus fils soient terminés. Ceux-ci restent alors dans la table des processus en situation finale, mais ne sont pas supprimés. On parle alors de {==**processus zombies**==}. Ceux-ci occupent une partie de la mémoire, tout en étant devenus inutiles...
+	Lorsqu'un processus fils se termine, il reste dans la table des processus en situation finale tant que son processus père n'a pas récupéré son code de retour (par un appel à `wait`). On parle alors de {==**processus zombies**==}. Ceux-ci occupent une entrée de la table des processus, tout en étant devenus inutiles...
 
-!!! info "Tuer un processus sous windows"
-	La commande `taskkill` permet sous un OS windows de tuer un processus. Vous trouverez de plus amples informations [ici](https://learn.microsoft.com/fr-fr/windows-server/administration/windows-commands/tasklist){: target="_blank"}.
+	À ne pas confondre avec le cas où un processus père est tué avant que ses processus fils soient terminés : ces derniers deviennent des {==**processus orphelins**==}, et sont alors adoptés par le processus `init` (`systemd`, de `PID` 1), qui se chargera de les éliminer de la table des processus à leur terminaison.
+
+!!! info "Tuer un processus sous Windows"
+	La commande `taskkill` permet sous un OS Windows de tuer un processus. Vous trouverez de plus amples informations [ici](https://learn.microsoft.com/fr-fr/windows-server/administration/windows-commands/taskkill){: target="_blank"}.
 
 	Les principales options sont :
 
 	* `/f` : pour forcer un processus à se terminer (le tuer) ;
 	* `/t` : pour terminer un processus et tous ses processus enfants ;
 	* `/pid` : précise le `PID` du processus à terminer ;
-	* `/im`: spécifie le nom de l'image à terminer.
+	* `/im` : spécifie le nom de l'image à terminer.
 
 	Par exemple, pour tuer les processus correspondant à `notepad.exe`, on utilise la commande suivante :
+
 	```
 	taskkill /f /im notepad.exe
 	```

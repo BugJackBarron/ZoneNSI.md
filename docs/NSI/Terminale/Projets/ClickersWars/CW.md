@@ -21,7 +21,7 @@ Un objet de la classe `personnage` devra posséder au minimum les {==**attributs
 * un nombre de **points de vie actuels** ;
 * un nombre de **points de collecte** (combien il rapporte à chaque clic) ;
 * une **vitesse** de décroissance des points de vie ;
-* des attributs spécifiant quelles sont les augmentations/diminutions des autres attributs à chaque augmentation de niveau.
+* des attributs spécifiant quelles sont les augmentations/diminutions des autres attributs à chaque augmentation de niveau ;
 * il devra aussi avoir des attributs pointant vers d'autres objets comme :
     * la barre de vie ;
     * le bouton pour le nourrir ;

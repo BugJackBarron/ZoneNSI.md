@@ -1,4 +1,4 @@
-    
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -38,27 +38,7 @@
 
     
     
-        
       
-    
-        <!-- favicons -->
-        <!--
-        <link rel="shortcut icon" href="../assets/images/favicon.ico" type="image/x-icon">
-        <link rel="icon" href="../assets/images/favicon_32x32.png" sizes="32x32">
-        <link rel="icon" href="../assets/images/favicon_96x96.png" sizes="96x96">
-        <link rel="icon" href="../assets/images/favicon_144x144.png" sizes="144x144">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/styles/atom-one-light.min.css">
-        -->
-        <!-- Load CDNs : Pyodide (Python in WASM), Ace (Editor) and JQuery (Terminal) -->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/highlight.min.js"></script>    
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ace.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.js"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.asm.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/js-md5"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/js/jquery.terminal.min.js"></script>
-        <link href="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/css/jquery.terminal.min.css" rel="stylesheet">
     
     
       
@@ -72,8 +52,6 @@
     
       <link rel="stylesheet" href="../../../extra.css">
     
-      <link rel="stylesheet" href="../../../xtra/stylesheets/pyoditeur.css">
-    
       <link rel="stylesheet" href="../../../assets/mkdocs_puml/puml.css">
     
       <link rel="stylesheet" href="../../../assets/mkdocs_puml/interaction.css">
@@ -83,11 +61,6 @@
       
 
     
-    
-    
-    
-    
-    <input id="ace_palette" autocomplete="off" class="md-toggle" data-ace-dark-mode="tomorrow_night_bright" data-ace-light-mode="crimson_editor" type="checkbox"></input>
     
     
   </head>
@@ -5107,6 +5080,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concept_generaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Concepts généraux de Rust
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5142,7 +5138,6 @@
             <div class="md-content" data-md-component="content">
               <article class="md-content__inner md-typeset">
                 
-    
                   
 
 
@@ -5157,7 +5152,7 @@
 <p>Et après avoir relancé le terminal, on vérifie avec :</p>
 <p></p><div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>rustc<span class="w"> </span>--version
 </code></pre></div>
-Ca marche direct. On vérifie quelques points avec les commandes suivantes
+Ça marche direct. On vérifie quelques points avec les commandes suivantes :
 <ul>
 <li>Mise à jour
     <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>rustup<span class="w"> </span>update
@@ -5168,7 +5163,7 @@ Ca marche direct. On vérifie quelques points avec les commandes suivantes
 </ul>
 <h3 id="configuration-de-vscodium-pour-rust">Configuration de VSCodium pour Rust</h3>
 <p>La page de référence des différents outils : <a href="https://rust-lang.org/tools/" target="_blank">https://rust-lang.org/tools/</a>.</p>
-<p>DOnc <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-x">X</kbd></span> pour ouvrir les extensions, et on installe <code>rust-analyser</code>. </p>
+<p>Donc <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-x">X</kbd></span> pour ouvrir les extensions, et on installe <code>rust-analyzer</code>. </p>
 <p>Bon, il y aura encore du travail de configuration à faire pour le debugging, mais on verra ça plus loin.</p>
 <h2 id="premiers-pas">Premiers pas</h2>
 <h3 id="utilisation-de-cargo">Utilisation de <code>cargo</code></h3>
@@ -5177,15 +5172,17 @@ Ca marche direct. On vérifie quelques points avec les commandes suivantes
 </code></pre></div>
 Cette action :
 <ul>
-<li>créé un dossier <code>hello_world</code></li>
+<li>crée un dossier <code>hello_world</code></li>
 <li>le peuple avec :<ul>
 <li>un dossier <code>src</code> contenant le fichier <code>main.rs</code> ;
-    <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="fm">println!</span><span class="p">(</span><span class="s">"Hello, world!"</span><span class="p">);</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">}</span>
-</code></pre></div></li>
+    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span>
+<span class="normal"><a href="#__codelineno-5-2">2</a></span>
+<span class="normal"><a href="#__codelineno-5-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a><span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Hello, world!"</span><span class="p">);</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div></li>
 <li>un fichier <code>.gitignore</code> contenant uniquement un dossier <code>/target</code> ;</li>
-<li>un fichier <code>cargo.toml</code> (cargo manifest)</li>
+<li>un fichier <code>Cargo.toml</code> (cargo manifest)</li>
 </ul>
 </li>
 </ul>
@@ -5194,7 +5191,7 @@ Cette action :
 </code></pre></div>
 <p>Il y a eu compilation, création du dossier <code>target</code> et d'un fichier <code>Cargo.lock</code>.</p>
 <p>Dans le dossier <code>target</code>, on trouve un dossier <code>debug</code>, qui contient beaucoup de choses, dont l'exécutable <code>hello_world</code>.</p>
-<p>On peut l'exécuter directement depuis le console :</p>
+<p>On peut l'exécuter directement depuis la console :</p>
 <p></p><div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>target/debug/hello_world
 </code></pre></div>
 ou par l'intermédiaire de la commande <code>cargo run</code> :
@@ -5204,15 +5201,15 @@ ou par l'intermédiaire de la commande <code>cargo run</code> :
 <a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>Hello,<span class="w"> </span>world!
 </code></pre></div>
 <h3 id="intellisense">IntelliSense</h3>
-<p>Bon, j'ai dit pas d'IA, mais l'extension <code>rust-analyser</code> propose des informations de code détaillées et des «smart suggestions» (comme ils disent). </p>
-<p>En ouvrant le fichier <code>main.rs</code>, on voit apparaitre <code>rust-anaylser</code>dans la barre en bas de VSCodium.</p>
+<p>Bon, j'ai dit pas d'IA, mais l'extension <code>rust-analyzer</code> propose des informations de code détaillées et des «smart suggestions» (comme ils disent). </p>
+<p>En ouvrant le fichier <code>main.rs</code>, on voit apparaitre <code>rust-analyzer</code> dans la barre en bas de VSCodium.</p>
 <p>Donc plein d'options sur le typage, l'auto-complétion, etc. On verra ça plus tard.</p>
 <h3 id="installation-du-debugging-dans-vscodium">Installation du Debugging dans VSCodium</h3>
 <p>Sur Linux, il faut installer l'extension <code>CodeLLDB</code>, puis redémarrer les extensions.</p>
 <p>Bon, premier problème : j'ai ouvert le dossier <code>RUST</code> dans VSCodium, et pas le dossier <code>RUST/hello_world</code>, et donc ça ne fonctionne pas, car le debugging cherche un fichier <code>Cargo.toml</code> depuis ce dossier et dans ses dossiers parents. Il faut donc ouvrir réellement le dossier du projet, ici <code>RUST\hello_world</code>. Une fois le dossier changé, le debugging se lance.</p>
-<p>Une dernière configuration : ++ctrl+,++, on autorise les breakpoint partout (<em>breakpoint everywhere</em>).</p>
-<p>Et ça ne marche pas, les points d'arrêts ne sont pas reconnus...</p>
-<p>Selon mon ami Claude, c'est un problème de lien symbolique... J'ai ouvert le dossier depuis mon raccourcis <code>Documents</code>, qui est lui-même un lien symbolique. Donc il faut préférer l'ouvrir directement depuis le bon point de montage.</p>
+<p>Une dernière configuration : ++ctrl+,++, on autorise les breakpoints partout (<em>breakpoint everywhere</em>).</p>
+<p>Et ça ne marche pas, les points d'arrêt ne sont pas reconnus...</p>
+<p>Selon mon ami Claude, c'est un problème de lien symbolique... J'ai ouvert le dossier depuis mon raccourci <code>Documents</code>, qui est lui-même un lien symbolique. Donc il faut préférer l'ouvrir directement depuis le bon point de montage.</p>
 <p>Claude me propose de mettre la correction suivante dans <code>.vscode/launch.json</code> : </p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nt">"sourceMap"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"/mnt/sdb1/Documents"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/home/fabien/Documents"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span>
 </code></pre></div>
@@ -5220,27 +5217,29 @@ ou par l'intermédiaire de la commande <code>cargo run</code> :
 <p>A priori, c'est donc ok pour la configuration de VSCodium.</p>
 <h3 id="quelques-remarques-sur-la-syntaxe-rust">Quelques remarques sur la syntaxe Rust</h3>
 <p>Le code du fichier <code>main.rs</code> est le suivant :
-</p><div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Hello, world!"</span><span class="p">);</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">}</span>
-</code></pre></div>
+</p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1">1</a></span>
+<span class="normal"><a href="#__codelineno-10-2">2</a></span>
+<span class="normal"><a href="#__codelineno-10-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2"></a><span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Hello, world!"</span><span class="p">);</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
 Donc :
 <ul>
-<li><code>fn</code>définit une fonction nommée <code>main</code> sans paramètres. </li>
-<li>Le  corps de la fonction est repéré par une paire d'accolades <code>{}</code>.</li>
+<li><code>fn</code> définit une fonction nommée <code>main</code> sans paramètres. </li>
+<li>Le corps de la fonction est repéré par une paire d'accolades <code>{}</code>.</li>
 <li><code>println!</code> est une macro (?) pas une fonction, a priori c'est le <code>!</code> qui fait la différence entre les deux.</li>
-<li><code>"Hello, world!"</code> est une chaine de caratères.</li>
+<li><code>"Hello, world!"</code> est une chaîne de caractères.</li>
 <li>Il y a un <code>;</code> à la fin de la ligne, qui signifie la fin de l'expression.</li>
 </ul>
 <h3 id="encore-un-point-de-compilation">Encore un point de compilation</h3>
 <p>Si depuis le dossier <code>hello_world</code> j'exécute la commande suivante :</p>
 <p></p><div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>rustc<span class="w"> </span>src/main.rs
 </code></pre></div>
-je compile le fichier et crée un exécutable appelé <code>main</code> (sou Linux) directement dans le dossier <code>hello_world</code>, que je peux exécuter avec la commande <code>./main</code>.
+je compile le fichier et crée un exécutable appelé <code>main</code> (sous Linux) directement dans le dossier <code>hello_world</code>, que je peux exécuter avec la commande <code>./main</code>.
 <h3 id="cargo">Cargo</h3>
 <p>Quelques commandes <code>cargo</code> :</p>
 <ul>
-<li><code>cargo new projet</code> : créee un nouveau projet nommé <code>projet</code>, avec toute la structure précédemment vue ;</li>
+<li><code>cargo new projet</code> : crée un nouveau projet nommé <code>projet</code>, avec toute la structure précédemment vue ;</li>
 <li><code>cargo build</code> : compile le projet et crée un exécutable dans le répertoire <code>debug</code>.</li>
 <li><code>cargo run</code> : compile le projet et l'exécute.</li>
 <li><code>cargo check</code> : vérifie si le projet est compilable mais ne crée pas l'exécutable.</li>
@@ -5260,8 +5259,6 @@ je compile le fichier et crée un exécutable appelé <code>main</code> (sou Lin
 
 
                 
-    <script src="../../../js/ide.js"></script> 
-    
               </article>
             </div>
           
@@ -5332,8 +5329,6 @@ je compile le fichier et crée un exécutable appelé <code>main</code> (sou Lin
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
         <script src="https://cdn.jsdelivr.net/gh/rod2ik/cdn@main/mkdocs/javascripts/mkdocs-graphviz.js"></script>
-      
-        <script src="../../../xtra/javascripts/interpreter.js"></script>
       
         <script src="https://logic.modulo-info.ch/simulator/lib/bundle.js"></script>
       

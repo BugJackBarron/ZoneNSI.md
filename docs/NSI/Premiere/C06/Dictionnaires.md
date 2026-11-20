@@ -21,7 +21,7 @@
 	=== "Énoncé"
 		Écrire une fonction `affiche_cri(nom : str) -> str|None`  qui prend comme argument le nom d'un animal, et **renvoie** (*attention ! Pas de `print` !*) : 
 
-		*	soit une chaine de caractère telle que dans l'exemple ci-dessous :
+		*	soit une chaine de caractères telle que dans l'exemple ci-dessous :
 
 			```` python   
 			>>> affiche_cri("Vache")
@@ -34,21 +34,21 @@
 			
 	=== "Réponse"
 
-		Le principe est de parcourir par indice la liste `animaux` , et de comparer avec l'animal cherché. Comme les indices correspondent entre les listes `animaux` et `cris`, il suffira alors de renvoyer le cri correspondant à l'indice trouvé. Si la boucle se termine, c'est que l'animal ne se retrouve pas dans cette liste, et qu'on renvoie alors la phrase correspondante :
+		Le principe est de parcourir par indice la liste `animaux`, et de comparer avec l'animal cherché. Comme les indices correspondent entre les listes `animaux` et `cris`, il suffira alors de renvoyer la phrase contenant le cri correspondant à l'indice trouvé. Si la boucle se termine, c'est que l'animal ne se retrouve pas dans cette liste, et qu'on renvoie alors `None` :
 			
 		```` python 
 
 		def affiche_cri(animal) :
 			for i in range(len(animaux)) :
 				if animaux[i] == animal :
-					return cris[i]
+					return "Le cri de l'animal " + animal + " est " + cris[i] + " !"
 			return None
 		````
 		
 Si cette méthode est fonctionnelle, il faut quand même se poser la question de son {==**efficacité**==}, et plus particulièrement de son {==**efficacité en temps**==}.			
 			
 			
-!!! tips "Mesurer un temps d'exécution avec `timeit`"
+!!! tip "Mesurer un temps d'exécution avec `timeit`"
 				
 	Le module `timeit` est un module particulièrement utile pour mesurer des temps d'exécution. Il peut être importé par la commande suivante, que je vous conseille de mettre dans l'entête de votre fichier :
 	
@@ -62,7 +62,7 @@ Si cette méthode est fonctionnelle, il faut quand même se poser la question de
     timeit.timeit(lambda : affiche_cri('Vache'), number = 1000)
  	````			
 	
-	L'instruction `affiche_cri('Vache')` sera alors exécutée 1000 fois, et le temps moyen d'exécution sera affiché (mais sans le résultat d'exécution de la fonction...).
+	L'instruction `affiche_cri('Vache')` sera alors exécutée 1000 fois, et le temps total (en secondes) de ces 1000 exécutions sera renvoyé (mais sans le résultat d'exécution de la fonction...). Pour obtenir un temps moyen, il suffit de diviser par 1000.
 
 !!! question "Mesurer le temps"
 	
@@ -71,13 +71,13 @@ Si cette méthode est fonctionnelle, il faut quand même se poser la question de
 
 ###  Et avec plus de données ?
 
-Que se passe-t-il si les tableaux sont plus long ? 
+Que se passe-t-il si les tableaux sont plus longs ? 
 
 !!! question "Deuxième exemple"
 
-	=== "Enoncé"
+	=== "Énoncé"
 	
-		1. Téléchargez le fichier [suivant](Etab_Parcoursup.csv){: target = "_blank"}, et sauvegardez le dans le même dossier que votre code Python actuel.
+		1. Téléchargez le fichier [suivant](Etab_Parcoursup.csv){: target="_blank"}, et sauvegardez-le dans le même dossier que votre code Python actuel.
 		2. Copiez-collez la fonction `extract_list` suivante.
 		
 			```` python 
@@ -100,7 +100,7 @@ Que se passe-t-il si les tableaux sont plus long ?
 			etablissements, GPS = extract_list()
 			````
 
-			Le code ci-dessous crée deux listes : 
+			Le code ci-dessus crée deux listes : 
 
 			* la première contient tous les différents établissements présents sur **ParcourSup**,
 			* la deuxième contient les **coordonnées GPS** de chacun de ces établissements.
@@ -109,7 +109,7 @@ Que se passe-t-il si les tableaux sont plus long ?
 			1. les variables `etablissements` et `GPS` sont bien du type `list`.
 			2. elles sont de la même taille.
 
-		5. A partir de la fonction `affiche_cri`, créez une fonction `affiche_GPS` afin qu'elle permette de récupérer les coordonnées GPS  d'un établissement dont on a saisi le nom, et qu'elle renvoie `None` si l'établissement n'est pas présent.
+		5. À partir de la fonction `affiche_cri`, créez une fonction `affiche_GPS` afin qu'elle permette de récupérer les coordonnées GPS  d'un établissement dont on a saisi le nom, et qu'elle renvoie `None` si l'établissement n'est pas présent.
 		6. Testez ensuite la ligne suivante :
 		
 			```` python
@@ -143,12 +143,12 @@ Que se passe-t-il si les tableaux sont plus long ?
 
 ### Premiers aperçus des dictionnaires
 
-!!! asbtract "Dictionnaires en Python"
+!!! abstract "Dictionnaires en Python"
 	Un {==**dictionnaire**==} est une structure déclarée **entre accolades**, où chaque déclaration est une paire de type `clé : valeur`.
 	La seule limite imposée dans les types des objets `clé` et `valeurs` est que la `clé` doit être d'un *type non-mutable* (un entier, une chaîne de caractères, un tuple, ... mais par contre pas une liste !).
 
 
-!!! example "exemple"
+!!! example "Exemple"
 	On considère le code suivant :
 
 	```` python   
@@ -175,7 +175,7 @@ Que se passe-t-il si les tableaux sont plus long ?
 
 !!! abstract "Accès à un élément"
 
-	Pour accéder à une valeur `v`à partir de la clé `c` d'un dictionnaire `d`, il suffit d'utiliser la notation suivante :
+	Pour accéder à une valeur `v` à partir de la clé `c` d'un dictionnaire `d`, il suffit d'utiliser la notation suivante :
 	
 	```` python
 	>>> d[c]
@@ -215,7 +215,7 @@ Que se passe-t-il si les tableaux sont plus long ?
 
 #### Création d'un  dictionnaire vide
 
-Il existe deux possibilités pour créer un dictionnaire vide, la deuxième ayant pour intérêt d'être explicite. :
+Il existe deux possibilités pour créer un dictionnaire vide, la deuxième ayant pour intérêt d'être explicite :
 
 ```` python
 >>> dico1 = {}
@@ -254,7 +254,7 @@ Un dictionnaire possède une {==**longueur**==} : le nombre de clés disponibles
 ````
 #### Test de présence de clés
 
-Il est possible de tester l'existence d'une clé dans le dictionnaire grâce à l'*opérateur* `ìn` :
+Il est possible de tester l'existence d'une clé dans le dictionnaire grâce à l'*opérateur* `in` :
 
 ```` python 
 >>> 'Vache' in cris
@@ -315,7 +315,7 @@ Le {==**type dictionnaire**==} possède plusieurs {==**méthodes**==}, permettan
 	dict_values(['Meuh', 'Wouf', 'Miaou', 'Cot-cot', 'Hi-Han', 'Gruik', 'Leon'])
 	````
 
-* On peut aussi obtenir le couple *clé/valeurs* sous la forme d'un *tuple* par l'intermédiaire de la méthode `items()` :
+* On peut aussi obtenir le couple *clé/valeur* sous la forme d'un *tuple* par l'intermédiaire de la méthode `items()` :
 
 	```` python 
 	>>> cris.items()
@@ -329,7 +329,7 @@ Le {==**type dictionnaire**==} possède plusieurs {==**méthodes**==}, permettan
 
 	!!! warning "Attention à l'utilisation de la méthode `items` "
 
-		Comme nous le verrons plus loin, l'objectif de l'utilisation des dictionnaires est entre autre d'accélérer certaines opérations par rapport à l'utilisation de listes ou de tuples. La méthode `items` renvoyant une liste de tuples à partir du dictionnaire, il est parfois peu judicieux de l'utiliser (voir la partie sur les tables de hachages ci-dessous). 
+		Comme nous le verrons plus loin, l'objectif de l'utilisation des dictionnaires est entre autres d'accélérer certaines opérations par rapport à l'utilisation de listes ou de tuples. La méthode `items` renvoyant une liste de tuples à partir du dictionnaire, il est parfois peu judicieux de l'utiliser (voir la partie sur les tables de hachage ci-dessous). 
 
 	
 !!! question "Améliorer avec les dictionnaires"
@@ -370,7 +370,7 @@ dic_etablissements = extract_dict()
  
 ````
 
-Et vérifions que sa taille st bien cohérente :
+Et vérifions que sa taille est bien cohérente :
 
 ```` python 
 >>> len(dic_etablissements)
@@ -380,12 +380,12 @@ Et vérifions que sa taille st bien cohérente :
 
 !!! question "Un gain de vitesse ?"
 
-	=== "Enoncé"
-		1. Adaptez de nouveau la fonction `affiche_cri_2` en une fonction `affiche_GPS_2`afin qu'elle permette de récupérer les coordonnées GPS  d'un établissement dont on a saisi le nom, et qu'elle renvoie `None` si l'établissement n'est pas présent.
+	=== "Énoncé"
+		1. Adaptez de nouveau la fonction `affiche_cri_2` en une fonction `affiche_GPS_2` afin qu'elle permette de récupérer les coordonnées GPS  d'un établissement dont on a saisi le nom, et qu'elle renvoie `None` si l'établissement n'est pas présent.
 		2. Comparez le temps d'exécution avec la fonction `affiche_GPS`.
 		
 	=== "Réponses"
-		A venir !
+		À venir !
 
 ## Les dictionnaires : des tables de hachage
 
@@ -395,10 +395,10 @@ Si la structure de dictionnaire est plus rapide que celle d'un tableau simple, c
 
 Une **fonction de hachage** est une fonction qui va renvoyer une valeur qui dépendra de l'objet qui lui est passé en argument.
 
-A la création d'un dictionnaire, un tableau vide est créé. Ce tableau est un tableau classique, indexé par des entiers. Lors de l'ajout d'un élément dans un dictionnaire, la fonction de hachage calcule l'image de la clé, donc un nombre, et range dans la case correspondante du tableau nommée **alvéole** (ou **bucket** ou **slot**) la paire clé/valeur.
+À la création d'un dictionnaire, un tableau vide est créé. Ce tableau est un tableau classique, indexé par des entiers. Lors de l'ajout d'un élément dans un dictionnaire, la fonction de hachage calcule l'image de la clé, donc un nombre, et range dans la case correspondante du tableau nommée **alvéole** (ou **bucket** ou **slot**) la paire clé/valeur.
 
 
-Prenons comme exemple de fonction de hachage la fonction $f$ qui renvoie le **nombre de lettres de la chaine de caractère de la clé**. Avec cet exemple :
+Prenons comme exemple de fonction de hachage la fonction $f$ qui renvoie le **nombre de lettres de la chaine de caractères de la clé**. Avec cet exemple :
 
 * $f('Vache') = 5$, donc le couple `("Vache", "Meuh")` est rangé dans la case d'indice 5 du tableau.
 * $f('Cochon') = 6$, donc le couple `("Cochon", "Gruik")` est rangé dans la case d'indice 6 du tableau.
@@ -407,7 +407,7 @@ Prenons comme exemple de fonction de hachage la fonction $f$ qui renvoie le **no
 
 ![Hash_Table.png](Hash_Table.png){: style="width:60%; margin:auto;display:block;background-color: #d2dce0;" title="Table de Hachage"}
 
-Cette méthode de construction apporte un net avantage dans le temps d'accès aux éléments. En effet, comme dans un tableau normal, {==**accéder à un  élément avec son indice est une opération en temps constant ( en $\mathcal{O}(1)$**==}). Et pour tester si une clé est bien dans le dictionnaire, il suffit de calculer son **hash** et de regarder dans le tableau si la case contient quelque chose.
+Cette méthode de construction apporte un net avantage dans le temps d'accès aux éléments. En effet, comme dans un tableau normal, {==**accéder à un  élément avec son indice est une opération en temps constant (en $\mathcal{O}(1)$**==}). Et pour tester si une clé est bien dans le dictionnaire, il suffit de calculer son **hash** et de regarder dans le tableau si la case contient quelque chose.
 
 Cependant, elle implique un certain nombre de règles et de contraintes pouvant être assez gênantes :
 
@@ -422,7 +422,9 @@ Cependant, elle implique un certain nombre de règles et de contraintes pouvant 
 
 	```` python 
 	>>> newDic[[1,0]] = 0
- 
+	Traceback (most recent call last):
+	File "<pyshell>", line 1, in <module>
+	TypeError: unhashable type: 'list'
 	````
 
 
@@ -473,16 +475,16 @@ Heureusement pour nous, {==**Python fait bien son travail**==} et utilise une fo
 			Compléter la fonction `renvoie_date` suivante, en utilisant le dictionnaire `mois` :
 
 			```python
-			def renvoie_date(jour : int, mois : int, annee : int) -> str :
-				""" Renvoie la date sous la forme d'une chaine de caractère 
+			def renvoie_date(jour : int, num_mois : int, annee : int) -> str :
+				""" Renvoie la date sous la forme d'une chaine de caractères
 				>>> renvoie_date (4,5,2026)
-				'4 mai 2026'
+				'4 Mai 2026'
 				On testera les préconditions.
 				"""	
 				...
 			```
 
-		2. On considère désormais le dictionnaire suivant, dont les valeurs sont elles même des dictionnaires :
+		2. On considère désormais le dictionnaire suivant, dont les valeurs sont elles-mêmes des dictionnaires :
 
 		``` python
 			mois_multilingue = {
@@ -501,29 +503,29 @@ Heureusement pour nous, {==**Python fait bien son travail**==} et utilise une fo
 			}
 		```
 
-		Compléter la fonction `renvoie_date`, en ajoutant un paramètre `lang` dont la valeur par défaut est `fra`, et qui renvoie la chaine de caractère dans la langue demandée (toujours sous la forme jour - mois - année)
+		Compléter la fonction `renvoie_date`, en ajoutant un paramètre `lang` dont la valeur par défaut est `fra`, et qui renvoie la chaine de caractères dans la langue demandée (toujours sous la forme jour - mois - année)
 
 		```python
 		>>> renvoie_date(4,5,2026,lang='esp')
 		'4 Mayo 2026'
 		>>> renvoie_date(11,6,2026,lang = 'ger')
 		'11 Juni 2026'
-		>>> renvoie date(14,7,2026)
+		>>> renvoie_date(14,7,2026)
 		'14 Juillet 2026'
 		```
 
 	=== "Réponses"
-		A venir !
+		À venir !
 
 !!! question "Exercice 2"
-	=== "Énonce"
+	=== "Énoncé"
 		1. Écrire une fonction `occurrence(chaine : str)` qui prend une chaine de caractères en argument, et qui renvoie un dictionnaire contenant le nombre d'occurrences de chaque caractère.
 		
 			```` python 
 				def occurrence(chaine :str ) ->dict :
 					"""
-					Prend en argument une chaine de caractère quelconque mais non vide, et renvoi
-					un dictionnaire du nombre d'occurrence de chaque caractère de la chaine,
+					Prend en argument une chaine de caractères quelconque mais non vide, et renvoie
+					un dictionnaire du nombre d'occurrences de chaque caractère de la chaine,
 					y compris les espaces et caractères spéciaux.
 					Par exemple :
 					>>> occurrence("abc")
@@ -538,27 +540,27 @@ Heureusement pour nous, {==**Python fait bien son travail**==} et utilise une fo
 			````
 	
 
-		2. Écrire une fonction `occurrence_mot(chaine :str)` qui prend en argument une chaine de caractère, et renvoie un dictionnaire contenant le nombre d'occurrence de chaque mot de la chaine .
+		2. Écrire une fonction `occurrence_mot(chaine :str)` qui prend en argument une chaine de caractères, et renvoie un dictionnaire contenant le nombre d'occurrences de chaque mot de la chaine.
 
 			```` python 
 			  
-			def occurence_mot(chaine :str ) ->dict :
+			def occurrence_mot(chaine :str ) ->dict :
 				"""
-				Prend en argument une chaine de caractère quelconque mais non vide,
-				 et renvoie un dictionnaire du nombre d'occurrence de chaque mot
+				Prend en argument une chaine de caractères quelconque mais non vide,
+				 et renvoie un dictionnaire du nombre d'occurrences de chaque mot
 				 de la chaine, en minuscule. On ne passera en argument que des 
 				 chaines sans caractères de ponctuation.
 				Par exemple :
-				>>> occurence_mot("Le petit chien")
+				>>> occurrence_mot("Le petit chien")
 				{'le': 1, 'petit': 1, 'chien': 1}
-				>>> occurence_mot("Le petit chien joue avec le petit chat")
-				{'le': 2, 'petit': 2, 'chien': 1, "joue" : 1, "avec" : 1, "chat" : 1 }
+				>>> occurrence_mot("Le petit chien joue avec le petit chat")
+				{'le': 2, 'petit': 2, 'chien': 1, 'joue': 1, 'avec': 1, 'chat': 1}
 					"""
 				...    
 			 
 			````
 			
-			**Indice** :  on pourra utiliser la méthode de chaine `split(separateur)` qui renvoie une liste de sous chaines créé à partir du séparateur passé en argument :
+			**Indice** :  on pourra utiliser la méthode de chaine `split(separateur)` qui renvoie une liste de sous-chaines créées à partir du séparateur passé en argument :
 			
 			```` python
 			>>> "Martine va à la plage". split(" ")
@@ -567,7 +569,7 @@ Heureusement pour nous, {==**Python fait bien son travail**==} et utilise une fo
 			
 			
 	=== "Réponses"
-		A venir !
+		À venir !
 
 !!! question "Exercice 3"
 	
@@ -584,4 +586,4 @@ Heureusement pour nous, {==**Python fait bien son travail**==} et utilise une fo
 		2. Écrivez une fonction qui prend en entrée un tel dictionnaire et renvoie le nom du vendeur ayant réalisé le plus de ventes. Si plusieurs vendeurs sont ex-æquo sur ce critère, la fonction devra retourner le nom de l'un d'entre eux.
 
 	=== "Réponses"
-		A venir !
+		À venir !

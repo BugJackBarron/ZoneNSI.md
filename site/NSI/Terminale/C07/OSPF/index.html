@@ -1,4 +1,4 @@
-    
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -38,27 +38,7 @@
 
     
     
-        
       
-    
-        <!-- favicons -->
-        <!--
-        <link rel="shortcut icon" href="../assets/images/favicon.ico" type="image/x-icon">
-        <link rel="icon" href="../assets/images/favicon_32x32.png" sizes="32x32">
-        <link rel="icon" href="../assets/images/favicon_96x96.png" sizes="96x96">
-        <link rel="icon" href="../assets/images/favicon_144x144.png" sizes="144x144">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/styles/atom-one-light.min.css">
-        -->
-        <!-- Load CDNs : Pyodide (Python in WASM), Ace (Editor) and JQuery (Terminal) -->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/highlight.min.js"></script>    
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ace.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.js"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.asm.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/js-md5"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/js/jquery.terminal.min.js"></script>
-        <link href="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/css/jquery.terminal.min.css" rel="stylesheet">
     
     
       
@@ -72,8 +52,6 @@
     
       <link rel="stylesheet" href="../../../../extra.css">
     
-      <link rel="stylesheet" href="../../../../xtra/stylesheets/pyoditeur.css">
-    
       <link rel="stylesheet" href="../../../../assets/mkdocs_puml/puml.css">
     
       <link rel="stylesheet" href="../../../../assets/mkdocs_puml/interaction.css">
@@ -83,11 +61,6 @@
       
 
     
-    
-    
-    
-    
-    <input id="ace_palette" autocomplete="off" class="md-toggle" data-ace-dark-mode="tomorrow_night_bright" data-ace-light-mode="crimson_editor" type="checkbox"></input>
     
     
   </head>
@@ -5098,6 +5071,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Miscellanees/Rust/concept_generaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Concepts généraux de Rust
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5133,7 +5129,6 @@
             <div class="md-content" data-md-component="content">
               <article class="md-content__inner md-typeset">
                 
-    
                   
 
 
@@ -5145,11 +5140,11 @@
 
 <h3 id="le-principe">Le principe</h3>
 <p>Les algorithmes à état de lien sont basés sur la technique du plus court chemin, nommée <mark class="critic"><strong>SPF</strong></mark> (<em>Shortest Path First</em>). </p>
-<p>Pour pouvoir calculer le plus court chemin, les routeurs doivent disposer de  <strong>la carte complète du réseau</strong>. Ainsi, un routeur <em>SPF</em> teste l’état des liens qui le connectent aux routeurs voisins puis diffuse périodiquement l’état de ses liens (actif ou inactif) à <strong>tous les routeurs du réseau</strong>. Les informations échangées sont uniquement l’état des liens entre deux routeurs, c'est-à-dire la qualité du lien, souvent exprimée par sa vitesse en <strong>bits par secondes</strong>( <em>bps</em>, déclinés en <em>Mbps</em>, <em>Gbps</em>, etc...). Dès qu’un routeur reçoit une information, si elle est différente de celle stockée dans sa table de lien, il la met à jour.</p>
-<p>Au bout d'un certain temps, quand tous les routeurs ont échangé les informations, <strong>ils disposent tous de la même table de routage</strong>.</p>
+<p>Pour pouvoir calculer le plus court chemin, les routeurs doivent disposer de  <strong>la carte complète du réseau</strong>. Ainsi, un routeur <em>SPF</em> teste l’état des liens qui le connectent aux routeurs voisins puis diffuse périodiquement l’état de ses liens (actif ou inactif) à <strong>tous les routeurs du réseau</strong>. Les informations échangées sont uniquement l’état des liens entre deux routeurs, c'est-à-dire la qualité du lien, souvent exprimée par sa vitesse en <strong>bits par seconde</strong> (<em>bps</em>, déclinés en <em>Mbps</em>, <em>Gbps</em>, etc...). Dès qu’un routeur reçoit une information, si elle est différente de celle stockée dans sa table de lien, il la met à jour.</p>
+<p>Au bout d'un certain temps, quand tous les routeurs ont échangé les informations, <strong>ils disposent tous de la même table des états de liens</strong> (<em>LSDB</em>, <em>Link State DataBase</em>), c'est-à-dire de la même carte du réseau, à partir de laquelle chacun calcule sa propre table de routage.</p>
 <div class="admonition example">
 <p class="admonition-title">Exemple</p>
-<p>On considère le réseau suivant dont la table de routage partagée est donnée :</p>
+<p>On considère le réseau suivant dont la table des états de liens partagée est donnée :</p>
 <p></p><div style="display:flex;">
 <div style="display : inline; width : 50%;">
 <p><img alt="OSPF1.png" src="../OSPF1.png" style="width:90%; margin:auto;display:block;background-color: #d2dce0;"></p>
@@ -5166,8 +5161,8 @@
 </div>
 <h2 id="algorithme-de-dijkstra">Algorithme de Dijkstra</h2>
 <h3 id="description-de-lalgorithme">Description de l'algorithme</h3>
-<p>L'algorithme de <mark class="critic"><strong>Dijkstra</strong></mark>, crée par l'informaticien néerlandais <a href="https://fr.wikipedia.org/wiki/Edsger_Dijkstra">Edsger Dijkstra</a>, et publié en 1959, est un algorithme permettant de déterminer le plus court chemin entre deux sommets dans un <em>graphe orienté pondéré de réels positifs</em> (on définira plus tard ces termes dans le chapitre sur les graphes).</p>
-<p>Il consiste à partir d'un sommet, et de construire progressivement un sous-graphe dans lequel sont classés les différents sommets par ordre croissant de leur distance minimale au sommet de départ, cette distance correspondant à la somme des <em>poids</em> des <em>arcs</em> empruntés.</p>
+<p>L'algorithme de <mark class="critic"><strong>Dijkstra</strong></mark>, créé par l'informaticien néerlandais <a href="https://fr.wikipedia.org/wiki/Edsger_Dijkstra">Edsger Dijkstra</a>, et publié en 1959, est un algorithme permettant de déterminer le plus court chemin entre deux sommets dans un <em>graphe orienté pondéré de réels positifs</em> (on définira plus tard ces termes dans le chapitre sur les graphes).</p>
+<p>Il consiste à partir d'un sommet, et à construire progressivement un sous-graphe dans lequel sont classés les différents sommets par ordre croissant de leur distance minimale au sommet de départ, cette distance correspondant à la somme des <em>poids</em> des <em>arcs</em> empruntés.</p>
 <p>On décrit l'algorithme ainsi :</p>
 <ol>
 <li>Au départ, on considère que les distances de chaque sommet au sommet de départ sont <strong>infinies</strong>, sauf pour le sommet de départ pour lequel la <strong>distance est nulle</strong>. Le sous-graphe des sommets visités contient uniquement le sommet de départ.</li>
@@ -5190,8 +5185,8 @@
 <div class="admonition info">
 <p class="admonition-title">Utilisation de l'algorithme de Dijkstra</p>
 <p>L'algorithme de Dijkstra n'est pas limité à une utilisation dans le protocole OSPF. Il peut en réalité être utilisé dans toute situation modélisable par un graphe orienté et pour laquelle on cherche à minimiser une « distance » (c'est-à-dire une valeur calculée à partir du poids affecté aux arêtes du graphe).</p>
-<p>L'algorithme de Dijkstra est donc adapté pour les situations de déplacement sur une carte (comme dans Waze, Google Map ou encore mieux : <a href="https://www.openstreetmap.org/#map=16/51.99753/-0.74533" target="_blank">Open Street Map</a>).
-Pour ces logiciels/applications, on utilisera une version optimisée de l'algorithme de Dijkstra, appelée algorithme <a href="https://fr.wikipedia.org/wiki/Algorithme_A*" target="_blank"><code>A*</code> (<em>A star</em>)</a>.)</p>
+<p>L'algorithme de Dijkstra est donc adapté pour les situations de déplacement sur une carte (comme dans Waze, Google Maps ou encore mieux : <a href="https://www.openstreetmap.org/#map=16/51.99753/-0.74533" target="_blank">Open Street Map</a>).
+Pour ces logiciels/applications, on utilisera une version optimisée de l'algorithme de Dijkstra, appelée algorithme <a href="https://fr.wikipedia.org/wiki/Algorithme_A*" target="_blank"><code>A*</code> (<em>A star</em>)</a>.</p>
 </div>
 <h3 id="quelques-exercices-pour-maitriser-dijkstra">Quelques exercices pour maitriser Dijkstra</h3>
 <div class="admonition question">
@@ -5199,12 +5194,12 @@ Pour ces logiciels/applications, on utilisera une version optimisée de l'algori
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Énoncé</label><label for="__tabbed_1_2">Solutions</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>Un journaliste britannique d’une revue consacrée à l’automobile doit tester les autoroutes françaises. Pour remplir sa mission, il décide de louer une voiture et de circuler entre six grandes villes françaises : Bordeaux (B), Lyon (L),Marseille (M), Nantes (N), Paris (P) et Toulouse(T).</p>
+<p>Un journaliste britannique d’une revue consacrée à l’automobile doit tester les autoroutes françaises. Pour remplir sa mission, il décide de louer une voiture et de circuler entre six grandes villes françaises : Bordeaux (B), Lyon (L), Marseille (M), Nantes (N), Paris (P) et Toulouse (T).</p>
 <p><img alt="Dijkstra3.png" src="../Dijkstra3.png" style="width:50%; margin:auto;display:block;background-color: #d2dce0;"></p>
-<p>Le journaliste se trouve à Nantes et désire se rendre le plus rapidement possible à  Marseille.Déterminer un trajet qui minimise son temps de parcours.</p>
+<p>Le journaliste se trouve à Nantes et désire se rendre le plus rapidement possible à Marseille. Déterminer un trajet qui minimise son temps de parcours.</p>
 </div>
 <div class="tabbed-block">
-<p>A venir !</p>
+<p>À venir !</p>
 </div>
 </div>
 </div>
@@ -5215,11 +5210,11 @@ Pour ces logiciels/applications, on utilisera une version optimisée de l'algori
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Un parcours sportif est composé d’un banc pour abdominaux, de haies et d’anneaux. Le graphe orienté ci-contre indique les différents parcours conseillés partant de D et terminant à F. Les sommets sont : D (départ), B (banc pour abdominaux), H (haies), A (anneaux) et F (fin du parcours). Les arêtes représentent les différents sentiers reliant les sommets.
-Assia a relevé ses temps de course en minute entre les différents sommets. Ces durées sont portées sur le graphe ci-dessous. Lors d’un entraînement, Assia souhaite courir le moins longtemps possible en allant de D à F. Déterminer le trajet pour lequel le temps de course est minimal et préciser la durée de sa course.</p>
+Assia a relevé ses temps de course en minutes entre les différents sommets. Ces durées sont portées sur le graphe ci-dessous. Lors d’un entraînement, Assia souhaite courir le moins longtemps possible en allant de D à F. Déterminer le trajet pour lequel le temps de course est minimal et préciser la durée de sa course.</p>
 <p><img alt="Dijkstra4.png" src="../Dijkstra4.png" style="width:50%; margin:auto;display:block;background-color: #d2dce0;"></p>
 </div>
 <div class="tabbed-block">
-<p>A venir !</p>
+<p>À venir !</p>
 </div>
 </div>
 </div>
@@ -5246,17 +5241,17 @@ Coût = \cfrac{Cst}{bande~~passante}
 </div>
 <div class="admonition question">
 <p class="admonition-title">Exercice</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">Enoncé</label><label for="__tabbed_3_2">Solution</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">Énoncé</label><label for="__tabbed_3_2">Solution</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <ol>
-<li>Exercice n°5 du sujet <a href="https://www.sujetdebac.fr/annales/spe-numerique-informatique-2021-metropole-1" target="target">Métropole J1 2021</a></li>
+<li>Exercice n°5 du sujet <a href="https://www.sujetdebac.fr/annales/spe-numerique-informatique-2021-metropole-1" target="_blank">Métropole J1 2021</a></li>
 <li>Exercice n°2 du sujet <a href="https://pixees.fr/informatiquelycee/term/suj_bac/2023/sujet_07.pdf" target="_blank">Métropole J1 2023</a></li>
-<li>Exercice n°2 su sujet <a href="https://pixees.fr/informatiquelycee/term/suj_bac/2023/sujet_07.pdf" target="_blank">Métropole J1 2024</a></li>
+<li>Exercice n°2 du sujet <a href="https://pixees.fr/informatiquelycee/term/suj_bac/2023/sujet_07.pdf" target="_blank">Métropole J1 2024</a></li>
 </ol>
 </div>
 <div class="tabbed-block">
-<p>A venir !</p>
+<p>À venir !</p>
 </div>
 </div>
 </div>
@@ -5276,8 +5271,6 @@ Coût = \cfrac{Cst}{bande~~passante}
 
 
                 
-    <script src="../../../../js/ide.js"></script> 
-    
               </article>
             </div>
           
@@ -5348,8 +5341,6 @@ Coût = \cfrac{Cst}{bande~~passante}
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
         <script src="https://cdn.jsdelivr.net/gh/rod2ik/cdn@main/mkdocs/javascripts/mkdocs-graphviz.js"></script>
-      
-        <script src="../../../../xtra/javascripts/interpreter.js"></script>
       
         <script src="https://logic.modulo-info.ch/simulator/lib/bundle.js"></script>
       

@@ -4,7 +4,7 @@ Commençons par créer un fichier `fractales.py` qui nous servira pour la totali
 
 ## Présentation de `turtle`
 
-!!! tips "Le module `turtle`"
+!!! tip "Le module `turtle`"
 	Le module `turtle` est un module faisant partie de toute distribution `python`. 
 	Son intérêt repose sur la simplicité (relative) des commandes utilisées pour dessiner.
 	
@@ -26,7 +26,7 @@ Commençons par créer un fichier `fractales.py` qui nous servira pour la totali
 	
 !!! example "Exemple : première fenêtre et première tortue"
 
-	Considérons le code suivant , ainsi que le résultat de son exécution :
+	Considérons le code suivant, ainsi que le résultat de son exécution :
 	<div style="display :flex;">
 	<div style="display:inline;width:50%;text-align:left;padding-left: 10px;padding-bottom : 1em">
 	``` python linenums="1"
@@ -82,11 +82,11 @@ Commençons par créer un fichier `fractales.py` qui nous servira pour la totali
 	</div>
 	
 
-!!! tips "Méthodes de la classe `Turtle`"
-	Comme toujours, la [doc python](https://docs.python.org/fr/3/library/turtle.html) est très claire sur le module `turtle`, mais voici **quelques méthodes** des objets de classe `Turle` :
+!!! tip "Méthodes de la classe `Turtle`"
+	Comme toujours, la [doc python](https://docs.python.org/fr/3/library/turtle.html) est très claire sur le module `turtle`, mais voici **quelques méthodes** des objets de classe `Turtle` :
 	
-	* `forward(d)` : déplace l'objet `Turtle` de $d$ pixels dans la direction où pointe la tête de la tortue. A mettre en parallèle avec la méthode `backward(d)`.
-	* `left(a)` : tourne la tête de la tortue vers sa gauche de $a$°. A mettre en parallèle avec la méthode `right(a)`.
+	* `forward(d)` : déplace l'objet `Turtle` de $d$ pixels dans la direction où pointe la tête de la tortue. À mettre en parallèle avec la méthode `backward(d)`.
+	* `left(a)` : tourne la tête de la tortue vers sa gauche de $a$°. À mettre en parallèle avec la méthode `right(a)`.
 	* `goto(x,y)` ou `setx(v)` ou `sety(v)` : déplace la tortue vers une position donnée dans le repère.
 	* `setheading(a)` : tourne la tête de la tortue à un angle de $a$° par rapport à l'horizontale, dans le sens trigonométrique.
 	* `circle(r)` : trace à partir de la position courante un cercle de rayon $r$, le centre étant situé sur la gauche de la tête de la tortue.
@@ -99,7 +99,7 @@ Commençons par créer un fichier `fractales.py` qui nous servira pour la totali
 	* `pendown()` et `penup()` : respectivement baisse ou lève le crayon. Si le crayon est levé, rien n'est tracé
 	à l'écran.
 	* `pensize(t)` :  règle l'épaisseur de tracé à $t$ pixels.
-	* `pencolor(*args)` :  règle la couleur du stylo. L'argument peut-être :
+	* `pencolor(*args)` :  règle la couleur du stylo. L'argument peut être :
 		* une chaîne de caractères : `red`, `gray`, ou `#33cc8c`, etc...
 		* un triplet RGB : `(255, 100, 50)`,...
 	* `fillcolor(*args)` : définit la couleur de remplissage.
@@ -145,7 +145,7 @@ Commençons par créer un fichier `fractales.py` qui nous servira pour la totali
 
 !!! abstract "Le Flocon de Von Koch"
 	
-	Le flocon de Von Koch, inventée en 1904 par le mathématicien suédois Helge von Koch, est une des premières
+	Le flocon de Von Koch, inventé en 1904 par le mathématicien suédois Helge von Koch, est une des premières
 	courbes fractales décrites, avant même l'invention du terme [**fractale**](https://fr.wikipedia.org/wiki/Fractale) par Benoit Mandelbrot en 1967.
 	
 	<p align="center">
@@ -171,7 +171,7 @@ Commençons par créer un fichier `fractales.py` qui nous servira pour la totali
 
 		=== "Énoncé"
 		
-			a. Créer une fonction `segment(long)` qui trace une itération de la construction du segment de Von Koch (c'est-à-dire  traçant l'étape 3 de l'image ci-dessus.).
+			a. Créer une fonction `segment(long)` qui trace une itération de la construction du segment de Von Koch (c'est-à-dire  traçant l'étape 3 de l'image ci-dessus).
 			
 			b. Tester cette fonction en plaçant la tortue dans différentes positions de départ.
 			
@@ -203,6 +203,7 @@ Commençons par créer un fichier `fractales.py` qui nous servira pour la totali
 		??? done "Solution"
 		
 			Avec changement de couleurs :
+
 			``` python
 			def floconVK(long,n) :
 				t.pencolor(random.choice(couleurs))
@@ -212,12 +213,14 @@ Commençons par créer un fichier `fractales.py` qui nous servira pour la totali
 					t.right(120)
 				t.end_fill()
 			```
-			où 
+			où :
+
 			``` python
 			couleurs=["black","white","grey","red","orange","green",
               "blue","navy","yellow","gold","tan","brown",
               "sienna","wheat","cyan","pink","salmon","violet","purple"]
 			```
+
 	4. Il est aussi possible de tracer un flocon inversé tel que celui-ci, en modifiant légèrement le code :
 
 		![VonKoch 0](Von_Koch_INverse.png){: style="width:40%; margin:auto;display:block;background-color: #d2dce0;"}
@@ -227,7 +230,7 @@ Commençons par créer un fichier `fractales.py` qui nous servira pour la totali
 
 !!! abstract "Triangle de Sierpinski"
 	
-	Le {==**Triangle (ou napperon) de Sierpinski**==}, aussi connu sous le nom de *joint de culasse* (nom donné par Mandelbrot), est une autre figure fractale décrite au début du XXème siècle.
+	Le {==**Triangle (ou napperon) de Sierpinski**==}, aussi connu sous le nom de *joint de culasse* (nom donné par Mandelbrot), est une autre figure fractale décrite au début du XXe siècle.
 	
 	Il peut s'obtenir à partir d'un triangle « plein », par une infinité de répétitions consistant à diviser par deux la taille du triangle puis à les accoler en trois exemplaires par leurs sommets pour former un nouveau triangle.
 	<p align="center">
@@ -235,18 +238,18 @@ Commençons par créer un fichier `fractales.py` qui nous servira pour la totali
 	</p>
 	À chaque répétition le triangle est donc de même taille, mais « de moins en moins plein ». 
 	
-!!! question "A coder"
+!!! question "À coder"
 	En partant du principe de l'exercice sur le flocon de Von Koch, implémenter une fonction `Sierpinski(long, n)` qui trace
-	le résultat de $n$ itérations sur un triangle de côté $n$.
+	le résultat de $n$ itérations sur un triangle de côté `long`.
 
 ??? done "Solution"
 
-	A venir !
+	À venir !
 	
 	
-!!! tips "Remarque" 
+!!! tip "Remarque" 
 
-	Le triangle de Sierpinski correspond à une propriété particulière du triangle de Pascal. En effet, le triangle de Sierpinski apparait dans le triangle de Pascal lorsque'on supprime tous les coefficients pairs. Vous pouvez en voir plus [ici](https://blogdemaths.wordpress.com/2013/07/16/sierpinski-et-pascal-sont-dans-un-triangle/)
+	Le triangle de Sierpinski correspond à une propriété particulière du triangle de Pascal. En effet, le triangle de Sierpinski apparait dans le triangle de Pascal lorsqu'on supprime tous les coefficients pairs. Vous pouvez en voir plus [ici](https://blogdemaths.wordpress.com/2013/07/16/sierpinski-et-pascal-sont-dans-un-triangle/)
 
 
 ## Arbre fractal

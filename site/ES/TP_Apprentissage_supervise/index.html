@@ -1,4 +1,4 @@
-    
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -38,27 +38,7 @@
 
     
     
-        
       
-    
-        <!-- favicons -->
-        <!--
-        <link rel="shortcut icon" href="../assets/images/favicon.ico" type="image/x-icon">
-        <link rel="icon" href="../assets/images/favicon_32x32.png" sizes="32x32">
-        <link rel="icon" href="../assets/images/favicon_96x96.png" sizes="96x96">
-        <link rel="icon" href="../assets/images/favicon_144x144.png" sizes="144x144">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/styles/atom-one-light.min.css">
-        -->
-        <!-- Load CDNs : Pyodide (Python in WASM), Ace (Editor) and JQuery (Terminal) -->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/highlight.min.js"></script>    
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ace.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.js"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.asm.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/js-md5"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/js/jquery.terminal.min.js"></script>
-        <link href="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/css/jquery.terminal.min.css" rel="stylesheet">
     
     
       
@@ -72,8 +52,6 @@
     
       <link rel="stylesheet" href="../../extra.css">
     
-      <link rel="stylesheet" href="../../xtra/stylesheets/pyoditeur.css">
-    
       <link rel="stylesheet" href="../../assets/mkdocs_puml/puml.css">
     
       <link rel="stylesheet" href="../../assets/mkdocs_puml/interaction.css">
@@ -83,11 +61,6 @@
       
 
     
-    
-    
-    
-    
-    <input id="ace_palette" autocomplete="off" class="md-toggle" data-ace-dark-mode="tomorrow_night_bright" data-ace-light-mode="crimson_editor" type="checkbox"></input>
     
     
   </head>
@@ -5072,6 +5045,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Miscellanees/Rust/concept_generaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Concepts généraux de Rust
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5107,13 +5103,12 @@
             <div class="md-content" data-md-component="content">
               <article class="md-content__inner md-typeset">
                 
-    
                   
 
 
 
 <div><h1 id="tp-apprentissage-supervise">TP : Apprentissage Supervisé</h1>
-<p><em>TP largement inspiré par les documents disponibles <a href="https://touchardinforeseau.servehttp.com" target="_blank">ici</a>, et par la chaine youtube <a href="https://www.youtube.com/@MachineLearnia" target="target">Machine Learnia</a>.</em></p>
+<p><em>TP largement inspiré par les documents disponibles <a href="https://touchardinforeseau.servehttp.com" target="_blank">ici</a>, et par la chaine youtube <a href="https://www.youtube.com/@MachineLearnia" target="_blank">Machine Learnia</a>.</em></p>
 <h2 id="avant-de-commencer">Avant de commencer</h2>
 <p>L'objectif du TP est d'apprendre à l'ordinateur à reconnaitre un visage après apprentissage. Nous allons utiliser Python avec le logiciel <code>Thonny</code>, et plus spécifiquement certains modules liés à l'IA. Problème : certains de ces modules ne sont pas installés et sont particulièrement lourds à télécharger.</p>
 <p>Donc avant de commencer, nous allons installer la totalité de nos besoins :</p>
@@ -5125,29 +5120,29 @@
 <li>Cliquez droit sur le fichier <code>Apprentissage_supervise.zip</code>, puis :<ul>
 <li>dans le menu contextuel, sélectionnez <code>7-zip</code> puis <code>Extraire les fichiers...</code></li>
 <li>dans le champ <code>Extraire vers</code>, sélectionnez votre dossier personnel <code>Documents</code>, puis cliquez sur <code>OK</code>.</li>
-<li>Attendez que l'archive soit intégralement décompressée. Vous devriez avoir dans votre dossier <code>Document</code> un dossier <code>Apprentissage_supervise</code> contenant lui-même 4 fichiers et deux dossiers.</li>
+<li>Attendez que l'archive soit intégralement décompressée. Vous devriez avoir dans votre dossier <code>Documents</code> un dossier <code>Apprentissage_supervise</code> contenant lui-même 4 fichiers et deux dossiers.</li>
 </ul>
 </li>
 </ol>
 <h2 id="notions-dapprentissage-supervise">Notions d'apprentissage supervisé</h2>
 <p>Commençons par regarder cette <a href="https://www.youtube.com/watch?v=EUD07IiviJg" target="_blank">vidéo</a>.</p>
 <p>L'apprentissage automatique supervisé est donc une branche de l'<strong>apprentissage machine</strong> (<em>Machine Learning</em>) dans laquelle, sous la supervision d'une intelligence humaine, la machine va apprendre à résoudre des problèmes de <strong>classification</strong> ou de <strong>régression</strong>, à partir d'un jeu de données <em>bien construit</em>.</p>
-<p>Par exemple, on, pourrait fournir à l'IA une série de photos de pommes et d'oranges, avec pour chaque photo une étiquette portant le nom <code>Pomme</code>ou <code>Orange</code>. On entraine l'IA à reconnaitre ces éléments, puis on lui fournit une photo <strong>ne provenant pas du jeu de données d'entrainement</strong>. L'IA, si l'entrainement a été efficace et que la photo n'est pas trop éloignée de celles du jeu de données d'entrainement, devrait alors fournir une l'étiquette correspondante :</p>
+<p>Par exemple, on pourrait fournir à l'IA une série de photos de pommes et d'oranges, avec pour chaque photo une étiquette portant le nom <code>Pomme</code> ou <code>Orange</code>. On entraine l'IA à reconnaitre ces éléments, puis on lui fournit une photo <strong>ne provenant pas du jeu de données d'entrainement</strong>. L'IA, si l'entrainement a été efficace et que la photo n'est pas trop éloignée de celles du jeu de données d'entrainement, devrait alors fournir l'étiquette correspondante :</p>
 <p><img alt="Image" src="https://www.kdnuggets.com/wp-content/uploads/mehreen_understanding_supervised_learning_theory_overview_6.png" style="width:30vw;display:block;margin:auto;" title="https://www.kdnuggets.com/understanding-supervised-learning-theory-and-overview"></p>
-<p>Nous ne rentrerons pas dans les détails mathématiques de l'entrainement, d'une part parce qu'ils sont trop complexes pour le cours d'enseignement scientifique, et d'autre parce que je les maitrise moi-même très mal.</p>
-<p>Cependant, on peut toujours préciser que nous avons tous participé à l'entrainement de nombreuses IA par apprentissage supervisé : chaque <a href="https://fr.wikipedia.org/wiki/CAPTCHA#Num%C3%A9risation" target="_blank">CAPTCHA</a> que vous avez dû remplir pour accéder à un service web à pu être utilisé afin de constituer des jeux de données pour l'apprentissage supervisé.</p>
+<p>Nous ne rentrerons pas dans les détails mathématiques de l'entrainement, d'une part parce qu'ils sont trop complexes pour le cours d'enseignement scientifique, et d'autre part parce que je les maitrise moi-même très mal.</p>
+<p>Cependant, on peut toujours préciser que nous avons tous participé à l'entrainement de nombreuses IA par apprentissage supervisé : chaque <a href="https://fr.wikipedia.org/wiki/CAPTCHA#Num%C3%A9risation" target="_blank">CAPTCHA</a> que vous avez dû remplir pour accéder à un service web a pu être utilisé afin de constituer des jeux de données pour l'apprentissage supervisé.</p>
 <h2 id="application-reconnaissance-de-visages">Application : reconnaissance de visages</h2>
 <h3 id="utilisation-de-larchive">Utilisation de l'archive.</h3>
 <p>Dans le dossier <code>Apprentissage_supervise</code>, vous devriez trouver les fichiers et dossiers suivants :</p>
 <p><img alt="TP_ML1.png" src="../TP_ML1.png" style="width:30vw;display:block;margin:auto;"></p>
 <ul>
 <li>un dossier <code>train</code> contenant lui-même 7 sous-dossiers, chacun contenant une douzaine de photos d'une célébrité (réelle ou imaginaire).</li>
-<li>un dossier <code>train</code> contenant lui-même 7 sous-dossiers, chacun contenant quelques photos d'une célébrité (réelle ou imaginaire), **différentes de celles du dossier <code>train</code>.</li>
+<li>un dossier <code>val</code> contenant lui-même 7 sous-dossiers, chacun contenant quelques photos d'une célébrité (réelle ou imaginaire), <strong>différentes de celles du dossier <code>train</code></strong>.</li>
 <li>un fichier <code>haar_face.xml</code>, contenant des matrices numériques, qui est un <strong>classificateur</strong> au format <code>xml</code> indiquant la structure de données à rechercher dans une image, ici, des visages. Ce fichier a été créé à partir de la bibliothèque <code>OpenCV</code> (<em>Open Computer Vision</em>, initialement créée par Intel). On peut trouver <a href="https://github.com/opencv/opencv/tree/master/data/haarcascades" target="_blank">ici</a> d'autres classificateurs. Le classificateur que nous utiliserons travaillera uniquement sur des photos en nuances de gris.</li>
 <li>trois fichiers Python :<ul>
 <li><code>face_count.py</code> est un script permettant de compter le nombre de visages repérés sur une photo ;</li>
 <li><code>train.py</code> est le fichier permettant d'entrainer l'IA à partir des données du dossier <code>train</code> ;</li>
-<li><code>recognition.py</code> est le fichier auquel on fournit une image du dossier <code>val</code> pour que l'IA tente de le classifier.</li>
+<li><code>recognition.py</code> est le fichier auquel on fournit une image du dossier <code>val</code> pour que l'IA tente de la classifier.</li>
 </ul>
 </li>
 </ul>
@@ -5155,19 +5150,20 @@
 <ol>
 <li>Ouvrir le fichier <code>train.py</code> dans <code>Thonny</code>.</li>
 <li>
-<p>En ligne 4, on trouve l'instruction' suivante :</p>
+<p>En ligne 4, on trouve l'instruction suivante :</p>
 <p></p><div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">people</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'ben_afflek'</span><span class="p">,</span> <span class="s1">'elton_john'</span><span class="p">,</span> <span class="s1">'jerry_seinfeld'</span><span class="p">,</span> <span class="s1">'madonna'</span><span class="p">,</span> <span class="s1">'mindy_kaling'</span><span class="p">]</span>
 </code></pre></div>
 Il s'agit des noms de dossiers (et donc des personnes) qu'on va parcourir pour effectuer notre premier entrainement. Cliquez sur la flèche verte, et attendez le message <code>Saving done</code>.
 </li>
 <li>
-<p>Ouvrez maintenant le fichier <code>recognition.py</code>dans <code>Thonny</code>.</p>
+<p>Ouvrez maintenant le fichier <code>recognition.py</code> dans <code>Thonny</code>.</p>
 </li>
 <li>
 <p>En ligne 10, on trouve l'instruction suivante :</p>
 <p></p><div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">img</span> <span class="o">=</span> <span class="n">cv</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="sa">r</span><span class="s1">'val/ben_afflek/2.jpg'</span><span class="p">)</span>
 </code></pre></div>
-Il s'agit du chemin relatif vers la photo que nous allons fournir à l'IA pour qu'elle tente une reconnaissance. Exécutez le code en cliquant sur la flèche verte. Vous verrez apparaitre une photo en noir et blanc (celle sur laquelle travaille réellement l'IA), puis la photo en couleur sur laquelle un rectangle vert sera surmonté du nom de l'étiquette que l'IA a associé à la photo. Dans notre exemple, il s'agit d'un succès, avec une confiance de <span class="arithmatex">\(61%\)</span>.
+Il s'agit du chemin relatif vers la photo que nous allons fournir à l'IA pour qu'elle tente une reconnaissance. Exécutez le code en cliquant sur la flèche verte. Vous verrez apparaitre une photo en noir et blanc (celle sur laquelle travaille réellement l'IA), puis la photo en couleur sur laquelle un rectangle vert sera surmonté du nom de l'étiquette que l'IA a associé à
+ la photo. Dans notre exemple, il s'agit d'un succès, avec une confiance de <span class="arithmatex">\(61\%\)</span>.
 </li>
 <li>
 <p>Changez la photo en remplaçant en ligne 10 par <code>'val/ben_afflek/1.jpg'</code>. L'IA est-elle efficace ?</p>
@@ -5196,8 +5192,6 @@ Il s'agit du chemin relatif vers la photo que nous allons fournir à l'IA pour q
 
 
                 
-    <script src="../../js/ide.js"></script> 
-    
               </article>
             </div>
           
@@ -5268,8 +5262,6 @@ Il s'agit du chemin relatif vers la photo que nous allons fournir à l'IA pour q
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
         <script src="https://cdn.jsdelivr.net/gh/rod2ik/cdn@main/mkdocs/javascripts/mkdocs-graphviz.js"></script>
-      
-        <script src="../../xtra/javascripts/interpreter.js"></script>
       
         <script src="https://logic.modulo-info.ch/simulator/lib/bundle.js"></script>
       

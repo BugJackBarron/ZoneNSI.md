@@ -1,4 +1,4 @@
-    
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -38,27 +38,7 @@
 
     
     
-        
       
-    
-        <!-- favicons -->
-        <!--
-        <link rel="shortcut icon" href="../assets/images/favicon.ico" type="image/x-icon">
-        <link rel="icon" href="../assets/images/favicon_32x32.png" sizes="32x32">
-        <link rel="icon" href="../assets/images/favicon_96x96.png" sizes="96x96">
-        <link rel="icon" href="../assets/images/favicon_144x144.png" sizes="144x144">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/styles/atom-one-light.min.css">
-        -->
-        <!-- Load CDNs : Pyodide (Python in WASM), Ace (Editor) and JQuery (Terminal) -->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.0/highlight.min.js"></script>    
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ace.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.js"></script>
-        <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.asm.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/js-md5"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/js/jquery.terminal.min.js"></script>
-        <link href="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/css/jquery.terminal.min.css" rel="stylesheet">
     
     
       
@@ -72,8 +52,6 @@
     
       <link rel="stylesheet" href="../../../../../extra.css">
     
-      <link rel="stylesheet" href="../../../../../xtra/stylesheets/pyoditeur.css">
-    
       <link rel="stylesheet" href="../../../../../assets/mkdocs_puml/puml.css">
     
       <link rel="stylesheet" href="../../../../../assets/mkdocs_puml/interaction.css">
@@ -83,11 +61,6 @@
       
 
     
-    
-    
-    
-    
-    <input id="ace_palette" autocomplete="off" class="md-toggle" data-ace-dark-mode="tomorrow_night_bright" data-ace-light-mode="crimson_editor" type="checkbox"></input>
     
     
   </head>
@@ -2064,7 +2037,7 @@
           <li class="md-nav__item">
   <a href="#fonction-propagategrid-x-y" class="md-nav__link">
     <span class="md-ellipsis">
-      fonction propagate(grid, x, y)
+      Fonction propagate(grid, x, y)
     </span>
   </a>
   
@@ -5170,6 +5143,29 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Miscellanees/Rust/concept_generaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Concepts généraux de Rust
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5205,7 +5201,6 @@
             <div class="md-content" data-md-component="content">
               <article class="md-content__inner md-typeset">
                 
-    
                   
 
 
@@ -5213,26 +5208,26 @@
 <div><h1 id="projet-demineur">Projet Démineur</h1>
 <h2 id="presentation-du-jeu">Présentation du jeu</h2>
 <p>Le jeu du démineur (<em>Minesweeper</em> en anglais) est un classique des jeux vidéo, dont les principes sont présentés ci-dessous :</p>
-<p><img alt="Capture d'écran" src="../minesweeper_lost.png" style="width:40%; margin:auto;display:block;background-color: #d2dce0;">]</p>
+<p><img alt="Capture d'écran" src="../minesweeper_lost.png" style="width:40%; margin:auto;display:block;background-color: #d2dce0;"></p>
 <ul>
 <li>Une grille carrée de taille quelconque (en général 9 ou 10) est présentée, où toutes les cases sont couvertes (le contenu est caché).</li>
 <li>Dans cette grille, on trouve un certain nombre de bombes, ce nombre dépendant de la difficulté choisie :<ul>
 <li><code>easy</code> : le nombre de bombes est <code>taille + 1</code> ;</li>
-<li><code>ǹormal</code> : le nombre de bombes est <code>taille + taille//4</code> ;</li>
-<li><code>hard</code>: le nombre de bombes est <code>taille + taille//2</code>.</li>
+<li><code>normal</code> : le nombre de bombes est <code>taille + taille//4</code> ;</li>
+<li><code>hard</code> : le nombre de bombes est <code>taille + taille//2</code>.</li>
 </ul>
 </li>
-<li>Une case peut-alors :<ul>
+<li>Une case peut alors :<ul>
 <li>soit contenir une bombe ;</li>
 <li>soit contenir un nombre qui correspond au nombre de bombes présentes dans les 8 cases qui lui sont adjacentes ;</li>
 <li>soit être vide - ce qui signifie qu'elle ne contient pas de bombe et n'est adjacente à aucune.</li>
 </ul>
 </li>
-<li>le/la joueur·euse doit découvrir (au sens d'enlever la couverture) toutes les cases ne contenant pas de bombes et perd dès qu'une bombe est découverte.</li>
-<li>le/la joueur·euse peut placer des drapeaux (<em>flags</em>) sur les cases qu'il soupçonne contenir une bombe (les cases bleues dans la capture d'écran).</li>
+<li>Le/la joueur·euse doit découvrir (au sens d'enlever la couverture) toutes les cases ne contenant pas de bombes et perd dès qu'une bombe est découverte.</li>
+<li>Le/la joueur·euse peut placer des drapeaux (<em>flags</em>) sur les cases qu'il soupçonne contenir une bombe (les cases bleues dans la capture d'écran).</li>
 <li>Lorsqu'il clique sur une case, le/la joueur·euse voit donc trois possibilités :<ul>
 <li>soit la case contient une bombe, et il a alors perdu ;</li>
-<li>soit la case est adjacente à une bombe, et donc **seule cette case est découverte" ;</li>
+<li>soit la case est adjacente à une bombe, et donc <strong>seule cette case est découverte</strong> ;</li>
 <li>soit la case n'est pas adjacente à une bombe, et alors la case est découverte, ainsi que toutes ses voisines et leurs voisines etc..., comme si le/la joueur·euse avait cliqué dessus. La propagation s'arrête donc aux cases adjacentes à une bombe, qui sont découvertes, mais pas leurs voisines.</li>
 </ul>
 </li>
@@ -5248,9 +5243,9 @@
 <ul>
 <li><code>value</code> : la valeur de la cellule (de type <code>int</code>), initialisée à <code>0</code> ;</li>
 <li><code>flag</code> : un booléen prenant pour valeur <code>True</code> si la case possède un drapeau, et <code>False</code> sinon. Par défaut initialisée à <code>False</code> ;</li>
-<li><code>covered</code> : un booléen prenant pour valeur <code>True</code>si la case est découverte, et <code>False</code>sinon. Par défaut initialisée à <code>False</code>.</li>
+<li><code>covered</code> : un booléen prenant pour valeur <code>True</code> si la case est couverte (pas encore découverte), et <code>False</code> sinon. Par défaut initialisée à <code>True</code>.</li>
 </ul>
-<p>On utilise un objet de type <code>Cell</code>de la manière suivante :</p>
+<p>On utilise un objet de type <code>Cell</code> de la manière suivante :</p>
 <p></p><div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">c</span> <span class="o">=</span> <span class="n">Cell</span><span class="p">()</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">c</span><span class="o">.</span><span class="n">value</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="mi">0</span>
@@ -5261,7 +5256,7 @@
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">c</span><span class="o">.</span><span class="n">flag</span>
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="kc">True</span>
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">c</span><span class="o">.</span><span class="n">covered</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="kc">False</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="kc">True</span>
 </code></pre></div>
 Pour créer un tableau de 5 cellules, on utilise la compréhension suivante :
 <p></p><div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">t</span> <span class="o">=</span> <span class="p">[</span><span class="n">Cell</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)]</span>
@@ -5275,10 +5270,9 @@ Pour ensuite modifier un des objets de type <code>Cell</code>, il faudra l'appel
 </li>
 <li>
 <p>soit en utilisant un parcours par éléments :</p>
-<p></p><div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="k">for</span> <span class="n">elem</span> <span class="ow">in</span> <span class="n">t</span> <span class="p">:</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="k">for</span> <span class="n">elem</span> <span class="ow">in</span> <span class="n">t</span> <span class="p">:</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>        <span class="n">elem</span><span class="o">.</span><span class="n">covered</span> <span class="o">=</span> <span class="kc">True</span>
 </code></pre></div>
-valeur`
 </li>
 </ul>
 <h4 id="fonction-init_gridtaille">Fonction <code>init_grid(taille)</code></h4>
@@ -5289,10 +5283,10 @@ valeur`
 <ul>
 <li>une cellule ayant pour valeur <code>-1</code> représentera une bombe ;</li>
 <li>une cellule ayant pour valeur <code>0</code> représentera une case non-adjacente à une bombe ;</li>
-<li>une cellule adjacente à une ou des bombes portera une valeur égale au nombre de bombes à laquellle elle est adjacente.</li>
+<li>une cellule adjacente à une ou des bombes portera une valeur égale au nombre de bombes auxquelles elle est adjacente.</li>
 </ul>
-<p>Sur une grille <code>5x5</code>en mode <code>easy</code>, on pourra par exemple avoir la configuration suivante :</p>
-<p><img alt="Capture d'écran 5x4" src="../grille5x5.png" style="width:40%; margin:auto;display:block;background-color: #d2dce0;"></p>
+<p>Sur une grille <code>5x5</code> en mode <code>easy</code>, on pourra par exemple avoir la configuration suivante :</p>
+<p><img alt="Capture d'écran 5x5" src="../grille5x5.png" style="width:40%; margin:auto;display:block;background-color: #d2dce0;"></p>
 <h4 id="fonction-make_gridgrid-nb_bombes">Fonction <code>make_grid(grid, nb_bombes)</code></h4>
 <p>Cette fonction doit modifier <em>en place</em> la grille <code>grid</code> pour à la fois placer aléatoirement <code>nb_bombes</code> bombes (sans que deux bombes soient sur la même case), et mettre à jour l'ensemble des cases de la grille.</p>
 <h4 id="fonction-affichegridgrid-colors-false-detonate-false">Fonction <code>affichegrid(grid, colors= False, detonate= False)</code></h4>
@@ -5307,7 +5301,7 @@ valeur`
 <p><img alt=" console end game" src="../console_2.png" style="width:30%; margin:auto;display:block;background-color: #d2dce0;"></p>
 </li>
 </ul>
-<p>Afin de rendre l'interface agréable, vous <strong>devrez utiliser une police <code>mono</code>dans la console</strong> (comme <code>courrier</code>), et pourrez utiliser les caractères utf-8 suivants : </p>
+<p>Afin de rendre l'interface agréable, vous <strong>devrez utiliser une police <code>mono</code> dans la console</strong> (comme <code>Courier</code>), et pourrez utiliser les caractères utf-8 suivants : </p>
 <ul>
 <li>
 <p>═ et ║ ;</p>
@@ -5319,24 +5313,24 @@ valeur`
 <p>╠, ╬, et ╣ ;</p>
 </li>
 <li>
-<p>╚, ╩ et ╝</p>
+<p>╚, ╩ et ╝ ;</p>
 </li>
 <li>
 <p>█, ◕ et ◘</p>
 </li>
 </ul>
-<p>Les arguments <code>colors</code> et <code>detonate</code> sont des booléens signifiants respectivement que des couleurs doivent être utilisées, et qu'une bombe a explosée (= que la partie est perdue).</p>
+<p>Les arguments <code>colors</code> et <code>detonate</code> sont des booléens signifiant respectivement que des couleurs doivent être utilisées, et qu'une bombe a explosé (= que la partie est perdue).</p>
 <h4 id="fonction-ask_positiongrid">Fonction <code>ask_position(grid)</code></h4>
-<p>Fonction demandant au joueur son prochain coup, sous la forme d'une chaine de caractères de la forme <code>B3</code>ou <code>fB3</code>, selon que le/la joueur·euse souhaite  découvrir ou <em>flaguer</em> une case (ou même supprimer un drapeau), et qui renvoie un tuple sous la forme <code>(flag, indice_ligne, indice_colonne)</code>, où <code>flag</code> est un booléen donnant la nature du coup, <code>indice_ligne</code> est l'indice de la ligne de la grille correspondant au coup joué, et de même pour <code>indice_colonne</code>.</p>
-<h4 id="fonction-propagategrid-x-y">fonction <code>propagate(grid, x, y)</code></h4>
-<p>Il s'agit d'une des fonctions essentielles du jeu. Si le/la joueur·euse clique sur une case vide(d'attribut <code>valeur</code>égal à <code>0</code>) de la grille <code>grid</code> d'indice de ligne <code>x</code>et de colonne <code>y</code>, il découvre toutes les cases qui lui sont adjacentes ayant pour valeur <code>0</code>, <code>1</code>, ou plus, ainsi que les voisines de celles de valeur <code>0</code>, et la découverte se propage ainsi de proche en proche.</p>
+<p>Fonction demandant au joueur son prochain coup, sous la forme d'une chaine de caractères de la forme <code>B3</code> ou <code>fB3</code>, selon que le/la joueur·euse souhaite  découvrir ou <em>flaguer</em> une case (ou même supprimer un drapeau), et qui renvoie un tuple sous la forme <code>(flag, indice_ligne, indice_colonne)</code>, où <code>flag</code> est un booléen donnant la nature du coup, <code>indice_ligne</code> est l'indice de la ligne de la grille correspondant au coup joué, et de même pour <code>indice_colonne</code>.</p>
+<h4 id="fonction-propagategrid-x-y">Fonction <code>propagate(grid, x, y)</code></h4>
+<p>Il s'agit d'une des fonctions essentielles du jeu. Si le/la joueur·euse clique sur une case vide (d'attribut <code>value</code> égal à <code>0</code>) de la grille <code>grid</code> d'indice de ligne <code>x</code> et de colonne <code>y</code>, il découvre toutes les cases qui lui sont adjacentes ayant pour valeur <code>0</code>, <code>1</code>, ou plus, ainsi que les voisines de celles de valeur <code>0</code>, et la découverte se propage ainsi de proche en proche.</p>
 <p>L'algorithme à utiliser pour permettre cette propagation est le suivant :</p>
 <div class="admonition info">
 <p class="admonition-title">Algorithme de propagation</p>
 <ul>
-<li>on crée deux listes <code>to_uncover</code>et <code>to_compute</code> qui contiennent respectivement les coordonnées des cellules à découvrir et de celles à traiter, qui sont toutes les deux initialisées avec le tuple <code>(x,y)</code> où <code>x</code> et <code>y</code> sont les arguments fournis à la fonction.</li>
-<li>tant que la liste <code>to_compute</code> n'est pas vide, on effectue alors es opérations suivantes :<ul>
-<li>on «pop» de la liste <code>to_compute</code> son dernier élément, qui donne les coordonnées de la cellule qui va être étudiée, et on change l'attribut <code>covered</code> de cette cellule à <code>False</code> ;</li>
+<li>on crée deux listes <code>to_uncover</code> et <code>to_compute</code> qui contiennent respectivement les coordonnées des cellules à découvrir et de celles à traiter, qui sont toutes les deux initialisées avec le tuple <code>(x,y)</code> où <code>x</code> et <code>y</code> sont les arguments fournis à la fonction.</li>
+<li>tant que la liste <code>to_compute</code> n'est pas vide, on effectue alors les opérations suivantes :<ul>
+<li>on « pop » de la liste <code>to_compute</code> son dernier élément, qui donne les coordonnées de la cellule qui va être étudiée, et on change l'attribut <code>covered</code> de cette cellule à <code>False</code> ;</li>
 <li>si la cellule a pour valeur 0, alors on ajoute toutes ses voisines à la fois à la liste <code>to_compute</code> et à la liste <code>to_uncover</code>, <strong>si elles n'y sont pas déjà présentes</strong>.</li>
 </ul>
 </li>
@@ -5345,21 +5339,21 @@ valeur`
 <h4 id="fonction-apply_positiongrid-flag-x-y">Fonction <code>apply_position(grid, flag, x, y)</code></h4>
 <p>Cette fonction applique l'effet d'un coup du joueur sur la grille :</p>
 <ul>
-<li>en plaçant un drapeau sur la cellule de coordonnées  <code>(x, y)</code> si l'argument <code>flag</code>est <code>True</code>;</li>
+<li>en plaçant un drapeau sur la cellule de coordonnées  <code>(x, y)</code> si l'argument <code>flag</code> est <code>True</code> ;</li>
 <li>en découvrant une bombe si le/la joueur·euse a joué sur une case en contenant une ;</li>
 <li>en appliquant la fonction <code>propagate</code> dans le cas où le/la joueur·euse joue sur une case ne contenant pas de bombes.</li>
 </ul>
-<p>Cette fonction <strong>renvoie un booléen</strong> qui vaut <code>True</code>si le jeu se poursuit, et <code>False</code>si le/la joueur·euse a joué sur une bombe.</p>
+<p>Cette fonction <strong>renvoie un booléen</strong> qui vaut <code>True</code> si le jeu se poursuit, et <code>False</code> si le/la joueur·euse a joué sur une bombe.</p>
 <h4 id="fonction-count_uncoveredgrid">Fonction <code>count_uncovered(grid)</code></h4>
-<p>Cette fonction renvoie le nombre de cases découvertes sur la grille (elle aidera à savoir si le /la joueur·euse a gagné).</p>
+<p>Cette fonction renvoie le nombre de cases découvertes sur la grille (elle aidera à savoir si le/la joueur·euse a gagné).</p>
 <h4 id="fonction-count_flaggedgrid">Fonction <code>count_flagged(grid)</code></h4>
 <p>Cette fonction renvoie le nombre de cases contenant un drapeau, utile pour l'interface graphique.</p>
 <h4 id="fonction-main_consolegrid-difficulte-1">Fonction <code>main_console(grid, difficulte = 1)</code></h4>
 <p>Cette fonction permet de lancer une partie de démineur dans la console, avec une difficulté qui représente le nombre de bombes supplémentaires (en plus de <code>taille</code>) à ajouter à la grille.</p>
 <p>Cette fonction traite tous les cas, et affiche donc au joueur s'il a gagné ou perdu.</p>
 <h3 id="fichier-demineurp5py">Fichier <code>demineurP5.py</code></h3>
-<p>Ce fichier utilise le module <code>P5</code>, qui est un portage en Python du module <code>p5</code>de javascript, qui permet de créer des interfaces graphiques.</p>
-<p>Pour utiliser <code>P5</code>avec Thonny, vous pouvez suivre <a href="../../../../../Miscellanees/p5_Thonny/" target="_blank">ce tutoriel</a></p>
+<p>Ce fichier utilise le module <code>P5</code>, qui est un portage en Python du module <code>p5</code> de javascript, qui permet de créer des interfaces graphiques.</p>
+<p>Pour utiliser <code>P5</code> avec Thonny, vous pouvez suivre <a href="../../../../../Miscellanees/p5_Thonny/" target="_blank">ce tutoriel</a></p>
 <p>Vous n'avez rien à changer dans ce module, sauf amélioration souhaitée, mais si vos fonctions respectent les spécifications données ci-dessus, le jeu devrait raisonnablement fonctionner (mais il peut être potentiellement très lent...).</p>
 <h3 id="bareme-du-projet">Barème du projet</h3>
 <ul>
@@ -5396,8 +5390,6 @@ valeur`
 
 
                 
-    <script src="../../../../../js/ide.js"></script> 
-    
               </article>
             </div>
           
@@ -5468,8 +5460,6 @@ valeur`
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
         <script src="https://cdn.jsdelivr.net/gh/rod2ik/cdn@main/mkdocs/javascripts/mkdocs-graphviz.js"></script>
-      
-        <script src="../../../../../xtra/javascripts/interpreter.js"></script>
       
         <script src="https://logic.modulo-info.ch/simulator/lib/bundle.js"></script>
       
