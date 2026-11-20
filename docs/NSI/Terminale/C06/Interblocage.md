@@ -70,7 +70,7 @@ Les interblocages sont des situations de la vie quotidienne. Un exemple est celu
 
 En informatique également, l'interblocage peut se produire lorsque **des processus concurrents s'attendent mutuellement**. Les processus bloqués dans cet état le sont définitivement. Ce scénario catastrophe peut se produire dans un environnement où des ressources sont partagées entre plusieurs processus et l'un d'entre eux détient indéfiniment une ressource nécessaire pour l'autre.
 
-Cette situation d'interblocage a été théorisée par l'informaticien [Edward Coffman](https://en.wikipedia.org/wiki/Edward_G._Coffman_Jr.) (1934-) qui a énoncé quatre conditions (appelées conditions de Coffman) menant à l'interblocage :
+Cette situation d'interblocage a été théorisée par l'informaticien [Edward Coffman](https://en.wikipedia.org/wiki/Edward_G._Coffman_Jr.) (né en 1934) qui a énoncé quatre conditions (appelées conditions de Coffman) menant à l'interblocage :
 
 * **Exclusion mutuelle** : au moins une des ressources du système doit être en accès exclusif.
 * **Rétention des ressources** : un processus détient au moins une ressource et requiert une autre ressource détenue par un autre processus

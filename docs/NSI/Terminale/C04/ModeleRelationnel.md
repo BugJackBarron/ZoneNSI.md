@@ -92,9 +92,9 @@ Chercheur au centre de recherche d'IBM, [Edgar Frank Codd](https://en.wikipedia.
 
 Ce modèle, qualifié de {==**relationnel**==} était à l'époque considéré comme une curiosité intellectuelle, car les ordinateurs en ce temps n'étaient pas capables de gérer de manière efficace des tables de données, et il n'était pas évident qu'ils le soient un jour.
 
-Ce scepticisme n'a pas empêché Codd de poursuivre ses travaux, et de concevoir un premier prototype de {==**Système de Gestion de Bases de Données Relationnelles**==} (**SGBDR**). Depuis les années 1980 cette technologie a muri, pour être finalement adoptée par le monde de la recherche et des entreprises. 
+Ce scepticisme n'a pas empêché Codd de poursuivre ses travaux, et IBM développa un premier prototype de {==**Système de Gestion de Bases de Données Relationnelles**==} (**SGBDR**). Depuis les années 1980 cette technologie a muri, pour être finalement adoptée par le monde de la recherche et des entreprises. 
 
-En parallèle, Codd mit au point un langage de manipulation des données *non procédural*, où l'utilisateur *définit le résultat qu'il attend plutôt que la manière de l'obtenir*. Ce langage nommé dans un premier temps `SEQUEL` (*Structured English Query Language*), rebaptisé par la suite `SQL` (*Structured Query Language*), fut adopté comme norme internationale par l'ISO en 1987.
+En parallèle, deux chercheurs d'IBM, Donald Chamberlin et Raymond Boyce, mirent au point en 1974 un langage de manipulation des données *non procédural*, où l'utilisateur *définit le résultat qu'il attend plutôt que la manière de l'obtenir*. Ce langage nommé dans un premier temps `SEQUEL` (*Structured English Query Language*), rebaptisé par la suite `SQL` (*Structured Query Language*), fut adopté comme norme internationale par l'ISO en 1987.
 
 [^Codd]: [https://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.86.9277](https://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.86.9277){target=_blank}
 

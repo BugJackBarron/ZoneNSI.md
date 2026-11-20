@@ -95,7 +95,7 @@ L'apparition de l'électricité comme source d'énergie va rapidement permettre 
 
 
 
-Mathématicien et cryptologue britannique (1912-1954), {==**Alan Turing**==} a d'abord travaillé sur l'idée de calculabilité. Il montre que ce qui est calculable peut se décomposer en un nombre fini d'étapes et peut de ce fait être réalisé par une machine. Il imagine à la fin des années 1930 un calculateur (appelé **« Machine de Turing »**, voir plus loin), mais celui-ci ne sera construit que 20 ans plus tard. Il imagine le moyen pour une machine de reproduire certaines actions humaines, et développe par une expérience de pensée un procédé appelé aujourd'hui **« Test de Turing »** permettant de savoir si une intelligence artificielle est capable de convaincre un humain qu'elle est humaine.
+Mathématicien et cryptologue britannique (1912-1954), {==**Alan Turing**==} a d'abord travaillé sur l'idée de calculabilité. Il montre que ce qui est calculable peut se décomposer en un nombre fini d'étapes et peut de ce fait être réalisé par une machine. Il imagine à la fin des années 1930 un calculateur (appelé **« Machine de Turing »**, voir plus loin), qui est un modèle mathématique et non une machine destinée à être construite. Il imagine le moyen pour une machine de reproduire certaines actions humaines, et développe par une expérience de pensée un procédé appelé aujourd'hui **« Test de Turing »** permettant de savoir si une intelligence artificielle est capable de convaincre un humain qu'elle est humaine.
  
 ![Turing.jpg](Turing.jpg){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;" title="Alan Turing"}
 
@@ -151,7 +151,7 @@ De nombreuses sociétés se lancent dans la production de machines familiales à
 
 Si les consoles de jeu sont présentes depuis le début des années 1970 - la console [Odyssey](https://fr.wikipedia.org/wiki/Magnavox_Odyssey){: target="_blank"} est la première console à pouvoir être branchée sur l'écran de la télévision dès 1972, les jeux vidéo restent souvent cantonnés dans les salles d'arcade, où les bornes fleurissent à côté des flippers et billards.
 
-À la fin des années 1970 et au début des années 1980, le marché des consoles de jeu est florissant, avec pas moins de 744 modèles différents de consoles rien que pour l'année 1977, dont certaines telles que l'Atari 2600, la console Vectrex ou bien la console Videopac ont un certain succès en France.
+À la fin des années 1970 et au début des années 1980, le marché des consoles de jeu est florissant, avec de très nombreux modèles de consoles, dont certaines telles que l'Atari 2600, la console Vectrex ou bien la console Videopac ont un certain succès en France.
 
 ![VideoPac](https://upload.wikimedia.org/wikipedia/commons/0/05/Philips_Videopac_G7200_with_integrated_monitor_%28RetroGathering_2010%29.jpg){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;" title="Console VideoPac G 7200, image Wikipedia"}
 
@@ -335,13 +335,13 @@ La quantité d'information pouvant être contenue dans ces supports continue à 
 
 !!! question "Questions V"
 
-    1. Sur la console Vectrex[^vectrex], sortie en 1982, l'écran monochrome noir et blanc offrait une résolution de 360x480 pixels. Quelle était la taille en octets d'une image sur cet écran ?
+    1. Sur l'ordinateur Macintosh 128K[^mac], sorti en 1984, l'écran monochrome noir et blanc offrait une résolution de 512x342 pixels. Quelle était la taille en octets d'une image sur cet écran ?
     2. Sur la console NES[^NES], sortie en 1986, la résolution était de 256x240 pixels, mais 52 couleurs étaient possibles, codées sur 1 octet (pour simplifier). Quelle était la taille en octets d'une image ?
     3. Combien de nuances de couleurs sont disponibles pour un appareil utilisant un codage RGB ?
     4. En 2007, le Nokia N95 possède une optique photo en 5 Mégapixels en mode RGB. Quelle était la taille en octets d'une photo ?
     5. La résolution d'un écran d'ordinateur actuel est souvent de 1920x1080 pixels (Full HD). Quel est le poids en octets d'un fond d'écran en mode RGBA ? À combien de livres de la partie précédente cela revient-il ?
 
-[^vectrex]: voir [ici](https://en.wikipedia.org/wiki/Vectrex){:target="_blank"}
+[^mac]: voir [ici](https://fr.wikipedia.org/wiki/Macintosh_128K){:target="_blank"}
 [^NES]: voir [ici](https://www.nintendo.fr/Hardware/L-histoire-de-Nintendo/Nintendo-Entertainment-System/Specifications-detaillees/Specificites-techniques-627027.html){:target="_blank"}
 
 

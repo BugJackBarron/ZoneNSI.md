@@ -23,7 +23,7 @@ Il reçoit des demandes d'utilisation des ressources de l'ordinateur — ressou
 
 Chaque ordinateur doit donc disposer d'un OS afin de pouvoir faire fonctionner les différents logiciels en parallèle. Historiquement, chaque fabricant d'ordinateur a développé en partie son OS. On pourra, de manière non-exhaustive, citer :
 
-- OS/360 par IBM, en 1968 ;
+- OS/360 par IBM, en 1966 ;
 - DOS par Microsoft en 1981 ;
 - Mac OS par Apple en 1984 ;
 - TOS par Atari en 1985 ;
@@ -36,7 +36,7 @@ Chaque ordinateur doit donc disposer d'un OS afin de pouvoir faire fonctionner l
 
 ### GNU/Linux
 
-En 1985, [Richard Stallman](https://fr.wikipedia.org/wiki/Richard_Stallman){: target="_blank"}[^Stallman] quitte le MIT pour écrire un système d'exploitation compatible Unix :  **GNU** (*Gnu is Not Unix*)[^GNU]. Opposé au principe du logiciel &laquo; propriétaire &raquo;, il publie **le manifeste GNU**, où il expose ses idées de logiciel libre, permettant à chacun de s'approprier, de modifier et de diffuser le code source d'un logiciel.
+En 1984, [Richard Stallman](https://fr.wikipedia.org/wiki/Richard_Stallman){: target="_blank"}[^Stallman] quitte le MIT pour écrire un système d'exploitation compatible Unix :  **GNU** (*Gnu is Not Unix*)[^GNU]. Opposé au principe du logiciel &laquo; propriétaire &raquo;, il publie en 1985 **le manifeste GNU**, où il expose ses idées de logiciel libre, permettant à chacun de s'approprier, de modifier et de diffuser le code source d'un logiciel.
 
 En 1991, [Linus Torvalds](https://fr.wikipedia.org/wiki/Linus_Torvalds){: target="_blank"}, étudiant finlandais de 21 ans, décide d'écrire un mini OS dérivé d'Unix pour son PC. Réputé pour sa stabilité (mais aussi pour sa complexité d'installation), le noyau Linux est adopté par une grande communauté de bidouilleurs sur l'internet, qui étendent régulièrement ses possibilités. Sans publicité, soutenu par la communauté du libre et de l'open-source[^FSF], Linux se répand doucement et devient rapidement une alternative crédible à *Windows*,  à tel point que 90 % des serveurs du cloud sont des serveurs Linux. Linus Torvalds continue à diriger le développement de Linux, et est considéré comme le &laquo; dictateur bienveillant à vie &raquo; (*Benevolent Dictator for Life*) de celui-ci.
 
@@ -44,7 +44,7 @@ En 1991, [Linus Torvalds](https://fr.wikipedia.org/wiki/Linus_Torvalds){: target
 
 [^GNU]: que voici un bel acronyme récursif !
 
-[^FSF]: en réalité, nous devrions toujours parler de système *GNU/Linux*, car *Linux* n'est que le noyau du système. On trouvera [ici](https://www.gnu.org/gnu/linux-and-gnu.fr.html){: target="_blank"} un célèbre texte faussement attribué à Richard Stallman sur ce point de détail. Fun fact, ce texte est parfois récité par coeur par certains ardents défenseurs du libre...
+[^FSF]: en réalité, nous devrions toujours parler de système *GNU/Linux*, car *Linux* n'est que le noyau du système. On trouvera [ici](https://www.gnu.org/gnu/linux-and-gnu.fr.html){: target="_blank"} un célèbre texte de Richard Stallman sur ce point de détail. Fun fact, ce texte est parfois récité par coeur par certains ardents défenseurs du libre...
 
 
 

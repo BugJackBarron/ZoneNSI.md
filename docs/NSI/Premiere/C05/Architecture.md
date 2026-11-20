@@ -7,7 +7,7 @@ En 1936, Alan Turing présente ce qu'on appellera plus tard la **machine de Turi
 ![Machine de Turing](https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Turing_Machine_Model_Davey_2012.jpg/800px-Turing_Machine_Model_Davey_2012.jpg?20130131224806 "  Turing Machine, reconstructed by Mike Davey as seen at Go Ask ALICE at Harvard University,21 October 2012, 23:22:39, Rocky Acosta, Wikipedia"){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;" title="Turing Machine"}
 
 
-Alan Turing n'a jamais construit cette machine. Mais le prototype ci-dessus a été réalisé à partir de la description qu'il en fait dans son article : *On Computable Numbers, with an Application to the Entscheidungsproblem (problème de la décision)* en 1936. Grâce à cet article, et au travail en parallèle du mathématicien Alonzo Church, la notion de {==**calculabilité**==} est développée. Church montre que tout calcul basé sur un algorithme peut être exécuté par une machine de Turing.
+Alan Turing n'a jamais construit cette machine. Mais le prototype ci-dessus a été réalisé à partir de la description qu'il en fait dans son article : *On Computable Numbers, with an Application to the Entscheidungsproblem (problème de la décision)* en 1936. Grâce à cet article, et au travail en parallèle du mathématicien Alonzo Church, la notion de {==**calculabilité**==} est développée. La {==**thèse de Church-Turing**==} affirme que tout calcul basé sur un algorithme peut être exécuté par une machine de Turing. Il s'agit d'une thèse, admise par tous mais impossible à démontrer, car la notion d'« algorithme » n'a pas de définition mathématique indépendante.
 
 ![Alonzo Church](https://upload.wikimedia.org/wikipedia/en/a/a6/Alonzo_Church.jpg){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;" title="AlonzoChurch, Wikipedia"}
 
@@ -46,7 +46,7 @@ Alan Turing n'a jamais construit cette machine. Mais le prototype ci-dessus a é
 
 ### Le principe
 
-{==**John Von Neumann**==} (1903-1957) est un ingénieur, mathématicien et physicien américano-hongrois. Il a participé au projet Manhattan (première bombe atomique) et à l'ENIAC. Son nom reste attaché à un modèle qu'il propose en 1944, modèle d'architecture novateur qui sert toujours de base à nos architectures actuelles.
+{==**John Von Neumann**==} (1903-1957) est un ingénieur, mathématicien et physicien américano-hongrois. Il a participé au projet Manhattan (première bombe atomique) et à l'ENIAC. Son nom reste attaché à un modèle qu'il propose en 1945 (*First Draft of a Report on the EDVAC*), modèle d'architecture novateur qui sert toujours de base à nos architectures actuelles.
 
 ![von_Neuman.jpg](von_Neuman.jpg){: style="width:30%; margin:auto;display:block;background-color: #d2dce0;" title="John Von Neumann"}
 
@@ -95,7 +95,7 @@ En supposant que chaque étape met 1 cycle d'horloge pour s'exécuter, il faut n
 
 
 
-Il est cependant possible d'améliorer ce système, notamment par l'utilisation de **pipelines** dans des processeurs dits *superscalaires*. Si plusieurs opérations **d'un même programme sont indépendantes**, alors le processeur peut contenir plusieurs instructions, chacune à une étape différente. Le pipeline ci-dessous est le *Classic RISC pipeline*, créé par David Patterson, inventeur des processeurs RISC et du concept de pipeline, et mis en œuvre dès 1961 par IBM :
+Il est cependant possible d'améliorer ce système, notamment par l'utilisation de **pipelines**. Si plusieurs opérations **d'un même programme sont indépendantes**, alors le processeur peut contenir plusieurs instructions, chacune à une étape différente. Le principe du pipeline est mis en œuvre dès 1961 par IBM (ordinateur *Stretch*). Le pipeline ci-dessous est le *Classic RISC pipeline*, popularisé dans les années 1980 par les processeurs RISC de David Patterson (Berkeley) et John Hennessy (Stanford). Il ne faut pas le confondre avec les processeurs *superscalaires*, qui exécutent plusieurs instructions par cycle grâce à plusieurs unités de calcul :
 
 ![Pipeline.png](Pipeline.png){: style="width:60%; margin:auto;display:block;background-color: #d2dce0;" title="Pipeline"}
 

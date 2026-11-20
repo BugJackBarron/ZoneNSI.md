@@ -345,7 +345,7 @@ La méthode du puzzle de Merkle, créée en 1974 et pour la première fois publi
 
 ### Méthode de Diffie-Hellman
 
-La méthode des puzzles de Merkle, bien que novatrice pour son époque, n'est plus jugée suffisante de nos jours pour garantir une véritable sécurité. Cependant, elle a posé les bases d'autres méthodes, comme la méthode de Diffie-Hellman, proposée en 1974 par les cryptologues américains Bailey W. Diffie et Martin Hellman.
+La méthode des puzzles de Merkle, bien que novatrice pour son époque, n'est plus jugée suffisante de nos jours pour garantir une véritable sécurité. Cependant, elle a posé les bases d'autres méthodes, comme la méthode de Diffie-Hellman, proposée en 1976 par les cryptologues américains Bailey W. Diffie et Martin Hellman.
 
 Cette méthode repose sur l'utilisation d'une fonction mathématique à deux variables. Cette fonction, souvent nommée $M$ (pour « mélange »), doit respecter les propriétés suivantes :
 

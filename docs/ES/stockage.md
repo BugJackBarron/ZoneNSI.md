@@ -136,7 +136,7 @@ Ces cartes étaient stockées par boites de 2 000, et le coin tronqué servait d
 
 !!! info "Les cartes perforées aujourd'hui"
 
-    Si les cartes perforées ne sont plus utilisées aujourd'hui pour stocker des données informatiques, elles ont cependant encore été utilisées il y a un, comme lors de l'élection présidentielle américaine de 2002. Bien qu'elles aient représenté une évolution considérable dans la manière de stocker l'information, les nombreux défauts des cartes et leur sensibilité aux erreurs humaines ont amené à leur abandon progressif au profit de mémoires électroniques plus fiables et permettant de stocker des quantités d'informations de plus en plus importantes.
+    Si les cartes perforées ne sont plus utilisées aujourd'hui pour stocker des données informatiques, elles ont cependant encore été utilisées récemment, comme lors de l'élection présidentielle américaine de 2000, où le dépouillement des cartes perforées en Floride a fait l'objet d'une longue polémique. Bien qu'elles aient représenté une évolution considérable dans la manière de stocker l'information, les nombreux défauts des cartes et leur sensibilité aux erreurs humaines ont amené à leur abandon progressif au profit de mémoires électroniques plus fiables et permettant de stocker des quantités d'informations de plus en plus importantes.
 
 
 ## Comparaisons de quantités d'informations
@@ -180,13 +180,13 @@ Ces cartes étaient stockées par boites de 2 000, et le coin tronqué servait d
 
 !!! question "Questions VI"
 
-    1. Sur la console Vectrex[^vectrex], sortie en 1982, l'écran monochrome noir et blanc offrait une résolution de 360x480 pixels. Quelle était la taille en octets d'une image sur cet écran ?
+    1. Sur l'ordinateur Macintosh 128K[^mac], sorti en 1984, l'écran monochrome noir et blanc offrait une résolution de 512x342 pixels. Quelle était la taille en octets d'une image sur cet écran ?
     2. Sur la console NES[^NES], sortie en 1986, la résolution était de 256x240 pixels, mais 52 couleurs étaient possibles, codées sur 1 octet (pour simplifier). Quelle était la taille en octets d'une image ?
     3. Combien de nuances de couleurs sont disponibles pour un appareil utilisant un codage RGB ?
     4. En 2007, le Nokia N95 possède une optique photo en 5 Mégapixels en mode RGB. Quelle était la taille en octets d'une photo ?
     5. La résolution d'un écran d'ordinateur actuel est souvent de 1920x1080 pixels (Full HD). Quel est le poids en octets d'un fond d'écran en mode RGBA ? À combien de livres de la partie précédente cela revient-il ?
 
-[^vectrex]: voir [ici](https://en.wikipedia.org/wiki/Vectrex){:target="_blank"}
+[^mac]: voir [ici](https://fr.wikipedia.org/wiki/Macintosh_128K){:target="_blank"}
 [^NES]: voir [ici](https://www.nintendo.fr/Hardware/L-histoire-de-Nintendo/Nintendo-Entertainment-System/Specifications-detaillees/Specificites-techniques-627027.html){:target="_blank"}
 
 

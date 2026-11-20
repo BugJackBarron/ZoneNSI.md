@@ -107,7 +107,7 @@ On va exécuter l'algorithme de Dijkstra en partant de la ville `A`, en complét
 
 ## Le protocole OSPF
 
-Le protocole {==**OSPF**==} pour *Open Shortest Path First* est un protocole à état de lien, normalisé en 1990, décrit dans la RFC 2328. Il est pris en charge par le protocole `IP`. C’est le protocole de routage interne dominant et il est supporté par la plupart des routeurs. Ce  protocole attribue un coût à chaque lien entre les routeurs du réseau. Le *O* du sigle *OSPF* signifie que sa spécification doit appartenir au domaine public et que toute solution propriétaire est exclue.
+Le protocole {==**OSPF**==} pour *Open Shortest Path First* est un protocole à état de lien, normalisé pour la première fois en 1989 (RFC 1131), et décrit dans sa version 2 actuelle par la RFC 2328 (1998). Il est pris en charge par le protocole `IP`. C’est le protocole de routage interne dominant et il est supporté par la plupart des routeurs. Ce  protocole attribue un coût à chaque lien entre les routeurs du réseau. Le *O* du sigle *OSPF* signifie que sa spécification doit appartenir au domaine public et que toute solution propriétaire est exclue.
 
 L’algorithme pour trouver la meilleure route est celui de Dijkstra qui fournit dans ce cas **le coût cumulé le plus faible des liens de la route** vers une destination d’une zone donnée. Le coût utilisé pour chaque lien doit être **inversement proportionnel à la bande passante du lien** en question. Ce coût peut être défini manuellement ou calculé avec la formule suivante :
 
