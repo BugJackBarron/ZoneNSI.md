@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -13,14 +15,19 @@
         <link rel="canonical" href="https://www.zonensi.fr/NSI/Terminale/C03/ListesChainees/">
       
       
+      
+      
         <link rel="prev" href="../../C02/RecursiviteTris/">
       
       
         <link rel="next" href="../Piles_et_files/">
       
       
+        
+      
+      
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.18">
+      <meta name="generator" content="zensical-0.1.3">
     
     
       
@@ -28,10 +35,16 @@
       
     
     
-      <link rel="stylesheet" href="../../../../assets/stylesheets/main.7e37652d.min.css">
       
         
-        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      <link rel="stylesheet" href="../../../../assets/stylesheets/modern/main.e2cf241e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -45,22 +58,17 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
     
       <link rel="stylesheet" href="../../../../extra.css">
     
-      <link rel="stylesheet" href="../../../../assets/mkdocs_puml/puml.css">
-    
-      <link rel="stylesheet" href="../../../../assets/mkdocs_puml/interaction.css">
-    
-    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
-    
     
     
   </head>
@@ -78,14 +86,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#listes-chainees" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -100,12 +105,13 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../../.." title="ZoneNSI" class="md-header__button md-logo" aria-label="ZoneNSI" data-md-component="logo">
       
-  <img src="../../../../assets/icons/house-fill.svg" alt="logo">
+  <img src="../../../../assets/icons/house-fill.svg" alt="ZoneNSI">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -130,7 +136,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
@@ -140,7 +146,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
@@ -159,43 +165,19 @@
       
         <label class="md-header__button md-icon" for="__search">
           
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
       
     
-    
+    <div class="md-header__source">
+      
+    </div>
   </nav>
   
 </header>
@@ -225,7 +207,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../../.." title="ZoneNSI" class="md-nav__button md-logo" aria-label="ZoneNSI" data-md-component="logo">
       
-  <img src="../../../../assets/icons/house-fill.svg" alt="logo">
+  <img src="../../../../assets/icons/house-fill.svg" alt="ZoneNSI">
 
     </a>
     ZoneNSI
@@ -245,9 +227,13 @@
   
   
   <span class="md-ellipsis">
-    Home
+    
+  
+  Home
+
     
   </span>
+  
   
 
       </a>
@@ -283,23 +269,31 @@
   
   
   <span class="md-ellipsis">
-    Mathématiques
+    
+  
+  Mathématiques
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            Mathématiques
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Mathématiques
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -323,23 +317,31 @@
   
   
   <span class="md-ellipsis">
-    Seconde
+    
+  
+  Seconde
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_1">
-            <span class="md-nav__icon md-icon"></span>
-            Seconde
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Seconde
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -350,19 +352,23 @@
   
   
   <span class="md-ellipsis">
-    Présentation
+    
+  
+  Présentation
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -386,23 +392,31 @@
   
   
   <span class="md-ellipsis">
-    Ensembles de nombres et intervalles
+    
+  
+  Ensembles de nombres et intervalles
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_1_2">
-            <span class="md-nav__icon md-icon"></span>
-            Ensembles de nombres et intervalles
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_1_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Ensembles de nombres et intervalles
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -413,19 +427,23 @@
   
   
   <span class="md-ellipsis">
-    Ensembles de nombres 
+    
+  
+  Ensembles de nombres 
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -436,27 +454,32 @@
   
   
   <span class="md-ellipsis">
-    Intervalles
+    
+  
+  Intervalles
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -480,23 +503,31 @@
   
   
   <span class="md-ellipsis">
-    Algorithmique et bases de Python
+    
+  
+  Algorithmique et bases de Python
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_1_3">
-            <span class="md-nav__icon md-icon"></span>
-            Algorithmique et bases de Python
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_1_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Algorithmique et bases de Python
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -507,19 +538,23 @@
   
   
   <span class="md-ellipsis">
-    Algorithmes, affectations et types de variables
+    
+  
+  Algorithmes, affectations et types de variables
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -530,19 +565,23 @@
   
   
   <span class="md-ellipsis">
-    Programmation en Python et utilisation de Thonny
+    
+  
+  Programmation en Python et utilisation de Thonny
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -553,19 +592,23 @@
   
   
   <span class="md-ellipsis">
-    Apprivoiser Python
+    
+  
+  Apprivoiser Python
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -576,19 +619,23 @@
   
   
   <span class="md-ellipsis">
-    Stuctures conditionnelles
+    
+  
+  Stuctures conditionnelles
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -599,35 +646,42 @@
   
   
   <span class="md-ellipsis">
-    Arithmétique
+    
+  
+  Arithmétique
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -661,23 +715,31 @@
   
   
   <span class="md-ellipsis">
-    SNT
+    
+  
+  SNT
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            SNT
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  SNT
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -688,19 +750,23 @@
   
   
   <span class="md-ellipsis">
-    Session Collège
+    
+  
+  Session Collège
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -724,23 +790,31 @@
   
   
   <span class="md-ellipsis">
-    Le Web
+    
+  
+  Le Web
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_2">
-            <span class="md-nav__icon md-icon"></span>
-            Le Web
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Le Web
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -751,19 +825,23 @@
   
   
   <span class="md-ellipsis">
-    HTML
+    
+  
+  HTML
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -774,27 +852,32 @@
   
   
   <span class="md-ellipsis">
-    CSS
+    
+  
+  CSS
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -818,23 +901,31 @@
   
   
   <span class="md-ellipsis">
-    Données Structurées
+    
+  
+  Données Structurées
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_3">
-            <span class="md-nav__icon md-icon"></span>
-            Données Structurées
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Données Structurées
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -845,27 +936,32 @@
   
   
   <span class="md-ellipsis">
-    Arborescence des fichiers et dossiers 
+    
+  
+  Arborescence des fichiers et dossiers 
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -889,23 +985,31 @@
   
   
   <span class="md-ellipsis">
-    Reseaux Informatiques
+    
+  
+  Reseaux Informatiques
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_4">
-            <span class="md-nav__icon md-icon"></span>
-            Reseaux Informatiques
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reseaux Informatiques
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -916,19 +1020,23 @@
   
   
   <span class="md-ellipsis">
-    Adresses IP et TCP/IP
+    
+  
+  Adresses IP et TCP/IP
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -939,19 +1047,23 @@
   
   
   <span class="md-ellipsis">
-    Création de réseaux
+    
+  
+  Création de réseaux
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -962,27 +1074,32 @@
   
   
   <span class="md-ellipsis">
-    Pour aller plus loin, DHCP et DNS
+    
+  
+  Pour aller plus loin, DHCP et DNS
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1006,23 +1123,31 @@
   
   
   <span class="md-ellipsis">
-    Images Numériques
+    
+  
+  Images Numériques
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_5">
-            <span class="md-nav__icon md-icon"></span>
-            Images Numériques
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Images Numériques
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1033,19 +1158,23 @@
   
   
   <span class="md-ellipsis">
-    Noir, Blanc, Gris
+    
+  
+  Noir, Blanc, Gris
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1056,27 +1185,32 @@
   
   
   <span class="md-ellipsis">
-    La couleur et le RGB
+    
+  
+  La couleur et le RGB
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1100,23 +1234,31 @@
   
   
   <span class="md-ellipsis">
-    Géolocalisation
+    
+  
+  Géolocalisation
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
-            <span class="md-nav__icon md-icon"></span>
-            Géolocalisation
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Géolocalisation
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1127,19 +1269,23 @@
   
   
   <span class="md-ellipsis">
-    Coordonnées et GPS
+    
+  
+  Coordonnées et GPS
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1150,27 +1296,33 @@
   
   
   <span class="md-ellipsis">
-    Recherche du chemin le plus court
+    
+  
+  Recherche du chemin le plus court
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1206,23 +1358,31 @@
   
   
   <span class="md-ellipsis">
-    NSI
+    
+  
+  NSI
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            NSI
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  NSI
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1246,23 +1406,31 @@
   
   
   <span class="md-ellipsis">
-    Première
+    
+  
+  Première
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_1">
-            <span class="md-nav__icon md-icon"></span>
-            Première
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Première
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1286,23 +1454,31 @@
   
   
   <span class="md-ellipsis">
-    Bases de Python
+    
+  
+  Bases de Python
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_1_1">
-            <span class="md-nav__icon md-icon"></span>
-            Bases de Python
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_1_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Bases de Python
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1313,19 +1489,23 @@
   
   
   <span class="md-ellipsis">
-    Variables et affectations
+    
+  
+  Variables et affectations
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1336,19 +1516,23 @@
   
   
   <span class="md-ellipsis">
-    Boucles et conditions
+    
+  
+  Boucles et conditions
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1359,19 +1543,23 @@
   
   
   <span class="md-ellipsis">
-    Fonctions, assertions et tests unitaires
+    
+  
+  Fonctions, assertions et tests unitaires
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1382,19 +1570,23 @@
   
   
   <span class="md-ellipsis">
-    Projet : Bandit-Manchot
+    
+  
+  Projet : Bandit-Manchot
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1405,19 +1597,23 @@
   
   
   <span class="md-ellipsis">
-    Projet : Jeu du Pendu
+    
+  
+  Projet : Jeu du Pendu
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1428,27 +1624,32 @@
   
   
   <span class="md-ellipsis">
-    Projet : Motus
+    
+  
+  Projet : Motus
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1472,23 +1673,31 @@
   
   
   <span class="md-ellipsis">
-    Le codage des données
+    
+  
+  Le codage des données
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_1_2">
-            <span class="md-nav__icon md-icon"></span>
-            Le codage des données
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_1_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Le codage des données
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1499,19 +1708,23 @@
   
   
   <span class="md-ellipsis">
-    Binaire et codage des entiers
+    
+  
+  Binaire et codage des entiers
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1522,19 +1735,23 @@
   
   
   <span class="md-ellipsis">
-    Entiers relatifs et flottants
+    
+  
+  Entiers relatifs et flottants
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1545,27 +1762,32 @@
   
   
   <span class="md-ellipsis">
-    Codage des caractères
+    
+  
+  Codage des caractères
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1589,23 +1811,31 @@
   
   
   <span class="md-ellipsis">
-    Le web
+    
+  
+  Le web
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_1_3">
-            <span class="md-nav__icon md-icon"></span>
-            Le web
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_1_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Le web
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1616,19 +1846,23 @@
   
   
   <span class="md-ellipsis">
-    HTML strict
+    
+  
+  HTML strict
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1639,19 +1873,23 @@
   
   
   <span class="md-ellipsis">
-    CSS
+    
+  
+  CSS
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1662,19 +1900,23 @@
   
   
   <span class="md-ellipsis">
-    Introduction à Javascript
+    
+  
+  Introduction à Javascript
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1685,19 +1927,23 @@
   
   
   <span class="md-ellipsis">
-    Javascript, le DOM et les formulaires
+    
+  
+  Javascript, le DOM et les formulaires
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1708,19 +1954,23 @@
   
   
   <span class="md-ellipsis">
-    Projet : Clicker en JS
+    
+  
+  Projet : Clicker en JS
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1731,19 +1981,23 @@
   
   
   <span class="md-ellipsis">
-    Projet : Morpion en JS
+    
+  
+  Projet : Morpion en JS
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1754,27 +2008,32 @@
   
   
   <span class="md-ellipsis">
-    Projet Jeu Textuel en JS
+    
+  
+  Projet Jeu Textuel en JS
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1798,23 +2057,31 @@
   
   
   <span class="md-ellipsis">
-    Les séquences
+    
+  
+  Les séquences
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_1_4">
-            <span class="md-nav__icon md-icon"></span>
-            Les séquences
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_1_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Les séquences
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1825,19 +2092,23 @@
   
   
   <span class="md-ellipsis">
-    Tuples et algorithmes de parcours
+    
+  
+  Tuples et algorithmes de parcours
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1848,19 +2119,23 @@
   
   
   <span class="md-ellipsis">
-    Listes et compréhensions
+    
+  
+  Listes et compréhensions
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1871,19 +2146,23 @@
   
   
   <span class="md-ellipsis">
-    Premiers algorithmes de tris
+    
+  
+  Premiers algorithmes de tris
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1894,19 +2173,23 @@
   
   
   <span class="md-ellipsis">
-    Tableaux à 2 dimensions : Matrices 
+    
+  
+  Tableaux à 2 dimensions : Matrices 
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1917,19 +2200,23 @@
   
   
   <span class="md-ellipsis">
-    Les images Matricielles
+    
+  
+  Les images Matricielles
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1940,27 +2227,32 @@
   
   
   <span class="md-ellipsis">
-    Projet : Démineur
+    
+  
+  Projet : Démineur
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1984,23 +2276,31 @@
   
   
   <span class="md-ellipsis">
-    Architecture matérielle
+    
+  
+  Architecture matérielle
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_1_5">
-            <span class="md-nav__icon md-icon"></span>
-            Architecture matérielle
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_1_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Architecture matérielle
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2011,19 +2311,23 @@
   
   
   <span class="md-ellipsis">
-    Historique
+    
+  
+  Historique
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2034,27 +2338,32 @@
   
   
   <span class="md-ellipsis">
-    Architecture
+    
+  
+  Architecture
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2078,23 +2387,31 @@
   
   
   <span class="md-ellipsis">
-    Traitement des données en tables
+    
+  
+  Traitement des données en tables
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_1_6">
-            <span class="md-nav__icon md-icon"></span>
-            Traitement des données en tables
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_1_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Traitement des données en tables
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2105,19 +2422,23 @@
   
   
   <span class="md-ellipsis">
-    Les dictionnaires
+    
+  
+  Les dictionnaires
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2128,27 +2449,32 @@
   
   
   <span class="md-ellipsis">
-    Les fichiers CSV
+    
+  
+  Les fichiers CSV
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2172,23 +2498,31 @@
   
   
   <span class="md-ellipsis">
-    Les algorithmes gloutons
+    
+  
+  Les algorithmes gloutons
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_1_7">
-            <span class="md-nav__icon md-icon"></span>
-            Les algorithmes gloutons
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_1_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Les algorithmes gloutons
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2199,27 +2533,32 @@
   
   
   <span class="md-ellipsis">
-    Algorithmes Gloutons
+    
+  
+  Algorithmes Gloutons
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2243,23 +2582,31 @@
   
   
   <span class="md-ellipsis">
-    Réseaux
+    
+  
+  Réseaux
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_1_8">
-            <span class="md-nav__icon md-icon"></span>
-            Réseaux
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_1_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Réseaux
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2270,19 +2617,23 @@
   
   
   <span class="md-ellipsis">
-    Internet : historique
+    
+  
+  Internet : historique
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2293,19 +2644,23 @@
   
   
   <span class="md-ellipsis">
-    Réseaux, Trames, Paquets
+    
+  
+  Réseaux, Trames, Paquets
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2316,35 +2671,41 @@
   
   
   <span class="md-ellipsis">
-    Transmission Client-Serveur
+    
+  
+  Transmission Client-Serveur
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -2370,23 +2731,31 @@
   
   
   <span class="md-ellipsis">
-    Terminale
+    
+  
+  Terminale
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4_2">
-            <span class="md-nav__icon md-icon"></span>
-            Terminale
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Terminale
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2397,19 +2766,23 @@
   
   
   <span class="md-ellipsis">
-    Présentation
+    
+  
+  Présentation
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2433,23 +2806,31 @@
   
   
   <span class="md-ellipsis">
-    Modularité et POO
+    
+  
+  Modularité et POO
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_2_2">
-            <span class="md-nav__icon md-icon"></span>
-            Modularité et POO
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_2_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modularité et POO
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2460,19 +2841,23 @@
   
   
   <span class="md-ellipsis">
-    Introduction
+    
+  
+  Introduction
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2483,19 +2868,23 @@
   
   
   <span class="md-ellipsis">
-    Modules, interfaces, encapsulation
+    
+  
+  Modules, interfaces, encapsulation
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2506,19 +2895,23 @@
   
   
   <span class="md-ellipsis">
-    Exceptions
+    
+  
+  Exceptions
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2529,19 +2922,23 @@
   
   
   <span class="md-ellipsis">
-    Introduction à la POO
+    
+  
+  Introduction à la POO
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2552,19 +2949,23 @@
   
   
   <span class="md-ellipsis">
-    Application : POO et KNN
+    
+  
+  Application : POO et KNN
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2575,19 +2976,23 @@
   
   
   <span class="md-ellipsis">
-    Mini projet Pygame
+    
+  
+  Mini projet Pygame
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2598,19 +3003,23 @@
   
   
   <span class="md-ellipsis">
-    Projet : ClickerWars
+    
+  
+  Projet : ClickerWars
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2621,19 +3030,23 @@
   
   
   <span class="md-ellipsis">
-    Projet : Snake
+    
+  
+  Projet : Snake
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2644,27 +3057,32 @@
   
   
   <span class="md-ellipsis">
-    Projet : Casse-briques
+    
+  
+  Projet : Casse-briques
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2688,23 +3106,31 @@
   
   
   <span class="md-ellipsis">
-    Récursivité
+    
+  
+  Récursivité
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_2_3">
-            <span class="md-nav__icon md-icon"></span>
-            Récursivité
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_2_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Récursivité
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2715,19 +3141,23 @@
   
   
   <span class="md-ellipsis">
-    Notion de récursivité
+    
+  
+  Notion de récursivité
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2738,19 +3168,23 @@
   
   
   <span class="md-ellipsis">
-    Applications : Fractales
+    
+  
+  Applications : Fractales
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2761,27 +3195,32 @@
   
   
   <span class="md-ellipsis">
-    Applications : Tris
+    
+  
+  Applications : Tris
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -2807,23 +3246,31 @@
   
   
   <span class="md-ellipsis">
-    Listes, Piles, Files
+    
+  
+  Listes, Piles, Files
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4_2_4">
-            <span class="md-nav__icon md-icon"></span>
-            Listes, Piles, Files
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4_2_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Listes, Piles, Files
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
     
@@ -2832,7 +3279,7 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
         
@@ -2843,29 +3290,38 @@
   
   
   <span class="md-ellipsis">
-    Listes chainées
+    
+  
+  Listes chainées
+
     
   </span>
+  
   
 
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
-    Listes chainées
+    
+  
+  Listes chainées
+
     
   </span>
+  
   
 
       </a>
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -2874,14 +3330,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#le-probleme-de-la-structure-tableau" class="md-nav__link">
     <span class="md-ellipsis">
-      Le problème de la structure tableau
+      <span class="md-typeset">
+        Le problème de la structure tableau
+      </span>
     </span>
   </a>
   
@@ -2890,7 +3348,9 @@
         <li class="md-nav__item">
   <a href="#les-listes-chainees" class="md-nav__link">
     <span class="md-ellipsis">
-      Les listes chainées
+      <span class="md-typeset">
+        Les listes chainées
+      </span>
     </span>
   </a>
   
@@ -2900,7 +3360,9 @@
           <li class="md-nav__item">
   <a href="#construction-dune-liste-chainee" class="md-nav__link">
     <span class="md-ellipsis">
-      Construction d'une liste chainée
+      <span class="md-typeset">
+        Construction d'une liste chainée
+      </span>
     </span>
   </a>
   
@@ -2909,7 +3371,9 @@
           <li class="md-nav__item">
   <a href="#operations-sur-les-listes-chainees" class="md-nav__link">
     <span class="md-ellipsis">
-      Opérations sur les listes chainées.
+      <span class="md-typeset">
+        Opérations sur les listes chainées.
+      </span>
     </span>
   </a>
   
@@ -2918,7 +3382,9 @@
           <li class="md-nav__item">
   <a href="#modification-de-listes-chainees" class="md-nav__link">
     <span class="md-ellipsis">
-      Modification de listes chainées
+      <span class="md-typeset">
+        Modification de listes chainées
+      </span>
     </span>
   </a>
   
@@ -2932,7 +3398,9 @@
         <li class="md-nav__item">
   <a href="#quelques-exercices-supplementaires" class="md-nav__link">
     <span class="md-ellipsis">
-      Quelques exercices supplémentaires
+      <span class="md-typeset">
+        Quelques exercices supplémentaires
+      </span>
     </span>
   </a>
   
@@ -2941,7 +3409,9 @@
         <li class="md-nav__item">
   <a href="#encapsulation" class="md-nav__link">
     <span class="md-ellipsis">
-      Encapsulation
+      <span class="md-typeset">
+        Encapsulation
+      </span>
     </span>
   </a>
   
@@ -2954,10 +3424,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2968,19 +3438,23 @@
   
   
   <span class="md-ellipsis">
-    Piles et files
+    
+  
+  Piles et files
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2991,27 +3465,32 @@
   
   
   <span class="md-ellipsis">
-    TP : Tours de Hanoï
+    
+  
+  TP : Tours de Hanoï
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3035,23 +3514,31 @@
   
   
   <span class="md-ellipsis">
-    Bases de Données et SQL
+    
+  
+  Bases de Données et SQL
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_2_5">
-            <span class="md-nav__icon md-icon"></span>
-            Bases de Données et SQL
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_2_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Bases de Données et SQL
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3062,19 +3549,23 @@
   
   
   <span class="md-ellipsis">
-    Modèle relationnel
+    
+  
+  Modèle relationnel
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3085,19 +3576,23 @@
   
   
   <span class="md-ellipsis">
-    Bases de SQL 1
+    
+  
+  Bases de SQL 1
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3108,19 +3603,23 @@
   
   
   <span class="md-ellipsis">
-    Bases de SQL 2
+    
+  
+  Bases de SQL 2
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3131,19 +3630,23 @@
   
   
   <span class="md-ellipsis">
-    Bases de SQL 3
+    
+  
+  Bases de SQL 3
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3154,27 +3657,32 @@
   
   
   <span class="md-ellipsis">
-    Projet Flask
+    
+  
+  Projet Flask
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3198,23 +3706,31 @@
   
   
   <span class="md-ellipsis">
-    Arbres Binaires
+    
+  
+  Arbres Binaires
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_2_6">
-            <span class="md-nav__icon md-icon"></span>
-            Arbres Binaires
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_2_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Arbres Binaires
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3225,19 +3741,23 @@
   
   
   <span class="md-ellipsis">
-    Définition et propriétés des arbres binaires
+    
+  
+  Définition et propriétés des arbres binaires
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3248,19 +3768,23 @@
   
   
   <span class="md-ellipsis">
-    Arbres Binaires de Recherche
+    
+  
+  Arbres Binaires de Recherche
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3271,19 +3795,23 @@
   
   
   <span class="md-ellipsis">
-    Implémentation des ABR
+    
+  
+  Implémentation des ABR
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3294,27 +3822,32 @@
   
   
   <span class="md-ellipsis">
-    Equilibrage des ABR : les AVL
+    
+  
+  Equilibrage des ABR : les AVL
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3338,23 +3871,31 @@
   
   
   <span class="md-ellipsis">
-    Processeurs et Ordonnancement
+    
+  
+  Processeurs et Ordonnancement
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_2_7">
-            <span class="md-nav__icon md-icon"></span>
-            Processeurs et Ordonnancement
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_2_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Processeurs et Ordonnancement
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3365,19 +3906,23 @@
   
   
   <span class="md-ellipsis">
-    Les SOCs
+    
+  
+  Les SOCs
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3388,19 +3933,23 @@
   
   
   <span class="md-ellipsis">
-    Système d'exploitation Linux
+    
+  
+  Système d'exploitation Linux
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3411,19 +3960,23 @@
   
   
   <span class="md-ellipsis">
-    Gestion des Processus
+    
+  
+  Gestion des Processus
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3434,19 +3987,23 @@
   
   
   <span class="md-ellipsis">
-    Ordonnancement des processus
+    
+  
+  Ordonnancement des processus
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3457,27 +4014,32 @@
   
   
   <span class="md-ellipsis">
-    Interblocage
+    
+  
+  Interblocage
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3501,23 +4063,31 @@
   
   
   <span class="md-ellipsis">
-    Réseaux
+    
+  
+  Réseaux
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_2_8">
-            <span class="md-nav__icon md-icon"></span>
-            Réseaux
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_2_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Réseaux
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3528,19 +4098,23 @@
   
   
   <span class="md-ellipsis">
-    Notion de routage
+    
+  
+  Notion de routage
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3551,19 +4125,23 @@
   
   
   <span class="md-ellipsis">
-    Protocoles RIP
+    
+  
+  Protocoles RIP
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3574,27 +4152,32 @@
   
   
   <span class="md-ellipsis">
-    Protocole OSPF
+    
+  
+  Protocole OSPF
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3618,23 +4201,31 @@
   
   
   <span class="md-ellipsis">
-    Programmation dynamique
+    
+  
+  Programmation dynamique
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_2_9">
-            <span class="md-nav__icon md-icon"></span>
-            Programmation dynamique
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_2_9">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Programmation dynamique
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3645,19 +4236,23 @@
   
   
   <span class="md-ellipsis">
-    Principes et exemples
+    
+  
+  Principes et exemples
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3668,27 +4263,32 @@
   
   
   <span class="md-ellipsis">
-    Alignements de séquences
+    
+  
+  Alignements de séquences
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3712,23 +4312,31 @@
   
   
   <span class="md-ellipsis">
-    Graphes et parcours
+    
+  
+  Graphes et parcours
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_2_10">
-            <span class="md-nav__icon md-icon"></span>
-            Graphes et parcours
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_2_10">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Graphes et parcours
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3739,19 +4347,23 @@
   
   
   <span class="md-ellipsis">
-    Notion de Graphe
+    
+  
+  Notion de Graphe
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3762,19 +4374,23 @@
   
   
   <span class="md-ellipsis">
-    Les graphes en Python
+    
+  
+  Les graphes en Python
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3785,27 +4401,32 @@
   
   
   <span class="md-ellipsis">
-    Parcours de Graphes 
+    
+  
+  Parcours de Graphes 
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3816,19 +4437,23 @@
   
   
   <span class="md-ellipsis">
-    Recherche textuelles
+    
+  
+  Recherche textuelles
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3839,19 +4464,23 @@
   
   
   <span class="md-ellipsis">
-    Sécurisation des communications
+    
+  
+  Sécurisation des communications
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3875,23 +4504,31 @@
   
   
   <span class="md-ellipsis">
-    Calculabilité, Décidabilité
+    
+  
+  Calculabilité, Décidabilité
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_13_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_2_13">
-            <span class="md-nav__icon md-icon"></span>
-            Calculabilité, Décidabilité
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_13_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_2_13">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Calculabilité, Décidabilité
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3902,19 +4539,23 @@
   
   
   <span class="md-ellipsis">
-    Calculabilité
+    
+  
+  Calculabilité
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3925,27 +4566,32 @@
   
   
   <span class="md-ellipsis">
-    Décidabilité
+    
+  
+  Décidabilité
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3969,23 +4615,31 @@
   
   
   <span class="md-ellipsis">
-    Sujets de baccalauréat
+    
+  
+  Sujets de baccalauréat
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_14_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_2_14">
-            <span class="md-nav__icon md-icon"></span>
-            Sujets de baccalauréat
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_14_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_2_14">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Sujets de baccalauréat
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -4009,23 +4663,31 @@
   
   
   <span class="md-ellipsis">
-    Épreuves Écrites
+    
+  
+  Épreuves Écrites
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_2_14_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_2_14_1">
-            <span class="md-nav__icon md-icon"></span>
-            Épreuves Écrites
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_2_14_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_2_14_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Épreuves Écrites
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -4036,43 +4698,51 @@
   
   
   <span class="md-ellipsis">
-    2024 Métropole J1
+    
+  
+  2024 Métropole J1
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -4106,23 +4776,31 @@
   
   
   <span class="md-ellipsis">
-    Enseignement Scientifique
+    
+  
+  Enseignement Scientifique
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            Enseignement Scientifique
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Enseignement Scientifique
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -4146,23 +4824,31 @@
   
   
   <span class="md-ellipsis">
-    Données et IA
+    
+  
+  Données et IA
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_1">
-            <span class="md-nav__icon md-icon"></span>
-            Données et IA
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Données et IA
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -4173,19 +4859,23 @@
   
   
   <span class="md-ellipsis">
-    Histoire
+    
+  
+  Histoire
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4196,19 +4886,23 @@
   
   
   <span class="md-ellipsis">
-    Stockage des données : TP
+    
+  
+  Stockage des données : TP
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4219,27 +4913,33 @@
   
   
   <span class="md-ellipsis">
-    TP Apprentissage Supervisé
+    
+  
+  TP Apprentissage Supervisé
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -4273,23 +4973,31 @@
   
   
   <span class="md-ellipsis">
-    Miscellanées
+    
+  
+  Miscellanées
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            Miscellanées
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Miscellanées
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -4313,23 +5021,31 @@
   
   
   <span class="md-ellipsis">
-    Python
+    
+  
+  Python
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_1">
-            <span class="md-nav__icon md-icon"></span>
-            Python
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Python
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -4353,23 +5069,31 @@
   
   
   <span class="md-ellipsis">
-    Le langage
+    
+  
+  Le langage
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_1_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_1_1">
-            <span class="md-nav__icon md-icon"></span>
-            Le langage
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_1_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6_1_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Le langage
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -4380,27 +5104,32 @@
   
   
   <span class="md-ellipsis">
-    Manipulation des fichiers textes
+    
+  
+  Manipulation des fichiers textes
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4411,19 +5140,23 @@
   
   
   <span class="md-ellipsis">
-    Flask
+    
+  
+  Flask
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4447,23 +5180,31 @@
   
   
   <span class="md-ellipsis">
-    MkDocs
+    
+  
+  MkDocs
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_1_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_1_3">
-            <span class="md-nav__icon md-icon"></span>
-            MkDocs
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_1_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6_1_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  MkDocs
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -4474,19 +5215,23 @@
   
   
   <span class="md-ellipsis">
-    Commandes de base
+    
+  
+  Commandes de base
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4497,27 +5242,32 @@
   
   
   <span class="md-ellipsis">
-    Pyodide
+    
+  
+  Pyodide
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4528,19 +5278,23 @@
   
   
   <span class="md-ellipsis">
-    Manim
+    
+  
+  Manim
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4564,23 +5318,31 @@
   
   
   <span class="md-ellipsis">
-    Pygame
+    
+  
+  Pygame
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_1_5">
-            <span class="md-nav__icon md-icon"></span>
-            Pygame
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_1_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6_1_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Pygame
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -4591,19 +5353,23 @@
   
   
   <span class="md-ellipsis">
-    Installation
+    
+  
+  Installation
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4614,19 +5380,23 @@
   
   
   <span class="md-ellipsis">
-    Bases de Pygame
+    
+  
+  Bases de Pygame
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4637,27 +5407,32 @@
   
   
   <span class="md-ellipsis">
-    Conseils pour les jeux 2D
+    
+  
+  Conseils pour les jeux 2D
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4681,23 +5456,31 @@
   
   
   <span class="md-ellipsis">
-    P5
+    
+  
+  P5
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_1_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_1_6">
-            <span class="md-nav__icon md-icon"></span>
-            P5
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_1_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6_1_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  P5
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -4708,19 +5491,23 @@
   
   
   <span class="md-ellipsis">
-    P5 et Thonny
+    
+  
+  P5 et Thonny
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4731,19 +5518,23 @@
   
   
   <span class="md-ellipsis">
-    Bases de P5 
+    
+  
+  Bases de P5 
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4754,35 +5545,41 @@
   
   
   <span class="md-ellipsis">
-    Module jeux de Grilles
+    
+  
+  Module jeux de Grilles
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4793,19 +5590,23 @@
   
   
   <span class="md-ellipsis">
-    REGEX
+    
+  
+  REGEX
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4816,19 +5617,23 @@
   
   
   <span class="md-ellipsis">
-    BDD, SQL et PHP
+    
+  
+  BDD, SQL et PHP
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4839,19 +5644,23 @@
   
   
   <span class="md-ellipsis">
-    FFMPEG
+    
+  
+  FFMPEG
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4875,23 +5684,31 @@
   
   
   <span class="md-ellipsis">
-    Sciences Cogntives
+    
+  
+  Sciences Cogntives
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_5">
-            <span class="md-nav__icon md-icon"></span>
-            Sciences Cogntives
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Sciences Cogntives
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -4902,27 +5719,32 @@
   
   
   <span class="md-ellipsis">
-    Mémorisation
+    
+  
+  Mémorisation
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4933,19 +5755,23 @@
   
   
   <span class="md-ellipsis">
-    TLA+
+    
+  
+  TLA+
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4956,19 +5782,23 @@
   
   
   <span class="md-ellipsis">
-    PlantUML
+    
+  
+  PlantUML
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4992,23 +5822,31 @@
   
   
   <span class="md-ellipsis">
-    Rust et Godot
+    
+  
+  Rust et Godot
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
-            <span class="md-nav__icon md-icon"></span>
-            Rust et Godot
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Rust et Godot
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -5032,23 +5870,31 @@
   
   
   <span class="md-ellipsis">
-    Rust
+    
+  
+  Rust
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_8_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8_1">
-            <span class="md-nav__icon md-icon"></span>
-            Rust
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_8_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6_8_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Rust
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -5059,19 +5905,23 @@
   
   
   <span class="md-ellipsis">
-    Installation et configuration
+    
+  
+  Installation et configuration
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5082,19 +5932,23 @@
   
   
   <span class="md-ellipsis">
-    Projet Guessing game
+    
+  
+  Projet Guessing game
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5105,19 +5959,23 @@
   
   
   <span class="md-ellipsis">
-    Concepts généraux de Rust
+    
+  
+  Concepts généraux de Rust
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5128,35 +5986,42 @@
   
   
   <span class="md-ellipsis">
-    Concept de propriété
+    
+  
+  Concept de propriété
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -5172,13 +6037,14 @@
           
           
             <div class="md-content" data-md-component="content">
+              
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
 
 
-
-<div><h1 id="listes-chainees">Listes Chaînées</h1>
+<h1 id="listes-chainees">Listes Chaînées</h1>
 <h2 id="le-probleme-de-la-structure-tableau">Le problème de la structure tableau</h2>
 <p>La structure de type <strong>tableau</strong> permet de stocker des séquences d'éléments dans des zones contigües de la mémoire, mais n'est pas forcément adaptée à toutes les opérations possibles sur ces séquences.</p>
 <p>Par exemple, la structure de tableau de Python permet grâce aux méthodes <code>append</code> et <code>pop</code> d'ajouter et de supprimer relativement efficacement un élément en <strong>dernière position</strong> dans un tableau déjà existant (ce n'est pas le cas dans d'autres langages, <em>où de telles méthodes n'existent pas forcément</em>). </p>
@@ -5186,9 +6052,9 @@
 <div class="admonition example">
 <p class="admonition-title">Que fait <code>insert</code> lorsqu'on veut ajouter un élément en position 0</p>
 <p>Imaginons que nous avons un tableau <code>tab</code>, pour lequel nous voulons insérer la valeur <span class="arithmatex">\(8\)</span> en première position :</p>
-<p></p><p align="center">
-<img alt="Manim gif" src="../addFirstElement_ManimCE_v0.11.0.gif" style="width:50%;">
-</p>
+<p><p align="center">
+<img alt="Manim gif" src="../addFirstElement_ManimCE_v0.11.0.gif" style="width:50%;" />
+</p></p>
 <p>Au total, nous avons réalisé un nombre d'opérations qui est <strong>proportionnel à la taille du tableau !</strong> Sur un petit tableau, tel que celui-ci, il n'y a pas trop de problèmes, 
 mais sur un tableau contenant <em>plusieurs millions</em> d'entrées, le nombre d'opérations devient bien trop important.</p>
 <p>Heureusement, il existe d'autres manières de stocker des informations, qui permettent une modification bien plus rapide des différents éléments.    </p>
@@ -5199,11 +6065,11 @@ mais sur un tableau contenant <em>plusieurs millions</em> d'entrées, le nombre 
 <ul>
 <li>
 <p>il <strong>reste des cases de libres</strong> dans la réservation mémoire, alors la valeur ajoutée par <code>append</code> sera simplement stockée dans la première case libre :</p>
-<p><img alt="list python 1" src="../list_taille_python_1.png" style="width:50%; margin:auto;display:block;background-color: #d2dce0;"></p>
+<p><img alt="list python 1" src="../list_taille_python_1.png" style="width:50%; margin:auto;display:block;background-color: #d2dce0;" /></p>
 </li>
 <li>
 <p>si la <strong>réservation mémoire est pleine</strong>, il faudra alors <strong>créer une nouvelle réservation mémoire d'une taille immédiatement supérieure à la précédente</strong>, selon le schéma présenté auparavant, puis copier chaque élément de l'ancienne liste dans la nouvelle, et enfin ajouter la valeur supplémentaire dans la première case libre :</p>
-<p><img alt="list python 2" src="../list_taille_python_2.png" style="width:50%; margin:auto;display:block;background-color: #d2dce0;"></p>
+<p><img alt="list python 2" src="../list_taille_python_2.png" style="width:50%; margin:auto;display:block;background-color: #d2dce0;" /></p>
 </li>
 </ul>
 <p>On constate une utilisation mémoire très importante pour juste un élément supplémentaire ajouté...</p>
@@ -5217,9 +6083,9 @@ mais sur un tableau contenant <em>plusieurs millions</em> d'entrées, le nombre 
 </div>
 <div class="admonition example">
 <p class="admonition-title">Exemple</p>
-<p></p><p align="center">
-<img alt="LC1" src="../ListeChainee1.png" style="width : 30%;;background-color: #d2dce0;">
-</p>
+<p><p align="center">
+<img alt="LC1" src="../ListeChainee1.png" style="width : 30%;;background-color: #d2dce0;" />
+</p></p>
 <p>On a représenté ici une liste chainée de trois éléments :</p>
 <ul>
 <li>Le premier est <span class="arithmatex">\(21\)</span>, et il pointe vers l'adresse mémoire du second ;</li>
@@ -5252,23 +6118,23 @@ mais sur un tableau contenant <em>plusieurs millions</em> d'entrées, le nombre 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">chaine</span> <span class="o">=</span> <span class="n">Chainon</span><span class="p">(</span><span class="mi">21</span><span class="p">,</span> <span class="n">Chainon</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="n">Chainon</span><span class="p">(</span> <span class="mi">45</span><span class="p">,</span> <span class="kc">None</span><span class="p">)))</span>
 </code></pre></div>
 <p>Ici, on a créé une liste nommée <code>chaine</code> à partir de trois objets de classe <code>Chainon</code> qu'on peut visualiser ainsi :</p>
-<p></p><p align="center">
-<img alt="LC2" src="../ListeChainee2.png" style="width : 70%;background-color: #d2dce0;">
-</p>
+<p><p align="center">
+<img alt="LC2" src="../ListeChainee2.png" style="width : 70%;background-color: #d2dce0;" />
+</p></p>
 </li>
 </ul>
 </div>
 <div class="admonition info">
 <p class="admonition-title">Remarque</p>
 <p>Cette construction est une construction récursive basée sur des objets. Il aurait été possible d'utiliser des tuples ou des listes python, mais l'utilisation serait moins pratique :</p>
-<p></p><div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">(</span><span class="mi">21</span><span class="p">,</span> <span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="p">(</span><span class="mi">45</span><span class="p">,</span> <span class="kc">None</span><span class="p">)))</span>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">(</span><span class="mi">21</span><span class="p">,</span> <span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="p">(</span><span class="mi">45</span><span class="p">,</span> <span class="kc">None</span><span class="p">)))</span>
 </code></pre></div>
-En particulier avec des tuples, il aurait été impossible de modifier la liste une fois celle-ci créée.
+En particulier avec des tuples, il aurait été impossible de modifier la liste une fois celle-ci créée.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Affichage d'un objet <code>Chainon</code></p>
 <p>Afin de représenter à l'écran notre objet <code>Chainon</code>, on implémente la méthode <code>__str__</code> ainsi :
-</p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1"> 1</a></span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-4-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-4-3"> 3</a></span>
 <span class="normal"><a href="#__codelineno-4-4"> 4</a></span>
@@ -5289,7 +6155,7 @@ En particulier avec des tuples, il aurait été impossible de modifier la liste 
 <a id="__codelineno-4-9" name="__codelineno-4-9"></a>            <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">valeur</span><span class="si">}</span><span class="s2"> -&gt; None"</span>
 <a id="__codelineno-4-10" name="__codelineno-4-10"></a>        <span class="k">else</span> <span class="p">:</span>
 <a id="__codelineno-4-11" name="__codelineno-4-11"></a>            <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">valeur</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">suivant</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div></td></tr></table></div></p>
 <p>Ainsi l'instruction <code>print(chaine)</code> affichera <code>21 -&gt; 15 -&gt; 45 -&gt; None</code>.</p>
 </div>
 <h3 id="operations-sur-les-listes-chainees">Opérations sur les listes chainées.</h3>
@@ -5330,7 +6196,7 @@ la fonction effectuera :</p>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Exercice 1 : n-ième élément</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><input id="__tabbed_1_3" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Énoncé</label><label for="__tabbed_1_2">Solution récursive</label><label for="__tabbed_1_3">Solution Itérative</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Énoncé</label><label for="__tabbed_1_2">Solution récursive</label><label for="__tabbed_1_3">Solution Itérative</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Créer une fonction <code>n_ieme_element(chaine, n)</code> qui renvoie la valeur du <span class="arithmatex">\(n\)</span>-ième élément de la liste chainée passée en argument.</p>
@@ -5357,7 +6223,7 @@ Faire ce calcul en appel récursif générerait donc une complexité <strong>qua
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<p></p><div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">n_ieme_elementI</span><span class="p">(</span><span class="n">chaine</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="p">:</span>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">n_ieme_elementI</span><span class="p">(</span><span class="n">chaine</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="p">:</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="p">:</span>
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>        <span class="k">raise</span> <span class="ne">IndexError</span><span class="p">(</span><span class="s2">"Invalid index"</span><span class="p">)</span>
 <a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="n">ni</span> <span class="o">=</span> <span class="mi">0</span>
@@ -5370,14 +6236,14 @@ Faire ce calcul en appel récursif générerait donc une complexité <strong>qua
 <a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>    <span class="k">else</span> <span class="p">:</span>
 <a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>        <span class="k">raise</span> <span class="ne">IndexError</span><span class="p">(</span><span class="s2">"Invalid index"</span><span class="p">)</span>
 </code></pre></div>
- On retrouve en termes de complexité les mêmes éléments que pour la fonction récursive. Cependant les erreurs ainsi que les conditions de sorties sont plus complexes à prendre en compte.
+ On retrouve en termes de complexité les mêmes éléments que pour la fonction récursive. Cependant les erreurs ainsi que les conditions de sorties sont plus complexes à prendre en compte.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Exercice 2 :  Concaténation de deux listes</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><input id="__tabbed_2_3" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Énoncé</label><label for="__tabbed_2_2">Solution récursive</label><label for="__tabbed_2_3">Solution Itérative</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Énoncé</label><label for="__tabbed_2_2">Solution récursive</label><label for="__tabbed_2_3">Solution Itérative</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Créer une fonction <code>concatener(c1, c2)</code> qui renvoie une liste chainée obtenue par concaténation de <code>c1</code> et <code>c2</code>.</p>
@@ -5392,12 +6258,12 @@ Faire ce calcul en appel récursif générerait donc une complexité <strong>qua
 <p>La complexité dépend fortement de la longueur de la liste <code>c1</code>. Par contre elle ne dépend pas de celle de <code>c2</code>.
 Dans cette version, les chaines <code>c1</code> et <code>c2</code> ne sont pas modifiées ! <code>concatener</code> renvoie 
 une nouvelle liste chainée qui a copié les valeurs de <code>c1</code> avant de les lier à celles de <code>c2</code>.</p>
-<p></p><p align="center">
-<img alt="LC1" src="../ListeChaineeConcatener1.png" style="width : 60%;background-color: #d2dce0;">
-</p>
+<p><p align="center">
+<img alt="LC1" src="../ListeChaineeConcatener1.png" style="width : 60%;background-color: #d2dce0;" />
+</p></p>
 </div>
 <div class="tabbed-block">
-<p></p><div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">concatenerI</span><span class="p">(</span><span class="n">c1</span><span class="p">,</span> <span class="n">c2</span><span class="p">)</span> <span class="p">:</span>
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">concatenerI</span><span class="p">(</span><span class="n">c1</span><span class="p">,</span> <span class="n">c2</span><span class="p">)</span> <span class="p">:</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    <span class="n">chainon</span> <span class="o">=</span> <span class="n">c1</span>
 <a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="k">while</span> <span class="n">chainon</span><span class="o">.</span><span class="n">suivant</span> <span class="o">!=</span> <span class="kc">None</span> <span class="p">:</span>
 <a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>        <span class="n">chainon</span> <span class="o">=</span> <span class="n">chainon</span><span class="o">.</span><span class="n">suivant</span>
@@ -5406,16 +6272,16 @@ une nouvelle liste chainée qui a copié les valeurs de <code>c1</code> avant de
 </code></pre></div>
 Attention ! Dans cette solution, <code>c1</code> est modifiée ! 
 <p align="center">
-<img alt="LC2" src="../ListeChaineeConcatener2.png" style="width : 60%;background-color: #d2dce0;">
-</p>
+<img alt="LC2" src="../ListeChaineeConcatener2.png" style="width : 60%;background-color: #d2dce0;" />
+</p></p>
 <p><mark class="critic"><strong>ET C'EST UNE TRÈS MAUVAISE IDÉE</strong></mark></p>
 <p>Imaginons qu'on exécute deux fois la concaténation <code>concatenerI(c1, c2)</code>, puis qu'on demande un affichage de <code>c1</code>.</p>
 <p>La première concaténation va donner le schéma ci-dessus, la chaine <code>c1</code> ayant pour dernier chainon le dernier chainon de <code>c2</code>.
 À l'exécution de la deuxième concaténation, il n'y aura pas de création de nouvelle chaine, mais simplement la modification du dernier
 chainon de l'actuel <code>c1</code> vers le premier élément de <code>c2</code>, soit... une boucle menant du dernier élément de <code>c2</code> vers le premier de <code>c2</code> :</p>
-<p></p><p align="center">
-<img alt="LC2" src="../ListeChaineeConcatener3.png" style="width : 60%;background-color: #d2dce0;">
-</p>
+<p><p align="center">
+<img alt="LC2" src="../ListeChaineeConcatener3.png" style="width : 60%;background-color: #d2dce0;" />
+</p></p>
 <p>La chaine obtenue ne possède plus de fin (jamais elle ne pointe vers <code>None</code>). La méthode <code>__str__</code> effectuant un appel récursif dont le cas de base correspond au fait de pointer vers <code>None</code>, on aura alors une erreur de type <code>RecursionError: maximum recursion depth exceeded</code>, puisqu'il est devenu impossible de passer par le cas de base.</p>
 </div>
 </div>
@@ -5448,23 +6314,23 @@ chainon de l'actuel <code>c1</code> vers le premier élément de <code>c2</code>
 <p class="admonition-title">Pourquoi se casser la tête ?</p>
 <p>Éliminons tout de suite une possibilité : bien entendu, <strong>en Python</strong>, il est possible de modifier <em>directement</em> un attribut, donc la modification d'une valeur d'une liste chainée est assez évidente.
 Par exemple, les lignes suivantes :
-</p><div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">chaine</span> <span class="o">=</span> <span class="n">Chainon</span><span class="p">(</span><span class="mi">21</span><span class="p">,</span> <span class="n">Chainon</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="n">Chainon</span><span class="p">(</span> <span class="mi">45</span><span class="p">,</span> <span class="kc">None</span><span class="p">)))</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">chaine</span> <span class="o">=</span> <span class="n">Chainon</span><span class="p">(</span><span class="mi">21</span><span class="p">,</span> <span class="n">Chainon</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="n">Chainon</span><span class="p">(</span> <span class="mi">45</span><span class="p">,</span> <span class="kc">None</span><span class="p">)))</span>
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">chaine</span><span class="o">.</span><span class="n">suivant</span><span class="o">.</span><span class="n">valeur</span> <span class="o">=</span> <span class="mi">33</span>
 </code></pre></div>
-modifient la valeur du deuxième élément de la chaine, qui devient <code>21 -&gt; 33 -&gt; 45 -&gt; None</code>.
+modifient la valeur du deuxième élément de la chaine, qui devient <code>21 -&gt; 33 -&gt; 45 -&gt; None</code>.</p>
 <p>Cependant, <strong>cette possibilité n'est pas toujours possible dans tous les langages</strong>, et de toute façon cette manière de modifier ne correspond pas à la logique de construction d'une liste chainée.</p>
 <p>On va donc préférer passer à des modifications directes des chainons.</p>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Exercice 3 : Insertion d'un chainon</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">Énoncé</label><label for="__tabbed_3_2">Solution</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Énoncé</label><label for="__tabbed_3_2">Solution</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Créer une fonction <code>inserer(v, n, chaine)</code> qui renvoie la liste chainée dans laquelle on a inséré l'élément <code>v</code> à la position <code>n</code> dans la liste <code>chaine</code> passée en argument.</p>
 <p>Le schéma suivant doit pouvoir vous aider à construire l'algorithme de cette fonction :</p>
-<p></p><p align="center">
-<img alt="LC Insertion" src="../Insertion.png" style="width : 50%;background-color: #d2dce0;">
-</p>
+<p><p align="center">
+<img alt="LC Insertion" src="../Insertion.png" style="width : 50%;background-color: #d2dce0;" />
+</p></p>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">inserer</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">chaine</span><span class="p">)</span> <span class="p">:</span>
@@ -5484,14 +6350,14 @@ modifient la valeur du deuxième élément de la chaine, qui devient <code>21 -&
 </div>
 <div class="admonition question">
 <p class="admonition-title">Exercice 4 : Suppression d'un chainon</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked id="__tabbed_4_1" name="__tabbed_4" type="radio"><input id="__tabbed_4_2" name="__tabbed_4" type="radio"><div class="tabbed-labels"><label for="__tabbed_4_1">Énoncé</label><label for="__tabbed_4_2">Solution</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Énoncé</label><label for="__tabbed_4_2">Solution</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Créer une fonction <code>supprimer(n, chaine)</code> qui supprime l'élément à la position <code>n</code> dans la liste passée en argument.</p>
 <p>Le schéma suivant doit pouvoir vous aider à construire l'algorithme de cette fonction :</p>
-<p></p><p align="center">
-<img alt="LC Suppression" src="../Suppression.png" style="width : 50%;background-color: #d2dce0;">
-</p>
+<p><p align="center">
+<img alt="LC Suppression" src="../Suppression.png" style="width : 50%;background-color: #d2dce0;" />
+</p></p>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">supprimer</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">chaine</span><span class="p">)</span> <span class="p">:</span>
@@ -5512,7 +6378,7 @@ modifient la valeur du deuxième élément de la chaine, qui devient <code>21 -&
 <p>Nous voici avec une structure correcte, permettant de travailler sur des listes chainées. Nous allons maintenant augmenter notre potentiel d'action avec de telles listes :</p>
 <div class="admonition question">
 <p class="admonition-title">Exercice 5 : Création à partir d'une liste Python</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked id="__tabbed_5_1" name="__tabbed_5" type="radio"><input id="__tabbed_5_2" name="__tabbed_5" type="radio"><div class="tabbed-labels"><label for="__tabbed_5_1">Énoncé</label><label for="__tabbed_5_2">Solutions</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Énoncé</label><label for="__tabbed_5_2">Solutions</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Créer une fonction <code>creer_depuis_tab(tab)</code> qui crée une liste chainée depuis un tableau donné en argument.</p>
@@ -5525,7 +6391,7 @@ modifient la valeur du deuxième élément de la chaine, qui devient <code>21 -&
 </div>
 <div class="tabbed-block">
 <p>Il existe de nombreuses possibilités, et toutes ne sont pas équivalentes en termes de complexité (la version récursive avec slices ci-dessous est beaucoup moins efficace, car chaque slice recopie le tableau).</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="6:3"><input checked id="__tabbed_6_1" name="__tabbed_6" type="radio"><input id="__tabbed_6_2" name="__tabbed_6" type="radio"><input id="__tabbed_6_3" name="__tabbed_6" type="radio"><div class="tabbed-labels"><label for="__tabbed_6_1">Itérative Pythonesque avec <code>reversed</code></label><label for="__tabbed_6_2">Itérative avec indices</label><label for="__tabbed_6_3">Récursive avec slices</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="6:3"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><input id="__tabbed_6_3" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">Itérative Pythonesque avec <code>reversed</code></label><label for="__tabbed_6_2">Itérative avec indices</label><label for="__tabbed_6_3">Récursive avec slices</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">creer_depuis_tab</span><span class="p">(</span><span class="n">tab</span><span class="p">)</span> <span class="p">:</span>
@@ -5563,7 +6429,7 @@ modifient la valeur du deuxième élément de la chaine, qui devient <code>21 -&
 </div>
 <div class="admonition question">
 <p class="admonition-title">Exercice 6 :  Chercher le nombre d'occurrences</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked id="__tabbed_7_1" name="__tabbed_7" type="radio"><input id="__tabbed_7_2" name="__tabbed_7" type="radio"><div class="tabbed-labels"><label for="__tabbed_7_1">Énoncé</label><label for="__tabbed_7_2">Solution</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">Énoncé</label><label for="__tabbed_7_2">Solution</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Créer une fonction <code>occurrences(valeur, chaine)</code> qui renvoie le nombre d'occurrences de <code>valeur</code> dans la liste chainée <code>chaine</code>.</p>
@@ -5582,7 +6448,7 @@ modifient la valeur du deuxième élément de la chaine, qui devient <code>21 -&
 </div>
 <div class="admonition question">
 <p class="admonition-title">Exercice 7 : Trouver la première occurrence</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="8:2"><input checked id="__tabbed_8_1" name="__tabbed_8" type="radio"><input id="__tabbed_8_2" name="__tabbed_8" type="radio"><div class="tabbed-labels"><label for="__tabbed_8_1">Énoncé</label><label for="__tabbed_8_2">Solution</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="8:2"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">Énoncé</label><label for="__tabbed_8_2">Solution</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Créer une fonction <code>premiere_occurrence(valeur, chaine)</code> qui renvoie <em>l'indice de la première occurrence</em> de <code>valeur</code> dans la liste chainée <code>chaine</code>. Si <code>valeur</code> n'est pas dans <code>chaine</code>, la fonction devra renvoyer <code>-1</code>. </p>
@@ -5601,7 +6467,7 @@ modifient la valeur du deuxième élément de la chaine, qui devient <code>21 -&
 </div>
 <div class="admonition question">
 <p class="admonition-title">Exercice 8 : chaines identiques</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="9:2"><input checked id="__tabbed_9_1" name="__tabbed_9" type="radio"><input id="__tabbed_9_2" name="__tabbed_9" type="radio"><div class="tabbed-labels"><label for="__tabbed_9_1">Énoncé</label><label for="__tabbed_9_2">Solution</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="9:2"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><input id="__tabbed_9_2" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">Énoncé</label><label for="__tabbed_9_2">Solution</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Créer une fonction <code>identique(c1, c2)</code> qui renvoie <code>True</code> si les deux chaines contiennent les mêmes valeurs dans le même ordre, et <code>False</code> sinon.</p>
@@ -5626,7 +6492,7 @@ modifient la valeur du deuxième élément de la chaine, qui devient <code>21 -&
 <p>Ainsi, un utilisateur du module n'aura pas à se préoccuper des différences d'implémentations présentées dans la partie précédente :</p>
 <div class="admonition question">
 <p class="admonition-title">Méthode constructeur <code>__init__</code> :</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="10:2"><input checked id="__tabbed_10_1" name="__tabbed_10" type="radio"><input id="__tabbed_10_2" name="__tabbed_10" type="radio"><div class="tabbed-labels"><label for="__tabbed_10_1">Analyse</label><label for="__tabbed_10_2">Code</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="10:2"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio" /><input id="__tabbed_10_2" name="__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="__tabbed_10_1">Analyse</label><label for="__tabbed_10_2">Code</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Un objet <code>ListeC</code> ne contient qu'un seul attribut : la tête de la liste. Soit c'est un objet de type <code>Chainon</code>, soit c'est l'objet <code>None</code>. La méthode <code>__init__</code> ne doit
@@ -5649,7 +6515,7 @@ donc qu'initialiser un attribut <code>head</code> à la valeur <code>None</code>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Méthode <code>is_empty</code> :</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="11:2"><input checked id="__tabbed_11_1" name="__tabbed_11" type="radio"><input id="__tabbed_11_2" name="__tabbed_11" type="radio"><div class="tabbed-labels"><label for="__tabbed_11_1">Analyse</label><label for="__tabbed_11_2">Code</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="11:2"><input checked="checked" id="__tabbed_11_1" name="__tabbed_11" type="radio" /><input id="__tabbed_11_2" name="__tabbed_11" type="radio" /><div class="tabbed-labels"><label for="__tabbed_11_1">Analyse</label><label for="__tabbed_11_2">Code</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>si la tête est de type <code>None</code>, on renvoie <code>True</code>, sinon <code>False</code></p>
@@ -5677,7 +6543,7 @@ donc qu'initialiser un attribut <code>head</code> à la valeur <code>None</code>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Méthode <code>push</code> :</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="12:2"><input checked id="__tabbed_12_1" name="__tabbed_12" type="radio"><input id="__tabbed_12_2" name="__tabbed_12" type="radio"><div class="tabbed-labels"><label for="__tabbed_12_1">Analyse</label><label for="__tabbed_12_2">Code</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="12:2"><input checked="checked" id="__tabbed_12_1" name="__tabbed_12" type="radio" /><input id="__tabbed_12_2" name="__tabbed_12" type="radio" /><div class="tabbed-labels"><label for="__tabbed_12_1">Analyse</label><label for="__tabbed_12_2">Code</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Comme on l'a vu plusieurs fois, une liste chainée se construit par ajouts successifs d'éléments en tête de la liste.</p>
@@ -5711,7 +6577,7 @@ donc qu'initialiser un attribut <code>head</code> à la valeur <code>None</code>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Méthode <code>__str__</code> :</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="13:2"><input checked id="__tabbed_13_1" name="__tabbed_13" type="radio"><input id="__tabbed_13_2" name="__tabbed_13" type="radio"><div class="tabbed-labels"><label for="__tabbed_13_1">Analyse</label><label for="__tabbed_13_2">Code</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="13:2"><input checked="checked" id="__tabbed_13_1" name="__tabbed_13" type="radio" /><input id="__tabbed_13_2" name="__tabbed_13" type="radio" /><div class="tabbed-labels"><label for="__tabbed_13_1">Analyse</label><label for="__tabbed_13_2">Code</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Rien de particulier, il suffit de renvoyer la chaine de caractères correspondant à la tête.</p>
@@ -5751,7 +6617,7 @@ donc qu'initialiser un attribut <code>head</code> à la valeur <code>None</code>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Méthode <code>__len__</code> :</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="14:2"><input checked id="__tabbed_14_1" name="__tabbed_14" type="radio"><input id="__tabbed_14_2" name="__tabbed_14" type="radio"><div class="tabbed-labels"><label for="__tabbed_14_1">Analyse</label><label for="__tabbed_14_2">Code</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="14:2"><input checked="checked" id="__tabbed_14_1" name="__tabbed_14" type="radio" /><input id="__tabbed_14_2" name="__tabbed_14" type="radio" /><div class="tabbed-labels"><label for="__tabbed_14_1">Analyse</label><label for="__tabbed_14_2">Code</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>La fonction built-in <code>len</code> fait appel à la méthode <code>__len__</code> de l'objet passé en argument. Il suffit donc de créer une telle méthode, en réutilisant la fonction <code>longueur</code> déjà créée.</p>
@@ -5803,7 +6669,7 @@ donc qu'initialiser un attribut <code>head</code> à la valeur <code>None</code>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Accès direct au i-ème élément :</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="15:2"><input checked id="__tabbed_15_1" name="__tabbed_15" type="radio"><input id="__tabbed_15_2" name="__tabbed_15" type="radio"><div class="tabbed-labels"><label for="__tabbed_15_1">Analyse</label><label for="__tabbed_15_2">Code</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="15:2"><input checked="checked" id="__tabbed_15_1" name="__tabbed_15" type="radio" /><input id="__tabbed_15_2" name="__tabbed_15" type="radio" /><div class="tabbed-labels"><label for="__tabbed_15_1">Analyse</label><label for="__tabbed_15_2">Code</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Lorsqu'on veut faire appel aux opérateurs <code>[i]</code> pour accéder au i-ème élément d'un objet déjà construit, python regarde si une méthode <code>__getitem__</code> a été définie pour ce type d'objet.</p>
@@ -5861,7 +6727,7 @@ donc qu'initialiser un attribut <code>head</code> à la valeur <code>None</code>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Utilisation de <code>+</code></p>
-<div class="tabbed-set tabbed-alternate" data-tabs="16:2"><input checked id="__tabbed_16_1" name="__tabbed_16" type="radio"><input id="__tabbed_16_2" name="__tabbed_16" type="radio"><div class="tabbed-labels"><label for="__tabbed_16_1">Analyse</label><label for="__tabbed_16_2">Code</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="16:2"><input checked="checked" id="__tabbed_16_1" name="__tabbed_16" type="radio" /><input id="__tabbed_16_2" name="__tabbed_16" type="radio" /><div class="tabbed-labels"><label for="__tabbed_16_1">Analyse</label><label for="__tabbed_16_2">Code</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Pour utiliser l'opérateur <code>+</code>, il faut implémenter une méthode <code>__add__</code>. Cette méthode doit renvoyer un nouvel objet, donc son implémentation est un peu plus complexe.
@@ -5960,7 +6826,7 @@ Par ailleurs, il faut lever une erreur dans le cas où l'objet passé en argumen
 </code></pre></div>
 <details class="question">
 <summary>Prolonger le travail</summary>
-<div class="tabbed-set tabbed-alternate" data-tabs="17:2"><input checked id="__tabbed_17_1" name="__tabbed_17" type="radio"><input id="__tabbed_17_2" name="__tabbed_17" type="radio"><div class="tabbed-labels"><label for="__tabbed_17_1">Énoncé</label><label for="__tabbed_17_2">Solution</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="17:2"><input checked="checked" id="__tabbed_17_1" name="__tabbed_17" type="radio" /><input id="__tabbed_17_2" name="__tabbed_17" type="radio" /><div class="tabbed-labels"><label for="__tabbed_17_1">Énoncé</label><label for="__tabbed_17_2">Solution</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Ajouter à la classe <code>ListeC</code> les méthodes suivantes :</p>
@@ -5974,7 +6840,9 @@ Par ailleurs, il faut lever une erreur dans le cas où l'objet passé en argumen
 </div>
 </div>
 </div>
-</details></div>
+</details>
+
+
 
 
 
@@ -5997,7 +6865,7 @@ Par ailleurs, il faut lever une erreur dans le cas où l'objet passé en argumen
         
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
   Back to top
 </button>
         
@@ -6015,8 +6883,8 @@ Par ailleurs, il faut lever une erreur dans le cas où l'objet passé en argumen
   
   
     Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a>
   
 </div>
@@ -6028,8 +6896,8 @@ Par ailleurs, il faut lever une erreur dans le cas où l'objet passé en argumen
     
     
     
-    <a href="mailto:fabien.vergniaud arobase/at ac-rennes.fr" target="_blank" rel="noopener" title="Écrire à l&#39;auteur" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M536.4-26.3c9.8-3.5 20.6-1 28 6.3s9.8 18.2 6.3 28l-178 496.9c-5 13.9-18.1 23.1-32.8 23.1-14.2 0-27-8.6-32.3-21.7l-64.2-158c-4.5-11-2.5-23.6 5.2-32.6l94.5-112.4c5.1-6.1 4.7-15-.9-20.6s-14.6-6-20.6-.9l-112.4 94.3c-9.1 7.6-21.6 9.6-32.6 5.2L38.1 216.8c-13.1-5.3-21.7-18.1-21.7-32.3 0-14.7 9.2-27.8 23.1-32.8z"/></svg>
+    <a href="mailto:fabien.vergniaud arobase/at ac-rennes.fr" target="_blank" rel="noopener" title="Écrire à l&#x27;auteur" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M536.4-26.3c9.8-3.5 20.6-1 28 6.3s9.8 18.2 6.3 28l-178 496.9c-5 13.9-18.1 23.1-32.8 23.1-14.2 0-27-8.6-32.3-21.7l-64.2-158c-4.5-11-2.5-23.6 5.2-32.6l94.5-112.4c5.1-6.1 4.7-15-.9-20.6s-14.6-6-20.6-.9l-112.4 94.3c-9.1 7.6-21.6 9.6-32.6 5.2L38.1 216.8c-13.1-5.3-21.7-18.1-21.7-32.3 0-14.7 9.2-27.8 23.1-32.8z"/></svg>
     </a>
   
 </div>
@@ -6039,17 +6907,23 @@ Par ailleurs, il faut lever une erreur dans le cas où l'objet passé en argumen
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
     
     
       
-      <script id="__config" type="application/json">{"base": "../../../..", "features": ["navigation.top", "navigation.sections", "header.autohide", "toc.integrate", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../../..","features":["navigation.top","navigation.sections","header.autohide","toc.integrate","content.code.copy","content.code.select","content.code.annotate"],"redirect":null,"search":"../../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.9e76c64c.min.js"></script>
+      
       
         <script src="../../../../javascripts/config.js"></script>
       
@@ -6060,12 +6934,6 @@ Par ailleurs, il faut lever une erreur dans le cas où l'objet passé en argumen
         <script src="https://cdn.jsdelivr.net/gh/rod2ik/cdn@main/mkdocs/javascripts/mkdocs-graphviz.js"></script>
       
         <script src="https://logic.modulo-info.ch/simulator/lib/bundle.js"></script>
-      
-        <script src="../../../../assets/mkdocs_puml/puml.js"></script>
-      
-        <script src="https://unpkg.com/@panzoom/panzoom@4.5.1/dist/panzoom.min.js"></script>
-      
-        <script src="../../../../assets/mkdocs_puml/interaction.js"></script>
       
     
   </body>
