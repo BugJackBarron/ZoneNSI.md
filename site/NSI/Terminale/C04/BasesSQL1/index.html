@@ -3163,11 +3163,44 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#insertions-de-donnees-dans-une-table-existante" class="md-nav__link">
+  <a href="#insertions-modifications-et-suppressions-de-lignes" class="md-nav__link">
     <span class="md-ellipsis">
-      Insertions de données dans une table existante.
+      Insertions, modifications et suppressions de lignes
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Insertions, modifications et suppressions de lignes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#insertion-de-lignes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Insertion de lignes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mise-a-jour-de-lignes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Mise à jour de lignes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#suppression-de-lignes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Suppression de lignes
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -5290,24 +5323,6 @@
 <div class="admonition question">
 <p class="admonition-title">Une première approche du SQL</p>
 <p>Rendez-vous dans le <a href="https://capytale2.ac-paris.fr/web/c/4df6-948322" target="_blank">bac-à-sable SQL</a> (Code <code>4df6-948322</code>) sur Capytale.</p>
-<ol>
-<li>Exécutez les 4 premières cellules.</li>
-<li>Exécutez la cinquième. Quel est le résultat fourni par cette requête ?</li>
-<li>Exécutez la sixième. Quel est le résultat fourni par cette requête ?</li>
-<li>
-<p>Ajoutez à la base de données l'entité suivante : 
-<code>('Brochen', 'Charles', 'charles.brochen@pontrieux.fr', '22260', '13 Rue de Pen Fantan, Pontrieux', '2024-10-11', '012345678910113')</code>
-Que se passe-t-il ? Pourquoi ?</p>
-</li>
-<li>
-<p>Ajoutez à la base de données l'entité suivante : 
-<code>('Pavie', 'Auguste', 'auguste.pavie@ggp.fr', '22200', '13 rue Anatole Le Braz, Guingamp', '2024-11-09', '012345678910110')</code>  <br>
-Que se passe-t-il ? Pourquoi ?</p>
-</li>
-<li>
-<p>Exécutez maintenant une requête afin de récupérer une table contenant les emails et codes postaux des usagers dont la date d'inscription est le 10 novembre 2024.</p>
-</li>
-</ol>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Exemple : Création de la table <code>usager</code></p>
@@ -5633,7 +5648,8 @@ On remarque l'utilisation de 14 caractères exactement pour l'ISBN.
 <p class="admonition-title">Mise à jour des tables</p>
 <p>Dans le bac à sable, mettre à jour les tables afin qu'elles correspondent aux dernières instructions données.</p>
 </div>
-<h2 id="insertions-de-donnees-dans-une-table-existante">Insertions de données dans une table existante.</h2>
+<h2 id="insertions-modifications-et-suppressions-de-lignes">Insertions, modifications et suppressions de lignes</h2>
+<h3 id="insertion-de-lignes">Insertion de lignes</h3>
 <div class="admonition abstract">
 <p class="admonition-title">Insertion de données</p>
 <p>Pour insérer des données dans une table existante, on utilise l'instruction <code>INSERT INTO</code>. Il existe deux possibilités pour insérer des données :</p>
@@ -5672,42 +5688,394 @@ les valeurs seront insérées dans l'ordre défini lors de la création de la ta
 </code></pre></div>
 <p>donnera une erreur par violation d'intégrité<sup id="fnref:Baleine"><a class="footnote-ref" href="#fn:Baleine">3</a></sup>, la date de naissance étant supérieure à la date de décès.</p>
 </div>
+<h3 id="mise-a-jour-de-lignes">Mise à jour de lignes</h3>
+<div class="admonition abstract">
+<p class="admonition-title">Mise à jour de données</p>
+<p>Pour modifier des lignes déjà présentes dans une table, on utilise l'ordre <code>UPDATE</code> :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="n">nom_table</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="k">SET</span><span class="w"> </span><span class="n">attribut1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nouvelle_valeur1</span><span class="p">,</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="w">    </span><span class="n">attribut2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nouvelle_valeur2</span><span class="p">,</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="w">    </span><span class="p">...</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">conditions</span><span class="p">;</span>
+</code></pre></div>
+<p>Seules les lignes vérifiant les conditions de la clause <code>WHERE</code> sont modifiées, et seules les colonnes citées après <code>SET</code> changent de valeur.</p>
+</div>
+<div class="admonition example">
+<p class="admonition-title">Exemple : corriger un email</p>
+<p>Nous avions inséré dans la table <code>usager</code> une adresse email incorrecte pour Albert Camus. La requête suivante :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">nom</span><span class="p">,</span><span class="w"> </span><span class="n">prenom</span><span class="p">,</span><span class="w"> </span><span class="n">email</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">usager</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">code_barre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'012345678910113'</span><span class="p">;</span>
+</code></pre></div>
+<p>donne comme table résultat :</p>
+<table>
+<thead>
+<tr>
+<th>nom</th>
+<th>prenom</th>
+<th>email</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Camus</td>
+<td>Albert</td>
+<td>albert.camus@grace</td>
+</tr>
+</tbody>
+</table>
+<p>Pour corriger cet email, on utilise l'ordre suivant :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="n">usager</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="k">SET</span><span class="w"> </span><span class="n">email</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'albert.camus@grace.fr'</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">code_barre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'012345678910113'</span><span class="p">;</span>
+</code></pre></div>
+<p>et une nouvelle exécution de la même requête renvoie bien :</p>
+<table>
+<thead>
+<tr>
+<th>nom</th>
+<th>prenom</th>
+<th>email</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Camus</td>
+<td>Albert</td>
+<td>albert.camus@grace.fr</td>
+</tr>
+</tbody>
+</table>
+<p>On remarque que la condition porte sur la <strong>clé primaire</strong> : on est ainsi certain de ne modifier qu'une seule ligne.</p>
+</div>
+<div class="admonition example">
+<p class="admonition-title">Exemple : compléter plusieurs colonnes</p>
+<p>Le livre <em>H2G2</em> a été inséré plus haut sans éditeur ni année (ces colonnes valent donc <code>NULL</code>). On peut les compléter en une seule instruction :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="n">Livre</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="k">SET</span><span class="w"> </span><span class="n">editeur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Folio'</span><span class="p">,</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="w">    </span><span class="n">annee</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2005</span>
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">ISBN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'978-2070319015'</span><span class="p">;</span>
+</code></pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Attention à la clause <code>WHERE</code></p>
+<ul>
+<li>L'<strong>oubli</strong> de la clause <code>WHERE</code> <strong>modifie toutes les lignes</strong> de la table ! Par exemple <code>UPDATE usager SET cp = '22200';</code> donne le même code postal à tous les usagers.</li>
+<li>Les contraintes d'intégrité sont vérifiées lors d'une mise à jour comme lors d'une insertion : il est impossible, par exemple, de donner à un usager un email déjà utilisé si la colonne <code>email</code> est déclarée <code>UNIQUE</code>.</li>
+</ul>
+</div>
+<h3 id="suppression-de-lignes">Suppression de lignes</h3>
+<div class="admonition abstract">
+<p class="admonition-title">Suppression de données</p>
+<p>Pour supprimer les lignes vérifiant une condition donnée, on utilise l'ordre :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">nom_table</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">conditions</span><span class="p">;</span>
+</code></pre></div>
+</div>
+<div class="admonition example">
+<p class="admonition-title">Exemple</p>
+<p>Supposons que Jacques Prévert ait emprunté le livre <em>Dune</em> :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">Emprunt</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'012345678910112'</span><span class="p">,</span><span class="w"> </span><span class="s1">'978-2266320542'</span><span class="p">,</span><span class="w"> </span><span class="s1">'2024-12-01'</span><span class="p">);</span>
+</code></pre></div>
+<p>La requête suivante :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Emprunt</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">code_barre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'012345678910112'</span><span class="p">;</span>
+</code></pre></div>
+<p>donne la table suivante en réponse :</p>
+<table>
+<thead>
+<tr>
+<th>code_barre</th>
+<th>ISBN</th>
+<th>retour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>012345678910112</td>
+<td>978-2266320542</td>
+<td>2024-12-01</td>
+</tr>
+</tbody>
+</table>
+<p>Lorsque le livre est rendu, on supprime la ligne correspondante :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Emprunt</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">ISBN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'978-2266320542'</span><span class="p">;</span>
+</code></pre></div>
+<p>Une nouvelle exécution de la requête précédente renvoie alors une table <strong>vide</strong>.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Quelques points de remarques</p>
+<ul>
+<li>L'<strong>oubli</strong> de la clause <code>WHERE</code> <strong>supprime toutes les données</strong> de la table ! Cependant la table existe encore et il est possible d'y insérer de nouvelles données. Pour supprimer complètement une table, il faut utiliser l'instruction <code>DROP TABLE nom_table;</code> vue plus haut.</li>
+<li>
+<p>Il est impossible de supprimer une ligne dont l'absence violerait la <strong>contrainte de référence</strong> (clé étrangère)<sup id="fnref:pragma"><a class="footnote-ref" href="#fn:pragma">4</a></sup>. Par exemple, <strong>tant que</strong> le livre <em>Dune</em> est présent dans la table <code>Emprunt</code>, l'ordre suivant échoue :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Livre</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">ISBN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'978-2266320542'</span><span class="p">;</span>
+</code></pre></div>
+<p>Il faut d'abord supprimer la ligne correspondante dans la table <code>Emprunt</code>.</p>
+</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Tout ou rien</p>
+<p>Si un ordre devant supprimer (ou modifier) plusieurs lignes rencontre à un moment une erreur, alors <strong>toutes les suppressions (ou modifications) effectuées par cet ordre sont annulées</strong> ! On parle d'exécution de type « tout ou rien ».</p>
+</div>
 <h2 id="exercices">Exercices</h2>
 <div class="admonition question">
-<p class="admonition-title">Exercice 1</p>
+<p class="admonition-title">Exercice 1 : une vidéothèque</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Énoncé</label><label for="__tabbed_1_2">Solution</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>Reprendre l'énoncé de l'exercice 1 de la fiche <a href="../ModeleRelationnel/#exercices" target="_blank">modèle relationnel</a> et donner l'instruction SQL permettant de créer la table correspondante.</p>
+<p>On souhaite gérer la vidéothèque personnelle d'un cinéphile. Pour chaque film, on veut conserver :</p>
+<ul>
+<li>un identifiant numérique <code>id_film</code>, attribué automatiquement ;</li>
+<li>le titre du film (au plus 150 caractères, obligatoire) ;</li>
+<li>le nom du réalisateur (au plus 90 caractères) ;</li>
+<li>l'année de sortie ;</li>
+<li>la durée en minutes ;</li>
+<li>le prix d'achat en euros, connu <strong>au centime près</strong>, et toujours inférieur à <span class="arithmatex">\(1~000\)</span> € ;</li>
+<li>la date à laquelle le film a été ajouté à la collection ;</li>
+<li>le fait que le film ait déjà été vu ou non.</li>
+</ul>
+<p>Répondre aux questions suivantes :</p>
+<ol>
+<li>Pour chaque information, choisir le type SQL le plus adapté en justifiant brièvement.</li>
+<li>Écrire l'instruction SQL de création de la table <code>film</code>.</li>
+<li>Ajouter une contrainte garantissant que la durée est strictement positive.</li>
+</ol>
 </div>
 <div class="tabbed-block">
-<p>À venir !</p>
+<ol>
+<li>
+<p>Choix des types :</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">colonne</th>
+<th style="text-align: center;">type</th>
+<th style="text-align: left;">justification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><code>id_film</code></td>
+<td style="text-align: center;"><code>INTEGER PRIMARY KEY</code></td>
+<td style="text-align: left;">entier, auto-incrémenté par <code>SQLite</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>titre</code></td>
+<td style="text-align: center;"><code>VARCHAR(150) NOT NULL</code></td>
+<td style="text-align: left;">texte de longueur variable, obligatoire</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>realisateur</code></td>
+<td style="text-align: center;"><code>VARCHAR(90)</code></td>
+<td style="text-align: left;">texte de longueur variable</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>annee</code></td>
+<td style="text-align: center;"><code>SMALLINT</code></td>
+<td style="text-align: left;">entier qui tient largement sur 16 bits</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>duree</code></td>
+<td style="text-align: center;"><code>SMALLINT</code></td>
+<td style="text-align: left;">idem</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>prix</code></td>
+<td style="text-align: center;"><code>DECIMAL(5,2)</code></td>
+<td style="text-align: left;">valeur <strong>exacte</strong> de <span class="arithmatex">\(0,00\)</span> à <span class="arithmatex">\(999,99\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>ajout</code></td>
+<td style="text-align: center;"><code>DATE</code></td>
+<td style="text-align: left;">une date <code>'AAAA-MM-JJ'</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>vu</code></td>
+<td style="text-align: center;"><code>BOOLEAN</code></td>
+<td style="text-align: left;">vrai ou faux</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>et 3. :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">film</span><span class="w"> </span><span class="p">(</span><span class="n">id_film</span><span class="w"> </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">                   </span><span class="n">titre</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">150</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="w">                   </span><span class="n">realisateur</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">90</span><span class="p">),</span>
+<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="w">                   </span><span class="n">annee</span><span class="w"> </span><span class="nb">SMALLINT</span><span class="p">,</span>
+<a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="w">                   </span><span class="n">duree</span><span class="w"> </span><span class="nb">SMALLINT</span><span class="p">,</span>
+<a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a><span class="w">                   </span><span class="n">prix</span><span class="w"> </span><span class="nb">DECIMAL</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span>
+<a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a><span class="w">                   </span><span class="n">ajout</span><span class="w"> </span><span class="nb">DATE</span><span class="p">,</span>
+<a id="__codelineno-28-8" name="__codelineno-28-8" href="#__codelineno-28-8"></a><span class="w">                   </span><span class="n">vu</span><span class="w"> </span><span class="nb">BOOLEAN</span><span class="p">,</span>
+<a id="__codelineno-28-9" name="__codelineno-28-9" href="#__codelineno-28-9"></a><span class="w">                   </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">duree</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">));</span>
+</code></pre></div>
+<p>On pourrait aussi écrire <code>duree SMALLINT CHECK (duree &gt; 0)</code> directement dans la définition de la colonne.</p>
+</li>
+</ol>
 </div>
 </div>
 </div>
 </div>
 <div class="admonition question">
-<p class="admonition-title">Exercice 2</p>
+<p class="admonition-title">Exercice 2 : une station météo</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Énoncé</label><label for="__tabbed_2_2">Solution</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>Reprendre l'énoncé de l'exercice 2 de la fiche <a href="../ModeleRelationnel/#exercices" target="_blank">modèle relationnel</a> et donner l'instruction SQL permettant de créer les tables correspondantes.</p>
+<p>Un réseau de stations météorologiques enregistre des relevés. Chaque station est identifiée par un code d'<strong>exactement</strong> 5 caractères (par exemple <code>'GGP01'</code>). Un relevé contient :</p>
+<ul>
+<li>le code de la station ;</li>
+<li>l'instant précis du relevé (date <strong>et</strong> heure) ;</li>
+<li>la température en degrés Celsius, avec <strong>un chiffre après la virgule</strong> (entre <span class="arithmatex">\(-99,9\)</span> et <span class="arithmatex">\(99,9\)</span>) ;</li>
+<li>le taux d'humidité, en pourcentage entier ;</li>
+<li>la pression atmosphérique en hectopascals, sous forme d'un nombre à virgule (une valeur approchée suffit) ;</li>
+<li>le fait qu'il pleuve ou non au moment du relevé ;</li>
+<li>un commentaire libre, de longueur quelconque, éventuellement absent.</li>
+</ul>
+<p>Une station ne peut faire qu'un seul relevé à un instant donné.</p>
+<ol>
+<li>Quelle est la clé primaire de cette relation ?</li>
+<li>Écrire l'instruction SQL de création de la table <code>releve</code>, en choisissant les types adaptés.</li>
+<li>Ajouter une contrainte vérifiant que l'humidité est comprise entre <span class="arithmatex">\(0\)</span> et <span class="arithmatex">\(100\)</span>.</li>
+</ol>
 </div>
 <div class="tabbed-block">
-<p>À venir !</p>
+<ol>
+<li>
+<p>Aucun attribut seul ne suffit : une station fait plusieurs relevés, et plusieurs stations peuvent relever au même instant. La clé primaire est donc le couple (<code>station</code>, <code>instant</code>).</p>
+</li>
+<li>
+<p>et 3. :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">releve</span><span class="w"> </span><span class="p">(</span><span class="n">station</span><span class="w"> </span><span class="nb">CHAR</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span>
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">                     </span><span class="n">instant</span><span class="w"> </span><span class="k">TIMESTAMP</span><span class="p">,</span>
+<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="w">                     </span><span class="n">temperature</span><span class="w"> </span><span class="nb">DECIMAL</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span>
+<a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a><span class="w">                     </span><span class="n">humidite</span><span class="w"> </span><span class="nb">SMALLINT</span><span class="p">,</span>
+<a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a><span class="w">                     </span><span class="n">pression</span><span class="w"> </span><span class="nb">REAL</span><span class="p">,</span>
+<a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a><span class="w">                     </span><span class="n">pluie</span><span class="w"> </span><span class="nb">BOOLEAN</span><span class="p">,</span>
+<a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a><span class="w">                     </span><span class="n">commentaire</span><span class="w"> </span><span class="nb">TEXT</span><span class="p">,</span>
+<a id="__codelineno-29-8" name="__codelineno-29-8" href="#__codelineno-29-8"></a><span class="w">                     </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">station</span><span class="p">,</span><span class="w"> </span><span class="n">instant</span><span class="p">),</span>
+<a id="__codelineno-29-9" name="__codelineno-29-9" href="#__codelineno-29-9"></a><span class="w">                     </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">humidite</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">humidite</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">100</span><span class="p">));</span>
+</code></pre></div>
+<ul>
+<li><code>CHAR(5)</code> car le code a une longueur fixe ;</li>
+<li><code>TIMESTAMP</code> car on a besoin de la date <strong>et</strong> de l'heure ;</li>
+<li><code>DECIMAL(3,1)</code> : 3 chiffres dont 1 après la virgule, soit de <span class="arithmatex">\(-99,9\)</span> à <span class="arithmatex">\(99,9\)</span> ;</li>
+<li><code>REAL</code> pour une valeur approchée ;</li>
+<li><code>TEXT</code> pour une chaine de longueur quelconque ; sans contrainte <code>NOT NULL</code>, le commentaire peut valoir <code>NULL</code>.</li>
+</ul>
+</li>
+</ol>
 </div>
 </div>
 </div>
 </div>
 <div class="admonition question">
-<p class="admonition-title">Exercice 3</p>
+<p class="admonition-title">Exercice 3 : faire vivre la vidéothèque</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">Énoncé</label><label for="__tabbed_3_2">Solution</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>Reprendre l'énoncé de l'exercice 3 de la fiche <a href="../ModeleRelationnel/#exercices" target="_blank">modèle relationnel</a> et donner l'instruction SQL permettant de créer les tables correspondantes.</p>
+<p>On reprend la table <code>film</code> de l'exercice 1.</p>
+<ol>
+<li>
+<p>Insérer les films suivants en une seule instruction, sans renseigner <code>id_film</code> :</p>
+<table>
+<thead>
+<tr>
+<th>titre</th>
+<th>realisateur</th>
+<th>annee</th>
+<th>duree</th>
+<th>prix</th>
+<th>ajout</th>
+<th>vu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Les Temps modernes</td>
+<td>Charlie Chaplin</td>
+<td>1936</td>
+<td>87</td>
+<td>9.99</td>
+<td>2024-09-02</td>
+<td>vrai</td>
+</tr>
+<tr>
+<td>Alien</td>
+<td>Ridley Scott</td>
+<td>1979</td>
+<td>117</td>
+<td>12.50</td>
+<td>2024-09-15</td>
+<td>faux</td>
+</tr>
+<tr>
+<td>Le Voyage de Chihiro</td>
+<td>Hayao Miyazaki</td>
+<td>2001</td>
+<td>125</td>
+<td>14.99</td>
+<td>2024-10-01</td>
+<td>vrai</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Insérer le film <em>Interstellar</em> de Christopher Nolan, sorti en 2014, dont on ne connait ni le prix ni la date d'ajout.</p>
+</li>
+<li>On vient de regarder <em>Alien</em> : mettre à jour la table en conséquence.</li>
+<li>Le film <em>Interstellar</em> a été acheté 15,90 € le 24 décembre 2024, et dure 169 minutes. Compléter sa ligne en <strong>une seule</strong> instruction.</li>
+<li>Pour une revente, on décide de baisser de 10 % le prix de tous les films sortis avant 1980. Écrire l'instruction correspondante.</li>
+<li>On se sépare de tous les films déjà vus. Écrire l'instruction correspondante, puis indiquer combien de lignes il reste dans la table.</li>
+<li>Que se passerait-il si l'on exécutait l'instruction <code>INSERT INTO film(realisateur, annee) VALUES ('Jacques Tati', 1958);</code> ? Justifier.</li>
+<li>Que se passerait-il si l'on oubliait la clause <code>WHERE</code> dans l'instruction de la question 6 ?</li>
+</ol>
 </div>
 <div class="tabbed-block">
-<p>À venir !</p>
+<ol>
+<li>
+<p>Les booléens s'écrivent <code>TRUE</code> et <code>FALSE</code>, les dates comme des chaines :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">film</span><span class="p">(</span><span class="n">titre</span><span class="p">,</span><span class="w"> </span><span class="n">realisateur</span><span class="p">,</span><span class="w"> </span><span class="n">annee</span><span class="p">,</span><span class="w"> </span><span class="n">duree</span><span class="p">,</span><span class="w"> </span><span class="n">prix</span><span class="p">,</span><span class="w"> </span><span class="n">ajout</span><span class="p">,</span><span class="w"> </span><span class="n">vu</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span>
+<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="p">(</span><span class="s1">'Les Temps modernes'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Charlie Chaplin'</span><span class="p">,</span><span class="w"> </span><span class="mi">1936</span><span class="p">,</span><span class="w"> </span><span class="mi">87</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">.</span><span class="mi">99</span><span class="p">,</span><span class="w"> </span><span class="s1">'2024-09-02'</span><span class="p">,</span><span class="w"> </span><span class="k">TRUE</span><span class="p">),</span>
+<a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="p">(</span><span class="s1">'Alien'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Ridley Scott'</span><span class="p">,</span><span class="w"> </span><span class="mi">1979</span><span class="p">,</span><span class="w"> </span><span class="mi">117</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">.</span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="s1">'2024-09-15'</span><span class="p">,</span><span class="w"> </span><span class="k">FALSE</span><span class="p">),</span>
+<a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a><span class="p">(</span><span class="s1">'Le Voyage de Chihiro'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Hayao Miyazaki'</span><span class="p">,</span><span class="w"> </span><span class="mi">2001</span><span class="p">,</span><span class="w"> </span><span class="mi">125</span><span class="p">,</span><span class="w"> </span><span class="mi">14</span><span class="p">.</span><span class="mi">99</span><span class="p">,</span><span class="w"> </span><span class="s1">'2024-10-01'</span><span class="p">,</span><span class="w"> </span><span class="k">TRUE</span><span class="p">);</span>
+</code></pre></div>
+</li>
+<li>
+<p>Les colonnes non citées vaudront <code>NULL</code> :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">film</span><span class="p">(</span><span class="n">titre</span><span class="p">,</span><span class="w"> </span><span class="n">realisateur</span><span class="p">,</span><span class="w"> </span><span class="n">annee</span><span class="p">,</span><span class="w"> </span><span class="n">vu</span><span class="p">)</span>
+<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'Interstellar'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Christopher Nolan'</span><span class="p">,</span><span class="w"> </span><span class="mi">2014</span><span class="p">,</span><span class="w"> </span><span class="k">FALSE</span><span class="p">);</span>
+</code></pre></div>
+</li>
+<li>
+<p><code>SQL
+    UPDATE film SET vu = TRUE WHERE titre = 'Alien';</code></p>
+<p>(si l'on connait son identifiant, il est encore plus sûr d'écrire <code>WHERE id_film = 2</code>).</p>
+</li>
+<li>
+<p><code>SQL
+    UPDATE film
+    SET prix = 15.90,
+        ajout = '2024-12-24',
+        duree = 169
+    WHERE titre = 'Interstellar';</code></p>
+</li>
+<li>
+<p>La nouvelle valeur peut être calculée à partir de l'ancienne :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="k">UPDATE</span><span class="w"> </span><span class="n">film</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">prix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">prix</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">9</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">annee</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">1980</span><span class="p">;</span>
+</code></pre></div>
+<p>Seuls <em>Les Temps modernes</em> et <em>Alien</em> sont concernés.</p>
+</li>
+<li>
+<p><code>SQL
+    DELETE FROM film WHERE vu = TRUE;</code></p>
+<p>Après la question 3, <em>Les Temps modernes</em>, <em>Alien</em> et <em>Le Voyage de Chihiro</em> ont été vus : il ne reste qu'<strong>une seule</strong> ligne, celle d'<em>Interstellar</em>.</p>
+</li>
+<li>
+<p>La colonne <code>titre</code> est déclarée <code>NOT NULL</code> : l'insertion est <strong>refusée</strong> par le SGBD, car elle violerait une contrainte d'intégrité.</p>
+</li>
+<li>
+<p><strong>Toutes</strong> les lignes de la table seraient supprimées. La table <code>film</code> existerait toujours, mais serait vide.</p>
+</li>
+</ol>
 </div>
 </div>
 </div>
@@ -5723,6 +6091,9 @@ les valeurs seront insérées dans l'ordre défini lors de la création de la ta
 </li>
 <li id="fn:Baleine">
 <p>Pauvre <a href="https://fr.wikipedia.org/wiki/Marvin_(Le_Guide_du_voyageur_galactique)" target="_blank">Marvin</a>... <a class="footnote-backref" href="#fnref:Baleine" title="Jump back to footnote 3 in the text">↩</a></p>
+</li>
+<li id="fn:pragma">
+<p>Attention, avec <code>SQLite</code> la vérification des clés étrangères est désactivée par défaut. Il faut l'activer avec l'instruction <code>PRAGMA foreign_keys = ON;</code> au début de la session. <a class="footnote-backref" href="#fnref:pragma" title="Jump back to footnote 4 in the text">↩</a></p>
 </li>
 </ol>
 </div></div>

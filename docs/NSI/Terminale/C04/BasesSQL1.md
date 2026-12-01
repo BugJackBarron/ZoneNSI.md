@@ -28,18 +28,6 @@ La syntaxe du SQL est volontairement *verbeuse* et proche de l'anglais standard.
 
 	Rendez-vous dans le [bac-à-sable SQL](https://capytale2.ac-paris.fr/web/c/4df6-948322){target="_blank"} (Code `4df6-948322`) sur Capytale.
 	
-	1. Exécutez les 4 premières cellules.
-	2. Exécutez la cinquième. Quel est le résultat fourni par cette requête ?
-	3. Exécutez la sixième. Quel est le résultat fourni par cette requête ?
-	4. Ajoutez à la base de données l'entité suivante :	
-	`('Brochen', 'Charles', 'charles.brochen@pontrieux.fr', '22260', '13 Rue de Pen Fantan, Pontrieux', '2024-10-11', '012345678910113')`
-	Que se passe-t-il ? Pourquoi ?
-	
-	5. Ajoutez à la base de données l'entité suivante :	
-	`('Pavie', 'Auguste', 'auguste.pavie@ggp.fr', '22200', '13 rue Anatole Le Braz, Guingamp', '2024-11-09', '012345678910110')`	
-	Que se passe-t-il ? Pourquoi ?
-	
-	6. Exécutez maintenant une requête afin de récupérer une table contenant les emails et codes postaux des usagers dont la date d'inscription est le 10 novembre 2024.
 
 
 !!! example "Exemple : Création de la table `usager`"
@@ -362,7 +350,9 @@ On notera que cette contrainte s'écrit **directement après la dernière défin
 	Dans le bac à sable, mettre à jour les tables afin qu'elles correspondent aux dernières instructions données.
 	
 	
-## Insertions de données dans une table existante.
+## Insertions, modifications et suppressions de lignes
+
+### Insertion de lignes
 
 !!! abstract "Insertion de données"
 	
@@ -406,27 +396,281 @@ On notera que cette contrainte s'écrit **directement après la dernière défin
 	donnera une erreur par violation d'intégrité[^Baleine], la date de naissance étant supérieure à la date de décès.
 
 [^Baleine]: Pauvre [Marvin](https://fr.wikipedia.org/wiki/Marvin_(Le_Guide_du_voyageur_galactique)){target="_blank"}... 
-	
+
+### Mise à jour de lignes
+
+!!! abstract "Mise à jour de données"
+
+	Pour modifier des lignes déjà présentes dans une table, on utilise l'ordre `UPDATE` :
+
+	```` SQL
+	UPDATE nom_table
+	SET attribut1 = nouvelle_valeur1,
+		attribut2 = nouvelle_valeur2,
+		...
+	WHERE conditions;
+	````
+
+	Seules les lignes vérifiant les conditions de la clause `WHERE` sont modifiées, et seules les colonnes citées après `SET` changent de valeur.
+
+!!! example "Exemple : corriger un email"
+
+	Nous avions inséré dans la table `usager` une adresse email incorrecte pour Albert Camus. La requête suivante :
+
+	```` SQL
+	SELECT nom, prenom, email FROM usager WHERE code_barre = '012345678910113';
+	````
+
+	donne comme table résultat :
+
+	| nom | prenom | email |
+	| --- | --- | --- |
+	| Camus | Albert | albert.camus@grace |
+
+	Pour corriger cet email, on utilise l'ordre suivant :
+
+	```` SQL
+	UPDATE usager
+	SET email = 'albert.camus@grace.fr'
+	WHERE code_barre = '012345678910113';
+	````
+
+	et une nouvelle exécution de la même requête renvoie bien :
+
+	| nom | prenom | email |
+	| --- | --- | --- |
+	| Camus | Albert | albert.camus@grace.fr |
+
+	On remarque que la condition porte sur la **clé primaire** : on est ainsi certain de ne modifier qu'une seule ligne.
+
+!!! example "Exemple : compléter plusieurs colonnes"
+
+	Le livre *H2G2* a été inséré plus haut sans éditeur ni année (ces colonnes valent donc `NULL`). On peut les compléter en une seule instruction :
+
+	```` SQL
+	UPDATE Livre
+	SET editeur = 'Folio',
+		annee = 2005
+	WHERE ISBN = '978-2070319015';
+	````
+
+!!! warning "Attention à la clause `WHERE`"
+
+	* L'**oubli** de la clause `WHERE` **modifie toutes les lignes** de la table ! Par exemple `UPDATE usager SET cp = '22200';` donne le même code postal à tous les usagers.
+	* Les contraintes d'intégrité sont vérifiées lors d'une mise à jour comme lors d'une insertion : il est impossible, par exemple, de donner à un usager un email déjà utilisé si la colonne `email` est déclarée `UNIQUE`.
+
+### Suppression de lignes
+
+!!! abstract "Suppression de données"
+
+	Pour supprimer les lignes vérifiant une condition donnée, on utilise l'ordre :
+
+	```` SQL
+	DELETE FROM nom_table WHERE conditions;
+	````
+
+!!! example "Exemple"
+
+	Supposons que Jacques Prévert ait emprunté le livre *Dune* :
+
+	```` SQL
+	INSERT INTO Emprunt VALUES ('012345678910112', '978-2266320542', '2024-12-01');
+	````
+
+	La requête suivante :
+
+	```` SQL
+	SELECT * FROM Emprunt WHERE code_barre = '012345678910112';
+	````
+
+	donne la table suivante en réponse :
+
+	| code_barre | ISBN | retour |
+	| --- | --- | --- |
+	| 012345678910112 | 978-2266320542 | 2024-12-01 |
+
+	Lorsque le livre est rendu, on supprime la ligne correspondante :
+
+	```` SQL
+	DELETE FROM Emprunt WHERE ISBN = '978-2266320542';
+	````
+
+	Une nouvelle exécution de la requête précédente renvoie alors une table **vide**.
+
+!!! warning "Quelques points de remarques"
+
+	* L'**oubli** de la clause `WHERE` **supprime toutes les données** de la table ! Cependant la table existe encore et il est possible d'y insérer de nouvelles données. Pour supprimer complètement une table, il faut utiliser l'instruction `DROP TABLE nom_table;` vue plus haut.
+	* Il est impossible de supprimer une ligne dont l'absence violerait la **contrainte de référence** (clé étrangère)[^pragma]. Par exemple, **tant que** le livre *Dune* est présent dans la table `Emprunt`, l'ordre suivant échoue :
+
+		```` SQL
+		DELETE FROM Livre WHERE ISBN = '978-2266320542';
+		````
+
+		Il faut d'abord supprimer la ligne correspondante dans la table `Emprunt`.
+
+[^pragma]: Attention, avec `SQLite` la vérification des clés étrangères est désactivée par défaut. Il faut l'activer avec l'instruction `PRAGMA foreign_keys = ON;` au début de la session.
+
+!!! info "Tout ou rien"
+
+	Si un ordre devant supprimer (ou modifier) plusieurs lignes rencontre à un moment une erreur, alors **toutes les suppressions (ou modifications) effectuées par cet ordre sont annulées** ! On parle d'exécution de type &laquo; tout ou rien &raquo;.
+
 ## Exercices
 
-!!! question "Exercice 1"
+!!! question "Exercice 1 : une vidéothèque"
 	=== "Énoncé"
-		Reprendre l'énoncé de l'exercice 1 de la fiche [modèle relationnel](ModeleRelationnel.md#exercices){target="_blank"} et donner l'instruction SQL permettant de créer la table correspondante.
-		
-	=== "Solution"
-		À venir !
-		
-!!! question "Exercice 2"
-	=== "Énoncé"
-		Reprendre l'énoncé de l'exercice 2 de la fiche [modèle relationnel](ModeleRelationnel.md#exercices){target="_blank"} et donner l'instruction SQL permettant de créer les tables correspondantes.
-		
-	=== "Solution"
-		À venir !
+		On souhaite gérer la vidéothèque personnelle d'un cinéphile. Pour chaque film, on veut conserver :
 
-!!! question "Exercice 3"
-	=== "Énoncé"
-		Reprendre l'énoncé de l'exercice 3 de la fiche [modèle relationnel](ModeleRelationnel.md#exercices){target="_blank"} et donner l'instruction SQL permettant de créer les tables correspondantes.
-		
-	=== "Solution"
-		À venir !
+		* un identifiant numérique `id_film`, attribué automatiquement ;
+		* le titre du film (au plus 150 caractères, obligatoire) ;
+		* le nom du réalisateur (au plus 90 caractères) ;
+		* l'année de sortie ;
+		* la durée en minutes ;
+		* le prix d'achat en euros, connu **au centime près**, et toujours inférieur à $1~000$ € ;
+		* la date à laquelle le film a été ajouté à la collection ;
+		* le fait que le film ait déjà été vu ou non.
 
+		Répondre aux questions suivantes :
+
+		1. Pour chaque information, choisir le type SQL le plus adapté en justifiant brièvement.
+		2. Écrire l'instruction SQL de création de la table `film`.
+		3. Ajouter une contrainte garantissant que la durée est strictement positive.
+
+	=== "Solution"
+		1. Choix des types :
+
+			| colonne | type | justification |
+			| :---: | :---: | :--- |
+			| `id_film` | `INTEGER PRIMARY KEY` | entier, auto-incrémenté par `SQLite` |
+			| `titre` | `VARCHAR(150) NOT NULL` | texte de longueur variable, obligatoire |
+			| `realisateur` | `VARCHAR(90)` | texte de longueur variable |
+			| `annee` | `SMALLINT` | entier qui tient largement sur 16 bits |
+			| `duree` | `SMALLINT` | idem |
+			| `prix` | `DECIMAL(5,2)` | valeur **exacte** de $0,00$ à $999,99$ |
+			| `ajout` | `DATE` | une date `'AAAA-MM-JJ'` |
+			| `vu` | `BOOLEAN` | vrai ou faux |
+
+		2. et 3. :
+
+			```` SQL
+			CREATE TABLE film (id_film INTEGER PRIMARY KEY,
+							   titre VARCHAR(150) NOT NULL,
+							   realisateur VARCHAR(90),
+							   annee SMALLINT,
+							   duree SMALLINT,
+							   prix DECIMAL(5,2),
+							   ajout DATE,
+							   vu BOOLEAN,
+							   CHECK (duree > 0));
+			````
+
+			On pourrait aussi écrire `duree SMALLINT CHECK (duree > 0)` directement dans la définition de la colonne.
+
+!!! question "Exercice 2 : une station météo"
+	=== "Énoncé"
+		Un réseau de stations météorologiques enregistre des relevés. Chaque station est identifiée par un code d'**exactement** 5 caractères (par exemple `'GGP01'`). Un relevé contient :
+
+		* le code de la station ;
+		* l'instant précis du relevé (date **et** heure) ;
+		* la température en degrés Celsius, avec **un chiffre après la virgule** (entre $-99,9$ et $99,9$) ;
+		* le taux d'humidité, en pourcentage entier ;
+		* la pression atmosphérique en hectopascals, sous forme d'un nombre à virgule (une valeur approchée suffit) ;
+		* le fait qu'il pleuve ou non au moment du relevé ;
+		* un commentaire libre, de longueur quelconque, éventuellement absent.
+
+		Une station ne peut faire qu'un seul relevé à un instant donné.
+
+		1. Quelle est la clé primaire de cette relation ?
+		2. Écrire l'instruction SQL de création de la table `releve`, en choisissant les types adaptés.
+		3. Ajouter une contrainte vérifiant que l'humidité est comprise entre $0$ et $100$.
+
+	=== "Solution"
+		1. Aucun attribut seul ne suffit : une station fait plusieurs relevés, et plusieurs stations peuvent relever au même instant. La clé primaire est donc le couple (`station`, `instant`).
+
+		2. et 3. :
+
+			```` SQL
+			CREATE TABLE releve (station CHAR(5),
+								 instant TIMESTAMP,
+								 temperature DECIMAL(3,1),
+								 humidite SMALLINT,
+								 pression REAL,
+								 pluie BOOLEAN,
+								 commentaire TEXT,
+								 PRIMARY KEY (station, instant),
+								 CHECK (humidite >= 0 AND humidite <= 100));
+			````
+
+			* `CHAR(5)` car le code a une longueur fixe ;
+			* `TIMESTAMP` car on a besoin de la date **et** de l'heure ;
+			* `DECIMAL(3,1)` : 3 chiffres dont 1 après la virgule, soit de $-99,9$ à $99,9$ ;
+			* `REAL` pour une valeur approchée ;
+			* `TEXT` pour une chaine de longueur quelconque ; sans contrainte `NOT NULL`, le commentaire peut valoir `NULL`.
+
+!!! question "Exercice 3 : faire vivre la vidéothèque"
+	=== "Énoncé"
+		On reprend la table `film` de l'exercice 1.
+
+		1. Insérer les films suivants en une seule instruction, sans renseigner `id_film` :
+
+			| titre | realisateur | annee | duree | prix | ajout | vu |
+			| --- | --- | --- | --- | --- | --- | --- |
+			| Les Temps modernes | Charlie Chaplin | 1936 | 87 | 9.99 | 2024-09-02 | vrai |
+			| Alien | Ridley Scott | 1979 | 117 | 12.50 | 2024-09-15 | faux |
+			| Le Voyage de Chihiro | Hayao Miyazaki | 2001 | 125 | 14.99 | 2024-10-01 | vrai |
+
+		2. Insérer le film *Interstellar* de Christopher Nolan, sorti en 2014, dont on ne connait ni le prix ni la date d'ajout.
+		3. On vient de regarder *Alien* : mettre à jour la table en conséquence.
+		4. Le film *Interstellar* a été acheté 15,90 € le 24 décembre 2024, et dure 169 minutes. Compléter sa ligne en **une seule** instruction.
+		5. Pour une revente, on décide de baisser de 10 % le prix de tous les films sortis avant 1980. Écrire l'instruction correspondante.
+		6. On se sépare de tous les films déjà vus. Écrire l'instruction correspondante, puis indiquer combien de lignes il reste dans la table.
+		7. Que se passerait-il si l'on exécutait l'instruction `INSERT INTO film(realisateur, annee) VALUES ('Jacques Tati', 1958);` ? Justifier.
+		8. Que se passerait-il si l'on oubliait la clause `WHERE` dans l'instruction de la question 6 ?
+
+	=== "Solution"
+		1. Les booléens s'écrivent `TRUE` et `FALSE`, les dates comme des chaines :
+
+			```` SQL
+			INSERT INTO film(titre, realisateur, annee, duree, prix, ajout, vu) VALUES
+			('Les Temps modernes', 'Charlie Chaplin', 1936, 87, 9.99, '2024-09-02', TRUE),
+			('Alien', 'Ridley Scott', 1979, 117, 12.50, '2024-09-15', FALSE),
+			('Le Voyage de Chihiro', 'Hayao Miyazaki', 2001, 125, 14.99, '2024-10-01', TRUE);
+			````
+
+		2. Les colonnes non citées vaudront `NULL` :
+
+			```` SQL
+			INSERT INTO film(titre, realisateur, annee, vu)
+			VALUES ('Interstellar', 'Christopher Nolan', 2014, FALSE);
+			````
+
+		3. ```` SQL
+			UPDATE film SET vu = TRUE WHERE titre = 'Alien';
+			````
+
+			(si l'on connait son identifiant, il est encore plus sûr d'écrire `WHERE id_film = 2`).
+
+		4. ```` SQL
+			UPDATE film
+			SET prix = 15.90,
+				ajout = '2024-12-24',
+				duree = 169
+			WHERE titre = 'Interstellar';
+			````
+
+		5. La nouvelle valeur peut être calculée à partir de l'ancienne :
+
+			```` SQL
+			UPDATE film SET prix = prix * 0.9 WHERE annee < 1980;
+			````
+
+			Seuls *Les Temps modernes* et *Alien* sont concernés.
+
+		6. ```` SQL
+			DELETE FROM film WHERE vu = TRUE;
+			````
+
+			Après la question 3, *Les Temps modernes*, *Alien* et *Le Voyage de Chihiro* ont été vus : il ne reste qu'**une seule** ligne, celle d'*Interstellar*.
+
+		7. La colonne `titre` est déclarée `NOT NULL` : l'insertion est **refusée** par le SGBD, car elle violerait une contrainte d'intégrité.
+
+		8. **Toutes** les lignes de la table seraient supprimées. La table `film` existerait toujours, mais serait vide.
