@@ -129,6 +129,6 @@ WHERE annee = (SELECT MIN(annee) FROM livre);
 
 ## Exercices
 
-Effectuer les requêtes **avec jointures** du notebook [jeux olympiques](https://capytale2.ac-paris.fr/web/c/917a-165474){target="_blank"} (Code `917a-165474`) (merci M. Leleu).
+Effectuer les requêtes **avec jointures** du notebook [jeux olympiques 2024](https://capytale2.ac-paris.fr/web/c/917a-165474){target="_blank"} (Code `917a-165474`).
 
 		
