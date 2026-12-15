@@ -1,0 +1,5759 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+        <meta name="author" content="F. Vergniaud">
+      
+      
+        <link rel="canonical" href="https://www.zonensi.fr/NSI/Premiere/Projets/NoelJS/Noel/">
+      
+      
+        <link rel="prev" href="../../DungeonJS/Dungeon/">
+      
+      
+        <link rel="next" href="../../../C04/Tuples/">
+      
+      
+      <link rel="icon" href="../../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.18">
+    
+    
+      
+        <title>Activité : Sapin de Noël en JS - ZoneNSI</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../extra.css">
+    
+      <link rel="stylesheet" href="../../../../../assets/mkdocs_puml/puml.css">
+    
+      <link rel="stylesheet" href="../../../../../assets/mkdocs_puml/interaction.css">
+    
+    <script>__md_scope=new URL("../../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#activite-mon-sapin-de-noel-en-javascript" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../../.." title="ZoneNSI" class="md-header__button md-logo" aria-label="ZoneNSI" data-md-component="logo">
+      
+  <img src="../../../../../assets/icons/house-fill.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ZoneNSI
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Activité : Sapin de Noël en JS
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../.." title="ZoneNSI" class="md-nav__button md-logo" aria-label="ZoneNSI" data-md-component="logo">
+      
+  <img src="../../../../../assets/icons/house-fill.svg" alt="logo">
+
+    </a>
+    ZoneNSI
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Mathématiques
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Mathématiques
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Seconde
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            Seconde
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Maths/Seconde/home/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Présentation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_2" id="__nav_2_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Ensembles de nombres et intervalles
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            Ensembles de nombres et intervalles
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Maths/Seconde/C01/C01_01_Ensembles_Nombres/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Ensembles de nombres 
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Maths/Seconde/C01/C01_02_Intervalles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Intervalles
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_3" id="__nav_2_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Algorithmique et bases de Python
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            Algorithmique et bases de Python
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Maths/Seconde/AlgoBases/AffectationTypes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Algorithmes, affectations et types de variables
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Maths/Seconde/AlgoBases/ProgrammationPythonThonny/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Programmation en Python et utilisation de Thonny
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Maths/Seconde/AlgoBases/ApprivoiserPython/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Apprivoiser Python
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Maths/Seconde/AlgoBases/Structures_conditionnelles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Stuctures conditionnelles
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Maths/Seconde/AlgoBases/Arithmetique/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Arithmétique
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    SNT
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            SNT
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../SNT/College/PixelArt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Session Collège
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Le Web
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            Le Web
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../SNT/Web/Bases_HTML/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    HTML
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../SNT/Web/CSS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CSS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Données Structurées
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            Données Structurées
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../SNT/Donnees/Arborescence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Arborescence des fichiers et dossiers 
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Reseaux Informatiques
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            Reseaux Informatiques
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../SNT/Reseaux/TCP_IP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Adresses IP et TCP/IP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../SNT/Reseaux/Creation_reseaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Création de réseaux
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../SNT/Reseaux/DHCP_DNS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Pour aller plus loin, DHCP et DNS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Images Numériques
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            Images Numériques
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../SNT/Images/NB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Noir, Blanc, Gris
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../SNT/Images/RGB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    La couleur et le RGB
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Géolocalisation
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            Géolocalisation
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../SNT/Geolocalisation/geolocalisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Coordonnées et GPS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../SNT/Geolocalisation/Dijkstra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Recherche du chemin le plus court
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    NSI
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            NSI
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Première
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            Première
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_1_1" id="__nav_4_1_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Bases de Python
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            Bases de Python
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../C01/Bases_Python_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Variables et affectations
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../C01/Conditions_Boucles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Boucles et conditions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../C01/Fonctions_Assertions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Fonctions, assertions et tests unitaires
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BanditManchot/Projet_Bandit_Manchot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Projet : Bandit-Manchot
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Pendu/ProjetPendu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Projet : Jeu du Pendu
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Motus/ProjetMotus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Projet : Motus
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_1_2" id="__nav_4_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Le codage des données
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            Le codage des données
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../C02/BinaireCodageEntiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Binaire et codage des entiers
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../C02/Entiers_relatifs_Flottants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Entiers relatifs et flottants
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../C02/CodageCaractere/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Codage des caractères
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_1_3" id="__nav_4_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Le web
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            Le web
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../C03/HTML/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    HTML strict
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../C03/CSS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CSS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../C03/JS01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introduction à Javascript
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../C03/JS02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Javascript, le DOM et les formulaires
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ClickerJS/Clicker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Projet : Clicker en JS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MorpionJS/Morpion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Projet : Morpion en JS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DungeonJS/Dungeon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Projet Jeu Textuel en JS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Activité : Sapin de Noël en JS
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Activité : Sapin de Noël en JS
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#mise-en-place" class="md-nav__link">
+    <span class="md-ellipsis">
+      Mise en place
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-0-lire-le-code-5-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      Étape 0 : lire le code (5 min)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comment-dessiner-dans-un-canvas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Comment dessiner dans un canvas ?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-1-le-decor-10-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      Étape 1 : le décor (10 min)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-2-le-sapin-avec-une-boucle-10-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      Étape 2 : le sapin avec une boucle (10 min)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-3-accrocher-une-boule-dun-clic-10-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      Étape 3 : accrocher une boule d'un clic (10 min)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-4-les-boutons-de-couleur-une-limite-et-un-bouton-pour-effacer-10-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      Étape 4 : les boutons de couleur, une limite et un bouton pour effacer (10 min)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Étape 4 : les boutons de couleur, une limite et un bouton pour effacer (10 min)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#4a-choisir-la-couleur" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.a Choisir la couleur
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4b-pas-plus-de-15-boules" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.b Pas plus de 15 boules
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4c-tout-effacer" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.c Tout effacer
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-5-il-neige-5-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      Étape 5 : il neige ! (5 min)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-6-en-musique-10-min" class="md-nav__link">
+    <span class="md-ellipsis">
+      Étape 6 : en musique ! (10 min)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Étape 6 : en musique ! (10 min)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#6a-un-ding-a-chaque-boule" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.a Un « ding » à chaque boule
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6b-vive-le-vent" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.b Vive le vent !
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pour-aller-plus-loin" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pour aller plus loin
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_1_4" id="__nav_4_1_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Les séquences
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            Les séquences
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../C04/Tuples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Tuples et algorithmes de parcours
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../C04/Listes_Comprehension/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Listes et compréhensions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../C04/Algorithmes_Tri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Premiers algorithmes de tris
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../C04/Tableaux2D/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Tableaux à 2 dimensions : Matrices 
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../C04/ImagesBMP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Les images Matricielles
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demineurP5/projet_demineur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Projet : Démineur
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_1_5" id="__nav_4_1_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Architecture matérielle
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1_5">
+            <span class="md-nav__icon md-icon"></span>
+            Architecture matérielle
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../C05/Historique/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Historique
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../C05/Architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Architecture
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_1_6" id="__nav_4_1_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Traitement des données en tables
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1_6">
+            <span class="md-nav__icon md-icon"></span>
+            Traitement des données en tables
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../C06/Dictionnaires/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Les dictionnaires
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../C06/CSV/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Les fichiers CSV
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_1_7" id="__nav_4_1_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Les algorithmes gloutons
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1_7">
+            <span class="md-nav__icon md-icon"></span>
+            Les algorithmes gloutons
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../C07/Algorithmes_Gloutons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Algorithmes Gloutons
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_1_8" id="__nav_4_1_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Réseaux
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1_8">
+            <span class="md-nav__icon md-icon"></span>
+            Réseaux
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../C08/Histoire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Internet : historique
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../C08/Trames/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Réseaux, Trames, Paquets
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../C08/Client_Serveur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Transmission Client-Serveur
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Terminale
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            Terminale
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/home/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Présentation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_2" id="__nav_4_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Modularité et POO
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            Modularité et POO
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C01/Intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introduction
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C01/Modularite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Modules, interfaces, encapsulation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C01/Exceptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Exceptions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C01/IntroPOO/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introduction à la POO
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C01/POO_KNN/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Application : POO et KNN
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C01/mini_projet_pygame/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mini projet Pygame
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/Projets/ClickersWars/CW/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Projet : ClickerWars
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/Projets/Snake/Snake_pygame/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Projet : Snake
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/Projets/Bricks/Bricks_pygame/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Projet : Casse-briques
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_3" id="__nav_4_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Récursivité
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            Récursivité
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C02/Recursivite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Notion de récursivité
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C02/RecursiviteFractales/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Applications : Fractales
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C02/RecursiviteTris/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Applications : Tris
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_4" id="__nav_4_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Listes, Piles, Files
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            Listes, Piles, Files
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C03/ListesChainees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Listes chainées
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C03/Piles_et_files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Piles et files
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C03/ToursHanoi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    TP : Tours de Hanoï
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_5" id="__nav_4_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Bases de Données et SQL
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            Bases de Données et SQL
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C04/ModeleRelationnel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Modèle relationnel
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C04/BasesSQL1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Bases de SQL 1
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C04/BasesSQL2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Bases de SQL 2
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C04/BasesSQL3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Bases de SQL 3
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C04/projet_Web_BDD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Projet Flask
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6" id="__nav_4_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Arbres Binaires
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            Arbres Binaires
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C05/Def_Arbres/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Définition et propriétés des arbres binaires
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C05/ABR/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Arbres Binaires de Recherche
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C05/ABR_Python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Implémentation des ABR
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C05/AVL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Equilibrage des ABR : les AVL
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_7" id="__nav_4_2_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Processeurs et Ordonnancement
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            Processeurs et Ordonnancement
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C06/Socs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Les SOCs
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C06/Linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Système d'exploitation Linux
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C06/Processus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Gestion des Processus
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C06/Ordonnancement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Ordonnancement des processus
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C06/Interblocage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Interblocage
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_8" id="__nav_4_2_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Réseaux
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_8">
+            <span class="md-nav__icon md-icon"></span>
+            Réseaux
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C07/Routage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Notion de routage
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C07/RIP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Protocoles RIP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C07/OSPF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Protocole OSPF
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_9" id="__nav_4_2_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Programmation dynamique
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_9">
+            <span class="md-nav__icon md-icon"></span>
+            Programmation dynamique
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C08/ProgDyn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Principes et exemples
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C08/alignSeq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Alignements de séquences
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_10" id="__nav_4_2_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Graphes et parcours
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_10">
+            <span class="md-nav__icon md-icon"></span>
+            Graphes et parcours
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C09/graphe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Notion de Graphe
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C09/graphe_python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Les graphes en Python
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C09/parcours/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Parcours de Graphes 
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C10/BoyerMoore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Recherche textuelles
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C11/Securisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Sécurisation des communications
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_13" id="__nav_4_2_13_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Calculabilité, Décidabilité
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_13">
+            <span class="md-nav__icon md-icon"></span>
+            Calculabilité, Décidabilité
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C12/calculabilite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Calculabilité
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/C12/Probleme_arret/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Décidabilité
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_14" id="__nav_4_2_14_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Sujets de baccalauréat
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_14">
+            <span class="md-nav__icon md-icon"></span>
+            Sujets de baccalauréat
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_14_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_14_1" id="__nav_4_2_14_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Épreuves Écrites
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_2_14_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_14_1">
+            <span class="md-nav__icon md-icon"></span>
+            Épreuves Écrites
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../Terminale/Sujets/2024/Metropole/J1/corrige/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    2024 Métropole J1
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Enseignement Scientifique
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Enseignement Scientifique
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Données et IA
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            Données et IA
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ES/Histoire_IA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Histoire
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ES/stockage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Stockage des données : TP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../ES/TP_Apprentissage_supervise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    TP Apprentissage Supervisé
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Miscellanées
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Miscellanées
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Python
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1">
+            <span class="md-nav__icon md-icon"></span>
+            Python
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1_1" id="__nav_6_1_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Le langage
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_1_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            Le langage
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Miscellanees/Bases_Python/Fichiers_Textes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Manipulation des fichiers textes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../WorkInProgress/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Flask
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1_3" id="__nav_6_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    MkDocs
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            MkDocs
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Miscellanees/mkdocs_cmd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Commandes de base
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Miscellanees/Pyodide-mkdocs/Pyodide-mkdocs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Pyodide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Miscellanees/Manim/BasesManim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Manim
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1_5" id="__nav_6_1_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Pygame
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_1_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1_5">
+            <span class="md-nav__icon md-icon"></span>
+            Pygame
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Miscellanees/Pygame/InstallationPygame/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Installation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Miscellanees/Pygame/Base_pygame/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Bases de Pygame
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Miscellanees/Pygame/Conseils_jeux_2D/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Conseils pour les jeux 2D
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1_6" id="__nav_6_1_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    P5
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_1_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1_6">
+            <span class="md-nav__icon md-icon"></span>
+            P5
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Miscellanees/p5_Thonny/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    P5 et Thonny
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Miscellanees/utilisationP5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Bases de P5 
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Miscellanees/P5/Module_Jeux_de_Grilles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Module jeux de Grilles
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Miscellanees/regex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    REGEX
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Miscellanees/Challenge_Ada_Lovelace/BDD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BDD, SQL et PHP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Miscellanees/FFMPEG/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    FFMPEG
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Sciences Cogntives
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_5">
+            <span class="md-nav__icon md-icon"></span>
+            Sciences Cogntives
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Miscellanees/Memorisation/Memorisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mémorisation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Miscellanees/TLAplus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    TLA+
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Miscellanees/PlantUML/test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    PlantUML
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Rust et Godot
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
+            <span class="md-nav__icon md-icon"></span>
+            Rust et Godot
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_8_1" id="__nav_6_8_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Rust
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_8_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8_1">
+            <span class="md-nav__icon md-icon"></span>
+            Rust
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Miscellanees/Rust/Mes_premiers_pas_avec_rust/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Installation et configuration
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Miscellanees/Rust/projet_guessing_game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Projet Guessing game
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Miscellanees/Rust/concept_generaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Concepts généraux de Rust
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../Miscellanees/Rust/concept_de_propriete/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Concept de propriété
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<div><h1 id="activite-mon-sapin-de-noel-en-javascript">Activité : Mon sapin de Noël en Javascript</h1>
+<div class="admonition warning">
+<p class="admonition-title">Principe de l'activité</p>
+<p>On veut créer une page où l'on décore un sapin de Noël 🎄 :</p>
+<ul>
+<li>le sapin est <strong>dessiné</strong> par Javascript dans une zone de dessin (un <em>canvas</em>) ;</li>
+<li>un <strong>clic de souris</strong> sur le dessin accroche une boule à l'endroit cliqué ;</li>
+<li>des <strong>boutons</strong> permettent de choisir la couleur des boules, de faire tomber la neige et de tout effacer ;</li>
+<li>un bouton joue une <strong>musique</strong> de Noël.</li>
+</ul>
+<p>La page HTML et la feuille de style CSS sont <strong>fournies et ne doivent pas être modifiées</strong>. Votre travail consiste à compléter, étape par étape, le code <strong>Javascript</strong>.</p>
+<p>Durée prévue : <strong>1 heure en classe</strong>, mais des question bonus vous permettent d'aller beaucoup plus loin.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Prérequis</p>
+<p>Les notions utilisées sont :</p>
+<ul>
+<li>les variables (<code>let</code>) ;</li>
+<li>les boucles <code>for</code> et les conditions <code>if</code> ;</li>
+<li>la sélection d'un élément avec <code>document.querySelector</code> et la modification de son texte avec <code>textContent</code> ;</li>
+<li>les écouteurs d'événements (<code>addEventListener</code>).</li>
+</ul>
+</div>
+<h2 id="mise-en-place">Mise en place</h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Sur Capytale</label><label for="__tabbed_1_2">Sur votre ordinateur</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Ouvrez l'activité Capytale <a href="https://capytale2.ac-paris.fr/web/c/b74a-13641971/ttt" target="_blank">suivante</a>. L'écran est découpé en trois onglets <strong>HTML</strong>, <strong>CSS</strong> et <strong>JS</strong>, et un panneau affiche le résultat.</p>
+<p>Vous ne travaillerez <strong>que dans l'onglet JS</strong> (les autres fichiers sont bloqués en éditions).</p>
+</div>
+<div class="tabbed-block">
+<p>Téléchargez les trois fichiers suivants et placez-les <strong>dans un même dossier</strong> :</p>
+<ul>
+<li><a href="../noel.html" target="_blank">noel.html</a> : la structure de la page (<strong>à ne pas modifier</strong>) ;</li>
+<li><a href="../noel.css" target="_blank">noel.css</a> : la mise en forme (<strong>à ne pas modifier</strong>) ;</li>
+<li><a href="../noel.js" target="_blank">noel.js</a> : le code Javascript, <strong>à compléter</strong>.</li>
+</ul>
+<p>Ouvrez <code>noel.html</code> dans un navigateur.</p>
+</div>
+</div>
+</div>
+<p>Au départ, la page affiche un cadre rouge <strong>vide</strong> et des boutons qui ne font rien. C'est normal !</p>
+<div class="admonition info">
+<p class="admonition-title">Ouvrir la console</p>
+<p>En cas de problème, appuyez sur <span class="keys"><kbd class="key-f12">F12</kbd></span> pour ouvrir les outils de développement, puis allez dans l'onglet <strong>Console</strong>. Les erreurs Javascript y sont affichées en rouge, avec le numéro de la ligne concernée.</p>
+</div>
+<h2 id="etape-0-lire-le-code-5-min">Étape 0 : lire le code (5 min)</h2>
+<div class="admonition question">
+<p class="admonition-title">Questions</p>
+<p>Observez le code HTML.</p>
+<ol>
+<li>Quel est l'<code>id</code> de la zone de dessin <code>&lt;canvas&gt;</code> ? Quelles sont sa largeur et sa hauteur ?</li>
+<li>Donnez l'<code>id</code> de chacun des <strong>six</strong> boutons.</li>
+<li>
+<p>Dans quel élément sera affiché le nombre de boules ?</p>
+<p>Observez ensuite le code Javascript. Il est découpé en 6 parties :</p>
+<ul>
+<li>une <strong>boîte à outils</strong> déjà écrite, qui contient trois fonctions : <code>triangle</code>, <code>disque</code> et <code>jouerNote</code> ;</li>
+<li>les <strong>variables</strong> qui décrivent l'état du sapin ;</li>
+<li>la <strong>récupération des éléments</strong> de la page ;</li>
+<li>les <strong>fonctions</strong> ;</li>
+<li>les <strong>écouteurs d'événements</strong> ;</li>
+<li>le premier dessin de la scène.</li>
+</ul>
+</li>
+<li>
+<p>Combien de paramètres la fonction <code>disque</code> attend-elle ? Que représente chacun d'eux ?</p>
+</li>
+</ol>
+</div>
+<h2 id="comment-dessiner-dans-un-canvas">Comment dessiner dans un canvas ?</h2>
+<p>Un <em>canvas</em> est une grille de pixels. Chaque pixel est repéré par deux coordonnées <code>(x, y)</code> :</p>
+<ul>
+<li>l'<strong>origine</strong> <code>(0, 0)</code> est le coin <strong>en haut à gauche</strong> ;</li>
+<li><code>x</code> augmente vers la <strong>droite</strong> ;</li>
+<li><code>y</code> augmente vers le <strong>bas</strong> (attention, c'est l'inverse des maths !).</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>(0,0) ───────────────► x        (400,0)
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  │
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  │        (200,60) : sommet du sapin
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>  │
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>  │
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>  ▼
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>  y                             (400,400)
+</code></pre></div>
+<p>Pour dessiner, on utilise le <strong>contexte</strong> du canvas, stocké dans la variable <code>ctx</code> (c'est notre « pinceau ») :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nx">ctx</span><span class="p">.</span><span class="nx">fillStyle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'red'</span><span class="p">;</span><span class="w">           </span><span class="c1">// choisir la couleur de remplissage</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nx">ctx</span><span class="p">.</span><span class="nx">fillRect</span><span class="p">(</span><span class="mf">50</span><span class="p">,</span><span class="w"> </span><span class="mf">100</span><span class="p">,</span><span class="w"> </span><span class="mf">80</span><span class="p">,</span><span class="w"> </span><span class="mf">30</span><span class="p">);</span><span class="w">   </span><span class="c1">// rectangle : coin haut-gauche (50, 100), largeur 80, hauteur 30</span>
+</code></pre></div>
+<p>Les couleurs peuvent s'écrire en anglais (<code>'red'</code>, <code>'white'</code>, <code>'gold'</code>, <code>'forestgreen'</code>…) ou avec un code hexadécimal (<code>'#0b1d3a'</code>).</p>
+<h2 id="etape-1-le-decor-10-min">Étape 1 : le décor (10 min)</h2>
+<div class="admonition question">
+<p class="admonition-title">À faire</p>
+<p>Dans la fonction <code>dessinerScene()</code>, écrivez le code qui dessine :</p>
+<ol>
+<li>le <strong>ciel</strong> : un rectangle de couleur <code>'#0b1d3a'</code> qui recouvre <strong>tout</strong> le canvas ;</li>
+<li>le <strong>sol enneigé</strong> : un rectangle blanc qui commence en <code>(0, 340)</code>, de largeur 400 et de hauteur 60 ;</li>
+<li>le <strong>tronc</strong> : un rectangle de couleur <code>'saddlebrown'</code> qui commence en <code>(180, 300)</code>, de largeur 40 et de hauteur 45.</li>
+</ol>
+<p>Testez : la page doit afficher un ciel bleu nuit, un sol blanc et un tronc marron.</p>
+</div>
+<details class="tip">
+<summary>Coup de pouce</summary>
+<ul>
+<li>Utilisez le code de la partie précédente !</li>
+<li>L'<strong>ordre</strong> compte : ce qui est dessiné en dernier passe <em>par-dessus</em>* le reste. Il faut donc dessiner le ciel en premier.</li>
+</ul>
+</details>
+<h2 id="etape-2-le-sapin-avec-une-boucle-10-min">Étape 2 : le sapin avec une boucle (10 min)</h2>
+<p>Le sapin est formé de <strong>trois triangles verts</strong> qui se chevauchent. On peut les dessiner avec la fonction <code>triangle</code> de la boîte à outils :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nx">triangle</span><span class="p">(</span><span class="mf">200</span><span class="p">,</span><span class="w"> </span><span class="mf">60</span><span class="p">,</span><span class="w"> </span><span class="mf">130</span><span class="p">,</span><span class="w"> </span><span class="mf">180</span><span class="p">,</span><span class="w"> </span><span class="mf">270</span><span class="p">,</span><span class="w"> </span><span class="mf">180</span><span class="p">,</span><span class="w"> </span><span class="s1">'forestgreen'</span><span class="p">);</span>
+</code></pre></div>
+<p>dessine un triangle de sommets <code>(200, 60)</code>, <code>(130, 180)</code> et <code>(270, 180)</code>.</p>
+<p>Voici les trois étages :</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Étage <code>i</code></th>
+<th style="text-align: center;">Ordonnée du sommet <code>haut</code></th>
+<th style="text-align: center;">Ordonnée de la base <code>bas</code></th>
+<th style="text-align: center;">Demi-largeur de la base</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">60</td>
+<td style="text-align: center;">180</td>
+<td style="text-align: center;">70</td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">130</td>
+<td style="text-align: center;">250</td>
+<td style="text-align: center;">100</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">200</td>
+<td style="text-align: center;">320</td>
+<td style="text-align: center;">130</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition question">
+<p class="admonition-title">À faire</p>
+<ol>
+<li>Observez le tableau : de combien augmente <code>haut</code> d'un étage à l'autre ? et la demi-largeur ? Quel est le lien entre <code>bas</code> et <code>haut</code> ?</li>
+<li>Que signifie « demi-largeur de la base » ? Quelles sont alors les abscisses des sommets des trois triangles ?</li>
+<li>À la fin de <code>dessinerScene()</code>, écrivez une <strong>boucle</strong> <code>for</code> où <code>i</code> prend les valeurs 0, 1 et 2, et qui dessine à chaque tour l'étage numéro <code>i</code>.</li>
+</ol>
+<p>Testez : un beau sapin doit apparaître.</p>
+</div>
+<details class="tip">
+<summary>Coup de pouce</summary>
+<p>Dans la boucle, commencez par calculer trois variables :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kd">let</span><span class="w"> </span><span class="nx">haut</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">60</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">...;</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kd">let</span><span class="w"> </span><span class="nx">bas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">haut</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">...;</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kd">let</span><span class="w"> </span><span class="nx">demiLargeur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">...;</span>
+</code></pre></div>
+<p>Le sommet du triangle est au milieu <code>(200, haut)</code>. Les deux autres sommets sont à gauche et à droite : <code>(200 - demiLargeur, bas)</code> et <code>(200 + demiLargeur, bas)</code>.</p>
+</details>
+<h2 id="etape-3-accrocher-une-boule-dun-clic-10-min">Étape 3 : accrocher une boule d'un clic (10 min)</h2>
+<p>Dans la partie 4 du code, la ligne suivante est déjà écrite :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nx">canvas</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">'click'</span><span class="p">,</span><span class="w"> </span><span class="nx">poserBoule</span><span class="p">);</span>
+</code></pre></div>
+<p>À chaque clic sur le canvas, la fonction <code>poserBoule(event)</code> est donc appelée. Le paramètre <code>event</code> contient des informations sur le clic, en particulier ses coordonnées <code>event.offsetX</code> et <code>event.offsetY</code>, déjà stockées dans les variables <code>x</code> et <code>y</code>.</p>
+<div class="admonition question">
+<p class="admonition-title">À faire</p>
+<p>Complétez la fonction <code>poserBoule(event)</code> pour :</p>
+<ol>
+<li>dessiner un disque de rayon 10, de couleur <code>couleurBoule</code>, à l'endroit du clic ;</li>
+<li>augmenter de 1 la variable <code>nbBoules</code> ;</li>
+<li>afficher la nouvelle valeur de <code>nbBoules</code> dans l'élément <code>affichageCompteur</code>.</li>
+</ol>
+<p>Testez : chaque clic doit faire apparaître une boule rouge et le compteur doit augmenter.</p>
+</div>
+<details class="tip">
+<summary>Coup de pouce</summary>
+<p>Pour modifier le texte d'un élément, on utilise sa propriété <code>textContent</code> :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nx">monElement</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">42</span><span class="p">;</span>
+</code></pre></div>
+<p>Il faut encore sélectionner le bon objet pour le modifier. Vous trouverez le bon élément dans la partie <code>2. Récupération des éléments de la page</code>.</p>
+</details>
+<h2 id="etape-4-les-boutons-de-couleur-une-limite-et-un-bouton-pour-effacer-10-min">Étape 4 : les boutons de couleur, une limite et un bouton pour effacer (10 min)</h2>
+<h3 id="4a-choisir-la-couleur">4.a Choisir la couleur</h3>
+<div class="admonition question">
+<p class="admonition-title">À faire</p>
+<ol>
+<li>Dans la partie 2, récupérez les boutons d'<code>id</code> <code>rouge</code>, <code>or</code> et <code>bleu</code> dans trois variables <code>boutonRouge</code>, <code>boutonOr</code> et <code>boutonBleu</code>.</li>
+<li>Dans la partie 3, écrivez trois fonctions <code>choisirRouge()</code>, <code>choisirOr()</code> et <code>choisirBleu()</code> qui modifient la variable <code>couleurBoule</code> (avec les couleurs <code>'red'</code>, <code>'gold'</code> et <code>'dodgerblue'</code>).</li>
+<li>Dans la partie 4, reliez chaque bouton à sa fonction avec <code>addEventListener</code>.</li>
+</ol>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Attention aux parenthèses</p>
+<p>On écrit <code>boutonRouge.addEventListener('click', choisirRouge);</code> <strong>sans parenthèses</strong> après <code>choisirRouge</code> : on <strong>transmet</strong> la fonction, on ne l'<strong>exécute</strong> pas.</p>
+</div>
+<h3 id="4b-pas-plus-de-15-boules">4.b Pas plus de 15 boules</h3>
+<div class="admonition question">
+<p class="admonition-title">À faire</p>
+<p>Modifiez <code>poserBoule(event)</code> avec une <strong>condition</strong> :</p>
+<ul>
+<li>s'il y a <strong>moins</strong> de <code>maxBoules</code> boules, on fait comme avant (dessin + compteur) ;</li>
+<li><strong>sinon</strong>, on affiche le message <code>Le sapin est plein ! 🎅</code> dans l'élément <code>affichageMessage</code>, et on ne dessine rien.</li>
+</ul>
+</div>
+<h3 id="4c-tout-effacer">4.c Tout effacer</h3>
+<div class="admonition question">
+<p class="admonition-title">À faire</p>
+<p>Récupérez le bouton <code>effacer</code>, puis écrivez une fonction <code>effacer()</code> qui :</p>
+<ol>
+<li>redessine la scène (il suffit d'appeler <code>dessinerScene()</code> !) ;</li>
+<li>remet <code>nbBoules</code> à 0 et met à jour l'affichage du compteur ;</li>
+<li>vide le message (en y écrivant le texte vide <code>''</code>).</li>
+</ol>
+<p>Reliez enfin le bouton à la fonction.</p>
+</div>
+<h2 id="etape-5-il-neige-5-min">Étape 5 : il neige ! (5 min)</h2>
+<p>En Javascript, <code>Math.random()</code> renvoie un nombre <strong>au hasard</strong> entre 0 et 1. Donc <code>Math.random() * 400</code> renvoie un nombre au hasard entre 0 et 400.</p>
+<div class="admonition question">
+<p class="admonition-title">À faire</p>
+<p>Récupérez le bouton <code>neige</code> et écrivez une fonction <code>faireNeiger()</code> qui dessine <strong>100 flocons</strong> : des disques blancs de rayon 2, placés <strong>au hasard</strong> dans le canvas. Reliez le bouton à la fonction.</p>
+</div>
+<details class="tip">
+<summary>Coup de pouce</summary>
+<p>Il faut une boucle qui fait 100 tours. À chaque tour, on tire au hasard un <code>x</code> et un <code>y</code>, puis on dessine un disque.</p>
+</details>
+<h2 id="etape-6-en-musique-10-min">Étape 6 : en musique ! (10 min)</h2>
+<p>La fonction <code>jouerNote(frequence, debut, duree)</code> de la boîte à outils joue une note :</p>
+<ul>
+<li><code>frequence</code> est la hauteur de la note en Hertz (plus elle est grande, plus la note est aiguë) ;</li>
+<li><code>debut</code> indique <strong>dans combien de secondes</strong> la note doit commencer ;</li>
+<li><code>duree</code> est la durée de la note en secondes.</li>
+</ul>
+<p>Par exemple, <code>jouerNote(440, 0, 1)</code> joue un <em>la</em> tout de suite, pendant 1 seconde.</p>
+<h3 id="6a-un-ding-a-chaque-boule">6.a Un « ding » à chaque boule</h3>
+<div class="admonition question">
+<p class="admonition-title">À faire</p>
+<p>Dans <code>poserBoule(event)</code>, ajoutez un appel à <code>jouerNote</code> pour jouer une note aiguë (880 Hz) pendant 0.3 seconde à chaque boule accrochée.</p>
+</div>
+<h3 id="6b-vive-le-vent">6.b Vive le vent !</h3>
+<p>Copiez les deux tableaux suivants dans la partie 1 du code. Ils fonctionnent comme les listes en Python : <code>notes[0]</code> est le premier élément, et <code>notes.length</code> est le nombre d'éléments.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kd">let</span><span class="w"> </span><span class="nx">notes</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">330</span><span class="p">,</span><span class="w"> </span><span class="mf">330</span><span class="p">,</span><span class="w"> </span><span class="mf">330</span><span class="p">,</span><span class="w">   </span><span class="mf">330</span><span class="p">,</span><span class="w"> </span><span class="mf">330</span><span class="p">,</span><span class="w"> </span><span class="mf">330</span><span class="p">,</span><span class="w">   </span><span class="mf">330</span><span class="p">,</span><span class="w"> </span><span class="mf">392</span><span class="p">,</span><span class="w"> </span><span class="mf">262</span><span class="p">,</span><span class="w"> </span><span class="mf">294</span><span class="p">,</span><span class="w"> </span><span class="mf">330</span><span class="p">,</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">              </span><span class="mf">349</span><span class="p">,</span><span class="w"> </span><span class="mf">349</span><span class="p">,</span><span class="w"> </span><span class="mf">349</span><span class="p">,</span><span class="w"> </span><span class="mf">349</span><span class="p">,</span><span class="w">   </span><span class="mf">349</span><span class="p">,</span><span class="w"> </span><span class="mf">330</span><span class="p">,</span><span class="w"> </span><span class="mf">330</span><span class="p">,</span><span class="w"> </span><span class="mf">330</span><span class="p">,</span><span class="w"> </span><span class="mf">330</span><span class="p">,</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">              </span><span class="mf">330</span><span class="p">,</span><span class="w"> </span><span class="mf">294</span><span class="p">,</span><span class="w"> </span><span class="mf">294</span><span class="p">,</span><span class="w"> </span><span class="mf">330</span><span class="p">,</span><span class="w">   </span><span class="mf">294</span><span class="p">,</span><span class="w"> </span><span class="mf">392</span><span class="p">];</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="kd">let</span><span class="w"> </span><span class="nx">durees</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="mf">0.6</span><span class="p">,</span><span class="w">   </span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="mf">0.6</span><span class="p">,</span><span class="w">   </span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="mf">0.45</span><span class="p">,</span><span class="w"> </span><span class="mf">0.15</span><span class="p">,</span><span class="w"> </span><span class="mf">1.2</span><span class="p">,</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">              </span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="mf">0.45</span><span class="p">,</span><span class="w"> </span><span class="mf">0.15</span><span class="p">,</span><span class="w">   </span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="mf">0.15</span><span class="p">,</span><span class="w"> </span><span class="mf">0.15</span><span class="p">,</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">              </span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="mf">0.3</span><span class="p">,</span><span class="w">   </span><span class="mf">0.6</span><span class="p">,</span><span class="w"> </span><span class="mf">0.6</span><span class="p">];</span>
+</code></pre></div>
+<p>La note numéro <code>i</code> a pour fréquence <code>notes[i]</code> et dure <code>durees[i]</code> secondes.</p>
+<div class="admonition question">
+<p class="admonition-title">À faire</p>
+<ol>
+<li>Récupérez le bouton <code>musique</code>.</li>
+<li>Écrivez une fonction <code>jouerMelodie()</code> qui joue toutes les notes <strong>les unes après les autres</strong> grâce à une boucle.</li>
+<li>Reliez le bouton à la fonction.</li>
+</ol>
+</div>
+<details class="tip">
+<summary>Coup de pouce</summary>
+<p>Toutes les notes sont programmées d'un coup par la boucle. Elles sont donc jouées en simultané si vous avez réglé le paramètre <code>debut</code> à <code>0</code>.En effet, c'est ce paramètre <code>debut</code> qui décale les notes dans le temps. Utilisez une variable <code>debut</code> qui vaut 0 au départ et qui augmente, à chaque tour, de la durée de la note qu'on vient de programmer.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Note <code>i</code></th>
+<th style="text-align: center;">0</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><code>durees[i]</code></td>
+<td style="text-align: center;">0.3</td>
+<td style="text-align: center;">0.3</td>
+<td style="text-align: center;">0.6</td>
+<td style="text-align: center;">0.3</td>
+<td style="text-align: center;">…</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>debut</code></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0.3</td>
+<td style="text-align: center;">0.6</td>
+<td style="text-align: center;">1.2</td>
+<td style="text-align: center;">…</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2 id="pour-aller-plus-loin">Pour aller plus loin</h2>
+<div class="admonition question">
+<p class="admonition-title">Bonus</p>
+<p>Choisissez un ou plusieurs défis :</p>
+<ol>
+<li><strong>Uniquement sur le sapin</strong> : n'accrochez la boule que si le clic a lieu entre les ordonnées 60 et 320.</li>
+<li><strong>Une note par couleur</strong> : la note du « ding » dépend de la couleur choisie (par exemple 523 Hz pour le rouge, 659 Hz pour le doré, 784 Hz pour le bleu).</li>
+<li><strong>L'étoile</strong> : ajoutez un bouton qui dessine une grosse étoile dorée au sommet du sapin (vous pouvez la construire avec deux triangles !). Il faudra ajouter le bouton dans le HTML.</li>
+<li><strong>La guirlande</strong> : avec une boucle, dessinez une rangée de petits disques jaunes en travers du sapin.</li>
+<li><strong>Boules aléatoires</strong> : ajoutez un bouton « 🎲 Hasard » qui choisit une couleur au hasard parmi les trois.</li>
+</ol>
+</div>
+<details class="question">
+<summary>Pour les cracks</summary>
+<p><em>Partie facultative : la neige qui tombe.</em></p>
+<p>Pour l'instant, la neige est <strong>figée</strong>. On veut maintenant que les flocons <strong>tombent</strong> en continu, comme dans un dessin animé.</p>
+<p><strong>Le principe d'une animation.</strong> Un dessin animé, c'est une suite d'images qui s'affichent très vite. On va donc écrire une fonction <code>animerNeige()</code> qui dessine <strong>une image</strong>, puis demander au navigateur de l'appeler <strong>toutes les 30 millisecondes</strong> :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nx">setInterval</span><span class="p">(</span><span class="nx">animerNeige</span><span class="p">,</span><span class="w"> </span><span class="mf">30</span><span class="p">);</span>
+</code></pre></div>
+<p>À chaque image, il faut :</p>
+<ol>
+<li><strong>tout effacer</strong> en redessinant le décor (<code>dessinerScene()</code>) ;</li>
+<li>dessiner chaque flocon à sa position ;</li>
+<li><strong>faire descendre</strong> chaque flocon un peu, pour l'image suivante.</li>
+</ol>
+<p><strong>Les objets.</strong> Chaque flocon est décrit par trois valeurs : ses coordonnées <code>x</code> et <code>y</code>, et son rayon. Plutôt que d'utiliser trois variables séparées pour chaque flocon, on regroupe ces valeurs dans un <strong>objet</strong>.</p>
+<div class="admonition abstract">
+<p class="admonition-title">Nouvelle notion : les objets en Javascript</p>
+<p>Un <strong>objet</strong> est comme une <strong>fiche d'identité</strong> : il regroupe dans une seule variable plusieurs informations, appelées <strong>propriétés</strong>. Chaque propriété a un <strong>nom</strong> et une <strong>valeur</strong>.</p>
+<p><strong>Créer un objet</strong> : on écrit les propriétés entre accolades <code>{ }</code>, sous la forme <code>nom: valeur</code>, séparées par des virgules.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kd">let</span><span class="w"> </span><span class="nx">flocon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nx">x</span><span class="o">:</span><span class="w"> </span><span class="mf">120</span><span class="p">,</span><span class="w"> </span><span class="nx">y</span><span class="o">:</span><span class="w"> </span><span class="mf">30</span><span class="p">,</span><span class="w"> </span><span class="nx">rayon</span><span class="o">:</span><span class="w"> </span><span class="mf">2</span><span class="p">};</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Propriété</th>
+<th style="text-align: center;">Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><code>x</code></td>
+<td style="text-align: center;">120</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>y</code></td>
+<td style="text-align: center;">30</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>rayon</code></td>
+<td style="text-align: center;">2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lire une propriété</strong> : on écrit le nom de l'objet, un <strong>point</strong>, puis le nom de la propriété.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nx">disque</span><span class="p">(</span><span class="nx">flocon</span><span class="p">.</span><span class="nx">x</span><span class="p">,</span><span class="w"> </span><span class="nx">flocon</span><span class="p">.</span><span class="nx">y</span><span class="p">,</span><span class="w"> </span><span class="nx">flocon</span><span class="p">.</span><span class="nx">rayon</span><span class="p">,</span><span class="w"> </span><span class="s1">'white'</span><span class="p">);</span><span class="w">   </span><span class="c1">// dessine un disque en (120, 30) de rayon 2</span>
+</code></pre></div>
+<p><strong>Modifier une propriété</strong> : <code>flocon.y</code> s'utilise exactement comme une variable.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nx">flocon</span><span class="p">.</span><span class="nx">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">flocon</span><span class="p">.</span><span class="nx">y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">5</span><span class="p">;</span><span class="w">    </span><span class="c1">// le flocon descend : flocon.y vaut maintenant 35</span>
+</code></pre></div>
+<p><strong>Des objets dans un tableau</strong> : si <code>flocons</code> est un tableau d'objets, <code>flocons[i]</code> est l'objet numéro <code>i</code>, et <code>flocons[i].x</code> est sa propriété <code>x</code>.</p>
+<p>L'intérêt : chaque flocon a <strong>ses propres</strong> valeurs, et un seul tableau suffit pour gérer 80 flocons !</p>
+<p><em>Si vous connaissez les dictionnaires de Python, c'est très proche : <code>flocon.x</code> en Javascript correspond à <code>flocon["x"]</code> en Python.</em></p>
+</div>
+<p>Les flocons seront rangés dans un <strong>tableau</strong> <code>flocons</code>. On ajoute un élément à la fin d'un tableau avec <code>push</code> (comme <code>append</code> en Python) :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kd">let</span><span class="w"> </span><span class="nx">flocons</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="nx">flocons</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="nx">flocon</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>C.1 Créer les flocons</strong></p>
+<p>Dans la partie 1, créez un tableau vide <code>flocons</code>, puis écrivez une boucle qui y ajoute <strong>80 flocons</strong>. Chaque flocon a une position <code>x</code> et <code>y</code> au hasard dans le canvas, et un rayon au hasard entre 1 et 3.</p>
+<p><strong>C.2 Une image de l'animation</strong></p>
+<p>Écrivez la fonction <code>animerNeige()</code>. Elle redessine la scène puis, pour chaque flocon du tableau :</p>
+<ul>
+<li>elle dessine le flocon (un disque blanc) ;</li>
+<li>elle augmente son <code>y</code> de la valeur de son rayon (ainsi, les gros flocons, plus proches, tombent plus vite !) ;</li>
+<li>si le flocon est sorti par le bas du canvas (<code>y &gt; 400</code>), elle le replace <strong>en haut</strong> (<code>y = 0</code>), à une nouvelle position <code>x</code> au hasard.</li>
+</ul>
+<p><strong>C.3 Lancer l'animation</strong></p>
+<p>Écrivez une fonction <code>lancerNeige()</code> qui appelle <code>setInterval(animerNeige, 30)</code>, et reliez-la au bouton « Neige » <strong>à la place</strong> de <code>faireNeiger</code>.</p>
+<p>Testez, puis cliquez <strong>plusieurs fois</strong> sur « Neige » : que se passe-t-il ? Pourquoi ? Corrigez ce problème avec une variable <code>neigeEnCours</code>, qui vaut <code>false</code> au départ et <code>true</code> une fois l'animation lancée.</p>
+<p><strong>C.4 Sauver les boules !</strong></p>
+<p>Les boules disparaissent dès que la neige tombe : <code>dessinerScene()</code> les efface à chaque image.</p>
+<ol>
+<li>Créez un tableau vide <code>boules</code>.</li>
+<li>Dans <code>poserBoule</code>, ajoutez au tableau un objet <code>{x: x, y: y, couleur: couleurBoule}</code>.</li>
+<li>Dans <code>animerNeige()</code>, juste après <code>dessinerScene()</code>, redessinez toutes les boules du tableau.</li>
+<li>Dans <code>effacer()</code>, videz le tableau (<code>boules = [];</code>).</li>
+</ol>
+<p><strong>Encore plus fort :</strong> <code>setInterval</code> renvoie un numéro qu'on peut stocker dans une variable. <code>clearInterval(numero)</code> arrête alors l'animation. Faites du bouton « Neige » un interrupteur qui lance <strong>ou</strong> arrête la neige.</p>
+</details></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      <a rel="license" href="http://creativecommons.org/licenses/by/4.0/"><img alt="Licence Creative Commons" style="border-width:0" src="https://i.creativecommons.org/l/by/4.0/88x31.png" /></a><br />Ce site est mise à disposition selon les termes de la <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">Licence Creative Commons Attribution 4.0 International</a>.<br/> 2021 - 2026 - F. Vergniaud
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="mailto:fabien.vergniaud arobase/at ac-rennes.fr" target="_blank" rel="noopener" title="Écrire à l&#39;auteur" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M536.4-26.3c9.8-3.5 20.6-1 28 6.3s9.8 18.2 6.3 28l-178 496.9c-5 13.9-18.1 23.1-32.8 23.1-14.2 0-27-8.6-32.3-21.7l-64.2-158c-4.5-11-2.5-23.6 5.2-32.6l94.5-112.4c5.1-6.1 4.7-15-.9-20.6s-14.6-6-20.6-.9l-112.4 94.3c-9.1 7.6-21.6 9.6-32.6 5.2L38.1 216.8c-13.1-5.3-21.7-18.1-21.7-32.3 0-14.7 9.2-27.8 23.1-32.8z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../../../..", "features": ["navigation.top", "navigation.sections", "header.autohide", "toc.integrate", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+        <script src="../../../../../javascripts/config.js"></script>
+      
+        <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/gh/rod2ik/cdn@main/mkdocs/javascripts/mkdocs-graphviz.js"></script>
+      
+        <script src="https://logic.modulo-info.ch/simulator/lib/bundle.js"></script>
+      
+        <script src="../../../../../assets/mkdocs_puml/puml.js"></script>
+      
+        <script src="https://unpkg.com/@panzoom/panzoom@4.5.1/dist/panzoom.min.js"></script>
+      
+        <script src="../../../../../assets/mkdocs_puml/interaction.js"></script>
+      
+    
+  </body>
+</html>
